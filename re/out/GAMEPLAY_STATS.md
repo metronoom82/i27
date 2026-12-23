@@ -177,3 +177,19 @@ flag (on the stock maps all of them)"*). Die bewering is hier **tegen de echte 1
 volledig bevestigd** — met één precisering: het gaat om samples met **hoogte > 0**; de nul-hoogte-samples
 op de kaartrand (die wél een oppervlak-id kunnen dragen) vallen er buiten. Zie
 `re/out/MISSIE_TER_REFERENTIE_1997.md`.
+
+### Aanvulling 2026-12-23 — de vlag is NIET alleen een randmarkering
+
+Het terrein van A01 is inmiddels echt gerenderd uit de 1997-bestanden (`poort/render/terrein_render.cpp`),
+en dat liet **rode impassable-lijnen en -zones midden in de kaart** zien. Nagemeten over alle 40 missies:
+
+| waar | grond-samples (hoogte > 0) | waarvan impassable |
+|---|---|---|
+| buitenste ring | 55.287 | 55.287 = 100,000% |
+| **binnengebied** | 14.318.737 | **1.124.274 = 7,852%** |
+
+**40/40 missies** hebben de vlag ook binnen in de kaart; in A01 is dat **13,84%** van de grond
+(20.199 van 145.924). De ontwerpers gebruikten bit 12 dus als **onzichtbare muur / niet-rijden-zone**.
+I26's omschrijving ("op de buitenrand") is onvolledig; de onze hierboven ook, want wij hadden alleen de
+ring gemeten. **Gevolg voor de poort: de vlag moet als echt spelmechaniek (blokkade + AI-padplanning),
+niet als rand-decoratie.** Volledig verslag: `IMPASSABLE_VLAG_1997.md`.
