@@ -1,0 +1,178 @@
+{
+ "file": "README.HLP",
+ "version": 33,
+ "flags": 4,
+ "tbsize": 4096,
+ "compressed": true,
+ "dsize": 16384,
+ "internals": [
+  "|CONTEXT",
+  "|CTXOMAP",
+  "|FONT",
+  "|KWBTREE",
+  "|KWDATA",
+  "|KWMAP",
+  "|Phrases",
+  "|SYSTEM",
+  "|TOPIC",
+  "|TTLBTREE",
+  "|bm0",
+  "|bm1",
+  "|bm2"
+ ],
+ "n_phrases": 445,
+ "phrases_sample": [
+  "(300K/second",
+  "(This",
+  "(e.g.",
+  "- 100%",
+  "- 100% Microsoft-compatible mouse and driver",
+  "- 16 MB RAM",
+  "- 256 Color SVGA (640 x 480) video card",
+  "- 80 MB of uncompressed hard disk space",
+  "- Dedicated game card is highly recommended for joystick",
+  "- Double-speed CD-ROM drive (300K/second sustained transfer rate)",
+  "- Pentium 90 Mhz processor",
+  "- VESA local bus or PCI video with 1 MB RAM",
+  "-----------",
+  "100%",
+  "256"
+ ],
+ "sysrecs": [
+  [
+   1,
+   "Game Help\u0000"
+  ],
+  [
+   3,
+   "\u2020\u2030\u0002\u0000"
+  ],
+  [
+   2,
+   "Copyright \u00aeActivision 1997\u0000"
+  ],
+  [
+   6,
+   "\u007f\u0002main\u0000\u0000\u0000\u0000\u0000\u0000main\u0000\u0000\u0000\u0000\u0000Interstate '76\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+  ],
+  [
+   9,
+   "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\t\u0004"
+  ],
+  [
+   10,
+   "README.CNT\u0000"
+  ],
+  [
+   11,
+   "\u0000\u0000\u0000\u0000\u0002\u0000\u0000\u0000\u0000\u0000"
+  ]
+ ],
+ "type_histogram": {
+  "2": 20,
+  "32": 107
+ },
+ "n_topics": 20,
+ "topics": [
+  {
+   "title": "Antonio Malochio",
+   "n_paras": 1,
+   "chars": 632
+  },
+  {
+   "title": "Background Story",
+   "n_paras": 2,
+   "chars": 614
+  },
+  {
+   "title": "Before The Installation",
+   "n_paras": 6,
+   "chars": 779
+  },
+  {
+   "title": "Can I listen to the game soundtrack on my audio CD player?",
+   "n_paras": 2,
+   "chars": 217
+  },
+  {
+   "title": "Can I run the game without the CD in the drive",
+   "n_paras": 2,
+   "chars": 299
+  },
+  {
+   "title": "Color Settings",
+   "n_paras": 6,
+   "chars": 1472
+  },
+  {
+   "title": "Common Audio Problems",
+   "n_paras": 9,
+   "chars": 821
+  },
+  {
+   "title": "Common Input Device Problems",
+   "n_paras": 5,
+   "chars": 209
+  },
+  {
+   "title": "Common Tips & Troubleshooting for General Issues",
+   "n_paras": 5,
+   "chars": 699
+  },
+  {
+   "title": "Common Troubleshooting Tips",
+   "n_paras": 4,
+   "chars": 1182
+  },
+  {
+   "title": "Common Video Card Problems",
+   "n_paras": 4,
+   "chars": 893
+  },
+  {
+   "title": "Credits",
+   "n_paras": 7,
+   "chars": 561
+  },
+  {
+   "title": "Customer Support",
+   "n_paras": 6,
+   "chars": 1355
+  },
+  {
+   "title": "DirectX",
+   "n_paras": 18,
+   "chars": 6761
+  },
+  {
+   "title": "Electronically Registering",
+   "n_paras": 3,
+   "chars": 411
+  },
+  {
+   "title": "Game Controls",
+   "n_paras": 5,
+   "chars": 1115
+  },
+  {
+   "title": "Groove Champion",
+   "n_paras": 1,
+   "chars": 473
+  },
+  {
+   "title": "How to Start the Game",
+   "n_paras": 2,
+   "chars": 211
+  },
+  {
+   "title": "Installing & Uninstalling the Game",
+   "n_paras": 2,
+   "chars": 393
+  },
+  {
+   "title": "Installing the Game",
+   "n_paras": 0,
+   "chars": 0
+  }
+ ]
+}

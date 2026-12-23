@@ -1,0 +1,109 @@
+{
+ "file": "HELP.HLP",
+ "version": 33,
+ "flags": 4,
+ "tbsize": 4096,
+ "compressed": true,
+ "dsize": 16384,
+ "internals": [
+  "|CONTEXT",
+  "|CTXOMAP",
+  "|FONT",
+  "|KWBTREE",
+  "|KWDATA",
+  "|KWMAP",
+  "|Phrases",
+  "|SYSTEM",
+  "|TOPIC",
+  "|TTLBTREE",
+  "|bm0",
+  "|bm1",
+  "|bm2"
+ ],
+ "n_phrases": 422,
+ "phrases_sample": [
+  "\"Activision\"",
+  "(available",
+  ". At the prompt, type \"Activision\" and click",
+  "100%",
+  "16-bit",
+  "28,800",
+  "310-479-1335 Up to 28,800 baud; Settings: 8 Bits, No Parity, 1 Stop Bit (8, N, 1)",
+  "5:00pm",
+  "76004,2122 or [GO GAMBPUB]",
+  "95,",
+  "95-compatible",
+  "95.",
+  "Acceleration",
+  "Activision",
+  "Activision BBS:"
+ ],
+ "sysrecs": [
+  [
+   1,
+   "Game Help\u0000"
+  ],
+  [
+   3,
+   "\u00de\u2039\u0000\u0000"
+  ],
+  [
+   2,
+   "Copyright \u00a9Activision 1997\u0000"
+  ],
+  [
+   6,
+   "\u007f\u0002main\u0000\u0000\u0000\u0000\u0000\u0000main\u0000\u0000\u0000\u0000\u0000Interstate '76\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+  ],
+  [
+   9,
+   "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\t\u0004"
+  ],
+  [
+   11,
+   "\u0000\u0000\u0000\u0002\u0000\u0000\u0000"
+  ]
+ ],
+ "type_histogram": {
+  "2": 7,
+  "32": 44
+ },
+ "n_topics": 7,
+ "topics": [
+  {
+   "title": "AutoPlay",
+   "n_paras": 16,
+   "chars": 2392
+  },
+  {
+   "title": "Can I install the game to a compressed hard drive?",
+   "n_paras": 2,
+   "chars": 189
+  },
+  {
+   "title": "Changing Standard Windows 95 Cursors",
+   "n_paras": 2,
+   "chars": 225
+  },
+  {
+   "title": "Checking Your Sound Card for Conflicting Settings",
+   "n_paras": 4,
+   "chars": 1157
+  },
+  {
+   "title": "Common Installation Problems",
+   "n_paras": 2,
+   "chars": 444
+  },
+  {
+   "title": "Ctrl-Alt-Del Locks Up My System",
+   "n_paras": 2,
+   "chars": 145
+  },
+  {
+   "title": "Customer Support: Australia and Pacific Rim",
+   "n_paras": 3,
+   "chars": 134
+  }
+ ]
+}
