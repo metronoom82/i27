@@ -219,6 +219,16 @@
    "gap_time": 149.0,
    "nreads": 3,
    "nlines": 700
+  },
+  {
+   "text": "Verder met de poort: missie-/terrein-data verifi\u00ebren + .geo-woorden oplossen",
+   "duration": 748.2,
+   "eta": 900,
+   "steps": 18,
+   "step_time": 748.2,
+   "gap_time": 729.0,
+   "nreads": 3,
+   "nlines": 470
   }
  ],
  "log": [
@@ -1762,6 +1772,202 @@
    "kind": "done",
    "text": "Volgende stap: voertuig-data-verificatie I26 + startscripts (zodat opstarten makkelijk gaat) (2m 44s) \u2014 6 stappen, 2m 44s gemeten stapwerk",
    "dt": 0.04
+  },
+  {
+   "t": "22:33:45",
+   "ts": 1798065225.3868,
+   "kind": "start",
+   "text": "Verder met de poort: missie-/terrein-data verifi\u00ebren + .geo-woorden oplossen \u2014 pauze sinds vorige actie: 1m 23s",
+   "dt": 82.98
+  },
+  {
+   "t": "22:33:45",
+   "ts": 1798065225.4222114,
+   "kind": "step",
+   "text": "stap: I26's missie-parsers in kaart brengen (MSN/WRLD/ODEF/OBJ/surfaces)",
+   "dt": 0.04
+  },
+  {
+   "t": "22:33:48",
+   "ts": 1798065228.2616353,
+   "kind": "read",
+   "text": "leest: refs/i26/src/I76.Formats/Mission/MissionFile.cs \u2014 MSN-chunklayout [200/250 regels]",
+   "dt": 2.84
+  },
+  {
+   "t": "22:33:51",
+   "ts": 1798065231.3993025,
+   "kind": "read",
+   "text": "leest: refs/i26/src/I76.Formats/Mission/WorldSettings.cs \u2014 WRLD-velden incl. far_clip [120/120 regels]",
+   "dt": 3.14
+  },
+  {
+   "t": "22:34:10",
+   "ts": 1798065250.7759562,
+   "kind": "read",
+   "text": "leest: refs/i26/src/I76.Formats/Mission/Terrain.cs \u2014 TER-formaat zoals I26 het leest [150/150 regels]",
+   "dt": 19.38
+  },
+  {
+   "t": "22:34:54",
+   "ts": 1798065294.125344,
+   "kind": "step",
+   "text": "stap: Missie-/terrein-referentie draaien over alle 40 missies + 40 terreinen (vorige stap duurde 1m 09s) \u00b7 pauze 1m 09s",
+   "dt": 43.35
+  },
+  {
+   "t": "22:35:09",
+   "ts": 1798065309.09986,
+   "kind": "step",
+   "text": "stap: 41 ontbrekende verwijzingen onderzoeken + ZMAP off-by-one repareren (vorige stap duurde 15s) \u00b7 pauze 15s",
+   "dt": 14.97
+  },
+  {
+   "t": "22:35:21",
+   "ts": 1798065321.3578367,
+   "kind": "step",
+   "text": "stap: ZMAP-bug repareren + bestandsindex uitbreiden met ZFS-archiefinhoud (vorige stap duurde 12s) \u00b7 pauze 12s",
+   "dt": 12.26
+  },
+  {
+   "t": "22:36:22",
+   "ts": 1798065382.3106992,
+   "kind": "step",
+   "text": "stap: I26's overview-fallback en ontbrekende-film-gedrag verifi\u00ebren (vorige stap duurde 1m 01s) \u00b7 pauze 1m 01s",
+   "dt": 60.95
+  },
+  {
+   "t": "22:36:47",
+   "ts": 1798065407.626369,
+   "kind": "step",
+   "text": "stap: Oppervlak-bits in .ter uitzoeken: bits 12-15 of 13-15? (vorige stap duurde 25s) \u00b7 pauze 25s",
+   "dt": 25.32
+  },
+  {
+   "t": "22:37:03",
+   "ts": 1798065423.1895845,
+   "kind": "step",
+   "text": "stap: Bit 12 in .ter-samples meten over alle 40 terreinen (vorige stap duurde 16s) \u00b7 pauze 16s",
+   "dt": 15.56
+  },
+  {
+   "t": "22:37:32",
+   "ts": 1798065452.4347284,
+   "kind": "step",
+   "text": "stap: I26's voorspelling toetsen: dragen de buitenste samples de impassable-vlag? (vorige stap duurde 29s) \u00b7 pauze 29s",
+   "dt": 29.25
+  },
+  {
+   "t": "22:37:54",
+   "ts": 1798065474.952524,
+   "kind": "step",
+   "text": "stap: Kaart samenstellen zoals I26 (ZMAP) en buitenste ring op bit 12 toetsen (vorige stap duurde 23s) \u00b7 pauze 23s",
+   "dt": 22.52
+  },
+  {
+   "t": "22:38:21",
+   "ts": 1798065501.7699113,
+   "kind": "step",
+   "text": "stap: Scherpe toets: draagt ELK grond-sample op de buitenring de vlag? (vorige stap duurde 27s) \u00b7 pauze 27s",
+   "dt": 26.82
+  },
+  {
+   "t": "22:38:49",
+   "ts": 1798065529.986238,
+   "kind": "step",
+   "text": "stap: Gecorrigeerde toets: ring-grond met hoogte>0 draagt de vlag? (vorige stap duurde 28s) \u00b7 pauze 28s",
+   "dt": 28.22
+  },
+  {
+   "t": "22:38:56",
+   "ts": 1798065536.1969957,
+   "kind": "step",
+   "text": "stap: Eigen doc corrigeren: WRLD-offsets WREV9 vs WREV8 (vorige stap duurde 6.2s) \u00b7 pauze 6.2s",
+   "dt": 6.21
+  },
+  {
+   "t": "22:39:10",
+   "ts": 1798065550.773081,
+   "kind": "step",
+   "text": "stap: Empirische beslechting: hour op +0x86 of +0x93 in onze 1997-missies? (vorige stap duurde 15s) \u00b7 pauze 15s",
+   "dt": 14.58
+  },
+  {
+   "t": "22:39:39",
+   "ts": 1798065579.998106,
+   "kind": "note",
+   "text": "Eigen GAMEPLAY_STATS.md gecorrigeerd: WRLD-offsets stonden in WREV9-layout, alle 40 onze missies zijn WREV8; empirisch beslecht (+0x86 hour 40/40 met echte tijden, +0x12a far_clip=600 in 40/40). Nieuwe \u00a710 over .ter-sample-indeling.",
+   "dt": 29.23
+  },
+  {
+   "t": "22:41:30",
+   "ts": 1798065690.0231879,
+   "kind": "note",
+   "text": "Missie-/terrein-verificatie klaar: 40/40 missies WREV8 + alle 7 veldchecks groen + 0 terreinproblemen + 439/440 verwijzingen in orde (1 ontbrekende film wordt netjes overgeslagen) + impassable-vlag 100,0000% bevestigd over 55.358 samples. Rapport: re/out/MISSIE_TER_REFERENTIE_1997.md",
+   "dt": 110.03
+  },
+  {
+   "t": "22:41:39",
+   "ts": 1798065699.965848,
+   "kind": "step",
+   "text": "stap: .geo: I26's open velden Unk_0x04/0x20 + face Unk_0x00/0x1B/0x32 analyseren (vorige stap duurde 2m 29s) \u00b7 pauze 2m 29s",
+   "dt": 9.94
+  },
+  {
+   "t": "22:42:05",
+   "ts": 1798065725.9671457,
+   "kind": "step",
+   "text": "stap: .geo patronen per face-index + geometrie analyseren (vorige stap duurde 26s) \u00b7 pauze 26s",
+   "dt": 26.0
+  },
+  {
+   "t": "22:42:52",
+   "ts": 1798065772.618725,
+   "kind": "step",
+   "text": "stap: I76.EXE: .geo-loader opzoeken om Unk_0x04 te duiden (vorige stap duurde 47s) \u00b7 pauze 47s",
+   "dt": 46.65
+  },
+  {
+   "t": "22:43:45",
+   "ts": 1798065825.435987,
+   "kind": "step",
+   "text": "stap: Mechanische controle: welke .geo-offsets leest de 1997-loader echt? (vorige stap duurde 53s) \u00b7 pauze 53s",
+   "dt": 52.82
+  },
+  {
+   "t": "22:45:37",
+   "ts": 1798065937.9158783,
+   "kind": "note",
+   "text": "Verificatieformulier uitgebreid met M1-M8 (missies/terrein/geo) -> 40 meetpunten totaal; kopie\u00ebn naar root voor presentatie",
+   "dt": 112.48
+  },
+  {
+   "t": "22:45:50",
+   "ts": 1798065950.1248071,
+   "kind": "note",
+   "text": "POORT_PLAN + README bijgewerkt: 3 nieuwe klaar-rijen, 40 meetpunten, nieuwe documenten in de index",
+   "dt": 12.21
+  },
+  {
+   "t": "22:45:54",
+   "ts": 1798065954.3318841,
+   "kind": "step",
+   "text": "stap: Cockpit bijwerken: gaps + categorie\u00ebn (vorige stap duurde 2m 09s) \u00b7 pauze 2m 09s",
+   "dt": 4.21
+  },
+  {
+   "t": "22:46:09",
+   "ts": 1798065969.1594286,
+   "kind": "prog",
+   "text": "voortgang 18/20 (90.0%)",
+   "dt": 14.83
+  },
+  {
+   "t": "22:46:13",
+   "ts": 1798065973.6359596,
+   "kind": "done",
+   "text": "Verder met de poort: missie-/terrein-data verifi\u00ebren + .geo-woorden oplossen (12m 28s) \u2014 18 stappen, 12m 28s gemeten stapwerk",
+   "dt": 4.48
   }
  ],
  "counters": {
@@ -1840,10 +2046,18 @@
   "I26-bijdrage-batches klaar (wacht op GitHub)": {
    "v": 2,
    "max": 2
+  },
+  "Meetpunten klaar voor fase 2": {
+   "v": 40,
+   "max": 40
+  },
+  "Datasoorten vooraf geverifieerd": {
+   "v": 4,
+   "max": 4
   }
  },
- "updated": "22:32:22",
- "updated_ts": 1798065142.4029071,
+ "updated": "22:46:13",
+ "updated_ts": 1798065973.6371279,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -1952,35 +2166,32 @@
    "done": 15,
    "total": 15,
    "unit": "velden"
+  },
+  {
+   "name": "Missie-/terreindata geverifieerd",
+   "done": 8,
+   "total": 8
+  },
+  {
+   "name": ".geo-woorden opgelost",
+   "done": 5,
+   "total": 5
+  },
+  {
+   "name": "Eigen documentatie gecorrigeerd",
+   "done": 2,
+   "total": 2
   }
  ],
  "reading": {
-  "file": "refs/i26/src/I76.Sim/Vehicles/VehicleFactory.cs",
-  "detail": "VDFC-velden (massa, drag, hardpoints)",
-  "done": 300,
-  "total": 300,
-  "ts": 1798065001.175452,
+  "file": "refs/i26/src/I76.Formats/Mission/Terrain.cs",
+  "detail": "TER-formaat zoals I26 het leest",
+  "done": 150,
+  "total": 150,
+  "ts": 1798065250.7759562,
   "rate": null
  },
  "reads_recent": [
-  {
-   "file": "refs/i26/src/I76.Formats/Save/OriginalSave.cs",
-   "ts": 1798059639.4676545,
-   "done": 154,
-   "total": 154
-  },
-  {
-   "file": "refs/i76-everywhere/docs/engine/SAVE-FORMAT-GAPS.md",
-   "ts": 1798059735.4289703,
-   "done": 171,
-   "total": 171
-  },
-  {
-   "file": "refs/i76-everywhere/re/subsystems/damage.md",
-   "ts": 1798059760.9135413,
-   "done": 210,
-   "total": 210
-  },
   {
    "file": "refs/i76-everywhere/docs/engine/PARTS-REFERENCE.md",
    "ts": 1798059850.4975457,
@@ -2082,9 +2293,27 @@
    "ts": 1798065001.175452,
    "done": 300,
    "total": 300
+  },
+  {
+   "file": "refs/i26/src/I76.Formats/Mission/MissionFile.cs",
+   "ts": 1798065228.2616353,
+   "done": 200,
+   "total": 250
+  },
+  {
+   "file": "refs/i26/src/I76.Formats/Mission/WorldSettings.cs",
+   "ts": 1798065231.3993025,
+   "done": 120,
+   "total": 120
+  },
+  {
+   "file": "refs/i26/src/I76.Formats/Mission/Terrain.cs",
+   "ts": 1798065250.7759562,
+   "done": 150,
+   "total": 150
   }
  ],
- "last_end_ts": 1798065142.4021854,
+ "last_end_ts": 1798065973.6359596,
  "gaps": [
   {
    "id": 1,
@@ -2138,7 +2367,7 @@
    "id": 7,
    "text": "I26 is nog nooit gedraaid met onze bestanden \u2014 het ijkpunt ontbreekt",
    "status": "open",
-   "detail": "Fase 1 van POORT_PLAN.md; gebruikerstraject (sandbox heeft geen .NET SDK). Installatiemap + draaiboek liggen klaar (29/29 OK)",
+   "detail": "Fase 1 van POORT_PLAN.md; gebruikerstraject (sandbox heeft geen .NET SDK). Installatiemap + draaiboek + startscripts liggen klaar (32/32 OK)",
    "ts": 1798062844.2765114,
    "closed_ts": null
   },
@@ -2226,7 +2455,7 @@
    "id": 18,
    "text": "Verificatie-slice uitvoeren: I26-gedrag naast 1997-formules leggen",
    "status": "bezig",
-   "detail": "Voorbereiding klaar (24 meetpunten, alle verwachte waarden uit echte bytes); metingen zodra I26 draait (gebruikerstraject)",
+   "detail": "Voorbereiding compleet (40 meetpunten: wapens, gedrag/saves, voertuigen, missies/terrein/geo; alle verwachte waarden uit echte bytes); metingen zodra I26 draait (gebruikerstraject)",
    "ts": 1798063505.0650551,
    "closed_ts": null
   },
@@ -2253,6 +2482,30 @@
    "detail": "Geautomatiseerd: re/tools/poort_start.sh + poort_start.ps1 doen omgevingcheck, build, install-verificatie en start in \u00e9\u00e9n commando; --check hier getest (3 OK, 2 FOUT: geen .NET/Godot in sandbox)",
    "ts": 1798065142.2506793,
    "closed_ts": null
+  },
+  {
+   "id": 22,
+   "text": "Missie- en terrein-data waren nog niet tegen de 1997-bestanden geverifieerd",
+   "status": "opgelost",
+   "detail": "re/tools/missie_terreferentie.py: 40 missies + 40 terreinen \u2014 WREV 8 in alle 40, 7/7 veldchecks groen, 0 terreinproblemen, 439/440 verwijzingen in orde, impassable-vlag 100,0000% bevestigd over 55.358 samples. re/out/MISSIE_TER_REFERENTIE_1997.md",
+   "ts": 1798070000.0,
+   "closed_ts": 1798070000.0
+  },
+  {
+   "id": 23,
+   "text": "Onze eigen GAMEPLAY_STATS.md had de WRLD-offsets in de verkeerde layout",
+   "status": "opgelost",
+   "detail": "WREV 9-offsets gedocumenteerd terwijl al onze 40 missies WREV 8 zijn; empirisch beslecht (+0x86 hour 40/40 met echte tijden 0/6/9/15/21; +0x12a far_clip=600 in 40/40). Doc gecorrigeerd + nieuwe \u00a710 over .ter",
+   "ts": 1798070000.0,
+   "closed_ts": 1798070000.0
+  },
+  {
+   "id": 24,
+   "text": "I26's vijf onbekende .geo-velden (Unk_0x04/0x20, face Unk_0x00/0x1B/0x32)",
+   "status": "opgelost",
+   "detail": "Bewezen ONGELEZEN door de 1997-engine: loader 0x47c6d0-0x47cab3 + enige aanroeper 0x47c440 register-voor-register uit I76.EXE uitgelezen; plus 3 patronen (Unk_0x00 = permutatie 0..nf-1; Unk_0x32 byte0=0xFF alleen op face 0; Unk_0x04 schaal-onafhankelijk/topologie-alleen). re/out/GEO_FORMAAT_1997.md",
+   "ts": 1798070000.0,
+   "closed_ts": 1798070000.0
   }
  ]
 }

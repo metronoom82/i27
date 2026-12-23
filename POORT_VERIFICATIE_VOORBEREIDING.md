@@ -18,6 +18,13 @@ Deze ronde is I26's **parsing** volledig tegen onze 1997-data getoetst (`re/tool
 
 **Gevolg:** wat in I26 op het scherm verschijnt, kan per constructie al niet meer door een parseerfout afwijken — niet bij wapens, niet bij voertuigen. Wat resteert is **gedrag**: formules, timing en afronding. Dát is wat u hieronder meet.
 
+**Aanvulling 2026-12-23 (missies/terrein/geo):** óók deze datasoorten zijn vooraf tegen onze
+1997-bestanden getoetst — 40 missies + 40 terreinen + 7 `.geo`-bestanden, allemaal groen. Onderweg
+is één fout in **onze eigen** documentatie gevonden en gecorrigeerd (WRLD-offsets stonden in de
+WREV 9-layout, terwijl al onze missies WREV 8 zijn) en zijn I26's vijf "onbekende" `.geo`-velden
+bewezen ongebruikt door de 1997-engine. Bronnen: `re/out/MISSIE_TER_REFERENTIE_1997.md` en
+`re/out/GEO_FORMAAT_1997.md`.
+
 ## 1. Hoe u dit formulier gebruikt
 
 1. Start I26 met onze installatiemap (zie `I26_START_CHECKLIST.md`).
@@ -73,6 +80,19 @@ Verwachte waarden uit `re/out/wapen_referentie_1997.json` (echte `.gdf`/`.ordf`-
 | V6 | Wiel-paar telt dubbel in de massa | `mass += 2 × WDFC+0x2c` (VehicleFactory.cs:151) | klopt met onze RE ("paar per slot") | |
 | V7 | Klapband-gedrag bij weinig HP | WDFC +0x28 hp; I26 `BlowOut` bij Ratio ≤ 0,25 | band klapt bij ≤ 25% HP | |
 | V8 | Geschutskoepels/emplacements zonder wielen laden | 332 `null`-wiel-verwijzingen | laden zonder fout (c1-c4, t0/t1, vx-helikopters) | |
+
+## 3c. Meetpunten — missies, terrein en `.geo` (aanvulling, bewezen uit echte bytes + de exe)
+
+| # | Wat meet u in I26 | Bron in I26 | Verwachte 1997-waarde (uit onze data) | Uw meting |
+|---|---|---|---|---|
+| M1 | Startmissie `a01` laadt terrein en lucht | `Mission/WorldSettings.cs` WRLD | **WREV 8** in álle 40 missies; I26 leest onze bestanden in de kortere layout (−13 B) | |
+| M2 | Tijd van de dag / stand van de zon | WRLD +0x86 (WREV 8) | echte tijden 0/6/9/15/21 (A01 = **15**) | |
+| M3 | Verrekijk / far clip | WRLD +0x12a (WREV 8) | **600 in alle 40 missies** | |
+| M4 | Oppervlakte onder de auto (grip, rolweerstand, bonk) | `Mission/SurfaceTable.cs`, WRLD +0x8a | 8 rijen × 20 B; de stokwaarden dirt 1,9 / sand 1,5 (+3 schade/s) / asphalt 2,1 / … | |
+| M5 | Kaartscherm (M-toets) toont het overzicht | `Main.cs` `OpenPicture`, WRLD +0x79 | `zmap6*.map` → bestaat als `.vqm` in het ZFS; I26's `.vqm`-fallback moet het **40/40** laden | |
+| M6 | Onmisbare rand van de kaart: AI rijdt er niet af | `.ter`-sample bit 12 | impassable-vrag staat op **álle 55.358 ring-grond-samples** (100,0000%, 40/40 missies) | |
+| M7 | Ontbrekende film crasht niet | `Ui/MoviePlayer.cs` | T14 noemt `preview.smk` dat niet bestaat → I26 meldt het en **gaat door** | |
+| M8 | Wrakstukken/koplampen/wijzernaald laden | `Geo/GeoMesh.cs` | 7 `.geo`-bestanden parsen; hun `Unk_*`-velden worden door de 1997-engine **niet gelezen** (bewezen, `re/out/GEO_FORMAAT_1997.md`) | |
 
 ## 4. Bekende bewuste afwijkingen — NIET als fout tellen
 

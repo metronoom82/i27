@@ -15,9 +15,11 @@ Dit project ontleedt de bestandsformaten van **Interstate '76 Gold (1997)** en w
 | `re/out/SAVEGAME_FORMAT.md` | Savegame-formaat (.cmp GarageRec + PartRec, byte-bewezen tegen 44 echte saves) |
 | `re/out/I26_INSTALLATIEMAP.md` | Handleiding: I26 lokaal installeren en draaien als ijkpunt |
 | `re/out/I26_START_CHECKLIST.md` | Foolproof fase-1-checklijst: .NET/Godot-eisen, bouwen, starten, bookmarks importeren, troubleshooting |
-| `re/out/POORT_VERIFICATIE_VOORBEREIDING.md` | Fase-2-verificatieformulier: 24 meetpunten met plek in I26 en verwachte 1997-waarden |
+| `re/out/POORT_VERIFICATIE_VOORBEREIDING.md` | Fase-2-verificatieformulier: 40 meetpunten (wapens, gedrag, voertuigen, missies/terrein/geo) met plek in I26 en verwachte 1997-waarden |
 | `re/out/WAPEN_REFERENTIE_1997.md` | Alle 43 echte .gdf's doorgerekend + I26's parse-offsets tegen de 1997-bytes getoetst (43/43 × 16 velden) |
 | `re/out/VOERTUIG_REFERENTIE_1997.md` | Idem voor de voertuigkant: 34 .vdf's, 280 .vcf's, 70 .wdf's + compnent.cdf — 15 velden groen, alle kruisverwijzingen kloppen |
+| `re/out/MISSIE_TER_REFERENTIE_1997.md` | Idem voor missies + terrein: 40 .msn's + 40 .ter's — WREV 8 in alle 40, 7 veldchecks groen, impassable-vlag 100,0000% bevestigd |
+| `re/out/GEO_FORMAAT_1997.md` | De 7 `.geo`'s + de 1997-loader uit I76.EXE: I26's vijf onbekende velden zijn bewezen ongelezen door de engine |
 | `re/out/i26-bijdrage/`, `re/out/i26-bijdrage-2/` | Klaargezette patches + issue-teksten voor vahokif/i26 (nog te posten) |
 | `re/tools/verify_i26_install.py` | Dry-run: bootst I26's install-detectie na + verifieert een I76-installatiemap (29 checks) |
 | `re/progress/` | **Live voortgangscockpit** (zie hieronder) |
@@ -67,6 +69,6 @@ python3 re/tools/voertuig_referentie.py
 
 ## Openstaand
 
-- **Richting de poort:** I26 leest de originele bestanden zelf, dus de poort = I26 draaien met `i76install/` + verifiëren. Alles daarvoor is voorbereid (`POORT_PLAN.md`, `I26_START_CHECKLIST.md`, `POORT_VERIFICATIE_VOORBEREIDING.md`); alleen het draaien zelf (gebruiker, .NET+Godot) en de metingen staan nog open.
+- **Richting de poort:** I26 leest de originele bestanden zelf, dus de poort = I26 draaien met `i76install/` + verifiëren. **Elke datasoort die I26 inlaadt is nu vooraf tegen onze 1997-bestanden geverifieerd** — wapens (43 bestanden, 16 velden), voertuigen (384 bestanden, 15 velden), missies + terrein (80 bestanden, 7 veldchecks + impassable-toets 100%) en `.geo` (7 bestanden + de exe-loader). Alles daarvoor is voorbereid (`POORT_PLAN.md`, `I26_START_CHECKLIST.md`, `POORT_VERIFICATIE_VOORBEREIDING.md`); alleen het draaien zelf (gebruiker, .NET+Godot) en de 40 metingen staan nog open.
 - Twee I26-bijdragen posten op vahokif/i26 (wacht op GitHub-koppeling; beide patches toepassen schoon op pristine I26).
 - RE-restanten: doel van de 1→5-schadeschaal, betekenis GarageRec +0x38 (u32=1), wanneer klasse-3-mounts ontstaan.

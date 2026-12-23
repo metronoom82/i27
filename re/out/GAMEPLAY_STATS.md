@@ -102,11 +102,45 @@ naam +0x00 char[16] ("15in Rally"); **hit points +0x28 i32 → [wheel+0x70]+4/+8
 → rigidbody_SetMass (0x438f3b). Jade's Piranha = 1951,0; Jackrabbit "Banshee" = 2198,0.
 
 ## 8. Missiekant (MSN) — WRLD/TDEF/LOBJ/SCHK/SDFC
-**WRLD +0x93 hour_of_day** i32 0..23 → hemel/zon-index `((h+2)%24)*8/24` (0x4b8a21→0x477b00).
-**WRLD +0x97 surface[8]** — oppervlaktefysica per terreintype, geïndexeerd via veh+0x45c:
+
+> **⚠ CORRECTIE 2026-12-23 — de WRLD-offsets hieronder stonden in de WREV 9-layout, maar
+> ÁLLE 40 onze 1997-missies zijn WREV 8.** Empirisch beslecht tegen de echte bestanden
+> (`re/tools/missie_terreferentie.py`, kruisvalidatie met I26's `WorldSettings.cs`):
+> `WDEF/WREV` = **8 in 40/40 missies** → de WRLD-payload is 13 bytes korter en heeft géén
+> horizon-veld; alles vanaf +0x86 schuift 13 bytes naar voren. De oude regel hieronder
+> (`+0x93` hour, `+0x97` surfaces, `+0x137` far_clip) is de **1998/GOG-layout** en leest in
+> onze bestanden aantoonbaar verkeerd: op `+0x93` staat in alle 40 missies 0 (dat is het
+> eerste oppervlakte-veld), op `+0x137` staat 0 (0/40 plausibel). De juiste 1997-offsets
+> staan hieronder; de oude waarden zijn tussen haakjes bewaard omdat ze voor GOG/1998-materiaal
+> wél gelden.
+
+**WRLD-layout WREV 8 (onze 1997-missies) — en de WREV 9-variant (1998/GOG) ertussen:**
+| veld | WREV 8 (1997, **onze data**) | WREV 9 (1998/GOG) | bewijs in onze 40 missies |
+|---|---|---|---|
+| cd_track | +0x00 u32 | +0x00 | 40/40 plausibel |
+| briefing .smk | +0x04 char[13] | +0x04 | 40/40 bestaat in onze data |
+| outro .smk | +0x11 char[13] | +0x11 | 39/40 (T14 → `preview.smk` ontbreekt; I26 slaat dat netjes over) |
+| palette .act | +0x1e | +0x1e | 40/40 bestaat |
+| luminance .lum | +0x2b | +0x2b | 40/40 bestaat |
+| translucency .tbl | +0x38 | +0x38 | 40/40 bestaat |
+| text .npt | +0x45 | +0x45 | 40/40 bestaat |
+| sky | +0x52 | +0x52 | 40/40 |
+| scrounge .sdf | +0x5f | +0x5f | 40/40 bestaat |
+| ground | +0x6c | +0x6c | 40/40, naam[4]=='1' |
+| overview .map | +0x79 | +0x79 | 40× naar `zmap6*.map`; die bestaan als `.vqm` in het ZFS → I26's fallback dekt ze |
+| horizon .hzd | **bestaat niet** | +0x86 | WREV 8 heeft geen horizon-veld |
+| **hour_of_day** i32 0..23 | **+0x86** | +0x93 | **+0x86: 40/40 plausibel met echte tijden (0, 6, 9, 15, 21)**; +0x93: 40× 0 = onzin |
+| **surface[8]** (8×20 B) | **+0x8a** | +0x97 | 160 bytes aanwezig in 40/40 |
+| **far_clip** i32 | **+0x12a** | +0x137 | **+0x12a = 600 in 40/40** (exact wat I26 documenteert); +0x137: 40× 0 |
+| arena/missietitel char[16] | +0x12e | +0x13b | — |
+
+**WRLD +0x86 hour_of_day** (WREV 8) i32 0..23 → hemel/zon-index `((h+2)%24)*8/24` (0x4b8a21→0x477b00).
+**WRLD +0x8a surface[8]** — oppervlaktefysica per terreintype, geïndexeerd via veh+0x45c:
 | +0x00 f32 **grip** (inferred; voor flag-0x400-voertuigen boven 0,2 genuld) · +0x04 f32 **rolling drag** (−f·last) · +0x08 f32 **bump** (hoogte += f·ruis, 0x4be398) · +0x0c u32 **pad, nooit gelezen** · +0x10 i32 **damage_rate** (willekeurige schade aan onderdelen bij snelheid > 7,65, f·dt) |
-**WRLD +0x137 far_clip** i32 (600 in elke missie; gebruikt bij optie 0x654b8a, anders 150; clamp 100..100000);
-+0x13b char[16] missietitel (alleen shell-mission-picker).
+**WRLD +0x12a far_clip** (WREV 8) i32 (600 in elke missie — 40/40 gemeten; gebruikt bij optie 0x654b8a, anders 150; clamp 100..100000);
++0x12e char[16] missietitel (alleen shell-mission-picker).
+*(De surface-id onder een auto = de `.ter`-samples bits 13–15; **bit 12 is de impassable-vlag van de AI**,
+zie §10. I26's `SurfaceTable` indexeert met `id & 7` — wat precies bits 13–15 is.)*
 **TDEF/ZMAP**: u8 zone_count + 80×80 i8 grid (640 m-cellen, −1 = geen, elk < zone_count).
 **TDEF/ZONE**: u8 pad (0xFF, overgeslagen) + char[13] .ter-naam (addon eerst, dan CD).
 **LOBJ** (lichten): light_type u32 (0 omni, 1 spot); rot01 f32[6] **unused**; direction vec3 (rij 2,
@@ -126,3 +160,20 @@ maar **aantoonbaar ongebruikt** — de formules hierboven dekken alles wat het s
 uitvoert. Coverage-cijfers per formaat (cited/unused/typed): bwd2:vdf 12,42/87,12/0,45 %,
 bwd2:msn 78,75/21,25 %, bwd2:gdf 53,81/46,19 %, bwd2:wdf 23,45/76,55 %, bwd2:vcf 99,99/0,01 %,
 bwd2:sdf 26,84/73,16 %.
+
+## 10. Terrein (`.ter`) — sample-indeling, empirisch bevestigd over alle 40 missies
+Elke `.ter` = ruwe u16-samples, 128×128 per tile (`TerrainTile=128`, `TerrainTileBytes=128·128·2`), tile *i*
+begint op byte `i·0x8000`. ZMAP (TDEF) plaatst de tiles op een 80×80-raster; 255 = lege cel; buiten de
+tegels leest het spel hoogte 0.
+| bits | betekenis | bewijs in onze 40 terreinen (14.925.824 samples) |
+|---|---|---|
+| 0–11 (`0x0FFF`) | **hoogte**, in tienden van een meter (0–409,5 m) | gemeten bereik past; A01 27–3200 |
+| 12 | **impassable-vlag van de AI** | gezet in 191.076 samples (1,28%) over 33/40 terreinen; **alle 55.358 ring-grond-samples (hoogte>0) op de kaartdrager-rand dragen hem — 100,0000%, 0 afwijkingen over 40 missies** |
+| 13–15 | **oppervlakte-id** (0–7, rijen van de WRLD-oppervlaktetabel) | alle acht ids komen voor; I26 indexeert met `id & 7` = exact deze drie bits |
+
+De impassable-vlag is door I26 gedocumenteerd (`docs/map-editor.md`: *"bit 12 is the AI's impassable
+flag and is never touched"*; `docs/deviations.md`: *"the map's outermost samples carry the impassable
+flag (on the stock maps all of them)"*). Die bewering is hier **tegen de echte 1997-data getoetst en
+volledig bevestigd** — met één precisering: het gaat om samples met **hoogte > 0**; de nul-hoogte-samples
+op de kaartrand (die wél een oppervlak-id kunnen dragen) vallen er buiten. Zie
+`re/out/MISSIE_TER_REFERENTIE_1997.md`.

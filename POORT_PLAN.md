@@ -24,6 +24,8 @@ Onze eigen Python-parsers (`re/fsmtool/i76fmt/`) zijn dus het **woordenboek en d
 | Foolproof startchecklijst fase 1 | ✅ klaar | `re/out/I26_START_CHECKLIST.md` |
 | Startscripts die de checklijst automatiseren | ✅ klaar + getest | `re/tools/poort_start.sh` (Linux/macOS) + `poort_start.ps1` (Windows); `--check` hier gedraaid: 3 OK, 2 FOUT (geen .NET/Godot in sandbox — precies de gebruikerstraject-punten) |
 | Voertuig-data net zo vooraf geverifieerd als de wapens | ✅ klaar | `re/tools/voertuig_referentie.py` → `re/out/VOERTUIG_REFERENTIE_1997.md`: 15 velden × 384 bestanden groen, alle kruisverwijzingen kloppen |
+| Missie- en terrein-data vooraf geverifieerd | ✅ klaar | `re/tools/missie_terreferentie.py` → `re/out/MISSIE_TER_REFERENTIE_1997.md`: 40 missies + 40 terreinen, 7/7 veldchecks groen, 0 terreinproblemen, 439/440 verwijzingen in orde; **WRLD-layout-fout in onze eigen docs gevonden en gecorrigeerd** |
+| Laatste open `.geo`-woorden opgelost | ✅ klaar | `re/out/GEO_FORMAAT_1997.md`: I26's vijf `Unk_*`-velden zijn **bewezen ongelezen door de 1997-engine** (exe-loader 0x47c6d0 register-voor-register uitgelezen) |
 
 ## 2. Wat er nog ontbreekt (de echte gap-lijst)
 
@@ -48,7 +50,7 @@ Cockpit gerepareerd (defrag-weergave, gap-paneel, echte regels-teller), README g
 
 ### Fase 2 — verificatie-slice: I26 naast de originele 1997-game — **VOORBEREID (2026-12-23)**
 - **Al vooraf bewezen (hoeft niet meer gemeten te worden):** alle 16 GDFC-velden die I26 leest zijn in 43/43 echte `.gdf`'s plausibel op hun offset/type; GDFC-payload = 128 B zoals I26 documenteert; +0x56 = ORDF-snelheid; hun tier-15-tankgun-bewering klopt; 50cal = 25 schade; bereikregel 500/1000 byte-bewezen (15 resp. 13 wapens); 57/57 saves + alle chunk-groottes compatibel. Zie `re/out/WAPEN_REFERENTIE_1997.md`.
-- **Klaar om in te vullen:** `re/out/POORT_VERIFICATIE_VOORBEREIDING.md` — 24 meetpunten (W1–W16 wapens, G1–G8 gedrag/saves) met per punt de plek in I26's broncode en de verwachte 1997-waarde uit echte bytes, plus de bewuste afwijkingen die niet als fout tellen.
+- **Klaar om in te vullen:** `re/out/POORT_VERIFICATIE_VOORBEREIDING.md` — 40 meetpunten (W1–W16 wapens, G1–G8 gedrag/saves, V1–V8 voertuigen, M1–M8 missies/terrein/geo) met per punt de plek in I26's broncode en de verwachte 1997-waarde uit echte bytes, plus de bewuste afwijkingen die niet als fout tellen.
 - **Acceptatie:** `re/out/POORT_VERIFICATIE.md` met per meetpunt: I26-waarde, onze 1997-waarde, overeenkomst/verschil + bewijs. Elk verschil wordt verklaard of als bevinding bij I26 gemeld.
 
 ### Fase 3 — community-bijdragen (wacht op gebruiker)
@@ -66,7 +68,7 @@ Alleen aan de orde als uit fase 2 blijkt dat I26 structureel tekortschiet voor w
 ## 4. Eerstvolgende concrete stappen (in volgorde)
 
 1. **Gebruiker:** I26 lokaal installeren en starten met `i76install` (fase 1) — de foolproof checklijst staat klaar in `re/out/I26_START_CHECKLIST.md` (Windows + Linux, met troubleshooting). De installatiemap bevat inmiddels óók 13 echte 1997-bookmarks: I26's "Import Saves" toont ze op het LOAD-bord.
-2. **Ik, ondertussen:** zodra I26 draait is fase 2 een invuloefening — het formulier met 24 meetpunten en alle verwachte waarden ligt klaar (`re/out/POORT_VERIFICATIE_VOORBEREIDING.md`).
+2. **Ik, ondertussen:** zodra I26 draait is fase 2 een invuloefening — het formulier met 40 meetpunten en alle verwachte waarden ligt klaar (`re/out/POORT_VERIFICATIE_VOORBEREIDING.md`).
 3. **Gebruiker beslist:** wanneer de I26-bijdragen gepost mogen worden (fase 3). Beide patches toepassen schoon op pristine I26 (getest met `git apply --check`); batch #2 is aangescherpt met de kruisvalidatie-antwoorden en twee extra hernoemde velden.
 
 ## 5. Wat niet vast te stellen is (eerlijk)
