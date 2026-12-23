@@ -1,0 +1,75 @@
+{
+ "updated": "03:11:41",
+ "tasks": [
+  {
+   "name": "CD2-archief downloaden (6\u00d7100MiB)",
+   "units": 6,
+   "done": 6,
+   "state": "done",
+   "detail": "628.516.874 B compleet"
+  },
+  {
+   "name": "CD2.7z uitpakken \u2192 I76_CD2.BIN",
+   "units": 2,
+   "done": 2,
+   "state": "done",
+   "detail": "751.670.976 B, md5 5a17002e\u2026"
+  },
+  {
+   "name": "Ruwe BIN analyseren (ISO/sectoren/audio)",
+   "units": 5,
+   "done": 5,
+   "state": "done",
+   "detail": "Mode1 2352B, ISO 109 bestanden, 15 audiotracks"
+  },
+  {
+   "name": "CD2-bestanden classificeren",
+   "units": 5,
+   "done": 5,
+   "state": "done",
+   "detail": "29 SMK + 40 MSN + 40 TER volledig"
+  },
+  {
+   "name": "Losse CD1-Drive-bestanden analyseren",
+   "units": 8,
+   "done": 8,
+   "state": "done",
+   "detail": "alle clusters: kern/netwerk/editor/installer/drivers/demo/persoonlijk"
+  },
+  {
+   "name": "WAV-lijst kruisen met ZFS + SNDFILES.LST",
+   "units": 3,
+   "done": 3,
+   "state": "done",
+   "detail": "507 ZFS + 148 los + tabellen gekoppeld"
+  },
+  {
+   "name": "I76EDIT.EXE + BUILDER.DOC (editor)",
+   "units": 3,
+   "done": 3,
+   "state": "done",
+   "detail": "formaten .ASC/.LVL/.I76/.NPT; handleiding uitgelezen"
+  },
+  {
+   "name": "MSN\u2194NPT\u2194TER koppelen (40 missies)",
+   "units": 2,
+   "done": 2,
+   "state": "done",
+   "detail": "40/40 + paletten; msn_ter_npt.tsv"
+  },
+  {
+   "name": "Documentatie + commit",
+   "units": 2,
+   "done": 2,
+   "state": "done",
+   "detail": "V11_DRIVE_AUDIT.md"
+  }
+ ],
+ "log": [
+  "DATABASE.MW2: 83 records + 11 WAV-embeds + credits",
+  "MW2-erfgoed verklaard (MechWarrior II input-maps)",
+  "HyperBlade-demo materiaal geclassificeerd",
+  "V11_DRIVE_AUDIT.md geschreven",
+  "ALLE TAKEN KLAAR"
+ ]
+}

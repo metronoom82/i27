@@ -1,0 +1,110 @@
+{
+ "note": "CD-DA track 2..16 (track 1 = data), 44.1kHz 16-bit stereo",
+ "tracks": [
+  {
+   "track": 1,
+   "start_sector": 171238,
+   "sectors": 11855,
+   "duration_s": 158.1,
+   "file": "extracted/cd2_audio/track01.wav"
+  },
+  {
+   "track": 2,
+   "start_sector": 183093,
+   "sectors": 9726,
+   "duration_s": 129.7,
+   "file": "extracted/cd2_audio/track02.wav"
+  },
+  {
+   "track": 3,
+   "start_sector": 192819,
+   "sectors": 12583,
+   "duration_s": 167.8,
+   "file": "extracted/cd2_audio/track03.wav"
+  },
+  {
+   "track": 4,
+   "start_sector": 205402,
+   "sectors": 11504,
+   "duration_s": 153.4,
+   "file": "extracted/cd2_audio/track04.wav"
+  },
+  {
+   "track": 5,
+   "start_sector": 216906,
+   "sectors": 10889,
+   "duration_s": 145.2,
+   "file": "extracted/cd2_audio/track05.wav"
+  },
+  {
+   "track": 6,
+   "start_sector": 227795,
+   "sectors": 6949,
+   "duration_s": 92.7,
+   "file": "extracted/cd2_audio/track06.wav"
+  },
+  {
+   "track": 7,
+   "start_sector": 234744,
+   "sectors": 9118,
+   "duration_s": 121.6,
+   "file": "extracted/cd2_audio/track07.wav"
+  },
+  {
+   "track": 8,
+   "start_sector": 243862,
+   "sectors": 9012,
+   "duration_s": 120.2,
+   "file": "extracted/cd2_audio/track08.wav"
+  },
+  {
+   "track": 9,
+   "start_sector": 252874,
+   "sectors": 11220,
+   "duration_s": 149.6,
+   "file": "extracted/cd2_audio/track09.wav"
+  },
+  {
+   "track": 10,
+   "start_sector": 264094,
+   "sectors": 9864,
+   "duration_s": 131.5,
+   "file": "extracted/cd2_audio/track10.wav"
+  },
+  {
+   "track": 11,
+   "start_sector": 273958,
+   "sectors": 10131,
+   "duration_s": 135.1,
+   "file": "extracted/cd2_audio/track11.wav"
+  },
+  {
+   "track": 12,
+   "start_sector": 284089,
+   "sectors": 10416,
+   "duration_s": 138.9,
+   "file": "extracted/cd2_audio/track12.wav"
+  },
+  {
+   "track": 13,
+   "start_sector": 294505,
+   "sectors": 11472,
+   "duration_s": 153.0,
+   "file": "extracted/cd2_audio/track13.wav"
+  },
+  {
+   "track": 14,
+   "start_sector": 305977,
+   "sectors": 9109,
+   "duration_s": 121.5,
+   "file": "extracted/cd2_audio/track14.wav"
+  },
+  {
+   "track": 15,
+   "start_sector": 315086,
+   "sectors": 4502,
+   "duration_s": 60.0,
+   "file": "extracted/cd2_audio/track15.wav"
+  }
+ ]
+}
