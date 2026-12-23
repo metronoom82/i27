@@ -2117,6 +2117,13 @@
    "kind": "prog",
    "text": "voortgang 19/20 (95.0%)",
    "dt": 0.03
+  },
+  {
+   "t": "23:36:17",
+   "ts": 1798068977.1896758,
+   "kind": "note",
+   "text": "P0 data-laag COMPLEET en bewezen: BWD2 + missie(WREV8/ZMAP/ZONE/OBJ) + terrein(.ter) + ZFS-archief, allemaal in eigen C++ en getest tegen de echte 1997-bestanden (33+21 controles groen). Keten ZFS->BWD2 werkt. Vondst: alle 3847 entries in onze I76.ZFS zijn ongecomprimeerd (methode 0) -> geen LZO-decoder nodig.",
+   "dt": 70.4
   }
  ],
  "counters": {
@@ -2209,8 +2216,8 @@
    "max": 34
   }
  },
- "updated": "23:35:10",
- "updated_ts": 1798068910.5137732,
+ "updated": "23:36:17",
+ "updated_ts": 1798068977.1903162,
  "categories": [
   {
    "name": "Drive-inventaris",
