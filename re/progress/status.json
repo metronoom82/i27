@@ -1602,6 +1602,13 @@
    "kind": "done",
    "text": "Fase 2 + poort volledig voorbereiden zodat de poort makkelijk gaat (8m 24s) \u2014 25 stappen, 8m 24s gemeten stapwerk",
    "dt": 0.04
+  },
+  {
+   "t": "22:05:14",
+   "ts": 1798063514.0711608,
+   "kind": "note",
+   "text": "Deliverables gekopieerd naar gewone workspace-paden voor presentatie (re/out/ wordt door present_file geweigerd).",
+   "dt": 8.83
   }
  ],
  "counters": {
@@ -1682,8 +1689,8 @@
    "max": 2
   }
  },
- "updated": "22:05:05",
- "updated_ts": 1798063505.239477,
+ "updated": "22:05:14",
+ "updated_ts": 1798063514.0721295,
  "categories": [
   {
    "name": "Drive-inventaris",
