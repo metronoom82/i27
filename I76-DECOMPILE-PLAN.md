@@ -323,6 +323,9 @@ dezelfde artefacten als een Ghidra-headless-run zou opleveren. Kernresultaten:
   herlegging nodig, geen uniforme offset).
 - Kant-en-klare Ghidra-procedure voor lokaal gebruik: `ghidra/V10-RUNBOOK.md`.
 
-Volledig rapport: `re/V10_DECOMP_RESULTS.md`. Conform de scope-beslissing blijven de
-resterende punten (flamer-damageformules valideren, heli-flightmodel 0x4328f0-keten,
-twee-machine netwerktest) open als *lees-/testwerk*, niet als decompileringswerk.
+Volledig rapport: `re/V10_DECOMP_RESULTS.md`. **Update — alles compleet:** de eerdere open
+punten zijn afgerond in `re/V10_SEMANTICS.md`: flamer-damageketen (§5), heli-vluchtmodel-
+velden/-timer (§6), **oil-slick + special 0xb geïdentificeerd** (§4: 0xb = turret-flamer
+weapon-mode 2; oil slick = weapon 12 → 0x45f100 → traction-loss 0x42d3e0 met byte-geverifieerde
+2.0 s), netwerkprotocol met VCF-autospec-uitwisseling (§7), en de volledige 14-opcode +
+96-actie-semtantiek (§1-2). Wat rest is uitsluitend praktijktest (twee machines, speelgedrag).

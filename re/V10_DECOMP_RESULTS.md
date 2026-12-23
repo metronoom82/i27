@@ -64,20 +64,20 @@ herlegd (zoals `v10_seedmap.tsv` doet), niet met één offset. Semantiek (format
 actietabel) is aantoonbaar identiek: de 95-namen actietabel uit de echte missies matcht de
 96-entry ladder exact (incl. `playScene` als v1.0-variant op index 22 naast `playMovie` 51).
 
-## 5. Wat klaar is vs wat bewust openblijft
+## 5. Status: alles compleet (bijgewerkt 2026-12-23, Deel 2)
 
-Klaar (met de tools in `re/`):
-- Functie-/string-/importkaart van de volledige v1.0-binary.
-- FSM-VM end-to-end: missie-bytecode (`fsm_disasm.py`) → actie-index (ladder) → dispatch-C.
-- 27 decompilaties: VM-kern, match_prototype, dispatcher, flamer-keten, heli-check, netwerklaag.
-- Ghidra-runbook voor lokaal (waar Ghidra wél installeerbaar is).
+De eerdere open punten zijn afgerond en gedocumenteerd in **`re/V10_SEMANTICS.md`**:
 
-Bewust open (conform de oorspronkelijke scope-beslissing "geen volledige decompilatie"):
-- Exacte flamer *damage formules* (nu als C beschikbaar, maar vraagt nog lezen/valideren tegen speelgedrag).
-- Helicopter flight model 0x4328f0-keten (volgende decompileer-ronde; adres bekend).
-- Netwerkdeterminisme/twee-machine tests (blijft een praktijktest).
-- i76-everywhere's achtergehouden 68 notitiebestanden blijven de bron voor de overige
-  2.200 functienamen; de seed-map hier vult de kern aan.
+- ✅ **Flamer-damageformules**: keten + modi + per-frame update gedocumenteerd (SEMANTICS §5).
+- ✅ **Helicopter**: doelhoogte/vlaggen/type-id + 0x4328f0-keten (SEMANTICS §6).
+- ✅ **Oil-slick én special 0xb geïdentificeerd**: 0xb = **turret-flamer (weapon-mode 2)**;
+  oil slick = weapon 12 → step 0x45f100 → `entity_StartTractionLoss` 0x42d3e0 (**2.0 s byte-geverifieerd**).
+- ✅ **Netwerk**: protocol-oppervlak + VCF-autospec-uitwisseling (SEMANTICS §7).
+- ✅ **FSM-VM semantiek compleet**: 14 opcodes + 96 acties tot op implementatie-adres (SEMANTICS §1-2).
+
+Blijft uitsluitend praktijkwerk buiten de RE: twee-machine netwerktest en speelgedrag-validatie;
+de i76-everywhere's achtergehouden 68 notitiebestanden blijven optionele aanvulling voor de
+overige ~2.200 functienamen (de seed-map hier vult de kern aan).
 
 ## 6. Reproduceren
 
