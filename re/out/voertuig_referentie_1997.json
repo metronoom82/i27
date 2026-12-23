@@ -1,0 +1,8634 @@
+{
+ "map": "extracted/i76",
+ "vdfs": [
+  {
+   "file": "valepric.vdf",
+   "bytes": 106411,
+   "payload": 64,
+   "Name": "ABX Leprechaun",
+   "Class": 1,
+   "Size": 1,
+   "Mass": 650.0,
+   "Drag": 0.00019999999494757503
+  },
+  {
+   "file": "varmdilo.vdf",
+   "bytes": 29807,
+   "payload": 64,
+   "Name": "Armadillo",
+   "Class": 1,
+   "Size": 9,
+   "Mass": 50.0,
+   "Drag": 0.009999999776482582
+  },
+  {
+   "file": "vastrydr.vdf",
+   "bytes": 106411,
+   "payload": 64,
+   "Name": "ABX Strider",
+   "Class": 1,
+   "Size": 1,
+   "Mass": 650.0,
+   "Drag": 0.00019999999494757503
+  },
+  {
+   "file": "vazamz.vdf",
+   "bytes": 106499,
+   "payload": 64,
+   "Name": "ABX AMZ",
+   "Class": 1,
+   "Size": 2,
+   "Mass": 1470.0,
+   "Drag": 0.0003000000142492354
+  },
+  {
+   "file": "vccameo.vdf",
+   "bytes": 109299,
+   "payload": 64,
+   "Name": "Courcheval Cavera",
+   "Class": 1,
+   "Size": 2,
+   "Mass": 1320.0,
+   "Drag": 0.0003000000142492354
+  },
+  {
+   "file": "vcgcourc.vdf",
+   "bytes": 109387,
+   "payload": 64,
+   "Name": "Courcheval Courchel",
+   "Class": 1,
+   "Size": 3,
+   "Mass": 1625.0,
+   "Drag": 0.0005000000237487257
+  },
+  {
+   "file": "vcmanta.vdf",
+   "bytes": 106675,
+   "payload": 64,
+   "Name": "Courcheval Manta",
+   "Class": 1,
+   "Size": 2,
+   "Mass": 1375.0,
+   "Drag": 0.0003000000142492354
+  },
+  {
+   "file": "vcpolice.vdf",
+   "bytes": 115319,
+   "payload": 64,
+   "Name": "Police Car",
+   "Class": 1,
+   "Size": 3,
+   "Mass": 1725.0,
+   "Drag": 0.0006000000284984708
+  },
+  {
+   "file": "vcroyale.vdf",
+   "bytes": 106887,
+   "payload": 64,
+   "Name": "Courcheval Royale",
+   "Class": 1,
+   "Size": 3,
+   "Mass": 1725.0,
+   "Drag": 0.0006000000284984708
+  },
+  {
+   "file": "vcvan.vdf",
+   "bytes": 106875,
+   "payload": 64,
+   "Name": "Street Van",
+   "Class": 1,
+   "Size": 4,
+   "Mass": 2275.0,
+   "Drag": 0.0007999999797903001
+  },
+  {
+   "file": "vdlight.vdf",
+   "bytes": 109387,
+   "payload": 64,
+   "Name": "Dover Lightning",
+   "Class": 1,
+   "Size": 3,
+   "Mass": 1515.0,
+   "Drag": 0.0005000000237487257
+  },
+  {
+   "file": "vdstag.vdf",
+   "bytes": 106675,
+   "payload": 64,
+   "Name": "Dover Stag Pickup",
+   "Class": 1,
+   "Size": 4,
+   "Mass": 1925.0,
+   "Drag": 0.0007999999797903001
+  },
+  {
+   "file": "vfcoupe.vdf",
+   "bytes": 115011,
+   "payload": 64,
+   "Name": "Phaedra Coupe",
+   "Class": 1,
+   "Size": 1,
+   "Mass": 400.0,
+   "Drag": 9.999999747378752e-05
+  },
+  {
+   "file": "vfdclyde.vdf",
+   "bytes": 109475,
+   "payload": 64,
+   "Name": "Phaedra Clydesdale",
+   "Class": 1,
+   "Size": 4,
+   "Mass": 2125.0,
+   "Drag": 0.0007999999797903001
+  },
+  {
+   "file": "vfpalmno.vdf",
+   "bytes": 106279,
+   "payload": 64,
+   "Name": "Phaedra Palamino",
+   "Class": 1,
+   "Size": 2,
+   "Mass": 1270.0,
+   "Drag": 0.0003000000142492354
+  },
+  {
+   "file": "vfrattlr.vdf",
+   "bytes": 111911,
+   "payload": 64,
+   "Name": "Phaedra Rattler",
+   "Class": 1,
+   "Size": 1,
+   "Mass": 800.0,
+   "Drag": 9.999999747378752e-05
+  },
+  {
+   "file": "vfypony.vdf",
+   "bytes": 106311,
+   "payload": 64,
+   "Name": "Phaedra Pony",
+   "Class": 1,
+   "Size": 1,
+   "Mass": 900.0,
+   "Drag": 0.00019999999494757503
+  },
+  {
+   "file": "vgoon.vdf",
+   "bytes": 103975,
+   "payload": 64,
+   "Name": "Glenn Bushmaster",
+   "Class": 1,
+   "Size": 1,
+   "Mass": 2070.0,
+   "Drag": 0.00019999999494757503
+  },
+  {
+   "file": "vjsovern.vdf",
+   "bytes": 109807,
+   "payload": 64,
+   "Name": "Jefferson Sovereign",
+   "Class": 1,
+   "Size": 3,
+   "Mass": 2175.0,
+   "Drag": 0.0006000000284984708
+  },
+  {
+   "file": "vmxmarx.vdf",
+   "bytes": 129535,
+   "payload": 64,
+   "Name": "Moth Truck",
+   "Class": 1,
+   "Size": 5,
+   "Mass": 6000.0,
+   "Drag": 0.0007999999797903001
+  },
+  {
+   "file": "vpjrabit.vdf",
+   "bytes": 106787,
+   "payload": 64,
+   "Name": "Picard Jackrabit",
+   "Class": 1,
+   "Size": 3,
+   "Mass": 1525.0,
+   "Drag": 0.0005000000237487257
+  },
+  {
+   "file": "vppirnha.vdf",
+   "bytes": 115107,
+   "payload": 64,
+   "Name": "Picard Piranha",
+   "Class": 1,
+   "Size": 2,
+   "Mass": 1320.0,
+   "Drag": 0.0003000000142492354
+  },
+  {
+   "file": "vstank.vdf",
+   "bytes": 81179,
+   "payload": 64,
+   "Name": "Tank",
+   "Class": 1,
+   "Size": 6,
+   "Mass": 30000.0,
+   "Drag": 0.0007999999797903001
+  },
+  {
+   "file": "vsvan.vdf",
+   "bytes": 138155,
+   "payload": 64,
+   "Name": "Skeeters Van",
+   "Class": 1,
+   "Size": 4,
+   "Mass": 2350.0,
+   "Drag": 0.0007999999797903001
+  },
+  {
+   "file": "vuchuey.vdf",
+   "bytes": 95311,
+   "payload": 64,
+   "Name": "Huey UH1 Helicopter",
+   "Class": 9,
+   "Size": 7,
+   "Mass": 1500.0,
+   "Drag": 0.0007999999797903001
+  },
+  {
+   "file": "vugcobra.vdf",
+   "bytes": 98043,
+   "payload": 64,
+   "Name": "AH1 Cobra Helicopter",
+   "Class": 9,
+   "Size": 7,
+   "Mass": 1500.0,
+   "Drag": 0.0007999999797903001
+  },
+  {
+   "file": "vvavikea.vdf",
+   "bytes": 109279,
+   "payload": 64,
+   "Name": "Vikea 420LG Wagon",
+   "Class": 1,
+   "Size": 2,
+   "Mass": 1570.0,
+   "Drag": 0.00039999998989515007
+  },
+  {
+   "file": "vxbus.vdf",
+   "bytes": 103775,
+   "payload": 64,
+   "Name": "School Bus",
+   "Class": 1,
+   "Size": 5,
+   "Mass": 9000.0,
+   "Drag": 0.0007999999797903001
+  },
+  {
+   "file": "vxcargo.vdf",
+   "bytes": 14861,
+   "payload": 64,
+   "Name": "Cargo Trailer",
+   "Class": 1,
+   "Size": 2,
+   "Mass": 1750.0,
+   "Drag": 0.0007600000244565308
+  },
+  {
+   "file": "vxhowitz.vdf",
+   "bytes": 89023,
+   "payload": 64,
+   "Name": "Howitzer",
+   "Class": 8,
+   "Size": 8,
+   "Mass": 9000.0,
+   "Drag": 0.0007999999797903001
+  },
+  {
+   "file": "vxktrac.vdf",
+   "bytes": 97735,
+   "payload": 64,
+   "Name": "Tractor",
+   "Class": 1,
+   "Size": 5,
+   "Mass": 7500.0,
+   "Drag": 0.0007999999797903001
+  },
+  {
+   "file": "vxmilk.vdf",
+   "bytes": 134783,
+   "payload": 64,
+   "Name": "Moth Milktruck",
+   "Class": 1,
+   "Size": 5,
+   "Mass": 10000.0,
+   "Drag": 0.0007999999797903001
+  },
+  {
+   "file": "vxtanker.vdf",
+   "bytes": 25885,
+   "payload": 64,
+   "Name": "Tanker Trailer",
+   "Class": 1,
+   "Size": 2,
+   "Mass": 1750.0,
+   "Drag": 0.0007600000244565308
+  },
+  {
+   "file": "vxturret.vdf",
+   "bytes": 83315,
+   "payload": 64,
+   "Name": "Pole Turret",
+   "Class": 8,
+   "Size": 8,
+   "Mass": 9000.0,
+   "Drag": 0.0007999999797903001
+  }
+ ],
+ "vcfs": [
+  {
+   "file": "c1turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "c2turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "c3turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "c4turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "flm1turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "flm2turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "flm3turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "flm4turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "mg1turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "mg2turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "mg3turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "norbus.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "normal",
+   "Vdf": "vxbus.vdf",
+   "Vtf": "bus1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wftck_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wbtck_1a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "norclyd.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "normal (grey)",
+   "Vdf": "vfdclyde.vdf",
+   "Vtf": "clydsdl1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "Chassis": [
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "file": "norlepr.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "normal",
+   "Vdf": "valepre.vdf",
+   "Vtf": "leprecn3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "Chassis": [
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "file": "normarx.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "normal(red)",
+   "Vdf": "vmxmarx.vdf",
+   "Vtf": "marx1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wftck_1a.wdf",
+   "WdfMid": "wbtck_1a.wdf",
+   "WdfRear": "wbtck_1a.wdf",
+   "Armour": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "Chassis": [
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "file": "norpony.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "normal (Bondo)",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "Chassis": [
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "file": "norroyl.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "nornal(black)",
+   "Vdf": "vcroyal.vdf",
+   "Vtf": "royale3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "Chassis": [
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "file": "norstag.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "normal (green)",
+   "Vdf": "vdstag.vdf",
+   "Vtf": "stag2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "Chassis": [
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "file": "norvan1.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "normal(yellow)",
+   "Vdf": "vcvan.vdf",
+   "Vtf": "stvan1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_5a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_5a.wdf",
+   "Armour": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "Chassis": [
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "file": "norvan2.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "normal(yellow)",
+   "Vdf": "vcvan.vdf",
+   "Vtf": "stvan2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_5a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_5a.wdf",
+   "Armour": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "Chassis": [
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "file": "norvike.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "normal (lt. blue",
+   "Vdf": "vvavikea.vdf",
+   "Vtf": "vikea3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "Chassis": [
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "file": "s01cg01.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Courchelle PSX",
+   "Vdf": "vcgcourc.vdf",
+   "Vtf": "corchel3.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 0,
+   "WdfFront": "wauto_0a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_0a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "s01ds01.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "s01ds01",
+   "Vdf": "vdstag.vdf",
+   "Vtf": "stag1.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "s01fp01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s01vcc01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Cavera GTS",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo3.vtf",
+   "EngineId": 0,
+   "SuspId": 1,
+   "BrakeId": 2,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s01vcce6.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Cavera Spirit",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo2.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "s01vd01.vcf",
+   "bytes": 322,
+   "payload": 129,
+   "Name": "Stock (red)",
+   "Vdf": "vdstag.vdf",
+   "Vtf": "stag1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 3,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "s01vfc01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Coupe B2",
+   "Vdf": "vfcoupe.vdf",
+   "Vtf": "coupe2.vtf",
+   "EngineId": 3,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_aa.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_aa.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s01vpj01.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Jackrabbit SL",
+   "Vdf": "vpjrabit.vdf",
+   "Vtf": "jrabbit1.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "s02vcc01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Cavera GTS",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo3.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    480,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "s02vcm01.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Manta X2",
+   "Vdf": "vcmanta.vdf",
+   "Vtf": "manta3.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    380,
+    300,
+    300,
+    300
+   ],
+   "Chassis": [
+    300,
+    300,
+    300,
+    300
+   ]
+  },
+  {
+   "file": "s02vcr01.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Royale GS",
+   "Vdf": "vcroyale.vdf",
+   "Vtf": "royale2.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 1,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    720,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s02vfc01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Coupe Bs",
+   "Vdf": "vfcoupe.vdf",
+   "Vtf": "coupe1.vtf",
+   "EngineId": 3,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_7a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_7a.wdf",
+   "Armour": [
+    300,
+    300,
+    300,
+    300
+   ],
+   "Chassis": [
+    300,
+    300,
+    300,
+    300
+   ]
+  },
+  {
+   "file": "s02vfp01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Palamino Dlx",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno2.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    480,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "s02vfy01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Pony ES",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony1.vtf",
+   "EngineId": 2,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    540,
+    500,
+    500,
+    500
+   ],
+   "Chassis": [
+    500,
+    500,
+    500,
+    500
+   ]
+  },
+  {
+   "file": "s02vjs01.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vjsovern.vdf",
+   "Vtf": "sovergn1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 2,
+   "WdfFront": "wauto_2d.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2d.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s03av01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "LG",
+   "Vdf": "vvavikea.vdf",
+   "Vtf": "vikea1.vtf",
+   "EngineId": 0,
+   "SuspId": 1,
+   "BrakeId": 0,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    680,
+    680,
+    680,
+    680
+   ]
+  },
+  {
+   "file": "s03cg01.vcf",
+   "bytes": 297,
+   "payload": 129,
+   "Name": "Stock (purple)",
+   "Vdf": "vcgcourc.vdf",
+   "Vtf": "corchel1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_0a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_0a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s03cg02.vcf",
+   "bytes": 297,
+   "payload": 129,
+   "Name": "Stock (purple)",
+   "Vdf": "vcgcourc.vdf",
+   "Vtf": "corchel1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_0a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_0a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s03va01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "valepric.vdf",
+   "Vtf": "leprecn1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    640,
+    640,
+    640,
+    640
+   ]
+  },
+  {
+   "file": "s03vas01.vcf",
+   "bytes": 259,
+   "payload": 129,
+   "Name": "Stock (orange)",
+   "Vdf": "vastrydr.vdf",
+   "Vtf": "stryder3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "s03vc01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Stock (Bondo)",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    500,
+    500,
+    500,
+    500
+   ],
+   "Chassis": [
+    580,
+    580,
+    580,
+    580
+   ]
+  },
+  {
+   "file": "s03vc02.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Stock (Red)",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "s03vd01.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "teal",
+   "Vdf": "vdlight.vdf",
+   "Vtf": "lightng3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    720,
+    720,
+    720,
+    720
+   ]
+  },
+  {
+   "file": "s03vf01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock (Black)",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "s04vas01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stryder GTI",
+   "Vdf": "vastrydr.vdf",
+   "Vtf": "stryder3.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "s04vc01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Stock (Yellow)",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s04vc02.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Stock (Bondo)",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo1.vtf",
+   "EngineId": 0,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "s04vc03.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Stock (Red)",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo2.vtf",
+   "EngineId": 0,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "s04vcv01.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Deluxe",
+   "Vdf": "vcvan.vdf",
+   "Vtf": "stvan2.vtf",
+   "EngineId": 2,
+   "SuspId": 1,
+   "BrakeId": 0,
+   "WdfFront": "wauto_5a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_5a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "s04vfy01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Pony SS",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony3.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 2,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "s05vc01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Stock (Yellow)",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "s05vc02.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Cavera Air",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo1.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 1,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "s05vdl01.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vdlight.vdf",
+   "Vtf": "lightng1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s05vdl02.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Grand Sport",
+   "Vdf": "vdlight.vdf",
+   "Vtf": "lightng3.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    800,
+    600,
+    600,
+    800
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s05vfc01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Coupe Dlx",
+   "Vdf": "vfcoupe.vdf",
+   "Vtf": "coupe3.vtf",
+   "EngineId": 2,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_aa.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_aa.wdf",
+   "Armour": [
+    450,
+    450,
+    450,
+    450
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "s05vfd01.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Gsx",
+   "Vdf": "vfdclyde.vdf",
+   "Vtf": "clydsdl3.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "s05vfp01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "s05vjs01.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Char D'assault",
+   "Vdf": "vjsovern.vdf",
+   "Vtf": "sovergn3.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "s05vpp01.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Piranha Slx",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha2.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "s05vxb01.vcf",
+   "bytes": 185,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vxbus.vdf",
+   "Vtf": "bus1.vtf",
+   "EngineId": 3,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wftck_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wbtck_1a.wdf",
+   "Armour": [
+    2400,
+    2400,
+    2400,
+    2400
+   ],
+   "Chassis": [
+    2400,
+    2400,
+    2400,
+    2400
+   ]
+  },
+  {
+   "file": "s06vc01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "Texas State Poli",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police3.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s06vc02.vcf",
+   "bytes": 272,
+   "payload": 129,
+   "Name": "Texas State Poli",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police3.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s06vc03.vcf",
+   "bytes": 272,
+   "payload": 129,
+   "Name": "Texas State Poli",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police3.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s06vu01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vuchuey.vdf",
+   "Vtf": "huey2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "s06vu02.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vuchuey.vdf",
+   "Vtf": "huey2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "s07fd01.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Stock (grey)",
+   "Vdf": "vfdclyde.vdf",
+   "Vtf": "clydsdl1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "s07go01.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Stock (green)",
+   "Vdf": "vgoon.vdf",
+   "Vtf": "goon1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "s07xm01.vcf",
+   "bytes": 210,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vxmilk.vdf",
+   "Vtf": "milktrk1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wftck_1a.wdf",
+   "WdfMid": "wbtck_1a.wdf",
+   "WdfRear": "wbtck_1a.wdf",
+   "Armour": [
+    1800,
+    1800,
+    1800,
+    1800
+   ],
+   "Chassis": [
+    1800,
+    1800,
+    1800,
+    1800
+   ]
+  },
+  {
+   "file": "sp1turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "sp2turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "sp3turr.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t01al01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "valepric.vdf",
+   "Vtf": "leprecn1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t01fc01.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "black",
+   "Vdf": "vfcoupe.vdf",
+   "Vtf": "coupe2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_aa.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_aa.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t01fy01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock (Green)",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t01js01.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "t03js01",
+   "Vdf": "vjsovern.vdf",
+   "Vtf": "sovergn1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    3000,
+    3000,
+    3000,
+    3000
+   ],
+   "Chassis": [
+    3000,
+    3000,
+    3000,
+    3000
+   ]
+  },
+  {
+   "file": "t02fr03.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t02fr03 red/blac",
+   "Vdf": "vfrattlr.vdf",
+   "Vtf": "rattler3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t02fy01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "t02fy01(Green)",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t02fy03.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "t02fy03(Bondo)",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t02js01.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "t03js01",
+   "Vdf": "vjsovern.vdf",
+   "Vtf": "sovergn1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    1000,
+    1000,
+    1000,
+    1000
+   ],
+   "Chassis": [
+    1000,
+    1000,
+    1000,
+    1000
+   ]
+  },
+  {
+   "file": "t03al02.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t03al01",
+   "Vdf": "valepric.vdf",
+   "Vtf": "leprecn1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t03al03.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "GT",
+   "Vdf": "valepric.vdf",
+   "Vtf": "leprecn2.vtf",
+   "EngineId": 0,
+   "SuspId": 1,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t03as02.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t03as01",
+   "Vdf": "vastrydr.vdf",
+   "Vtf": "stryder1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t03cc01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t03cc01",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t03cm02.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Red Manta",
+   "Vdf": "vcmanta.vdf",
+   "Vtf": "manta2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t03fr01.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t03fr01",
+   "Vdf": "vfrattlr.vdf",
+   "Vtf": "rattler2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t03js01.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "t03js01",
+   "Vdf": "vjsovern.vdf",
+   "Vtf": "sovergn1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    1000,
+    1000,
+    1000,
+    1000
+   ],
+   "Chassis": [
+    1000,
+    1000,
+    1000,
+    1000
+   ]
+  },
+  {
+   "file": "t04az01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "Stock (light blu",
+   "Vdf": "vazamz.vdf",
+   "Vtf": "ambamz2.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    700,
+    600,
+    600,
+    700
+   ]
+  },
+  {
+   "file": "t04fp01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno2.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t04va01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "(beige)",
+   "Vdf": "vvavikea.vdf",
+   "Vtf": "vikea2.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t05al03.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t05al03",
+   "Vdf": "valepric.vdf",
+   "Vtf": "leprecn3.vtf",
+   "EngineId": 1,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t05cc01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t05cc01",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo1.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t05cc02.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t05cc02",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo2.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t05cc03.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t05cc03",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo3.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t05cm03.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t05cm03",
+   "Vdf": "vcmanta.vdf",
+   "Vtf": "manta3.vtf",
+   "EngineId": 1,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t05dl01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "VX",
+   "Vdf": "vdlight.vdf",
+   "Vtf": "lightng1.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_1b.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1b.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t05fc01.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t05fc01 (blue)",
+   "Vdf": "vfcoupe.vdf",
+   "Vtf": "coupe1.vtf",
+   "EngineId": 1,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_7a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_7a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t05fp01.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t05fp01 (red)",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t05fp03.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t05fp03",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t05fy01.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t05fy01 (Green)",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony1.vtf",
+   "EngineId": 1,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t05fy03.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t05fy03 (Bondo)",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t05go01.vcf",
+   "bytes": 310,
+   "payload": 129,
+   "Name": "t05go01 (green)",
+   "Vdf": "vgoon.vdf",
+   "Vtf": "goon1.vtf",
+   "EngineId": 1,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t05ug01.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Specialt05",
+   "Vdf": "vugcobra.vdf",
+   "Vtf": "ugcobra1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    2000,
+    1800,
+    1800,
+    1800
+   ],
+   "Chassis": [
+    1800,
+    1800,
+    1800,
+    1800
+   ]
+  },
+  {
+   "file": "t05va02.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t05va02",
+   "Vdf": "vvavikea.vdf",
+   "Vtf": "vikea2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t06cc03.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t06cc03 (Yellow)",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo3.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 3,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t06cr01.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "t06cr01 (black)",
+   "Vdf": "vcroyale.vdf",
+   "Vtf": "royale1.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 3,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t06fy02.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t06fy02(Inferno)",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony2.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 3,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t07cp01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "TX State Police",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police3.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t07uc01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vuchuey.vdf",
+   "Vtf": "huey2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "t08cc01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Stock (Bondo)",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t08cc02.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "Stock (Yellow)",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t08cc03.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "Stock (Yellow)",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t08cm01.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Manta X2",
+   "Vdf": "vcmanta.vdf",
+   "Vtf": "manta3.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 3,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t08fy01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock (Green)",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t08pp01.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "Stock (Blue)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t08uc01.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vuchuey.vdf",
+   "Vtf": "huey1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    10000,
+    10000,
+    10000,
+    10000
+   ],
+   "Chassis": [
+    10000,
+    10000,
+    10000,
+    10000
+   ]
+  },
+  {
+   "file": "t09dl01.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "blue",
+   "Vdf": "vdlight.vdf",
+   "Vtf": "lightng2.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    4000,
+    2500,
+    2500,
+    4000
+   ],
+   "Chassis": [
+    1200,
+    1200,
+    1200,
+    1200
+   ]
+  },
+  {
+   "file": "t10cp01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "Texas State Poli",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t10cp02.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Texas State Poli",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t10cp03.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Texas State Poli",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t10cp04.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Valdes Cty.",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t10sv01.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Stock (Skeeter's",
+   "Vdf": "vsvan.vdf",
+   "Vtf": "sktvan1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    500,
+    500,
+    500,
+    500
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t11al01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "valepric.vdf",
+   "Vtf": "leprecn2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t11al02.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "valepric.vdf",
+   "Vtf": "leprecn1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t11cc01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Stock (Bondo)",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t11cm01.vcf",
+   "bytes": 310,
+   "payload": 129,
+   "Name": "Malochio's Manta",
+   "Vdf": "vcmanta.vdf",
+   "Vtf": "manta3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t11cr01.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Stock (black)",
+   "Vdf": "vcroyale.vdf",
+   "Vtf": "royale1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t11dl01.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "teal",
+   "Vdf": "vdlight.vdf",
+   "Vtf": "lightng3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t11fp01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t11fr01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "black/yellow",
+   "Vdf": "vfrattlr.vdf",
+   "Vtf": "rattler2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t11go01.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Stock (green)",
+   "Vdf": "vgoon.vdf",
+   "Vtf": "goon1.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t11go02.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Stock (green)",
+   "Vdf": "vgoon.vdf",
+   "Vtf": "goon1.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t11go03.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Stock (green)",
+   "Vdf": "vgoon.vdf",
+   "Vtf": "goon1.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t11go04.vcf",
+   "bytes": 310,
+   "payload": 129,
+   "Name": "Stock (green)",
+   "Vdf": "vgoon.vdf",
+   "Vtf": "goon1.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t11ug01.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vugcobra.vdf",
+   "Vtf": "ugcobra1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "t11ug02.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vugcobra.vdf",
+   "Vtf": "ugcobra1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "t11ug03.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vugcobra.vdf",
+   "Vtf": "ugcobra1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "t11ug04.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vugcobra.vdf",
+   "Vtf": "ugcobra1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "t11va01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "(beige)",
+   "Vdf": "vvavikea.vdf",
+   "Vtf": "vikea2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t12fc03.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t12fc03 red",
+   "Vdf": "vfcoupe.vdf",
+   "Vtf": "coupe3.vtf",
+   "EngineId": 2,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_aa.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_aa.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t12fd02.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "t12fd02(purple)",
+   "Vdf": "vfdclyde.vdf",
+   "Vtf": "clydsdl2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "t12fp03.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t12fp03 yellow",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno3.vtf",
+   "EngineId": 2,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t12pj02.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": " t12pj02 yellow/",
+   "Vdf": "vpjrabit.vdf",
+   "Vtf": "jrabbit2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t13al02.vcf",
+   "bytes": 235,
+   "payload": 129,
+   "Name": "t13al02Stock",
+   "Vdf": "valepric.vdf",
+   "Vtf": "leprecn2.vtf",
+   "EngineId": 1,
+   "SuspId": 3,
+   "BrakeId": 2,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t13as02.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "t13as02(orange)",
+   "Vdf": "vastrydr.vdf",
+   "Vtf": "stryder2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t13cc03.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t13cc03(Yellow)",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo3.vtf",
+   "EngineId": 3,
+   "SuspId": 2,
+   "BrakeId": 3,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t13cg02.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "t13cg02(green)",
+   "Vdf": "vcgcourc.vdf",
+   "Vtf": "corchel2.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_0a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_0a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t13fd01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t13fd01 (grey)",
+   "Vdf": "vfdclyde.vdf",
+   "Vtf": "clydsdl1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "t13fp01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t13fp01",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno1.vtf",
+   "EngineId": 2,
+   "SuspId": 3,
+   "BrakeId": 2,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t13fr01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Taladega(Blue)",
+   "Vdf": "vfrattlr.vdf",
+   "Vtf": "rattler1.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 3,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t13pj01.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "t13pj01",
+   "Vdf": "vpjrabit.vdf",
+   "Vtf": "jrabbit1.vtf",
+   "EngineId": 3,
+   "SuspId": 2,
+   "BrakeId": 1,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t13pp02.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "t13pp02 (Blue)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha2.vtf",
+   "EngineId": 1,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t14cp01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "NM State Police",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t14cp02.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "NM State Police",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t14cp03.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "NM State Police",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t14cp04.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "NM State Police",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t14cp05.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "NM State Police",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t14cp06.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "NM State Police",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t14cp07.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "NM State Police",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t14cp08.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "NM State Police",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t14cv01.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "(white)",
+   "Vdf": "vcvan.vdf",
+   "Vtf": "stvan3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_5a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_5a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "t14sv01.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Stock (Skeeter's",
+   "Vdf": "vsvan.vdf",
+   "Vtf": "sktvan1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    1000,
+    800,
+    800,
+    1000
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "t15as01.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock (orange)",
+   "Vdf": "vastrydr.vdf",
+   "Vtf": "stryder3.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t15as02.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock (orange)",
+   "Vdf": "vastrydr.vdf",
+   "Vtf": "stryder3.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t15as03.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock (orange)",
+   "Vdf": "vastrydr.vdf",
+   "Vtf": "stryder3.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t15as04.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock (orange)",
+   "Vdf": "vastrydr.vdf",
+   "Vtf": "stryder3.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t15as05.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Stock (orange)",
+   "Vdf": "vastrydr.vdf",
+   "Vtf": "stryder3.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t16az01.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t16az01 (light b",
+   "Vdf": "vazamz.vdf",
+   "Vtf": "ambamz1.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t16cg03.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "TR",
+   "Vdf": "vcgcourc.vdf",
+   "Vtf": "corchel1.vtf",
+   "EngineId": 2,
+   "SuspId": 3,
+   "BrakeId": 2,
+   "WdfFront": "wauto_0a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_0a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t16cr03.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "t16cr03 (black)",
+   "Vdf": "vcroyale.vdf",
+   "Vtf": "royale3.vtf",
+   "EngineId": 2,
+   "SuspId": 1,
+   "BrakeId": 3,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t16dl03.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": " t16dl03teal",
+   "Vdf": "vdlight.vdf",
+   "Vtf": "lightng3.vtf",
+   "EngineId": 0,
+   "SuspId": 1,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "t16fd03.vcf",
+   "bytes": 260,
+   "payload": 129,
+   "Name": "t16fd03 (green)",
+   "Vdf": "vfdclyde.vdf",
+   "Vtf": "clydsdl3.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "t16fp01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": " t16fp01 Stock",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "t16st01.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "t16st01 TOUGH",
+   "Vdf": "vstank.vdf",
+   "Vtf": "tank1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wctnk_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wdtnk_1a.wdf",
+   "Armour": [
+    2000,
+    2000,
+    2000,
+    2000
+   ],
+   "Chassis": [
+    2000,
+    2000,
+    2000,
+    2000
+   ]
+  },
+  {
+   "file": "t16ug01.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "t16ug01",
+   "Vdf": "vugcobra.vdf",
+   "Vtf": "ugcobra1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "Chassis": [
+    100,
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "file": "t17cm01.vcf",
+   "bytes": 310,
+   "payload": 129,
+   "Name": "Malochio's Manta",
+   "Vdf": "vcmanta.vdf",
+   "Vtf": "manta1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    1000,
+    1000,
+    1000,
+    2500
+   ],
+   "Chassis": [
+    1000,
+    1000,
+    1000,
+    1000
+   ]
+  },
+  {
+   "file": "t17fr02.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Taladega Mk1(Bla",
+   "Vdf": "vfrattlr.vdf",
+   "Vtf": "rattler2.vtf",
+   "EngineId": 2,
+   "SuspId": 3,
+   "BrakeId": 2,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t17fr03.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Taladega Mk2 (re",
+   "Vdf": "vfrattlr.vdf",
+   "Vtf": "rattler3.vtf",
+   "EngineId": 3,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "t17mx01.vcf",
+   "bytes": 310,
+   "payload": 129,
+   "Name": "Cloaker",
+   "Vdf": "vmxmarx.vdf",
+   "Vtf": "marx2.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wftck_1a.wdf",
+   "WdfMid": "wbtck_1a.wdf",
+   "WdfRear": "wbtck_1a.wdf",
+   "Armour": [
+    1000,
+    1000,
+    1000,
+    1500
+   ],
+   "Chassis": [
+    2000,
+    2000,
+    2000,
+    2000
+   ]
+  },
+  {
+   "file": "valepre1.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Econo",
+   "Vdf": "valepric.vdf",
+   "Vtf": "leprecn1.vtf",
+   "EngineId": 0,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "valepre2.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "GT",
+   "Vdf": "valepric.vdf",
+   "Vtf": "leprecn2.vtf",
+   "EngineId": 0,
+   "SuspId": 1,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "valepre3.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "GTA",
+   "Vdf": "valepric.vdf",
+   "Vtf": "leprecn3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vastryd1.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "SL",
+   "Vdf": "vastrydr.vdf",
+   "Vtf": "stryder1.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    180,
+    180,
+    180,
+    180
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vastryd2.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "GT",
+   "Vdf": "vastrydr.vdf",
+   "Vtf": "stryder2.vtf",
+   "EngineId": 0,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    180,
+    180,
+    180,
+    180
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vastryd3.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "GTA",
+   "Vdf": "vastrydr.vdf",
+   "Vtf": "stryder3.vtf",
+   "EngineId": 1,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    180,
+    180,
+    180,
+    180
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vavikea1.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "LG",
+   "Vdf": "vvavikea.vdf",
+   "Vtf": "vikea1.vtf",
+   "EngineId": 0,
+   "SuspId": 1,
+   "BrakeId": 0,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    500,
+    500,
+    500,
+    500
+   ]
+  },
+  {
+   "file": "vavikea2.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "SG",
+   "Vdf": "vvavikea.vdf",
+   "Vtf": "vikea2.vtf",
+   "EngineId": 0,
+   "SuspId": 1,
+   "BrakeId": 0,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    500,
+    500,
+    500,
+    500
+   ]
+  },
+  {
+   "file": "vavikea3.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "SLG",
+   "Vdf": "vvavikea.vdf",
+   "Vtf": "vikea3.vtf",
+   "EngineId": 1,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    500,
+    500,
+    500,
+    500
+   ]
+  },
+  {
+   "file": "vazamz1.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "SL",
+   "Vdf": "vazamz.vdf",
+   "Vtf": "ambamz1.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    420,
+    420,
+    420,
+    420
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "vazamz2.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "GT",
+   "Vdf": "vazamz.vdf",
+   "Vtf": "ambamz2.vtf",
+   "EngineId": 1,
+   "SuspId": 0,
+   "BrakeId": 2,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    420,
+    420,
+    420,
+    420
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "vazamz3.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "GTA",
+   "Vdf": "vazamz.vdf",
+   "Vtf": "ambamz3.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    420,
+    420,
+    420,
+    420
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "vccameo1.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "TR",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo1.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 1,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    390,
+    390,
+    390,
+    390
+   ],
+   "Chassis": [
+    390,
+    390,
+    390,
+    390
+   ]
+  },
+  {
+   "file": "vccameo2.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "TS",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo2.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    390,
+    390,
+    390,
+    390
+   ],
+   "Chassis": [
+    390,
+    390,
+    390,
+    390
+   ]
+  },
+  {
+   "file": "vccameo3.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "TSS",
+   "Vdf": "vccameo.vdf",
+   "Vtf": "cameo3.vtf",
+   "EngineId": 0,
+   "SuspId": 1,
+   "BrakeId": 2,
+   "WdfFront": "wauto_9a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_9a.wdf",
+   "Armour": [
+    390,
+    390,
+    390,
+    390
+   ],
+   "Chassis": [
+    390,
+    390,
+    390,
+    390
+   ]
+  },
+  {
+   "file": "vcgcour1.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "TR",
+   "Vdf": "vcgcourc.vdf",
+   "Vtf": "corchel1.vtf",
+   "EngineId": 0,
+   "SuspId": 3,
+   "BrakeId": 2,
+   "WdfFront": "wauto_0a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_0a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vcgcour2.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "TS",
+   "Vdf": "vcgcourc.vdf",
+   "Vtf": "corchel2.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_0a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_0a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vcgcour3.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "TSS",
+   "Vdf": "vcgcourc.vdf",
+   "Vtf": "corchel3.vtf",
+   "EngineId": 0,
+   "SuspId": 3,
+   "BrakeId": 0,
+   "WdfFront": "wauto_0a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_0a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vcgcourf.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "(orange)",
+   "Vdf": "vcgcourc.vdf",
+   "Vtf": "corchel3.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_0a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_0a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vcmanta1.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "TR",
+   "Vdf": "vcmanta.vdf",
+   "Vtf": "manta1.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 3,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    350,
+    350,
+    350,
+    350
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "vcmanta2.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "TS",
+   "Vdf": "vcmanta.vdf",
+   "Vtf": "manta2.vtf",
+   "EngineId": 0,
+   "SuspId": 2,
+   "BrakeId": 1,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    350,
+    350,
+    350,
+    350
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "vcmanta3.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "TSS",
+   "Vdf": "vcmanta.vdf",
+   "Vtf": "manta3.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 3,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    350,
+    350,
+    350,
+    350
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "vcpolic1.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Sheriff",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police1.vtf",
+   "EngineId": 3,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    650,
+    650,
+    650,
+    650
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vcpolic2.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "New Mexico Cop",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police2.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    650,
+    650,
+    650,
+    650
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vcpolic3.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Texas Fuzz",
+   "Vdf": "vcpolice.vdf",
+   "Vtf": "police3.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_8a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_8a.wdf",
+   "Armour": [
+    650,
+    650,
+    650,
+    650
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vcroyal1.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "TR",
+   "Vdf": "vcroyale.vdf",
+   "Vtf": "royale1.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 3,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vcroyal2.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "TS",
+   "Vdf": "vcroyale.vdf",
+   "Vtf": "royale2.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 1,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vcroyal3.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "TSS",
+   "Vdf": "vcroyale.vdf",
+   "Vtf": "royale3.vtf",
+   "EngineId": 3,
+   "SuspId": 1,
+   "BrakeId": 0,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vcvan1.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vcvan.vdf",
+   "Vtf": "stvan1.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 0,
+   "WdfFront": "wauto_5a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_5a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vcvan2.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Deluxe",
+   "Vdf": "vcvan.vdf",
+   "Vtf": "stvan2.vtf",
+   "EngineId": 2,
+   "SuspId": 1,
+   "BrakeId": 0,
+   "WdfFront": "wauto_5a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_5a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vcvan3.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Cop Van",
+   "Vdf": "vcvan.vdf",
+   "Vtf": "stvan3.vtf",
+   "EngineId": 2,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_5a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_5a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vdillo1.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "Armadillo",
+   "Vdf": "varmdilo.vdf",
+   "Vtf": "dillo1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wdilo_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wdilo_1a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vdlight1.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "VX",
+   "Vdf": "vdlight.vdf",
+   "Vtf": "lightng1.vtf",
+   "EngineId": 2,
+   "SuspId": 3,
+   "BrakeId": 1,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vdlight2.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "VX/VT",
+   "Vdf": "vdlight.vdf",
+   "Vtf": "lightng2.vtf",
+   "EngineId": 1,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vdlight3.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Grand Sport",
+   "Vdf": "vdlight.vdf",
+   "Vtf": "lightng3.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vdstag1.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Sport",
+   "Vdf": "vdstag.vdf",
+   "Vtf": "stag1.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vdstag2.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Woodsman",
+   "Vdf": "vdstag.vdf",
+   "Vtf": "stag2.vtf",
+   "EngineId": 3,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vdstag3.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Grand Sport",
+   "Vdf": "vdstag.vdf",
+   "Vtf": "stag3.vtf",
+   "EngineId": 1,
+   "SuspId": 3,
+   "BrakeId": 1,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vfcoupe1.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "A",
+   "Vdf": "vfcoupe.vdf",
+   "Vtf": "coupe1.vtf",
+   "EngineId": 3,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_7a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_7a.wdf",
+   "Armour": [
+    160,
+    160,
+    160,
+    160
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vfcoupe2.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "B",
+   "Vdf": "vfcoupe.vdf",
+   "Vtf": "coupe2.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_aa.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_aa.wdf",
+   "Armour": [
+    160,
+    160,
+    160,
+    160
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vfcoupe3.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "B1",
+   "Vdf": "vfcoupe.vdf",
+   "Vtf": "coupe3.vtf",
+   "EngineId": 2,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_aa.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_aa.wdf",
+   "Armour": [
+    160,
+    160,
+    160,
+    160
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vfdclyd1.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Gx",
+   "Vdf": "vfdclyde.vdf",
+   "Vtf": "clydsdl1.vtf",
+   "EngineId": 3,
+   "SuspId": 0,
+   "BrakeId": 2,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vfdclyd2.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Gs",
+   "Vdf": "vfdclyde.vdf",
+   "Vtf": "clydsdl2.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 2,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vfdclyd3.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Gsx",
+   "Vdf": "vfdclyde.vdf",
+   "Vtf": "clydsdl3.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vfpalmn1.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Gx 375",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno1.vtf",
+   "EngineId": 2,
+   "SuspId": 3,
+   "BrakeId": 1,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "vfpalmn2.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Gx 475",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno2.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 3,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "vfpalmn3.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Sire 500",
+   "Vdf": "vfpalmno.vdf",
+   "Vtf": "palamno3.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  {
+   "file": "vfratlr1.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Taladega",
+   "Vdf": "vfrattlr.vdf",
+   "Vtf": "rattler1.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 3,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    180,
+    180,
+    180,
+    180
+   ],
+   "Chassis": [
+    220,
+    220,
+    220,
+    220
+   ]
+  },
+  {
+   "file": "vfratlr2.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Taladega Mk1",
+   "Vdf": "vfrattlr.vdf",
+   "Vtf": "rattler2.vtf",
+   "EngineId": 2,
+   "SuspId": 3,
+   "BrakeId": 2,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    180,
+    180,
+    180,
+    180
+   ],
+   "Chassis": [
+    220,
+    220,
+    220,
+    220
+   ]
+  },
+  {
+   "file": "vfratlr3.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Taladega Mk2",
+   "Vdf": "vfrattlr.vdf",
+   "Vtf": "rattler3.vtf",
+   "EngineId": 3,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    180,
+    180,
+    180,
+    180
+   ],
+   "Chassis": [
+    220,
+    220,
+    220,
+    220
+   ]
+  },
+  {
+   "file": "vfypony1.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Ex",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony1.vtf",
+   "EngineId": 2,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vfypony2.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Es",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony2.vtf",
+   "EngineId": 0,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vfypony3.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "SS",
+   "Vdf": "vfypony.vdf",
+   "Vtf": "pony3.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 2,
+   "WdfFront": "wauto_6a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_6a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vgoon1.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Standard",
+   "Vdf": "vgoon.vdf",
+   "Vtf": "goon1.vtf",
+   "EngineId": 2,
+   "SuspId": 1,
+   "BrakeId": 3,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vgoon2.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Utility",
+   "Vdf": "vgoon.vdf",
+   "Vtf": "goon2.vtf",
+   "EngineId": 3,
+   "SuspId": 1,
+   "BrakeId": 0,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vgoon3.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "GB1",
+   "Vdf": "vgoon.vdf",
+   "Vtf": "goon3.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 1,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vgoonf.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Post Ofc. Truck",
+   "Vdf": "vgoon.vdf",
+   "Vtf": "goon2.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_3a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3a.wdf",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vhelif.vcf",
+   "bytes": 259,
+   "payload": 129,
+   "Name": "Police Chopper",
+   "Vdf": "vuchuey.vdf",
+   "Vtf": "huey2.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    6000,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vjsovrn1.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Eloise",
+   "Vdf": "vjsovern.vdf",
+   "Vtf": "sovergn1.vtf",
+   "EngineId": 2,
+   "SuspId": 3,
+   "BrakeId": 2,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vjsovrn2.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Gran Bateau",
+   "Vdf": "vjsovern.vdf",
+   "Vtf": "sovergn2.vtf",
+   "EngineId": 1,
+   "SuspId": 0,
+   "BrakeId": 3,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vjsovrn3.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Char D'assault",
+   "Vdf": "vjsovern.vdf",
+   "Vtf": "sovergn3.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_2a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_2a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vmxmarx1.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Stock",
+   "Vdf": "vmxmarx.vdf",
+   "Vtf": "marx1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 0,
+   "WdfFront": "wftck_1a.wdf",
+   "WdfMid": "wbtck_1a.wdf",
+   "WdfRear": "wbtck_1a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vmxmarx2.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "GL",
+   "Vdf": "vmxmarx.vdf",
+   "Vtf": "marx2.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 2,
+   "WdfFront": "wftck_1a.wdf",
+   "WdfMid": "wbtck_1a.wdf",
+   "WdfRear": "wbtck_1a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vmxmarx3.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Limited",
+   "Vdf": "vmxmarx.vdf",
+   "Vtf": "marx3.vtf",
+   "EngineId": 0,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wftck_1a.wdf",
+   "WdfMid": "wbtck_1a.wdf",
+   "WdfRear": "wbtck_1a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vpjrabt1.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Banshee",
+   "Vdf": "vpjrabit.vdf",
+   "Vtf": "jrabbit1.vtf",
+   "EngineId": 2,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vpjrabt2.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "GXT",
+   "Vdf": "vpjrabit.vdf",
+   "Vtf": "jrabbit2.vtf",
+   "EngineId": 2,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vpjrabt3.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Dual Quad",
+   "Vdf": "vpjrabit.vdf",
+   "Vtf": "jrabbit3.vtf",
+   "EngineId": 3,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_4a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_4a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppa01.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppirna1.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "432",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 3,
+   "SuspId": 2,
+   "BrakeId": 1,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    360,
+    360,
+    360,
+    360
+   ]
+  },
+  {
+   "file": "vppirna2.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "A/T",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha2.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    360,
+    360,
+    360,
+    360
+   ]
+  },
+  {
+   "file": "vppirna3.vcf",
+   "bytes": 273,
+   "payload": 129,
+   "Name": "Dual Quad",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha3.vtf",
+   "EngineId": 0,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "Chassis": [
+    360,
+    360,
+    360,
+    360
+   ]
+  },
+  {
+   "file": "vppt01.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt02.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt03.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wauto_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1a.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt04.vcf",
+   "bytes": 285,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_1b.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1b.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt05.vcf",
+   "bytes": 297,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_1b.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1b.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt06.vcf",
+   "bytes": 297,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 1,
+   "WdfFront": "wauto_1b.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1b.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt07.vcf",
+   "bytes": 297,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 2,
+   "WdfFront": "wauto_1b.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1b.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt08.vcf",
+   "bytes": 297,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wauto_1b.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1b.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt09.vcf",
+   "bytes": 297,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 2,
+   "WdfFront": "wauto_1b.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1b.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt10.vcf",
+   "bytes": 309,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 2,
+   "WdfFront": "wauto_1b.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1b.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt11.vcf",
+   "bytes": 309,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 1,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_1c.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1c.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt12.vcf",
+   "bytes": 309,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 2,
+   "WdfFront": "wauto_1c.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1c.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt13.vcf",
+   "bytes": 309,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 3,
+   "WdfFront": "wauto_1c.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1c.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt14.vcf",
+   "bytes": 309,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 3,
+   "WdfFront": "wauto_1c.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1c.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt15.vcf",
+   "bytes": 309,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 2,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_1d.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1d.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt16.vcf",
+   "bytes": 309,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_1d.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1d.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vppt17.vcf",
+   "bytes": 309,
+   "payload": 129,
+   "Name": "Stock (Orange)",
+   "Vdf": "vppirnha.vdf",
+   "Vtf": "piranha1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_1d.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_1d.wdf",
+   "Armour": [
+    600,
+    600,
+    600,
+    600
+   ],
+   "Chassis": [
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  {
+   "file": "vstank1.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Army Tank",
+   "Vdf": "vstank.vdf",
+   "Vtf": "tank1.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wctnk_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wdtnk_1a.wdf",
+   "Armour": [
+    2000,
+    2000,
+    2000,
+    2000
+   ],
+   "Chassis": [
+    2000,
+    2000,
+    2000,
+    2000
+   ]
+  },
+  {
+   "file": "vstank2.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "Police Tank",
+   "Vdf": "vstank.vdf",
+   "Vtf": "tank2.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "wctnk_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wetnk_1a.wdf",
+   "Armour": [
+    2000,
+    2000,
+    2000,
+    2000
+   ],
+   "Chassis": [
+    2000,
+    2000,
+    2000,
+    2000
+   ]
+  },
+  {
+   "file": "vstankf.vcf",
+   "bytes": 248,
+   "payload": 129,
+   "Name": "TOUGH",
+   "Vdf": "vstank.vdf",
+   "Vtf": "tank1.vtf",
+   "EngineId": 3,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "wctnk_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wdtnk_1a.wdf",
+   "Armour": [
+    2000,
+    2000,
+    2000,
+    2000
+   ],
+   "Chassis": [
+    2000,
+    2000,
+    2000,
+    2000
+   ]
+  },
+  {
+   "file": "vsvan1.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Skeeter's Van",
+   "Vdf": "vsvan.vdf",
+   "Vtf": "sktvan1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wauto_3d.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wauto_3d.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vuchuey1.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Nightsky",
+   "Vdf": "vuchuey.vdf",
+   "Vtf": "huey1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vuchuey2.vcf",
+   "bytes": 223,
+   "payload": 129,
+   "Name": "Police Chopper",
+   "Vdf": "vuchuey.vdf",
+   "Vtf": "huey2.vtf",
+   "EngineId": 1,
+   "SuspId": 1,
+   "BrakeId": 1,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vugcobr1.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Army Chopper",
+   "Vdf": "vugcobra.vdf",
+   "Vtf": "ugcobra1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vxbus1.vcf",
+   "bytes": 298,
+   "payload": 129,
+   "Name": "Winston High",
+   "Vdf": "vxbus.vdf",
+   "Vtf": "bus1.vtf",
+   "EngineId": 1,
+   "SuspId": 0,
+   "BrakeId": 2,
+   "WdfFront": "wftck_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wbtck_1a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vxhowit1.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Howitzer",
+   "Vdf": "vxhowitz.vdf",
+   "Vtf": "howitzr1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "file": "vxktrac1.vcf",
+   "bytes": 173,
+   "payload": 129,
+   "Name": "Farmer John",
+   "Vdf": "vxktrac.vdf",
+   "Vtf": "tractor1.vtf",
+   "EngineId": 3,
+   "SuspId": 3,
+   "BrakeId": 3,
+   "WdfFront": "wxtcf_1a.wdf",
+   "WdfMid": "null",
+   "WdfRear": "wytcb_1a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vxmilk1.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Milk Truck",
+   "Vdf": "vxmilk.vdf",
+   "Vtf": "milktrk1.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 1,
+   "WdfFront": "wftck_1a.wdf",
+   "WdfMid": "wbtck_1a.wdf",
+   "WdfRear": "wbtck_1a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vxmilk2.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Gas Truck",
+   "Vdf": "vxmilk.vdf",
+   "Vtf": "milktrk2.vtf",
+   "EngineId": 2,
+   "SuspId": 2,
+   "BrakeId": 1,
+   "WdfFront": "wftck_1a.wdf",
+   "WdfMid": "wbtck_1a.wdf",
+   "WdfRear": "wbtck_1a.wdf",
+   "Armour": [
+    800,
+    800,
+    800,
+    800
+   ],
+   "Chassis": [
+    800,
+    800,
+    800,
+    800
+   ]
+  },
+  {
+   "file": "vxturr1.vcf",
+   "bytes": 198,
+   "payload": 129,
+   "Name": "Pole Turret",
+   "Vdf": "vxturret.vdf",
+   "Vtf": "turret1.vtf",
+   "EngineId": 0,
+   "SuspId": 0,
+   "BrakeId": 0,
+   "WdfFront": "null",
+   "WdfMid": "null",
+   "WdfRear": "null",
+   "Armour": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "Chassis": [
+    200,
+    200,
+    200,
+    200
+   ]
+  }
+ ],
+ "wdfs": [
+  {
+   "file": "wauto_0a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_0b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_0c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_0d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_1a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_1b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_1c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_1d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_2a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_2b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_2c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_2d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_3a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_3b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_3c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_3d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_4a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_4b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_4c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_4d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_5a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_5b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_5c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_5d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_6a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_6b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_6c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_6d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_7a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_7b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_7c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_7d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_8a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_8b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_8c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_8d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_9a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_9b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_9c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_9d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_aa.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_ab.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_ac.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wauto_ad.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wbtck_1a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wbtck_1b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wbtck_1c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wbtck_1d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wctnk_1a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wctnk_1b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wctnk_1c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wctnk_1d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wdilo_1a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wdtnk_1a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wdtnk_1b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wdtnk_1c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wdtnk_1d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wetnk_1a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wftck_1a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wftck_1b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wftck_1c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wftck_1d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wxtcf_1a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wxtcf_1b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wxtcf_1c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wxtcf_1d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wytcb_1a.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "13in Stock",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.0,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wytcb_1b.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "14in Rally",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.2000000476837158,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wytcb_1c.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "15in Kragers",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.399999976158142,
+   "Icon": "whe01"
+  },
+  {
+   "file": "wytcb_1d.wdf",
+   "bytes": 1714,
+   "payload": 66,
+   "Name": "16in Billets",
+   "Hp": 100,
+   "Mass": 10.0,
+   "SizeFac": 1.600000023841858,
+   "Icon": "whe01"
+  }
+ ],
+ "cdf": {
+  "file": "compnent.cdf",
+  "bytes": 3608,
+  "NTBL": [
+   "261ci  6 cyl",
+   "305ci  V-8",
+   "432ci  SHO V8",
+   "595ci  V-10"
+  ],
+  "BTBL": [
+   "4-Wheel Drum",
+   "Disc & Drum",
+   "4-Wheel Disc",
+   "Aircraft Brk"
+  ],
+  "STBL": [
+   "Stock",
+   "Sway Bars",
+   "Coil Overs",
+   "EtherX Rally"
+  ],
+  "components": {
+   "ENGN": [
+    {
+     "hp": 300,
+     "f4": 104440.0,
+     "mass": 200.0,
+     "code": "eng01",
+     "payload": 26
+    },
+    {
+     "hp": 300,
+     "f4": 138010.0,
+     "mass": 230.0,
+     "code": "eng02",
+     "payload": 26
+    },
+    {
+     "hp": 300,
+     "f4": 193960.0,
+     "mass": 275.0,
+     "code": "eng03",
+     "payload": 26
+    },
+    {
+     "hp": 300,
+     "f4": 290940.0,
+     "mass": 340.0,
+     "code": "eng04",
+     "payload": 26
+    }
+   ],
+   "BRAK": [
+    {
+     "hp": 150,
+     "f4": 1.0,
+     "mass": 12.0,
+     "code": "bra01",
+     "payload": 26
+    },
+    {
+     "hp": 150,
+     "f4": 1.2999999523162842,
+     "mass": 15.0,
+     "code": "bra02",
+     "payload": 26
+    },
+    {
+     "hp": 150,
+     "f4": 1.600000023841858,
+     "mass": 17.0,
+     "code": "bra03",
+     "payload": 26
+    },
+    {
+     "hp": 150,
+     "f4": 2.0,
+     "mass": 20.0,
+     "code": "bra04",
+     "payload": 26
+    }
+   ],
+   "SUSP": [
+    {
+     "hp": 200,
+     "f4": 1.0,
+     "mass": 35.0,
+     "code": "sus01",
+     "payload": 30,
+     "percent": 0.0
+    },
+    {
+     "hp": 200,
+     "f4": 1.25,
+     "mass": 37.0,
+     "code": "sus02",
+     "payload": 30,
+     "percent": 10.0
+    },
+    {
+     "hp": 200,
+     "f4": 1.5499999523162842,
+     "mass": 41.0,
+     "code": "sus03",
+     "payload": 30,
+     "percent": 20.0
+    },
+    {
+     "hp": 200,
+     "f4": 2.0,
+     "mass": 46.0,
+     "code": "sus04",
+     "payload": 30,
+     "percent": 45.0
+    }
+   ]
+  }
+ },
+ "veldcheck": [
+  {
+   "soort": "VDFC (carrosserie)",
+   "veld": "Name",
+   "offset": "0x0",
+   "type": "str20",
+   "betekenis": "klassenaam (20 tekens, CarNames.OfBody)",
+   "plausibel": 34,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "VDFC (carrosserie)",
+   "veld": "Class",
+   "offset": "0x14",
+   "type": "u32",
+   "betekenis": "object class: 1 auto, 8 emplacement, 9 luchtvaartuig",
+   "plausibel": 34,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "VDFC (carrosserie)",
+   "veld": "Size",
+   "offset": "0x18",
+   "type": "u32",
+   "betekenis": "pantserbudget-/geluidsklasse (5 trucks/bus, 6 tank, 7 vliegtuig)",
+   "plausibel": 34,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "VDFC (carrosserie)",
+   "veld": "Mass",
+   "offset": "0x30",
+   "type": "f32",
+   "betekenis": "massa (f32) \u2192 rigidbody",
+   "plausibel": 34,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "VDFC (carrosserie)",
+   "veld": "Drag",
+   "offset": "0x38",
+   "type": "f32",
+   "betekenis": "luchtweerstand \u2192 topsnelheid",
+   "plausibel": 34,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "VCFC (autofile)",
+   "veld": "Name",
+   "offset": "0x0",
+   "type": "str16",
+   "betekenis": "autovariantnaam",
+   "plausibel": 280,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "VCFC (autofile)",
+   "veld": "Vdf",
+   "offset": "0x10",
+   "type": "str13",
+   "betekenis": "carrosseriebestand (.vdf)",
+   "plausibel": 280,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "VCFC (autofile)",
+   "veld": "Vtf",
+   "offset": "0x1d",
+   "type": "str13",
+   "betekenis": "verfbestand (.vtf)",
+   "plausibel": 280,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "VCFC (autofile)",
+   "veld": "EngineId",
+   "offset": "0x2a",
+   "type": "i32",
+   "betekenis": "motorrij in compnent.cdf",
+   "plausibel": 280,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "VCFC (autofile)",
+   "veld": "SuspId",
+   "offset": "0x2e",
+   "type": "i32",
+   "betekenis": "veringsrij",
+   "plausibel": 280,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "VCFC (autofile)",
+   "veld": "BrakeId",
+   "offset": "0x32",
+   "type": "i32",
+   "betekenis": "remmenrij",
+   "plausibel": 280,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "WDFC (wiel)",
+   "veld": "Name",
+   "offset": "0x0",
+   "type": "str16",
+   "betekenis": "wielnaam",
+   "plausibel": 70,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "WDFC (wiel)",
+   "veld": "Hp",
+   "offset": "0x28",
+   "type": "i32",
+   "betekenis": "wiel-HP (klapband)",
+   "plausibel": 70,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "WDFC (wiel)",
+   "veld": "Mass",
+   "offset": "0x2c",
+   "type": "f32",
+   "betekenis": "massa per wiel \u2014 I26 telt 2\u00d7 (paar per slot)",
+   "plausibel": 70,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  },
+  {
+   "soort": "WDFC (wiel)",
+   "veld": "SizeFac",
+   "offset": "0x30",
+   "type": "f32",
+   "betekenis": "size-/gripfactor",
+   "plausibel": 70,
+   "niet_plausibel": 0,
+   "afwijkend": []
+  }
+ ],
+ "verwijzingen": {
+  "vdf": {
+   "totaal": 280,
+   "gevonden": 278,
+   "ontbrekend": [
+    {
+     "vcf": "norlepr.vcf",
+     "veld": "Vdf",
+     "waarde": "valepre.vdf",
+     "autonaam": "normal"
+    },
+    {
+     "vcf": "norroyl.vcf",
+     "veld": "Vdf",
+     "waarde": "vcroyal.vdf",
+     "autonaam": "nornal(black)"
+    }
+   ]
+  },
+  "vtf": {
+   "totaal": 280,
+   "gevonden": 280,
+   "ontbrekend": []
+  },
+  "wdf": {
+   "totaal": 508,
+   "gevonden": 508,
+   "ontbrekend": []
+  },
+  "wiel_null_opzettelijk": {
+   "totaal": 332,
+   "gevonden": 332,
+   "ontbrekend": []
+  }
+ }
+}

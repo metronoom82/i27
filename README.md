@@ -17,6 +17,7 @@ Dit project ontleedt de bestandsformaten van **Interstate '76 Gold (1997)** en w
 | `re/out/I26_START_CHECKLIST.md` | Foolproof fase-1-checklijst: .NET/Godot-eisen, bouwen, starten, bookmarks importeren, troubleshooting |
 | `re/out/POORT_VERIFICATIE_VOORBEREIDING.md` | Fase-2-verificatieformulier: 24 meetpunten met plek in I26 en verwachte 1997-waarden |
 | `re/out/WAPEN_REFERENTIE_1997.md` | Alle 43 echte .gdf's doorgerekend + I26's parse-offsets tegen de 1997-bytes getoetst (43/43 × 16 velden) |
+| `re/out/VOERTUIG_REFERENTIE_1997.md` | Idem voor de voertuigkant: 34 .vdf's, 280 .vcf's, 70 .wdf's + compnent.cdf — 15 velden groen, alle kruisverwijzingen kloppen |
 | `re/out/i26-bijdrage/`, `re/out/i26-bijdrage-2/` | Klaargezette patches + issue-teksten voor vahokif/i26 (nog te posten) |
 | `re/tools/verify_i26_install.py` | Dry-run: bootst I26's install-detectie na + verifieert een I76-installatiemap (29 checks) |
 | `re/progress/` | **Live voortgangscockpit** (zie hieronder) |
@@ -47,6 +48,14 @@ python3 re/tools/verify_i26_install.py i76install
 
 # Wapen-referentietabel + I26-offset-kruischeck over alle 43 echte .gdf's
 python3 re/tools/wapen_referentie.py
+
+# Idem voor de voertuigkant (alle .vdf/.vcf/.wdf + compnent.cdf)
+python3 re/tools/voertuig_referentie.py
+
+# Fase 1 in één commando (Linux/macOS; -Check/-Start in de PowerShell-variant):
+# controleert .NET 8 + Godot 4.7 mono, bouwt I26, verifieert de install en start missie A01
+./re/tools/poort_start.sh --check     # alleen controleren
+./re/tools/poort_start.sh --start --1997
 ```
 
 ## Kernresultaten (kort)

@@ -22,6 +22,8 @@ Onze eigen Python-parsers (`re/fsmtool/i76fmt/`) zijn dus het **woordenboek en d
 | 13 echte 1997-bookmarks in de installatiemap | ✅ klaar | `i76install/savegame.dir` + `save0*.cmp`; verify-tool voorspelt I26's LOAD-bord (32 OK / 0 FAIL) |
 | Verificatieformulier fase 2 + wapenreferentietabel | ✅ klaar | `re/out/POORT_VERIFICATIE_VOORBEREIDING.md`, `re/out/WAPEN_REFERENTIE_1997.md` (+ .json, gereedschap `re/tools/wapen_referentie.py`) |
 | Foolproof startchecklijst fase 1 | ✅ klaar | `re/out/I26_START_CHECKLIST.md` |
+| Startscripts die de checklijst automatiseren | ✅ klaar + getest | `re/tools/poort_start.sh` (Linux/macOS) + `poort_start.ps1` (Windows); `--check` hier gedraaid: 3 OK, 2 FOUT (geen .NET/Godot in sandbox — precies de gebruikerstraject-punten) |
+| Voertuig-data net zo vooraf geverifieerd als de wapens | ✅ klaar | `re/tools/voertuig_referentie.py` → `re/out/VOERTUIG_REFERENTIE_1997.md`: 15 velden × 384 bestanden groen, alle kruisverwijzingen kloppen |
 
 ## 2. Wat er nog ontbreekt (de echte gap-lijst)
 

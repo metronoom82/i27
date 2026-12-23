@@ -14,7 +14,9 @@ Deze ronde is I26's **parsing** volledig tegen onze 1997-data getoetst (`re/tool
 - **Bereikregel gesloten:** `levensduur × ORDF-snelheid` = exact **500,0** bij 15 wapens (handgeweren, alle MG's en kanonnen + turret-tweelingen) en exact **1000,0** bij 13 wapens (alle raketten + alle droppers) — de "500 guns / 1000 missiles"-regel uit onze docs staat letterlijk in de data. P4's open punt is hiermee dicht.
 - Savegames: 57/57 echte saves parsen met onze eigen parser; I26's `OriginalSaveEntry.ReadDir` is slack-tolerant zoals het spel (hun eigen commentaar: *"Bytes after the last record are ignored"*).
 
-**Gevolg:** wat in I26 op het scherm verschijnt, kan per constructie al niet meer door een parseerfout afwijken. Wat resteert is **gedrag**: formules, timing en afronding. Dát is wat u hieronder meet.
+**Ook de voertuigkant is vooraf bewezen** (`re/tools/voertuig_referentie.py` → `re/out/VOERTUIG_REFERENTIE_1997.md`): alle 15 velden die I26 uit `.vdf`/`.vcf`/`.wdf` leest zijn plausibel over 384 bestanden (34 carrosserieën, 280 autofiles, 70 wielen, plus `compnent.cdf`), en **elke kruisverwijzing klopt**: 280/280 texturen, 508/508 wielen (de 332 `null`-waarden zijn opzettelijk — emplacements en luchtvaartuigen hebben geen wielen) en 278/280 carrosserieën — de twee ontbrekende zijn dev-resten uit 1997 zelf (`norlepr.vcf` 'normal' en `norroyl.vcf` 'nornal(black)'; de echte varianten verwijzen correct).
+
+**Gevolg:** wat in I26 op het scherm verschijnt, kan per constructie al niet meer door een parseerfout afwijken — niet bij wapens, niet bij voertuigen. Wat resteert is **gedrag**: formules, timing en afronding. Dát is wat u hieronder meet.
 
 ## 1. Hoe u dit formulier gebruikt
 
@@ -58,6 +60,19 @@ Verwachte waarden uit `re/out/wapen_referentie_1997.json` (echte `.gdf`/`.ordf`-
 | G6 | Originele bookmark-save laden | LOAD-bord (`OriginalSaveFolders.Read`) | **13 bookmarks** zichtbaar, scene 2–16, namen als "TRUTH", "So Many Turrets" | |
 | G7 | Bookmark speelt juiste scene | `OriginalSaveEntry.Plays` | state 1 → scene+1 (save000 = scene 1 → speelt scene 2) | |
 | G8 | Autonaam uit save klopt | GarageRec +0x00 | alle 13 = **"Picard Piranha"** (variant "Stock (Orange)") | |
+
+## 3b. Meetpunten — voertuigen (aanvulling, verwachte waarden uit echte bytes)
+
+| # | Wat meten | Waar in I26 (bron) | Verwachte 1997-waarde (bewijs) | I26-waarde |
+|---|---|---|---|---|
+| V1 | Autonaam in garage/melee-lijst | `CarNames.OfBody` (VDFC +0x00, 20 tekens) | Picard Piranha = 'Picard Piranha'; check 3 andere auto's | |
+| V2 | Massa van de auto | VDFC +0x30 (VehicleFactory.cs:118) | `vppirnha.vdf`-waarde uit `VOERTUIG_REFERENTIE_1997.md` | |
+| V3 | Topsnelheid-gevoel vs luchtweerstand | VDFC +0x38 drag | per auto uit de tabel | |
+| V4 | Pantser per zijde | VCFC +0x5d (4×i32, tienden) | waarden uit de autofile (tenths, 910 = 91) | |
+| V5 | Motor/keuze: 4 motoren, 4 remmen, 4 veringen | compnent.cdf ENGN/BRAK/SUSP + NTBL/BTBL/STBL | labels en waarden uit `VOERTUIG_REFERENTIE_1997.md` §2 | |
+| V6 | Wiel-paar telt dubbel in de massa | `mass += 2 × WDFC+0x2c` (VehicleFactory.cs:151) | klopt met onze RE ("paar per slot") | |
+| V7 | Klapband-gedrag bij weinig HP | WDFC +0x28 hp; I26 `BlowOut` bij Ratio ≤ 0,25 | band klapt bij ≤ 25% HP | |
+| V8 | Geschutskoepels/emplacements zonder wielen laden | 332 `null`-wiel-verwijzingen | laden zonder fout (c1-c4, t0/t1, vx-helikopters) | |
 
 ## 4. Bekende bewuste afwijkingen — NIET als fout tellen
 
