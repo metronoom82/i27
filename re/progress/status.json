@@ -1,11 +1,7 @@
 {
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
- "current": {
-  "text": "P6: GarageRec +0x864 sluiten + I26 SuspensionPart Unk_0x0c/0x10 (batch #2)",
-  "started_at": 1798056186.881664,
-  "eta": 420
- },
+ "current": null,
  "queue": [
   {
    "text": "P2-issue posten op vahokif/i26 zodra GitHub herkoppeld is",
@@ -152,6 +148,16 @@
    "text": "P2-bijdrage posten op GitHub (vahokif/i26) + Nitro-besluit vastleggen",
    "duration": 29.6,
    "eta": 120
+  },
+  {
+   "text": "P6: GarageRec +0x864 sluiten + I26 SuspensionPart Unk_0x0c/0x10 (batch #2)",
+   "duration": 1395.6,
+   "eta": 420
+  },
+  {
+   "text": "Onderzoek 8 community-projecten voor I76\u2192Godot/I26-poort",
+   "duration": 594.5,
+   "eta": 900
   }
  ],
  "log": [
@@ -624,6 +630,56 @@
    "t": "20:25:01",
    "kind": "note",
    "text": "P6 KLAAR: GarageRec +0x864 volledig opgelost (count + 4\u00d7{index,kind,class}; bewezen tegen 44 echte game-geschreven saveNNN.cmp's uit i76-everywhere-lab) \u00e9n SuspensionPart.Unk_0x0c/0x10 opgelost (DamageScale 1\u21925 / DamageScaleNominal=1, geen lezers in 1997-exe; 7/7 part-kinds bevestigd). Rapport re/out/P6_GARAGEREC_MOUNTS_SUSPENSION.md + SAVEGAME_FORMAT.md/P3 gecorrigeerd + I26-bijdrage batch #2 klaar (re/out/i26-bijdrage-2/)."
+  },
+  {
+   "t": "20:26:18",
+   "kind": "note",
+   "text": "Onderzoek gestart: 8 GitHub-repos clonen + metadata via api.github.com; lokale clones refs/i26 en refs/i76-everywhere verversen (fetch, working tree blijft met onze 8 patches onaangeraakt)."
+  },
+  {
+   "t": "20:26:22",
+   "kind": "done",
+   "text": "P6: GarageRec +0x864 sluiten + I26 SuspensionPart Unk_0x0c/0x10 (batch #2) (23m 15s) \u2014 [afgesloten door nieuwe actie]"
+  },
+  {
+   "t": "20:26:22",
+   "kind": "start",
+   "text": "Onderzoek 8 community-projecten voor I76\u2192Godot/I26-poort (schatting 15m 00s)"
+  },
+  {
+   "t": "20:26:22",
+   "kind": "note",
+   "text": "Onderzoek gestart: 8 GitHub-repos clonen + metadata via api.github.com; lokale clones verversen zonder onze 8 i26-patches te raken."
+  },
+  {
+   "t": "20:26:41",
+   "kind": "note",
+   "text": "Alle 8 repos gekloend/geverst. Nu metadata via api.github.com (sterren/forks/licentie/pushed_at/archived) + README-inhoud per project."
+  },
+  {
+   "t": "20:28:24",
+   "kind": "note",
+   "text": "Metadata + READMEs + licenties binnen. Kernbevindingen: lcosbr-fork = 20 v\u00f3\u00f3r/525 \u00e1chter op vahokif; Roanish/i76 = MIT met 2062-regels REVERSING.md; rob518183 draagt Tony's Filetypes_i76.md; i76-everywhere = MIT + re/ docs. Nu TODO/FIXME + open issues als gat-bewijs."
+  },
+  {
+   "t": "20:30:32",
+   "kind": "note",
+   "text": "Alle 8 projecten onderzocht met repo-inhoud als bewijs. Rapport wordt nu geschreven (10 velden per project + Top-3 + kruisbestuiving + volgorde)."
+  },
+  {
+   "t": "20:33:45",
+   "kind": "note",
+   "text": "Rapport ONDERZOEK_COMMUNITY_PROJECTEN.md geschreven: 8 projecten \u00d7 10 velden met bewijs op bestand+regel, Top-3, kruisbestuiving, volgorde, secties dode projecten + wat niet vast te stellen is."
+  },
+  {
+   "t": "20:36:16",
+   "kind": "done",
+   "text": "Onderzoek 8 community-projecten voor I76\u2192Godot/I26-poort (9m 54s)"
+  },
+  {
+   "t": "20:36:17",
+   "kind": "note",
+   "text": "Community-onderzoek afgerond en vastgelegd. Nu keuze vervolg: kruisvalidatie P6-open vragen / GitHub-herkoppeling / I26 lokaal draaien."
   }
  ],
  "counters": {
@@ -686,10 +742,18 @@
   "P6 GarageRec-velden opgelost": {
    "v": 3,
    "max": 3
+  },
+  "Community-repos onderzocht": {
+   "v": 8,
+   "max": 8
+  },
+  "Rapport community-onderzoek": {
+   "v": 1,
+   "max": 1
   }
  },
- "updated": "20:25:01",
- "updated_ts": 1798057501.395925,
+ "updated": "20:36:17",
+ "updated_ts": 1798058177.0264275,
  "categories": [
   {
    "name": "Drive-inventaris",
