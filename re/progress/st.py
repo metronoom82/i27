@@ -55,7 +55,8 @@ def main():
     n = sub.add_parser("note"); n.add_argument("text")
     q = sub.add_parser("queue"); q.add_argument("text"); q.add_argument("--eta", type=int, default=0); q.add_argument("--pos", type=int, default=-1)
     sub.add_parser("queue-pop"); sub.add_parser("queue-clear")
-    c = sub.add_parser("counter"); c.add_argument("name"); c.add_argument("value")
+    c = sub.add_parser("counter"); c.add_argument("name"); c.add_argument("value"); c.add_argument("--max", type=int, default=0)
+    k = sub.add_parser("cat"); k.add_argument("name"); k.add_argument("done", type=int); k.add_argument("total", type=int); k.add_argument("--unit", default="")
     a = ap.parse_args()
 
     if a.cmd == "init":
@@ -134,8 +135,20 @@ def main():
             v = int(a.value)
         except ValueError:
             v = a.value
-        s.setdefault("counters", {})[a.name] = v
+        s.setdefault("counters", {})[a.name] = {"v": v, "max": a.max}
         save(s)
+
+    elif a.cmd == "cat":
+        cats = s.setdefault("categories", [])
+        for c in cats:
+            if c["name"] == a.name:
+                c.update({"done": a.done, "total": a.total, "unit": a.unit})
+                break
+        else:
+            cats.append({"name": a.name, "done": a.done, "total": a.total, "unit": a.unit})
+        save(s)
+        pct = round(100 * a.done / a.total) if a.total else 0
+        print(f"cat {a.name}: {a.done}/{a.total} ({pct}%)")
 
 if __name__ == "__main__":
     main()

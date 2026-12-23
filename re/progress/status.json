@@ -82,13 +82,81 @@
   }
  ],
  "counters": {
-  "bestanden_zfs": 3847,
-  "cd2_bestanden": 109,
-  "wavs_totaal": 655,
-  "missies_gekoppeld": 40,
-  "audiotracks": 15,
-  "commits": 10
+  "bestanden_zfs": {
+   "v": 3847,
+   "max": 3847
+  },
+  "cd2_bestanden": {
+   "v": 109,
+   "max": 109
+  },
+  "wavs_totaal": {
+   "v": 655,
+   "max": 655
+  },
+  "missies_gekoppeld": {
+   "v": 40,
+   "max": 40
+  },
+  "audiotracks": {
+   "v": 15,
+   "max": 15
+  },
+  "commits": {
+   "v": 10,
+   "max": 0
+  }
  },
- "updated": "03:42:55",
- "updated_ts": 1797997376.0034065
+ "updated": "03:46:29",
+ "updated_ts": 1797997589.5456212,
+ "categories": [
+  {
+   "name": "Drive-inventaris",
+   "done": 10,
+   "total": 10,
+   "unit": "mappen+clusters"
+  },
+  {
+   "name": "CD2-BIN + ruwe analyse",
+   "done": 13,
+   "total": 13,
+   "unit": "download/uitpak/ISO/audio"
+  },
+  {
+   "name": "Losse bestanden classificeren",
+   "done": 92,
+   "total": 95,
+   "unit": "nog: CDROM.SPD, DFT*, MW24xx"
+  },
+  {
+   "name": "Formaten gedocumenteerd",
+   "done": 13,
+   "total": 14,
+   "unit": "TER-celbetekenis open"
+  },
+  {
+   "name": "Missiedata-koppeling",
+   "done": 40,
+   "total": 40,
+   "unit": "MSN\u2194TER\u2194NPT"
+  },
+  {
+   "name": "HLP-handleidingen",
+   "done": 0,
+   "total": 2,
+   "unit": "HELP.HLP + README.HLP"
+  },
+  {
+   "name": "Diepe RE (open klussen)",
+   "done": 0,
+   "total": 6,
+   "unit": "WRLD/edit/ETBL/codec/FNT/save"
+  },
+  {
+   "name": "Documentatie + commits",
+   "done": 10,
+   "total": 12,
+   "unit": "V10/V11 + tooling"
+  }
+ ]
 }
