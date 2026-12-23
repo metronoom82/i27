@@ -25,7 +25,10 @@ REC     = NODE + PART # 0x74
 
 def parse_dir(data: bytes):
     (n,) = struct.unpack_from('<I', data, 0)
-    assert len(data) == 4 + n * DIR_REC, f"dir size {len(data)} != 4+{n}*60"
+    # Zoals het spel zelf (en I26's OriginalSaveEntry.ReadDir): lees `count` records en
+    # negeer bytes erna. Echte game-geschreven/editor-geschreven savegame.dir-bestanden
+    # bevatten slack (in het i76-everywhere-corpus 36–92 B); de originele lezer stopt bij de count.
+    assert len(data) >= 4 + n * DIR_REC, f"dir size {len(data)} < 4+{n}*60 ({4 + n * DIR_REC})"
     recs = []
     for i in range(n):
         r = data[4 + i * DIR_REC: 4 + (i + 1) * DIR_REC]

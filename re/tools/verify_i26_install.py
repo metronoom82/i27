@@ -122,5 +122,54 @@ for tag, exp in i26.items():
     if not got: continue
     m = "1997-layout " if tag in i26_1997 and i26_1997[tag] in got else ""
     check(f"{tag}-payload = I26's constante ({exp} of 1997:{i26_1997.get(tag,'-')})", (exp in got) or (i26_1997.get(tag) in got), f"gevonden {got} → {m}compatibel")
+
+# ---------- 4. Originele savegames: bootst I26's OriginalSaveFolders na ----------
+# Bron: refs/i26/src/I76.Formats/Save/OriginalSaveFolders.cs + OriginalSave.cs
+# (Find: savegame.dir in de installatiemap, hoofdletterongevoelig; ReadDir: u32 count +
+# count x 60B, bytes na het laatste record worden genegeerd zoals de originele lezer;
+# Read: rij waarvan "file.cmp" bestaat wordt met OriginalSave.Read geparsed).
+print("== 4. Originele savegames (I26's OriginalSaveFolders) ==")
+sys.path.insert(0, 're/fsmtool')
+from i76fmt import sav as savmod
+if os.path.isdir(ROOT):
+    dirfile = None
+    for f in os.listdir(ROOT):
+        if f.lower() == "savegame.dir": dirfile = os.path.join(ROOT, f); break
+    if dirfile is None:
+        check("savegame.dir aanwezig (I26 toont dan geen bookmarks)", False, "niet gevonden in " + ROOT)
+    else:
+        raw = open(dirfile, 'rb').read()
+        try:
+            recs = savmod.parse_dir(raw)   # onze parser: slack-tolerant, zoals het spel + I26
+            n = len(recs)
+            exact = (len(raw) == 4 + 60 * n)
+            check("savegame.dir parseerbaar (4+60n, slack genegeerd)", True,
+                  f"{n} records, {len(raw)} bytes ({'exact' if exact else str(len(raw) - 4 - 60 * n) + ' B slack, genegeerd zoals het spel en I26'})")
+        except Exception as e:
+            recs = []
+            check("savegame.dir parseerbaar", False, f"{type(e).__name__}: {e}")
+        aanwezig = 0; parsed = 0; namen = []
+        for r in recs:
+            cmpf = None
+            for f in os.listdir(ROOT):
+                if f.lower() == (r['file'] + '.cmp').lower(): cmpf = os.path.join(ROOT, f); break
+            if cmpf is None: continue
+            aanwezig += 1
+            try:
+                savmod.parse_cmp(open(cmpf, 'rb').read())
+                parsed += 1
+                auto = "?"
+                d = savmod.parse_cmp(open(cmpf, 'rb').read())['garage']
+                auto = d[0:20].split(b"\x00")[0].decode("ascii", "replace")
+                namen.append((r['file'], r['scene'], r['state'], r['name'], auto))
+            except Exception as e:
+                check(f"save {r['file']}.cmp parseerbaar", False, f"{type(e).__name__}: {e}")
+        check("bookmark-bestanden aanwezig (I26 toont deze op het LOAD-bord)", aanwezig == len(recs) and len(recs) > 0,
+              f"{aanwezig}/{len(recs)} .cmp gevonden")
+        check("bookmark-bestanden parseerbaar met eigen parser", parsed == aanwezig and aanwezig > 0,
+              f"{parsed}/{aanwezig} geparsed (GarageRec + secties A/C)")
+        for f, sc, st, nm, auto in namen[:14]:
+            plays = sc + (1 if st == 1 else 0)   # I26: Plays => Scene + (State == 1 ? 1 : 0)
+            print(f"    {f}: scene {sc} (speelt scene {plays}), state {st}, naam {nm!r}, auto {auto!r}")
 print(f"\n== UITKOMST: {ok} OK, {fail} FAIL ==")
 sys.exit(1 if fail else 0)

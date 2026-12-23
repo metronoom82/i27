@@ -91,3 +91,30 @@ De damage-panel-coördinaten x/y van de registry-records komen dus uit het VCF.
 SuspensionPart.Unk_0x0c/0x10 etc.) zijn **pure runtimestaat** — de shell-saves bevatten alleen de
 GarageRec + inventory + reparatiequeue. In onze 1997-exe worden de suspension-schadeschaal-floats
 nergens blijvend weggeschreven en nergens gelezen (zie `P6_GARAGEREC_MOUNTS_SUSPENSION.md` §2).
+
+## Kruisbevestigingen community-corpus — 2026-12-23 (voorbereiding poort)
+
+Getoetst aan het i76-everywhere-savecorpus (44 game-geschreven `.cmp` + 13 campaign-bookmarks) en aan
+I26's eigen lezers (`refs/i26/src/I76.Formats/Save/`). Alle onderstaande punten zijn bytes of code, geen interpretatie.
+
+1. **`savegame.dir`-frame bevestigd én gecorrigeerd.** Het formaat `u32 count + count × 60B` (onze RE,
+   `4+60n`) klopt op de byte. Maar echte bestanden bevatten **slack na het laatste record** (het corpus:
+   92 B; `windows-20260906`: 36 B van een oude editor). **Het spel leest `count` records en negeert de
+   rest** — I26's `OriginalSaveEntry.ReadDir` doet expliciet hetzelfde ("Bytes after the last record are
+   ignored, as the original's reader stops at the count"). Onze eigen `sav.parse_dir` eiste voorheen een
+   exacte grootte en zou echte bestanden hebben geweigerd; gerepareerd 2026-12-23 (assert → `>=`).
+2. **State-veld-semantica van bookmark-records** (nieuw voor ons, drievoudig bevestigd): `state 1` = opgeslagen
+   na een gewonnen missie → **speelt scene+1**; `state 8` = opgeslagen in de garage → **speelt de scene zoals
+   geschreven**. I26 codeert dit letterlijk (`Plays => Scene + (State == 1 ? 1 : 0)`); i76-everywhere's README
+   documenteert het als sandbox-geverifieerd; de bytes van de 13 bookmarks kloppen ermee (alle state=1).
+3. **I26 leest de originele saves uit de installatiemap-root** (`OriginalSaveFolders`: `savegame.dir` +
+   `saveNNN.cmp`, hoofdletterongevoelig, plus Windows-VirtualStore). Onze 13 echte bookmarks zijn daarom in
+   `i76install/` geïnstalleerd → I26's "Import Saves" toont ze op het LOAD-bord (scene 2–16).
+4. **Onze parser leest het volledige corpus**: 57/57 echte `.cmp`'s (GarageRec + secties A/C) en 13/13
+   index-records — waarvan alle 57 een Picard Piranha, variant "Stock (Orange)", zijn.
+5. **Elk part-record-offset klopt tussen ons en I26** — onze `part_info()` (`+0x0C conditie, +0x10 state,
+   +0x20 naam, +0x3E type, +0x4E klasse, +0x5B def, +0x6C full, +0x70 gewicht`) en I26's `OriginalPart.Read`
+   lezen exact dezelfde offsets uit hetzelfde 0x74-byte record. Twee velden die I26 nog `Unk_` noemde zijn
+   bij ons opgelost: `+0x42` = **turret-klasse-vlag** (11 bij turret-wapens, 0 bij al het andere — 46
+   bestanden, 28 wapentypes) en `+0x68` = **def-index binnen de partklasse** (bouwer-lusteller, 0x489516).
+   Deze zijn toegevoegd aan batch #2 van de I26-bijdrage.

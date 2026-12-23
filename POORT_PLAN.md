@@ -19,11 +19,14 @@ Onze eigen Python-parsers (`re/fsmtool/i76fmt/`) zijn dus het **woordenboek en d
 | Reeds bewezen Unk_-velden voor I26 | ✅ klaar, niet gepost | `re/out/i26-bijdrage/` (FarClip/Pad/Bounds) + `re/out/i26-bijdrage-2/` (DamageScale, mount-loadout) |
 | I26-broncode lokaal als naslag | ✅ aanwezig | `refs/i26` (vahokif/i26) |
 | Live voortgang + gap-lijst | ✅ werkt | cockpit :8081 (`re/progress/`) |
+| 13 echte 1997-bookmarks in de installatiemap | ✅ klaar | `i76install/savegame.dir` + `save0*.cmp`; verify-tool voorspelt I26's LOAD-bord (32 OK / 0 FAIL) |
+| Verificatieformulier fase 2 + wapenreferentietabel | ✅ klaar | `re/out/POORT_VERIFICATIE_VOORBEREIDING.md`, `re/out/WAPEN_REFERENTIE_1997.md` (+ .json, gereedschap `re/tools/wapen_referentie.py`) |
+| Foolproof startchecklijst fase 1 | ✅ klaar | `re/out/I26_START_CHECKLIST.md` |
 
 ## 2. Wat er nog ontbreekt (de echte gap-lijst)
 
-1. **I26 is nog nooit gedraaid met onze bestanden** — het enige echte ijkpunt ontbreekt nog. (Sandbox: geen .NET SDK, NuGet/CDN geblokkeerd → dit is een gebruikerstraject; zie fase 1.)
-2. **Geen enkele verificatie-slice is uitgevoerd** — we hebben nog geen enkel I26-gedrag naast onze 1997-exe-formules gelegd (schade per schot, vuursnelheid, wapengedrag).
+1. **I26 is nog nooit gedraaid met onze bestanden** — het enige echte ijkpunt ontbreekt nog. (Sandbox: geen .NET SDK, NuGet/CDN geblokkeerd → dit is een gebruikerstraject; de checklijst ligt klaar.)
+2. **De metingen in het draaiende spel moeten nog** — de verificatie is volledig voorbereid (24 meetpunten met verwachte waarden), maar I26 draait nog niet.
 3. **Onze twee I26-bijdragen zijn niet gepost** — wacht op GitHub-koppeling (besluit gebruiker: nog niet).
 4. **I26 lokaal draaien** — wacht op gebruiker (besluit: later, ná het op orde brengen van wat ontbreekt).
 5. **Kleine RE-restanten** (blokkeren de poort niet): doel schaal 1→5, GarageRec +0x38 (u32=1), wanneer klasse-3-mounts/type-11 ontstaan, .geo-woorden die I26 openlaat.
@@ -41,10 +44,10 @@ Cockpit gerepareerd (defrag-weergave, gap-paneel, echte regels-teller), README g
 - Doorloop: missie A01 (inclusief briefing-film en muziek) + één T-missie.
 - **Acceptatie:** A01 laadt en is speelbaar (rijden, schieten, tegenstanders), cutscene speelt, muziek speelt. Elk obstakel dat optreedt leg ik vast en los ik op (data-aanpassing of work-around), vastgelegd in `re/out/POORT_IJKPUNT.md`.
 
-### Fase 2 — verificatie-slice: I26 naast de originele 1997-game
-- Kies één wapen (voorstel uit P4: 50cal Machine Gun) en één missie-scenario.
-- Vergelijk I26's gedrag (schade per schot, vuursnelheid, munitie, druppelgedrag) met onze uit de 1997-exe bewezen formules (GDFC +0x2c, ORDF-bits 1/2/4/8, schade 50/25/18 per moeilijkheidsgraad, zie `re/out/P4_KRUISVERGELIJKING_SCHADE_WAPENS.md`).
-- **Acceptatie:** `re/out/POORT_VERIFICATIE.md` met per meetpunt: I26-waarde, onze 1997-waarde, overeenkomst/verschil + bewijs (adres of bestand+regel). Elk verschil wordt verklaard of als bevinding bij I26 gemeld.
+### Fase 2 — verificatie-slice: I26 naast de originele 1997-game — **VOORBEREID (2026-12-23)**
+- **Al vooraf bewezen (hoeft niet meer gemeten te worden):** alle 16 GDFC-velden die I26 leest zijn in 43/43 echte `.gdf`'s plausibel op hun offset/type; GDFC-payload = 128 B zoals I26 documenteert; +0x56 = ORDF-snelheid; hun tier-15-tankgun-bewering klopt; 50cal = 25 schade; bereikregel 500/1000 byte-bewezen (15 resp. 13 wapens); 57/57 saves + alle chunk-groottes compatibel. Zie `re/out/WAPEN_REFERENTIE_1997.md`.
+- **Klaar om in te vullen:** `re/out/POORT_VERIFICATIE_VOORBEREIDING.md` — 24 meetpunten (W1–W16 wapens, G1–G8 gedrag/saves) met per punt de plek in I26's broncode en de verwachte 1997-waarde uit echte bytes, plus de bewuste afwijkingen die niet als fout tellen.
+- **Acceptatie:** `re/out/POORT_VERIFICATIE.md` met per meetpunt: I26-waarde, onze 1997-waarde, overeenkomst/verschil + bewijs. Elk verschil wordt verklaard of als bevinding bij I26 gemeld.
 
 ### Fase 3 — community-bijdragen (wacht op gebruiker)
 Batch #1 + batch #2 posten op vahokif/i26, aangescherpt met de kruisvalidatie-antwoorden (kind=facing, 3/11=turret); correctie op i76-everywhere's "+0x864 slot classes"-regel aanbieden.
@@ -60,9 +63,9 @@ Alleen aan de orde als uit fase 2 blijkt dat I26 structureel tekortschiet voor w
 
 ## 4. Eerstvolgende concrete stappen (in volgorde)
 
-1. **Gebruiker:** I26 lokaal installeren en starten met `i76install` (fase 1) — ik lever stap-voor-stap-begeleiding en vang fouten op.
-2. **Ik, ondertussen (kan nu al):** fase 2 voorbereiden — de meetpuntenlijst + onze 1997-referentiewaarden per wapen alvast uitschrijven uit de bestaande RE-docs, zodat de verificatie direct uitgevoerd kan worden zodra I26 draait.
-3. **Gebruiker beslist:** wanneer de I26-bijdragen gepost mogen worden (fase 3).
+1. **Gebruiker:** I26 lokaal installeren en starten met `i76install` (fase 1) — de foolproof checklijst staat klaar in `re/out/I26_START_CHECKLIST.md` (Windows + Linux, met troubleshooting). De installatiemap bevat inmiddels óók 13 echte 1997-bookmarks: I26's "Import Saves" toont ze op het LOAD-bord.
+2. **Ik, ondertussen:** zodra I26 draait is fase 2 een invuloefening — het formulier met 24 meetpunten en alle verwachte waarden ligt klaar (`re/out/POORT_VERIFICATIE_VOORBEREIDING.md`).
+3. **Gebruiker beslist:** wanneer de I26-bijdragen gepost mogen worden (fase 3). Beide patches toepassen schoon op pristine I26 (getest met `git apply --check`); batch #2 is aangescherpt met de kruisvalidatie-antwoorden en twee extra hernoemde velden.
 
 ## 5. Wat niet vast te stellen is (eerlijk)
 

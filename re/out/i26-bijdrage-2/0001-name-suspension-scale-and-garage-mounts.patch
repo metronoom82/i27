@@ -1,17 +1,36 @@
 diff --git a/src/I76.Formats/Save/OriginalSave.cs b/src/I76.Formats/Save/OriginalSave.cs
-index 78b5e3f..648f9e7 100644
+index 78b5e3f..723e8da 100644
 --- a/src/I76.Formats/Save/OriginalSave.cs
 +++ b/src/I76.Formats/Save/OriginalSave.cs
-@@ -78,7 +78,22 @@ public sealed class OriginalSave
+@@ -42,8 +42,14 @@ public enum OriginalPartState { Mounted = 1, Van = 2, Repair = 3, Salvage = 4 }
+ /// <param name="Type">2 engine, 3 suspension, 4 brakes, 5 tyre, 7 gun, 8 dropper, 13 special.</param>
+ /// <param name="Class">The component class id (eng01, slg02, whe01; empty for specials).</param>
+ /// <param name="Def">The definition file (gmmedium.gdf, eng02, wauto_1b.wdf, spc05): what the repair queue is matched on.</param>
++/// <param name="TurretClass">The weapon's turret-class flag as the shell writes it: 11 on a turret-class gun (any t*.gdf —
++/// 20mm/25mm/30mm/50cal/7.62/Aim-Nein/FireRite/HADES/Pyro-turret), 0 on every other part. Measured over 46 game-written
++/// save files and all 28 weapon types in the corpus (11 on every turret def, 0 on every other), matching the Mr.
++/// Damage registry's turret type 11 that the game's builder writes for mount class 3.</param>
++/// <param name="DefIndex">The part's index within its class: the builder's loop counter, written at part+0x48
++/// (0x489516 `mov [rec+0x48], ebp` in the 1997 retail I76.EXE).</param>
+ /// <param name="Full">The condition at full health: the part's maximum.</param>
+-public sealed record OriginalPart(int Condition, int State, string Name, int Type, int Unk_0x42, string Class, string Def, int Unk_0x68, int Full, float Weight)
++public sealed record OriginalPart(int Condition, int State, string Name, int Type, int TurretClass, string Class, string Def, int DefIndex, int Full, float Weight)
+ {
+     public const int Size = 0x74;
+ 
+@@ -78,7 +84,25 @@ public sealed class OriginalSave
      public string Vdf = "", Vtf = "";
      /// <summary>Front, middle (empty on four wheels) and rear wheel files.</summary>
      public string[] Wdf = ["", "", ""];
 -    public int[] Unk_0x864 = new int[13];
 +    /// <summary>
 +    /// One weapon mount of the garage record's loadout: its index (0..3 in registry order, the value the shell's
-+    /// weapon-loadout screen carries as the list item's value), its kind (the mount's side/position type; 3/4 are
-+    /// left/right on handguns — the exact meaning of 1/2 is not established) and its class (the VCF's mount class,
-+    /// 1..6: 4 dropper, 6 handgun, 3 [open], the rest gun-family — not the GDFC class).
++    /// weapon-loadout screen carries as the list item's value), its kind (the hardpoint's facing, HLOC+0x14:
++    /// 1 front, 2 rear — confirmed four ways: the 37 car files' 100 hardpoints only ever face 1 (63) or 2 (37),
++    /// the shell's loadout lists are literally labelled "Fwd" (kind 1) and "Rear" (kind 2), and the Piranha's four
++    /// mount records match its VDF's four HLOC records exactly) and its class (the hardpoint's style, HLOC+0x18:
++    /// 1 P, 2 S side, 3 turret — forced by a turret gizmo, never stored in the car files — 4 D dropper, 5 I,
++    /// and 6 for handgun mounts, which are carried separately).
 +    /// </summary>
 +    public sealed record OriginalMount(int Index, int Kind, int Class);
 +    /// <summary>
@@ -26,7 +45,7 @@ index 78b5e3f..648f9e7 100644
      public List<OriginalPart> Inventory = [];
      public List<OriginalPart> RepairQueue = [];
  
-@@ -106,7 +121,8 @@ public sealed class OriginalSave
+@@ -106,7 +130,8 @@ public sealed class OriginalSave
          }
          for (int k = 0; k < EquippedCount; k++) s.Equipped[k] = Bin.CStr(d, 0x400 + 30 * k, 30);
          for (int z = 0; z < 4; z++) { s.Armour[z] = Bin.I32(d, 0x7fc + 4 * z); s.Chassis[z] = Bin.I32(d, 0x80c + 4 * z); }
@@ -121,7 +140,7 @@ index e6674c7..8758fe0 100644
          }
      }
 diff --git a/tests/I76.Formats.Tests/OriginalSaveTests.cs b/tests/I76.Formats.Tests/OriginalSaveTests.cs
-index a967c12..f72bdd7 100644
+index a967c12..93a6b32 100644
 --- a/tests/I76.Formats.Tests/OriginalSaveTests.cs
 +++ b/tests/I76.Formats.Tests/OriginalSaveTests.cs
 @@ -2,6 +2,8 @@ using System.Text;
@@ -148,7 +167,7 @@ index a967c12..f72bdd7 100644
          I32(b, 0x8c4, inventory.Length);
          for (int i = 0; i < inventory.Length; i++) WritePart(b, 0x8c8 + 0x74 * i, inventory[i]);
          int c = 0x8c8 + 0x74 * inventory.Length;
-@@ -130,7 +138,11 @@ public sealed class OriginalSaveTests : IDisposable
+@@ -130,13 +138,17 @@ public sealed class OriginalSaveTests : IDisposable
          Assert.Equal(12, s.SpareArmour);
          Assert.Equal(("vppirnha.vdf", "piranha2.vtf"), (s.Vdf, s.Vtf));
          Assert.Equal(["wauto_1a.wdf", "", "wauto_1a.wdf"], s.Wdf);
@@ -161,3 +180,10 @@ index a967c12..f72bdd7 100644
          Assert.Equal(Inventory.Length, s.Inventory.Count);
          for (int i = 0; i < Inventory.Length; i++)
          {
+             var (w, r) = (Inventory[i], s.Inventory[i]);
+             Assert.Equal((w.Cond, w.State, w.Name, w.Type, w.Class, w.Def, w.Full, w.Weight), (r.Condition, r.State, r.Name, r.Type, r.Class, r.Def, r.Full, r.Weight));
+-            Assert.Equal(2, r.Unk_0x68);
++            Assert.Equal(2, r.DefIndex);
+         }
+         Assert.Equal(2, s.RepairQueue.Count);
+         Assert.Equal(OriginalSave.EquippedCount, s.Equipped.Length);

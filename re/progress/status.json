@@ -2,40 +2,7 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": null,
- "queue": [
-  {
-   "text": "P2-issue posten op vahokif/i26 zodra GitHub herkoppeld is",
-   "eta": 5
-  },
-  {
-   "text": "P6-vraag A: GarageRec mount-kind 1/2 \u2014 kruischeck I26-broncode + PARTS-REFERENCE.md + REVERSING.md",
-   "eta": 120
-  },
-  {
-   "text": "P6-vraag B: wapenklasse 3\u219211 (MrD-type) \u2014 kruischeck zelfde bronnen",
-   "eta": 120
-  },
-  {
-   "text": "P6-vraag C: MrD-type 6 (handgun?) \u2014 verifi\u00ebren tegen community-bronnen",
-   "eta": 90
-  },
-  {
-   "text": "P6-vraag D: betekenis schaal 1\u21925 (DamageScale) \u2014 bevestiging zoeken in bronnen",
-   "eta": 90
-  },
-  {
-   "text": "P6-vraag E: GarageRec 'naam +0x38'-discrepantie \u2014 oplossen met I26 OriginalSave + specs",
-   "eta": 120
-  },
-  {
-   "text": "Batch #2 (suspension-scale + garage-mounts) posten op vahokif/i26 \u2014 GEBLOKKEERD: wacht op GitHub-herkoppeling door gebruiker",
-   "eta": 5
-  },
-  {
-   "text": "I26 lokaal installeren/draaien (I26_INSTALLATIEMAP.md) \u2014 wacht op gebruiker",
-   "eta": 30
-  }
- ],
+ "queue": [],
  "done": [
   {
    "text": "Dashboard test \u2014 live verbinding verifi\u00ebren",
@@ -222,6 +189,16 @@
    "gap_time": 289.5,
    "nreads": 6,
    "nlines": 550
+  },
+  {
+   "text": "Fase 2 + poort volledig voorbereiden zodat de poort makkelijk gaat",
+   "duration": 504.4,
+   "eta": 900,
+   "steps": 25,
+   "step_time": 504.4,
+   "gap_time": 504.0,
+   "nreads": 6,
+   "nlines": 1251
   }
  ],
  "log": [
@@ -1324,6 +1301,307 @@
    "kind": "done",
    "text": "Audit: wat ontbreekt er nog? cockpit + tooling + rapporten (5m 00s) \u2014 9 stappen, 4m 49s gemeten stapwerk",
    "dt": 0.1
+  },
+  {
+   "t": "21:56:40",
+   "ts": 1798063000.8012538,
+   "kind": "start",
+   "text": "Fase 2 + poort volledig voorbereiden zodat de poort makkelijk gaat \u2014 pauze sinds vorige actie: 2m 26s",
+   "dt": 146.26
+  },
+  {
+   "t": "21:56:40",
+   "ts": 1798063000.835834,
+   "kind": "info",
+   "text": "wachtrij geleegd",
+   "dt": 0.03
+  },
+  {
+   "t": "21:56:40",
+   "ts": 1798063000.8676534,
+   "kind": "step",
+   "text": "stap: Bestaande RE-kennis ophalen: P4-kruisvergelijking + GDF-veldlayout",
+   "dt": 0.03
+  },
+  {
+   "t": "21:56:40",
+   "ts": 1798063000.8987284,
+   "kind": "read",
+   "text": "leest: re/out/P4_KRUISVERGELIJKING_SCHADE_WAPENS.md \u2014 schade-/wapenformules als basis voor meetpunten [300/300 regels]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:56:51",
+   "ts": 1798063011.401903,
+   "kind": "step",
+   "text": "stap: GDF-veldlayout ophalen uit eigen docs + I26's GizmoDef-parsert (vorige stap duurde 11s) \u00b7 pauze 11s",
+   "dt": 10.5
+  },
+  {
+   "t": "21:56:51",
+   "ts": 1798063011.4342964,
+   "kind": "read",
+   "text": "leest: re/out/GAMEPLAY_STATS.md \u2014 GDFC/ORDF-velden voor referentietabel [400/400 regels]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:56:57",
+   "ts": 1798063017.6847644,
+   "kind": "read",
+   "text": "leest: refs/i26/src/I76.Formats/Bwd2/Weapons.cs \u2014 GizmoDef/OrdnanceDef/EffectDef-parsers: offsets toetsen aan 1997-bytes [151/151 regels]",
+   "dt": 6.25
+  },
+  {
+   "t": "21:57:17",
+   "ts": 1798063037.893506,
+   "kind": "step",
+   "text": "stap: bwd2-parser-API checken + aanwezige .gdf/.xdf-bestanden inventariseren (vorige stap duurde 26s) \u00b7 pauze 26s",
+   "dt": 20.21
+  },
+  {
+   "t": "21:57:54",
+   "ts": 1798063074.6349874,
+   "kind": "step",
+   "text": "stap: Wapen-referentietabel genereren: 43 .gdf's doorrekenen + I26-offsets toetsen (vorige stap duurde 37s) \u00b7 pauze 37s",
+   "dt": 36.74
+  },
+  {
+   "t": "21:58:16",
+   "ts": 1798063096.7922673,
+   "kind": "step",
+   "text": "stap: Plausibiliteitsgrenzen verfijnen + kruistoets op bekende waarden (50cal=25 schade) (vorige stap duurde 22s) \u00b7 pauze 22s",
+   "dt": 22.16
+  },
+  {
+   "t": "21:58:26",
+   "ts": 1798063106.2820208,
+   "kind": "step",
+   "text": "stap: Tankguns-bewering toetsen + I26 save-laadpad uitzoeken (voor echte 1997-saves) (vorige stap duurde 9.5s) \u00b7 pauze 9.5s",
+   "dt": 9.49
+  },
+  {
+   "t": "21:58:31",
+   "ts": 1798063111.4632924,
+   "kind": "read",
+   "text": "leest: refs/i26/src/I76.Formats/Save/OriginalSaveFolders.cs \u2014 waar zoekt I26 originele savegames? [120/120 regels]",
+   "dt": 5.18
+  },
+  {
+   "t": "21:58:40",
+   "ts": 1798063120.868466,
+   "kind": "step",
+   "text": "stap: Echte 1997-saves inventariseren voor in de installatiemap (vorige stap duurde 15s) \u00b7 pauze 15s",
+   "dt": 9.41
+  },
+  {
+   "t": "21:58:46",
+   "ts": 1798063126.1273582,
+   "kind": "read",
+   "text": "leest: refs/i76-everywhere/shared/saves/README.md \u2014 welke saveset is geschikt voor de poort? [160/160 regels]",
+   "dt": 5.26
+  },
+  {
+   "t": "21:59:05",
+   "ts": 1798063145.5149581,
+   "kind": "step",
+   "text": "stap: Echte bookmark-saves installeren in i76install/ (I26's eigen vindplaats) (vorige stap duurde 25s) \u00b7 pauze 25s",
+   "dt": 19.39
+  },
+  {
+   "t": "21:59:18",
+   "ts": 1798063158.497468,
+   "kind": "step",
+   "text": "stap: Bookmark-saves kopi\u00ebren naar i76install/ + verify-tool uitbreiden met savegame-check (vorige stap duurde 13s) \u00b7 pauze 13s",
+   "dt": 12.98
+  },
+  {
+   "t": "21:59:26",
+   "ts": 1798063166.1568773,
+   "kind": "step",
+   "text": "stap: Kruisvalidatie: eigen sav.py over het complete save-corpus (index + 13 .cmp's) (vorige stap duurde 7.7s) \u00b7 pauze 7.7s",
+   "dt": 7.66
+  },
+  {
+   "t": "21:59:35",
+   "ts": 1798063175.7033024,
+   "kind": "step",
+   "text": "stap: I26's OriginalSaveEntry.ReadDir controleren op dezelfde strengheid (vorige stap duurde 9.5s) \u00b7 pauze 9.6s",
+   "dt": 9.55
+  },
+  {
+   "t": "21:59:48",
+   "ts": 1798063188.7989047,
+   "kind": "step",
+   "text": "stap: sav.py repareren: slack in savegame.dir negeren zoals het spel en I26 doen (vorige stap duurde 13s) \u00b7 pauze 13s",
+   "dt": 13.1
+  },
+  {
+   "t": "21:59:58",
+   "ts": 1798063198.6469774,
+   "kind": "step",
+   "text": "stap: Hele save-corpus parsen met gerepareerde sav.py + roundtrip-hertest (vorige stap duurde 9.8s) \u00b7 pauze 9.8s",
+   "dt": 9.85
+  },
+  {
+   "t": "22:00:22",
+   "ts": 1798063222.9150665,
+   "kind": "step",
+   "text": "stap: verify_i26_install.py uitbreiden met originele-savegame-check (I26's laadlogica) (vorige stap duurde 24s) \u00b7 pauze 24s",
+   "dt": 24.27
+  },
+  {
+   "t": "22:00:36",
+   "ts": 1798063236.1115696,
+   "kind": "step",
+   "text": "stap: Uitgebreide verify-tool draaien \u2014 voorspelt wat I26 gaat zien (vorige stap duurde 13s) \u00b7 pauze 13s",
+   "dt": 13.2
+  },
+  {
+   "t": "22:00:43",
+   "ts": 1798063243.1694264,
+   "kind": "step",
+   "text": "stap: Verificatieformulier fase 2 schrijven (meetpunten + verwachte 1997-waarden) (vorige stap duurde 7.1s) \u00b7 pauze 7.1s",
+   "dt": 7.06
+  },
+  {
+   "t": "22:00:51",
+   "ts": 1798063251.7426379,
+   "kind": "step",
+   "text": "stap: P4's open punt sluiten: bereik = levensduur \u00d7 snelheid over alle 43 wapens (vorige stap duurde 8.6s) \u00b7 pauze 8.6s",
+   "dt": 8.57
+  },
+  {
+   "t": "22:01:31",
+   "ts": 1798063291.2588642,
+   "kind": "step",
+   "text": "stap: I26's build-eisen ophalen (Godot/.NET-versie) voor de startchecklijst (vorige stap duurde 40s) \u00b7 pauze 40s",
+   "dt": 39.52
+  },
+  {
+   "t": "22:01:36",
+   "ts": 1798063296.4939544,
+   "kind": "read",
+   "text": "leest: refs/i26/DEVELOPMENT.md \u2014 exacte bouwcommando's voor de checklijst [120/120 regels]",
+   "dt": 5.24
+  },
+  {
+   "t": "22:02:20",
+   "ts": 1798063340.2682471,
+   "kind": "step",
+   "text": "stap: Batch-#2-materiaal + SAVEGAME_FORMAT.md bijwerken met nieuwe vondsten (vorige stap duurde 49s) \u00b7 pauze 49s",
+   "dt": 43.77
+  },
+  {
+   "t": "22:02:46",
+   "ts": 1798063366.4893045,
+   "kind": "step",
+   "text": "stap: Batch-#2-patch aanscherpen met kruisvalidatie-antwoorden + Unk_0x42/0x68 hernoemen (vorige stap duurde 26s) \u00b7 pauze 26s",
+   "dt": 26.22
+  },
+  {
+   "t": "22:02:53",
+   "ts": 1798063373.5426705,
+   "kind": "step",
+   "text": "stap: Diagnosticeren waarom batch-#2-patch niet toepast op huidige I26-broncode (vorige stap duurde 7.1s) \u00b7 pauze 7.0s",
+   "dt": 7.05
+  },
+  {
+   "t": "22:03:15",
+   "ts": 1798063395.4538736,
+   "kind": "step",
+   "text": "stap: Doc-commentaar updaten: kind 1/2 = facing, klasse 3 = turret + Unk_0x42/0x68 hernoemen (vorige stap duurde 22s) \u00b7 pauze 22s",
+   "dt": 21.91
+  },
+  {
+   "t": "22:04:04",
+   "ts": 1798063444.1155834,
+   "kind": "step",
+   "text": "stap: Nieuwe patch installeren + ISSUE.md bijwerken met de aanscherpingen (vorige stap duurde 49s) \u00b7 pauze 49s",
+   "dt": 48.66
+  },
+  {
+   "t": "22:04:16",
+   "ts": 1798063456.5425093,
+   "kind": "note",
+   "text": "Batch #2 aangescherpt: kind 1/2 = HLOC-facing (1 voor/2 achter), klasse 3 = turret, OriginalPart.Unk_0x42\u2192TurretClass en Unk_0x68\u2192DefIndex; volledige patch toepast schoon op pristine I26 c799851 (4 bestanden, +63/\u221216).",
+   "dt": 12.43
+  },
+  {
+   "t": "22:04:28",
+   "ts": 1798063468.728647,
+   "kind": "note",
+   "text": "SAVEGAME_FORMAT.md aangevuld met 5 kruisbevestigingen (slack-tolerantie, state-semantica 1\u2192scene+1/8\u2192garage, I26 leest saves uit installroot, 57/57 corpus geparsed, offsets identiek aan I26).",
+   "dt": 12.19
+  },
+  {
+   "t": "22:04:48",
+   "ts": 1798063488.78412,
+   "kind": "step",
+   "text": "stap: POORT_PLAN.md + README bijwerken met de voorbereide stand (vorige stap duurde 45s) \u00b7 pauze 45s",
+   "dt": 20.06
+  },
+  {
+   "t": "22:05:04",
+   "ts": 1798063504.826289,
+   "kind": "step",
+   "text": "stap: Cockpit bijwerken: gap-lijst + categorie\u00ebn met de voorbereide stand (vorige stap duurde 16s) \u00b7 pauze 16s",
+   "dt": 16.04
+  },
+  {
+   "t": "22:05:04",
+   "ts": 1798063504.8745852,
+   "kind": "gap",
+   "text": "ontbreekt: sav.py weigerde echte savegame.dir's met slack (strenger dan het spel zelf) [opgelost]",
+   "dt": 0.05
+  },
+  {
+   "t": "22:05:04",
+   "ts": 1798063504.9082675,
+   "kind": "gap",
+   "text": "ontbreekt: Batch-#2-bijdrage verouderd: 'kind 1/2 not established', 'class 3 [open]', OriginalPart.Unk_0x42/0x68 onbenoemd [opgelost]",
+   "dt": 0.03
+  },
+  {
+   "t": "22:05:04",
+   "ts": 1798063504.9514363,
+   "kind": "gap",
+   "text": "ontbreekt: Geen echte 1997-saves in de installatiemap (I26's Import Saves zou leeg zijn) [opgelost]",
+   "dt": 0.04
+  },
+  {
+   "t": "22:05:04",
+   "ts": 1798063504.989726,
+   "kind": "gap",
+   "text": "ontbreekt: Geen startchecklijst of verificatieformulier voor de poort [opgelost]",
+   "dt": 0.04
+  },
+  {
+   "t": "22:05:05",
+   "ts": 1798063505.0260339,
+   "kind": "gap",
+   "text": "ontbreekt: Geen 1997-wapenreferentie: waarden om I26 tegen te verifi\u00ebren ontbraken [opgelost]",
+   "dt": 0.04
+  },
+  {
+   "t": "22:05:05",
+   "ts": 1798063505.0650551,
+   "kind": "gap",
+   "text": "ontbreekt: Verificatie-slice uitvoeren: I26-gedrag naast 1997-formules leggen [bezig]",
+   "dt": 0.04
+  },
+  {
+   "t": "22:05:05",
+   "ts": 1798063505.2034907,
+   "kind": "prog",
+   "text": "voortgang 24/24 (100.0%) \u2014 Alles voorbereid: 24 meetpunten + 13 bookmarks + aangescherpte bijdrage",
+   "dt": 0.14
+  },
+  {
+   "t": "22:05:05",
+   "ts": 1798063505.23879,
+   "kind": "done",
+   "text": "Fase 2 + poort volledig voorbereiden zodat de poort makkelijk gaat (8m 24s) \u2014 25 stappen, 8m 24s gemeten stapwerk",
+   "dt": 0.04
   }
  ],
  "counters": {
@@ -1404,8 +1682,8 @@
    "max": 2
   }
  },
- "updated": "21:54:14",
- "updated_ts": 1798062854.5422215,
+ "updated": "22:05:05",
+ "updated_ts": 1798063505.239477,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -1496,53 +1774,29 @@
    "done": 4,
    "total": 4,
    "unit": "reparaties"
+  },
+  {
+   "name": "Fase 2 voorbereiding",
+   "done": 3,
+   "total": 3,
+   "unit": "onderdelen"
+  },
+  {
+   "name": "Bookmark-saves in installatiemap",
+   "done": 13,
+   "total": 13,
+   "unit": "bookmarks"
   }
  ],
  "reading": {
-  "file": "re/out/PORT_INVENTARISATIE_EN_GAPS_I26.md",
-  "detail": "gap-analyse + top-5 prioriteiten als basis",
-  "done": 250,
-  "total": 250,
-  "ts": 1798062784.8983877,
+  "file": "refs/i26/DEVELOPMENT.md",
+  "detail": "exacte bouwcommando's voor de checklijst",
+  "done": 120,
+  "total": 120,
+  "ts": 1798063296.4939544,
   "rate": null
  },
  "reads_recent": [
-  {
-   "file": "refs/i26/src/I76.Sim/Save/VehicleSave.cs",
-   "ts": 1798059230.3016458,
-   "done": 80,
-   "total": 254
-  },
-  {
-   "file": "refs/i26/src/I76.Sim/Weapons/Armory.cs",
-   "ts": 1798059236.1863308,
-   "done": 230,
-   "total": 362
-  },
-  {
-   "file": "refs/i26/src/I76.Formats/Bwd2/Weapons.cs",
-   "ts": 1798059265.7627628,
-   "done": 110,
-   "total": 151
-  },
-  {
-   "file": "re/out/P6_GARAGEREC_MOUNTS_SUSPENSION.md",
-   "ts": 1798059287.702668,
-   "done": 110,
-   "total": 218
-  },
-  {
-   "file": "refs/i26/src/I76.Formats/Bwd2/Weapons.cs",
-   "ts": 1798059365.2589197,
-   "done": 151,
-   "total": 151
-  },
-  {
-   "file": "extracted/i76/*.gdf (43 bestanden)",
-   "ts": 1798059372.6761003,
-   "done": 43,
-   "total": 43
-  },
   {
    "file": "re/out/SAVEGAME_FORMAT.md",
    "ts": 1798059430.0858624,
@@ -1626,9 +1880,45 @@
    "ts": 1798062784.8983877,
    "done": 250,
    "total": 250
+  },
+  {
+   "file": "re/out/P4_KRUISVERGELIJKING_SCHADE_WAPENS.md",
+   "ts": 1798063000.8987284,
+   "done": 300,
+   "total": 300
+  },
+  {
+   "file": "re/out/GAMEPLAY_STATS.md",
+   "ts": 1798063011.4342964,
+   "done": 400,
+   "total": 400
+  },
+  {
+   "file": "refs/i26/src/I76.Formats/Bwd2/Weapons.cs",
+   "ts": 1798063017.6847644,
+   "done": 151,
+   "total": 151
+  },
+  {
+   "file": "refs/i26/src/I76.Formats/Save/OriginalSaveFolders.cs",
+   "ts": 1798063111.4632924,
+   "done": 120,
+   "total": 120
+  },
+  {
+   "file": "refs/i76-everywhere/shared/saves/README.md",
+   "ts": 1798063126.1273582,
+   "done": 160,
+   "total": 160
+  },
+  {
+   "file": "refs/i26/DEVELOPMENT.md",
+   "ts": 1798063296.4939544,
+   "done": 120,
+   "total": 120
   }
  ],
- "last_end_ts": 1798062854.541607,
+ "last_end_ts": 1798063505.23879,
  "gaps": [
   {
    "id": 1,
@@ -1724,6 +2014,54 @@
    "status": "open",
    "detail": "Buiten scope: gebruiker koos 1997-Gold; gat gedocumenteerd in re/out/NITRO_GAT.md",
    "ts": 1798062844.4529128,
+   "closed_ts": null
+  },
+  {
+   "id": 13,
+   "text": "sav.py weigerde echte savegame.dir's met slack (strenger dan het spel zelf)",
+   "status": "opgelost",
+   "detail": "Gerepareerd: leest count records en negeert bytes erna, zoals de originele lezer en I26; 13/13 index-records + 57/57 .cmp's parsen nu",
+   "ts": 1798063504.8745852,
+   "closed_ts": null
+  },
+  {
+   "id": 14,
+   "text": "Batch-#2-bijdrage verouderd: 'kind 1/2 not established', 'class 3 [open]', OriginalPart.Unk_0x42/0x68 onbenoemd",
+   "status": "opgelost",
+   "detail": "Aangescherpt met kruisvalidatie (kind=HLOC-facing 1 voor/2 achter, klasse 3=turret) + Unk_0x42\u2192TurretClass, Unk_0x68\u2192DefIndex; volledige patch getoetst met git apply --check op pristine I26 c799851",
+   "ts": 1798063504.9082675,
+   "closed_ts": null
+  },
+  {
+   "id": 15,
+   "text": "Geen echte 1997-saves in de installatiemap (I26's Import Saves zou leeg zijn)",
+   "status": "opgelost",
+   "detail": "13 campaign-bookmarks + savegame.dir ge\u00efnstalleerd in i76install/ (I26's eigen vindplaats); verify-tool voorspelt het LOAD-bord: scene 2-16, 32 OK/0 FAIL",
+   "ts": 1798063504.9514363,
+   "closed_ts": null
+  },
+  {
+   "id": 16,
+   "text": "Geen startchecklijst of verificatieformulier voor de poort",
+   "status": "opgelost",
+   "detail": "I26_START_CHECKLIST.md (fase 1, foolproof + troubleshooting) en POORT_VERIFICATIE_VOORBEREIDING.md (fase 2, 24 meetpunten met verwachte 1997-waarden)",
+   "ts": 1798063504.989726,
+   "closed_ts": null
+  },
+  {
+   "id": 17,
+   "text": "Geen 1997-wapenreferentie: waarden om I26 tegen te verifi\u00ebren ontbraken",
+   "status": "opgelost",
+   "detail": "re/tools/wapen_referentie.py rekent alle 43 echte .gdf's door; I26's 16 GDFC-velden 43/43 plausibel; bereikregel 500/1000 byte-bewezen (P4-open punt gesloten)",
+   "ts": 1798063505.0260339,
+   "closed_ts": null
+  },
+  {
+   "id": 18,
+   "text": "Verificatie-slice uitvoeren: I26-gedrag naast 1997-formules leggen",
+   "status": "bezig",
+   "detail": "Voorbereiding klaar (24 meetpunten, alle verwachte waarden uit echte bytes); metingen zodra I26 draait (gebruikerstraject)",
+   "ts": 1798063505.0650551,
    "closed_ts": null
   }
  ]

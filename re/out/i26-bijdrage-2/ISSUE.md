@@ -145,3 +145,50 @@ cross-checked against 44 game-written savegames. The patch is mechanical (rename
 field + test fixture bytes) and leaves behaviour unchanged except where the doc comments say so.
 I could not run your test suite here (no .NET SDK in my environment) — sorry about that; the changes are
 straightforward and the fixture bytes were validated against the real files.
+
+---
+
+## 4. Follow-up evidence (same session, deeper corpus) — two more fields named, two open questions closed
+
+Since writing the above I went further, and the patch now includes these too.
+
+### 4a. `OriginalPart.Unk_0x42` → `TurretClass`, `OriginalPart.Unk_0x68` → `DefIndex`
+
+Both are now established first-hand:
+
+- **`Unk_0x42` is the turret-class flag.** In 46 game-written `.cmp`/`.spc` files, across **all 28 weapon
+  types**, the dword at record+0x42 is **11 on every `t*.gdf` weapon** (20mm/25mm/30mm/50cal/7.62/Aim-Nein/
+  FireRite/HADES/Pyro-turret) and **0 on every other part** (guns, cannons, mortars, rockets, flames,
+  droppers, engines, brakes, wheels, specials). That is the same turret type 11 your builder writes into
+  the Mr. Damage registry for mount class 3. Suggested name: `TurretClass` (11 = turret-class gun).
+- **`Unk_0x68` is the part's index within its class.** The game's builder writes its loop counter there:
+  `0x489516 mov [rec+0x48], ebp` in the 1997 retail `I76.EXE` — part+0x48 inside the 0x54-byte part record,
+  i.e. +0x68 relative to the whole 0x74-byte record, the offset your `OriginalPart.Read` already uses.
+  Suggested name: `DefIndex`.
+
+### 4b. The two questions §2 left open are now closed
+
+§2 said the mount record's `kind` 1/2 and `class` 3 were "not established". They are established now:
+
+- **`kind` = the hardpoint's facing (HLOC +0x14): 1 front, 2 rear.** Four independent confirmations: the
+  37 car files' 100 hardpoints face 1 (63×) or 2 (37×) and nothing else; the shell's loadout screen
+  0x10006c20 splits class-2/5 entries by kind into lists whose own labels are **"Fwd"** (kind 1,
+  0x1005c9e8→0x1005cd50) and **"Rear"** (kind 2, 0x1005c9f0→0x1005cd58); and the Piranha's four mount
+  records (0,2,4)(1,2,5)(2,1,1)(3,1,1) match its VDF's four HLOC records (id, facing, style) exactly.
+  Your `Armory.cs:19` ("1 front, 2 rear") and `Armory.cs:202` already agree.
+- **`class` = the hardpoint's style (HLOC +0x18): 1 P, 2 S (side), 3 turret, 4 D (dropper), 5 I.**
+  Style 3 never appears in the car files (0/100) — exactly as your `Weapons.cs:6` says: *"style 3 (turret)
+  is forced by a turret gizmo"*. And the forced turret state shows up in the part record itself: `+0x42 = 11`
+  on every turret weapon (§4a).
+
+### 4c. Verification status (updated)
+
+- The patch applies **cleanly to pristine `c799851`** (`git apply --check` on a fresh export of that commit):
+  4 files, +63/−16. It also applies cleanly on top of the earlier revision of this patch.
+- The corpus is now **57 real save files** (the 44 above plus the 13 campaign bookmarks): all 57 parse with
+  my own independent parser (`re/fsmtool/i76fmt/sav.py`), and all 57 are a Picard Piranha, variant
+  "Stock (Orange)".
+- Your own reader was part of the verification: `OriginalSaveEntry.ReadDir` correctly ignores the trailing
+  slack that real `savegame.dir` files carry (the corpus index has 92 bytes of it) — matching the original's
+  own reader. My parser used to demand an exact size and would have rejected real files; it now follows
+  yours and the original.
