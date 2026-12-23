@@ -1,0 +1,50 @@
+va	string	group
+0x4eaa04	V3 TP 	damage_part
+0x4eaa0c	V1 TP 	damage_part
+0x4eaa14	V5 BK 	damage_part
+0x4eaa1c	V3 BK 	damage_part
+0x4eaa24	V1 BK 	damage_part
+0x4eaa2c	V5 MD 	damage_part
+0x4eaa34	V3 MD 	damage_part
+0x4eaa3c	V1 MD 	damage_part
+0x4eaa44	V5 FT 	damage_part
+0x4eaa4c	V3 FT 	damage_part
+0x4eaa54	V1 FT 	damage_part
+0x4eaa5c	UN.map	damage_part
+0x4eaa64	TP.map	damage_part
+0x4eaa6c	LF.map	damage_part
+0x4eaa74	RT.map	damage_part
+0x4eaa7c	BK.map	damage_part
+0x4eaa84	FT.map	damage_part
+0x4eaa8c	V1 BO DY.map	damage_part
+0x4eabc0	.fsi	special
+0x4eabc8	Cup Holders	special
+0x4eabd4	Heated Seats	special
+0x4eabe4	Mud Flaps	special
+0x4eabf0	Curb Feelers	special
+0x4eac00	Structo Bmpr	special
+0x4eac10	X-Aust Brake	special
+0x4eac20	Blower	special
+0x4eac28	NitrousOxide	special
+0x4eac38	Radar Jammer	special
+0x4eac6c	vfypony2.vcf	vcf_career
+0x4eac7c	vfypony1.vcf	vcf_career
+0x4ead48	WHL BL	component
+0x4ead50	WHL BR	component
+0x4ead58	WHL ML	component
+0x4ead60	WHL MR	component
+0x4ead68	WHL FL	component
+0x4ead70	WHL FR	component
+0x4ead78	BRAKE	component
+0x4ead80	SUSP	component
+0x4ead88	ENGINE	component
+0x4ead90	doarmel	component
+0x4ead98	Error loading shell vehicle %s	component
+0x4eadb8	ERROR cannot find weapon component	component
+0x4eaddc	NULL	component
+0x4eade4	ERROR vehicle has no rear tires	component
+0x4eae04	ERROR cannot find wheel component	component
+0x4eae28	ERROR vehicle has no front tires	component
+0x4eae4c	ERROR cannot find brake component	component
+0x4eae70	ERROR cannot find suspension component	component
+0x4eae98	ERROR cannot find engine component	component

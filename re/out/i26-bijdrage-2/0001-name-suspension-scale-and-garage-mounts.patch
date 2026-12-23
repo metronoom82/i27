@@ -1,0 +1,163 @@
+diff --git a/src/I76.Formats/Save/OriginalSave.cs b/src/I76.Formats/Save/OriginalSave.cs
+index 78b5e3f..648f9e7 100644
+--- a/src/I76.Formats/Save/OriginalSave.cs
++++ b/src/I76.Formats/Save/OriginalSave.cs
+@@ -78,7 +78,22 @@ public sealed class OriginalSave
+     public string Vdf = "", Vtf = "";
+     /// <summary>Front, middle (empty on four wheels) and rear wheel files.</summary>
+     public string[] Wdf = ["", "", ""];
+-    public int[] Unk_0x864 = new int[13];
++    /// <summary>
++    /// One weapon mount of the garage record's loadout: its index (0..3 in registry order, the value the shell's
++    /// weapon-loadout screen carries as the list item's value), its kind (the mount's side/position type; 3/4 are
++    /// left/right on handguns — the exact meaning of 1/2 is not established) and its class (the VCF's mount class,
++    /// 1..6: 4 dropper, 6 handgun, 3 [open], the rest gun-family — not the GDFC class).
++    /// </summary>
++    public sealed record OriginalMount(int Index, int Kind, int Class);
++    /// <summary>
++    /// The number of weapon mounts in <see cref="Registry"/> (the records of types 6/7/8/11). The game's car builder
++    /// writes the car file's mount count here (quirk: into record 0 rather than the built record); the shell's
++    /// recount (0x1001c710 in the 1997 retail I76SHELL.DLL, called for the current car) counts the registry and
++    /// corrects it, so game-written files hold the right value.
++    /// </summary>
++    public int MountCount;
++    /// <summary>The weapon mounts, in registry order: 12 bytes each from 0x868, up to four.</summary>
++    public OriginalMount[] Mounts = new OriginalMount[4];
+     public List<OriginalPart> Inventory = [];
+     public List<OriginalPart> RepairQueue = [];
+ 
+@@ -106,7 +121,8 @@ public sealed class OriginalSave
+         }
+         for (int k = 0; k < EquippedCount; k++) s.Equipped[k] = Bin.CStr(d, 0x400 + 30 * k, 30);
+         for (int z = 0; z < 4; z++) { s.Armour[z] = Bin.I32(d, 0x7fc + 4 * z); s.Chassis[z] = Bin.I32(d, 0x80c + 4 * z); }
+-        for (int k = 0; k < 13; k++) s.Unk_0x864[k] = Bin.I32(d, 0x864 + 4 * k);
++        s.MountCount = Bin.I32(d, 0x864);
++        for (int k = 0; k < 4; k++) s.Mounts[k] = new OriginalMount(Bin.I32(d, 0x868 + 12 * k), Bin.I32(d, 0x86c + 12 * k), Bin.I32(d, 0x870 + 12 * k));
+         for (int i = 0; i < nA; i++) s.Inventory.Add(OriginalPart.Read(d, GarageSize + 4 + OriginalPart.Size * i));
+         for (int j = 0; j < nC; j++) s.RepairQueue.Add(OriginalPart.Read(d, (int)atC + 4 + OriginalPart.Size * j));
+         return s;
+diff --git a/src/I76.Sim/Damage/Parts.cs b/src/I76.Sim/Damage/Parts.cs
+index c36928b..ff2d69a 100644
+--- a/src/I76.Sim/Damage/Parts.cs
++++ b/src/I76.Sim/Damage/Parts.cs
+@@ -110,8 +110,9 @@ public sealed class BrakePart(VehicleParams P, int hp) : Part
+ }
+ 
+ /// <summary>
+-/// Suspension (0x17): the cornering factor falls toward
+-/// 0.5 and the field at 0x0c rises toward 5. An impact packet is compared scaled by the impact scale but subtracted raw.
++/// Suspension (0x17): the cornering factor falls toward 0.5 and the damage scale rises toward 5. An impact packet is
++/// compared scaled by the impact scale but subtracted raw. Verified against the 1997 retail I76.EXE (the Apply at
++/// 0x430580 and the part data at [vehicle+0x3c8]→+0x70): this class matches the original instruction for instruction.
+ /// </summary>
+ public sealed class SuspensionPart(VehicleParams P, int hp, float impactScale) : Part
+ {
+@@ -119,9 +120,18 @@ public sealed class SuspensionPart(VehicleParams P, int hp, float impactScale) :
+     public override int Max { get; set; } = hp;
+     public float Nominal = P.ChassisGrip;
+     public float ImpactScale = impactScale;
+-    /// <summary>1 as built, toward 5 with damage (from <see cref="Unk_0x10"/>), 5 when destroyed. Nothing reads it.</summary>
+-    public float Unk_0x0c = 1f;
+-    public float Unk_0x10 = 1f;
++    /// <summary>
++    /// The suspension's damage scale, as the original stores it at part data +0x0c: 1 when built,
++    /// <c>5 − (5 − <see cref="DamageScaleNominal"/>)·(Hp/Max)</c> while damaged, exactly 5 when destroyed.
++    /// The 1997 retail exe never reads it (all callers of the suspension-data getter 0x42d640 traced, and the
++    /// shell has no reference to the part at all); the purpose of the 1→5 range is not established.
++    /// </summary>
++    public float DamageScale = 1f;
++    /// <summary>
++    /// The as-built value of <see cref="DamageScale"/> (part data +0x10): 1.0 as built, and nothing but the
++    /// constructor (0x430530) ever writes it — it is the anchor the current scale interpolates from.
++    /// </summary>
++    public float DamageScaleNominal = 1f;
+     public override bool Apply(DamagePacket p)
+     {
+         for (int i = 0; i < 4; i++)
+@@ -129,12 +139,12 @@ public sealed class SuspensionPart(VehicleParams P, int hp, float impactScale) :
+             if (!Set(p, i)) continue;
+             int raw = p.Ch[i];
+             int eff = (p.Mask & 8) != 0 ? (int)(raw * ImpactScale - -0.5f) : raw;
+-            if (Hp < eff) { p.Ch[i] = eff - Hp; Hp = 0; Unk_0x0c = 5f; P.ChassisGrip = 0.5f; return true; }
++            if (Hp < eff) { p.Ch[i] = eff - Hp; Hp = 0; DamageScale = 5f; P.ChassisGrip = 0.5f; return true; }
+             Hp -= raw; p.Ch[i] = 0;
+         }
+         float r = (float)Hp / Max;
+         P.ChassisGrip = (Nominal - 0.5f) * r + 0.5f;
+-        Unk_0x0c = 5f - (5f - Unk_0x10) * r;
++        DamageScale = 5f - (5f - DamageScaleNominal) * r;
+         return false;
+     }
+ }
+diff --git a/src/I76.Sim/Save/VehicleSave.cs b/src/I76.Sim/Save/VehicleSave.cs
+index e6674c7..8758fe0 100644
+--- a/src/I76.Sim/Save/VehicleSave.cs
++++ b/src/I76.Sim/Save/VehicleSave.cs
+@@ -64,7 +64,7 @@ public static class VehicleSave
+         a.For<EnginePart>().Saved(nameof(EnginePart.Hp), nameof(EnginePart.Max)).Structural("the car's engine and its floor by the player's rules", "e", "floor");
+         a.For<BrakePart>().Saved(nameof(BrakePart.Hp), nameof(BrakePart.Max), nameof(BrakePart.Nominal)).Structural("the car's parameters", "P");
+         a.For<SuspensionPart>().Saved(nameof(SuspensionPart.Hp), nameof(SuspensionPart.Max), nameof(SuspensionPart.Nominal), nameof(SuspensionPart.ImpactScale),
+-            nameof(SuspensionPart.Unk_0x0c), nameof(SuspensionPart.Unk_0x10)).Structural("the car's parameters", "P");
++            nameof(SuspensionPart.DamageScale), nameof(SuspensionPart.DamageScaleNominal)).Structural("the car's parameters", "P");
+         a.For<SpecialPart>().Saved(nameof(SpecialPart.Hp), nameof(SpecialPart.Max), nameof(SpecialPart.Charges), nameof(SpecialPart.SwitchedOn), nameof(SpecialPart.OnSince))
+             .Structural("the special's type, from the car's files", nameof(SpecialPart.Type));
+         a.For<WeaponPart>().Structural("the weapon it stands for (whose hit points it is)", nameof(WeaponPart.Weapon));
+@@ -233,7 +233,7 @@ public static class VehicleSave
+         {
+             case WheelPart wp: w.F32(wp.GripNominal); w.F32(wp.RollingNominal); break;
+             case BrakePart bp: w.F32(bp.Nominal); break;
+-            case SuspensionPart sp: w.F32(sp.Nominal); w.F32(sp.ImpactScale); w.F32(sp.Unk_0x0c); w.F32(sp.Unk_0x10); break;
++            case SuspensionPart sp: w.F32(sp.Nominal); w.F32(sp.ImpactScale); w.F32(sp.DamageScale); w.F32(sp.DamageScaleNominal); break;
+             case SpecialPart xp: w.Int(xp.Charges); w.Int(xp.SwitchedOn); w.F32(xp.OnSince); break;
+         }
+     }
+@@ -247,7 +247,7 @@ public static class VehicleSave
+         {
+             case WheelPart wp: wp.GripNominal = r.F32(); wp.RollingNominal = r.F32(); break;
+             case BrakePart bp: bp.Nominal = r.F32(); break;
+-            case SuspensionPart sp: sp.Nominal = r.F32(); sp.ImpactScale = r.F32(); sp.Unk_0x0c = r.F32(); sp.Unk_0x10 = r.F32(); break;
++            case SuspensionPart sp: sp.Nominal = r.F32(); sp.ImpactScale = r.F32(); sp.DamageScale = r.F32(); sp.DamageScaleNominal = r.F32(); break;
+             case SpecialPart xp: xp.Charges = r.Int(); xp.SwitchedOn = r.Int(); xp.OnSince = r.F32(); break;
+         }
+     }
+diff --git a/tests/I76.Formats.Tests/OriginalSaveTests.cs b/tests/I76.Formats.Tests/OriginalSaveTests.cs
+index a967c12..f72bdd7 100644
+--- a/tests/I76.Formats.Tests/OriginalSaveTests.cs
++++ b/tests/I76.Formats.Tests/OriginalSaveTests.cs
+@@ -2,6 +2,8 @@ using System.Text;
+ using I76.Formats.Save;
+ using Xunit;
+ 
++// (the mount fixture is byte-faithful to game-written Piranha saves: see the 1997-exe analysis in the issue)
++
+ namespace I76.Formats.Tests;
+ 
+ /// <summary>The original's bookmarks: savegame.dir and saveNNN.cmp, built here byte by byte (no game data).</summary>
+@@ -76,7 +78,13 @@ public sealed class OriginalSaveTests : IDisposable
+         for (int z = 0; z < 9; z++) I32(b, 0x7fc + 4 * z, zones[z]);
+         Str(b, 0x820, 13, "vppirnha.vdf"); Str(b, 0x82d, 13, "piranha2.vtf");
+         Str(b, 0x83a, 13, "wauto_1a.wdf"); Str(b, 0x854, 13, "wauto_1a.wdf");
+-        I32(b, 0x864, 2);
++        // the weapon-mount loadout: count 4 + four {index, kind, class} entries, byte-for-byte as the 44 game-written
++        // Piranha saveNNN.cmp files hold them (the registry below has their four weapon-type records, types 8/7/7/7)
++        I32(b, 0x864, 4);
++        I32(b, 0x868, 0); I32(b, 0x86c, 2); I32(b, 0x870, 4);
++        I32(b, 0x874, 1); I32(b, 0x878, 2); I32(b, 0x87c, 5);
++        I32(b, 0x880, 2); I32(b, 0x884, 1); I32(b, 0x888, 1);
++        I32(b, 0x88c, 3); I32(b, 0x890, 1); I32(b, 0x894, 1);
+         I32(b, 0x8c4, inventory.Length);
+         for (int i = 0; i < inventory.Length; i++) WritePart(b, 0x8c8 + 0x74 * i, inventory[i]);
+         int c = 0x8c8 + 0x74 * inventory.Length;
+@@ -130,7 +138,11 @@ public sealed class OriginalSaveTests : IDisposable
+         Assert.Equal(12, s.SpareArmour);
+         Assert.Equal(("vppirnha.vdf", "piranha2.vtf"), (s.Vdf, s.Vtf));
+         Assert.Equal(["wauto_1a.wdf", "", "wauto_1a.wdf"], s.Wdf);
+-        Assert.Equal(2, s.Unk_0x864[0]);
++        Assert.Equal(4, s.MountCount);
++        Assert.Equal(new OriginalMount(0, 2, 4), s.Mounts[0]);
++        Assert.Equal(new OriginalMount(1, 2, 5), s.Mounts[1]);
++        Assert.Equal(new OriginalMount(2, 1, 1), s.Mounts[2]);
++        Assert.Equal(new OriginalMount(3, 1, 1), s.Mounts[3]);
+         Assert.Equal(Inventory.Length, s.Inventory.Count);
+         for (int i = 0; i < Inventory.Length; i++)
+         {

@@ -1,0 +1,3421 @@
+; I'76 mission script A01.MSN
+; syntax: data\FSM.md. Re-assemble with data\fmt\fsm.py assemble()
+
+section actions        ; ACTION operand -> name -> engine prototype (match_prototype 0x410a10)
+    0 "null"
+    1 "behave"
+    2 "attack"
+    3 "sit"
+    4 "goto"
+    5 "follow"
+    6 "guard"
+    7 "evade"
+    8 "driveControl"
+    9 "camObjObj"
+   10 "camObjDir"
+   11 "camPosObj"
+   12 "camPosDir"
+   13 "camTransObj"
+   14 "camTransDir"
+   15 "do"
+   16 "set"
+   17 "inc"
+   18 "dec"
+   19 "rand"
+   20 "success"
+   21 "successAll"
+   22 "fail"
+   23 "failAll"
+   24 "reveal"
+   25 "playMovie"
+   26 "setId"
+   27 "setHeliHeight"
+   28 "setSkill"
+   29 "setAgg"
+   30 "setUserRadar"
+   31 "setSiren"
+   32 "setAvoid"
+   33 "whoAttacked"
+   34 "whoRammed"
+   35 "whoShot"
+   36 "nearestEnemy"
+   37 "nearestBlg"
+   38 "destroy"
+   39 "control"
+   40 "controlAll"
+   41 "startTimer"
+   42 "cb"
+   43 "teleport"
+   44 "teleportOffset"
+   45 "triggerGate"
+   46 "toggleAvoid"
+   47 "cbFrom"
+   48 "salvage"
+   49 "pushCam"
+   50 "popCam"
+   51 "setMaxAttackers"
+   52 "true"
+   53 "false"
+   54 "failAllObj"
+   55 "isEqual"
+   56 "isGreater"
+   57 "isLesser"
+   58 "isEqualId"
+   59 "timeLesser"
+   60 "timeGreater"
+   61 "test"
+   62 "isWithin"
+   63 "isWithinNav"
+   64 "isWithinSqNav"
+   65 "isWithinEnemy"
+   66 "isAttacked"
+   67 "isShot"
+   68 "isRammed"
+   69 "hpLesser"
+   70 "isDead"
+   71 "allBlgDead"
+   72 "allEnemyDead"
+   73 "ammoLesser"
+   74 "isArrived"
+   75 "isAtFollow"
+   76 "camIsArrived"
+   77 "controlDone"
+   78 "isLit"
+   79 "isCBEmpty"
+   80 "canSee"
+   81 "isAirborne"
+   82 "isKeypress"
+   83 "camF12"
+   84 "killCB"
+   85 "cbPrior"
+   86 "cbFromPrior"
+   87 "isGroovesFault"
+   88 "setLights"
+   89 "hide"
+   90 "startCar"
+   91 "race"
+   92 "setArtillery"
+   93 "setArtilleryRate"
+   94 "stopCB"
+section entities       ; label = placed-object instance name
+    0 "sign" "swmtr_1"
+    1 "user" "vppirna1"
+    2 "drone1" "vgoon±" raw=76676f6f6eb10080
+    3 "drone2" "vgoon±"
+    4 "drone3" "vgoon1"
+    5 "drone4" "vgoon1€€"
+    6 "drone5" "vgoon1" raw=76676f6f6e310080
+    7 "drone6" "vgoon1€"
+section sounds
+    0 "gdsgc28.wav"
+    1 "gdsgc75.wav"
+    2 "gdsta02.wav"
+    3 "gdsgc48.wav"
+    4 "gdsgc49.wav"
+    5 "gdsgc50.wav"
+    6 "gdsgc55.wav"
+    7 "gdsgc03.wav"
+    8 "gdsgc52.wav"
+    9 "gdsgc53.wav"
+   10 "gdsgc03.wav"
+   11 "gdsgc06.wav"
+   12 "gdsgc07.wav"
+   13 "gdsgc12.wav"
+   14 "gdsgc18.wav"
+   15 "12sgc08.wav"
+   16 "12sgc09.wav"
+   17 "14ssk04.wav"
+   18 "gdssk02.wav"
+   19 "gdssk03.wav"
+   20 "gdssk04.wav"
+   21 "gdssk05.wav"
+   22 "gdssk06.wav"
+   23 "gdssk07.wav"
+   24 "gdsta19.wav"
+   25 "01sta28.wav"
+   26 "14sta07.wav"
+   27 "gdsgc19.wav"
+   28 "gdsta19.wav"
+   29 "01sta28.wav"
+   30 "14sta07.wav"
+   31 "gdsgc19.wav"
+   32 "gdsta06.wav"
+   33 "gdsta05.wav"
+   34 "gdsta07.wav"
+   35 "gdsta14.wav"
+   36 "gdsta15.wav"
+   37 "gdsta16.wav"
+   38 "14sta09.wav"
+   39 "14sta10.wav"
+   40 "14ssk02.wav"
+   41 "gdsta06.wav"
+   42 "gdsta05.wav"
+   43 "gdsta07.wav"
+   44 "gdsta02.wav"
+   45 "gdsgc34.wav"
+   46 "gdsgc35.wav"
+   47 "gdsgc36.wav"
+   48 "gdsgc37.wav"
+   49 "gdsta10.wav"
+   50 "gdsta03.wav"
+   51 "gdsta24.wav"
+   52 "gdssk01.wav"
+   53 "gdsgc28.wav"
+   54 "gdsgc75.wav"
+   55 "gdsgc34.wav"
+   56 "gdsgc35.wav"
+   57 "gdsgc36.wav"
+   58 "gdsgc37.wav"
+   59 "gdsta24.wav"
+   60 "gdsta24.wav"
+   61 "gdssk01.wav"
+   62 "gdssk01.wav"
+   63 "gdsgc28.wav"
+   64 "gdsgc75.wav"
+   65 "gdsgc67.wav"
+   66 "gdsgc68.wav"
+   67 "gdsgc69.wav"
+   68 "gdsgc02.wav"
+   69 "gdsgc04.wav"
+   70 "gdsgc05.wav"
+   71 "gdsgc08.wav"
+   72 "gdsgc09.wav"
+   73 "gdsgc10.wav"
+   74 "gdsgc11.wav"
+   75 "gdsgc13.wav"
+   76 "gdsgc14.wav"
+   77 "gdsgc15.wav"
+   78 "gdsgc16.wav"
+   79 "gdsgc17.wav"
+   80 "gdsgc20.wav"
+   81 "gdsgc01.wav"
+   82 "gdsgc65.wav"
+   83 "gdsgc67.wav"
+   84 "gdsgc02.wav"
+   85 "gdsgc04.wav"
+   86 "gdsgc05.wav"
+   87 "gdsgc08.wav"
+   88 "gdsgc09.wav"
+   89 "gdsgc10.wav"
+   90 "gdsgc11.wav"
+   91 "gdsgc13.wav"
+   92 "gdsgc14.wav"
+   93 "gdsgc15.wav"
+   94 "07sgc19.wav"
+   95 "07sgc20.wav"
+   96 "07sgc21.wav"
+   97 "07sgc22.wav"
+   98 "gdsge01.wav"
+   99 "gdsge02.wav"
+  100 "gdsge03.wav"
+  101 "gdsge04.wav"
+  102 "gdsge05.wav"
+  103 "gdsge06.wav"
+  104 "gdsge07.wav"
+  105 "tmsjc01.wav"
+  106 "tmsgc01.wav"
+  107 "tmsjc02.wav"
+  108 "tmsjc03.wav"
+  109 "tmsjc04.wav"
+  110 "tmsgc02.wav"
+  111 "tmsjc05.wav"
+  112 "tmsjc06.wav"
+  113 "tmsjc07.wav"
+  114 "tmsjc08.wav"
+  115 "tmsjc09.wav"
+  116 "tmsjc10.wav"
+  117 "tmsjc11.wav"
+  118 "tmsjc12.wav"
+  119 "tmsjc13.wav"
+  120 "tmsjc14.wav"
+  121 "tmsjc15.wav"
+  122 "tmsjc16.wav"
+  123 "tmsjc17.wav"
+  124 "tmsjc18.wav"
+  125 "tmsjc19.wav"
+  126 "tmsjc20.wav"
+  127 "tmsgc03.wav"
+  128 "tmsjc21.wav"
+  129 "tmsjc22.wav"
+  130 "tmsjc23.wav"
+  131 "tmsjc24.wav"
+  132 "tmsgc04.wav"
+section paths
+    0 "cam1" 2
+        1440.0 0.0 49585.0
+        1370.0 0.0 49840.0
+    1 "cam2" 2
+        1575.0 0.0 49600.0
+        1575.0 0.0 49620.0
+    2 "cutStart" 2
+        1590.0 0.0 49605.0
+        1585.0 0.0 49625.0
+    3 "path1" 4
+        1525.0 0.0 49610.0
+        1530.0 0.0 49640.0
+        1550.0 0.0 49665.0
+        1595.0 0.0 49675.0
+    4 "path2" 4
+        1605.0 0.0 49675.0
+        1640.0 0.0 49670.0
+        1670.0 0.0 49645.0
+        1675.0 0.0 49625.0
+    5 "path3" 4
+        1675.0 0.0 49580.0
+        1665.0 0.0 49560.0
+        1640.0 0.0 49540.0
+        1620.0 0.0 49535.0
+    6 "path4" 4
+        1580.0 0.0 49535.0
+        1560.0 0.0 49540.0
+        1540.0 0.0 49555.0
+        1525.0 0.0 49600.0
+    7 "pStart" 2
+        1395.0 0.0 49605.0
+        1605.0 0.0 49605.0
+    8 "sPoint" 2
+        1595.0 0.0 49605.0
+        1620.0 0.0 49605.0
+    9 "perimeter" 14
+        1500.0 0.0 50365.0
+        1165.0 0.0 50415.0
+        840.0 0.0 50340.0
+        820.0 0.0 50275.0
+        1010.0 0.0 49930.0
+        825.0 0.0 49700.0
+        1005.0 0.0 49470.0
+        1320.0 0.0 49605.0
+        1990.0 0.0 49605.0
+        2275.0 0.0 49635.0
+        2415.0 0.0 49805.0
+        2345.0 0.0 50080.0
+        2205.0 0.0 50335.0
+        2095.0 0.0 50380.0
+section consts
+    0 1
+    1 2
+    2 3
+    3 4
+    4 5
+    5 6
+    6 7
+    7 3
+    8 4
+    9 5
+   10 6
+   11 7
+   12 8
+   13 9
+   14 0
+   15 0
+section machines       ; start label, n_args, arg slots (global-pool indices); pad = slots past n_args when non-zero
+    0 m0 1 [0]   ; p0=g0=1=user/E
+    1 m1 6 [1 7 8 9 10 14]   ; p0=g1=2=drone1/E, p1=g7=3=path1/P, p2=g8=4=path2/P, p3=g9=5=path3/P, p4=g10=6=path4/P, p5=g14=0/O
+    2 m1 6 [2 8 9 10 7 14]   ; p0=g2=3=drone2/E, p1=g8=4=path2/P, p2=g9=5=path3/P, p3=g10=6=path4/P, p4=g7=3=path1/P, p5=g14=0/O
+    3 m1 6 [3 9 10 7 8 14]   ; p0=g3=4=drone3/E, p1=g9=5=path3/P, p2=g10=6=path4/P, p3=g7=3=path1/P, p4=g8=4=path2/P, p5=g14=0/O
+    4 m1 6 [4 10 7 8 9 14]   ; p0=g4=5=drone4/E, p1=g10=6=path4/P, p2=g7=3=path1/P, p3=g8=4=path2/P, p4=g9=5=path3/P, p5=g14=0/O
+    5 m5 3 [5 13 14]   ; p0=g5=6=drone5/E, p1=g13=9=perimeter/P, p2=g14=0/O
+    6 m5 3 [6 13 14]   ; p0=g6=7=drone6/E, p1=g13=9=perimeter/P, p2=g14=0/O
+    7 m7 4 [0 12 11 14]   ; p0=g0=1=user/E, p1=g12=8=sPoint/P, p2=g11=7=pStart/P, p3=g14=0/I
+    8 m8 1 [0]   ; p0=g0=1=user/E
+    9 m9 1 [0]   ; p0=g0=1=user/E
+section code
+  alloc 1                                  ; 0
+  jmp L2                                   ; 1
+L2:
+  argv -4                                  ; 2
+  argv -5                                  ; 3
+  push 275                                 ; 4
+  arga 2                                   ; 5
+  action isWithinSqNav                     ; 6
+  drop 1                                   ; 7
+  jz L16                                   ; 8
+  push 0                                   ; 9
+  arga 2                                   ; 10
+  action cb                                ; 11
+  drop 1                                   ; 12
+  arga 1                                   ; 13
+  action startTimer                        ; 14
+  jmp L18                                  ; 15
+L16:
+  action null                              ; 16
+  yield L2                                 ; 17
+L18:
+  argv -4                                  ; 18
+  argv -5                                  ; 19
+  push 175                                 ; 20
+  arga 2                                   ; 21
+  action isWithinSqNav                     ; 22
+  drop 1                                   ; 23
+  jz L32                                   ; 24
+  push 1                                   ; 25
+  arga 2                                   ; 26
+  action cb                                ; 27
+  drop 1                                   ; 28
+  arga 1                                   ; 29
+  action startTimer                        ; 30
+  jmp L41                                  ; 31
+L32:
+  arga 1                                   ; 32
+  push 30                                  ; 33
+  arga 2                                   ; 34
+  action timeGreater                       ; 35
+  drop 1                                   ; 36
+  jz L39                                   ; 37
+  jmp L2                                   ; 38
+L39:
+  action null                              ; 39
+  yield L18                                ; 40
+L41:
+  argv -4                                  ; 41
+  argv -5                                  ; 42
+  push 50                                  ; 43
+  arga 2                                   ; 44
+  action isWithinSqNav                     ; 45
+  drop 1                                   ; 46
+  jz L59                                   ; 47
+  push 6                                   ; 48
+  arga 2                                   ; 49
+  push 2                                   ; 50
+  arga 3                                   ; 51
+  action failAllObj                        ; 52
+  drop 2                                   ; 53
+  push 2                                   ; 54
+  arga 2                                   ; 55
+  action cb                                ; 56
+  drop 1                                   ; 57
+  jmp L68                                  ; 58
+L59:
+  arga 1                                   ; 59
+  push 30                                  ; 60
+  arga 2                                   ; 61
+  action timeGreater                       ; 62
+  drop 1                                   ; 63
+  jz L66                                   ; 64
+  jmp L2                                   ; 65
+L66:
+  action null                              ; 66
+  yield L41                                ; 67
+L68:
+  argv -4                                  ; 68
+  argv -5                                  ; 69
+  push 100                                 ; 70
+  arga 2                                   ; 71
+  action isWithinSqNav                     ; 72
+  drop 1                                   ; 73
+  not                                      ; 74
+  jz L77                                   ; 75
+  ret 4                                    ; 76
+L77:
+  argv -5                                  ; 77
+  action isArrived                         ; 78
+  jz L81                                   ; 79
+  jmp L88                                  ; 80
+L81:
+  argv -5                                  ; 81
+  argv -4                                  ; 82
+  push 45                                  ; 83
+  arga 2                                   ; 84
+  action goto                              ; 85
+  drop 1                                   ; 86
+  yield L68                                ; 87
+L88:
+  argv -4                                  ; 88
+  argv -5                                  ; 89
+  push 200                                 ; 90
+  arga 2                                   ; 91
+  action isWithinSqNav                     ; 92
+  drop 1                                   ; 93
+  not                                      ; 94
+  jz L97                                   ; 95
+  ret 4                                    ; 96
+L97:
+  argv -5                                  ; 97
+  argv -3                                  ; 98
+  push 45                                  ; 99
+  arga 2                                   ; 100
+  action goto                              ; 101
+  drop 1                                   ; 102
+  yield L88                                ; 103
+  jmp L105                                 ; 104
+L105:
+  argv -3                                  ; 105
+  action isDead                            ; 106
+  jz L111                                  ; 107
+  argv -2                                  ; 108
+  action cb                                ; 109
+  ret 2                                    ; 110
+L111:
+  action null                              ; 111
+  yield L105                               ; 112
+  jmp L114                                 ; 113
+L114:
+  argv -4                                  ; 114
+  action isDead                            ; 115
+  jz L122                                  ; 116
+  argv -3                                  ; 117
+  action cb                                ; 118
+  argv -2                                  ; 119
+  action cb                                ; 120
+  ret 3                                    ; 121
+L122:
+  action null                              ; 122
+  yield L114                               ; 123
+  jmp L125                                 ; 124
+L125:
+  argv -5                                  ; 125
+  action isDead                            ; 126
+  jz L135                                  ; 127
+  argv -4                                  ; 128
+  action cb                                ; 129
+  argv -3                                  ; 130
+  action cb                                ; 131
+  argv -2                                  ; 132
+  action cb                                ; 133
+  ret 4                                    ; 134
+L135:
+  action null                              ; 135
+  yield L125                               ; 136
+m9:
+  alloc 1                                  ; 137
+  push 3                                   ; 138
+  push 4                                   ; 139
+  push 5                                   ; 140
+  push 6                                   ; 141
+  push 7                                   ; 142
+  jmp L144                                 ; 143
+L144:
+  argv -2                                  ; 144
+  action isDead                            ; 145  (E:p0)
+  jz L148                                  ; 146
+  jmp L150                                 ; 147
+L148:
+  action null                              ; 148  ()
+  yield L144                               ; 149
+L150:
+  action true                              ; 150  ()
+  jz L158                                  ; 151
+  arga 1                                   ; 152
+  push 5                                   ; 153
+  arga 7                                   ; 154
+  action rand                              ; 155  (O:?, I:5)
+  drop 1                                   ; 156
+  jmp L160                                 ; 157
+L158:
+  action null                              ; 158  ()
+  yield L150                               ; 159
+L160:
+  arga 1                                   ; 160
+  push 0                                   ; 161
+  arga 7                                   ; 162
+  action isEqual                           ; 163  (I:?, I:0)
+  drop 1                                   ; 164
+  jz L173                                  ; 165
+  arga 2                                   ; 166
+  push 1                                   ; 167
+  arga 7                                   ; 168
+  action cbPrior                           ; 169  (S:3=gdsgc48.wav, I:1)
+  drop 1                                   ; 170
+  action stopCB                            ; 171  ()
+  ret 1                                    ; 172
+L173:
+  arga 1                                   ; 173
+  push 1                                   ; 174
+  arga 7                                   ; 175
+  action isEqual                           ; 176  (I:?, I:1)
+  drop 1                                   ; 177
+  jz L186                                  ; 178
+  arga 3                                   ; 179
+  push 1                                   ; 180
+  arga 7                                   ; 181
+  action cbPrior                           ; 182  (S:4=gdsgc49.wav, I:1)
+  drop 1                                   ; 183
+  action stopCB                            ; 184  ()
+  ret 1                                    ; 185
+L186:
+  arga 1                                   ; 186
+  push 2                                   ; 187
+  arga 7                                   ; 188
+  action isEqual                           ; 189  (I:?, I:2)
+  drop 1                                   ; 190
+  jz L199                                  ; 191
+  arga 4                                   ; 192
+  push 1                                   ; 193
+  arga 7                                   ; 194
+  action cbPrior                           ; 195  (S:5=gdsgc50.wav, I:1)
+  drop 1                                   ; 196
+  action stopCB                            ; 197  ()
+  ret 1                                    ; 198
+L199:
+  arga 1                                   ; 199
+  push 3                                   ; 200
+  arga 7                                   ; 201
+  action isEqual                           ; 202  (I:?, I:3)
+  drop 1                                   ; 203
+  jz L212                                  ; 204
+  arga 5                                   ; 205
+  push 1                                   ; 206
+  arga 7                                   ; 207
+  action cbPrior                           ; 208  (S:6=gdsgc55.wav, I:1)
+  drop 1                                   ; 209
+  action stopCB                            ; 210  ()
+  ret 1                                    ; 211
+L212:
+  arga 1                                   ; 212
+  push 4                                   ; 213
+  arga 7                                   ; 214
+  action isEqual                           ; 215  (I:?, I:4)
+  drop 1                                   ; 216
+  jz L225                                  ; 217
+  arga 6                                   ; 218
+  push 1                                   ; 219
+  arga 7                                   ; 220
+  action cbPrior                           ; 221  (S:7=gdsgc03.wav, I:1)
+  drop 1                                   ; 222
+  action stopCB                            ; 223  ()
+  ret 1                                    ; 224
+L225:
+  action null                              ; 225  ()
+  yield L160                               ; 226
+  alloc 1                                  ; 227
+  push 20                                  ; 228
+  alloc 1                                  ; 229
+  push 8                                   ; 230
+  push 9                                   ; 231
+  push 10                                  ; 232
+  push 11                                  ; 233
+  push 12                                  ; 234
+  push 13                                  ; 235
+  push 14                                  ; 236
+  push 15                                  ; 237
+  push 16                                  ; 238
+  jmp L240                                 ; 239
+L240:
+  argv -2                                  ; 240
+  action isAttacked                        ; 241
+  jz L250                                  ; 242
+  argv -2                                  ; 243
+  push 0                                   ; 244
+  arga 13                                  ; 245
+  push 70                                  ; 246
+  arga 14                                  ; 247
+  action hpLesser                          ; 248
+  drop 2                                   ; 249
+L250:
+  jz L254                                  ; 250
+  arga 1                                   ; 251
+  action startTimer                        ; 252
+  jmp L262                                 ; 253
+L254:
+  argv -2                                  ; 254
+  action isAttacked                        ; 255
+  jz L260                                  ; 256
+  arga 1                                   ; 257
+  action startTimer                        ; 258
+  jmp L272                                 ; 259
+L260:
+  action null                              ; 260
+  yield L240                               ; 261
+L262:
+  action true                              ; 262
+  jz L270                                  ; 263
+  arga 3                                   ; 264
+  push 30                                  ; 265
+  arga 13                                  ; 266
+  action rand                              ; 267
+  drop 1                                   ; 268
+  jmp L282                                 ; 269
+L270:
+  action null                              ; 270
+  yield L262                               ; 271
+L272:
+  action true                              ; 272
+  jz L280                                  ; 273
+  arga 3                                   ; 274
+  push 15                                  ; 275
+  arga 13                                  ; 276
+  action rand                              ; 277
+  drop 1                                   ; 278
+  jmp L395                                 ; 279
+L280:
+  action null                              ; 280
+  yield L272                               ; 281
+L282:
+  arga 3                                   ; 282
+  push 0                                   ; 283
+  arga 13                                  ; 284
+  action isEqual                           ; 285
+  drop 1                                   ; 286
+  jz L294                                  ; 287
+  arga 4                                   ; 288
+  push 5                                   ; 289
+  arga 13                                  ; 290
+  action cbPrior                           ; 291
+  drop 1                                   ; 292
+  jmp L460                                 ; 293
+L294:
+  arga 3                                   ; 294
+  push 1                                   ; 295
+  arga 13                                  ; 296
+  action isEqual                           ; 297
+  drop 1                                   ; 298
+  jz L306                                  ; 299
+  arga 5                                   ; 300
+  push 5                                   ; 301
+  arga 13                                  ; 302
+  action cbPrior                           ; 303
+  drop 1                                   ; 304
+  jmp L460                                 ; 305
+L306:
+  arga 3                                   ; 306
+  push 2                                   ; 307
+  arga 13                                  ; 308
+  action isEqual                           ; 309
+  drop 1                                   ; 310
+  jz L318                                  ; 311
+  arga 6                                   ; 312
+  push 5                                   ; 313
+  arga 13                                  ; 314
+  action cbPrior                           ; 315
+  drop 1                                   ; 316
+  jmp L460                                 ; 317
+L318:
+  arga 3                                   ; 318
+  push 3                                   ; 319
+  arga 13                                  ; 320
+  action isEqual                           ; 321
+  drop 1                                   ; 322
+  jz L330                                  ; 323
+  arga 7                                   ; 324
+  push 5                                   ; 325
+  arga 13                                  ; 326
+  action cbPrior                           ; 327
+  drop 1                                   ; 328
+  jmp L460                                 ; 329
+L330:
+  arga 3                                   ; 330
+  push 4                                   ; 331
+  arga 13                                  ; 332
+  action isEqual                           ; 333
+  drop 1                                   ; 334
+  jz L342                                  ; 335
+  arga 8                                   ; 336
+  push 5                                   ; 337
+  arga 13                                  ; 338
+  action cbPrior                           ; 339
+  drop 1                                   ; 340
+  jmp L460                                 ; 341
+L342:
+  arga 3                                   ; 342
+  push 5                                   ; 343
+  arga 13                                  ; 344
+  action isEqual                           ; 345
+  drop 1                                   ; 346
+  jz L354                                  ; 347
+  arga 9                                   ; 348
+  push 5                                   ; 349
+  arga 13                                  ; 350
+  action cbPrior                           ; 351
+  drop 1                                   ; 352
+  jmp L460                                 ; 353
+L354:
+  arga 3                                   ; 354
+  push 6                                   ; 355
+  arga 13                                  ; 356
+  action isEqual                           ; 357
+  drop 1                                   ; 358
+  jz L366                                  ; 359
+  arga 10                                  ; 360
+  push 5                                   ; 361
+  arga 13                                  ; 362
+  action cbPrior                           ; 363
+  drop 1                                   ; 364
+  jmp L460                                 ; 365
+L366:
+  arga 3                                   ; 366
+  push 7                                   ; 367
+  arga 13                                  ; 368
+  action isEqual                           ; 369
+  drop 1                                   ; 370
+  jz L378                                  ; 371
+  arga 11                                  ; 372
+  push 5                                   ; 373
+  arga 13                                  ; 374
+  action cbPrior                           ; 375
+  drop 1                                   ; 376
+  jmp L460                                 ; 377
+L378:
+  arga 3                                   ; 378
+  push 8                                   ; 379
+  arga 13                                  ; 380
+  action isEqual                           ; 381
+  drop 1                                   ; 382
+  jz L390                                  ; 383
+  arga 12                                  ; 384
+  push 5                                   ; 385
+  arga 13                                  ; 386
+  action cbPrior                           ; 387
+  drop 1                                   ; 388
+  jmp L460                                 ; 389
+L390:
+  action true                              ; 390
+  jz L393                                  ; 391
+  jmp L240                                 ; 392
+L393:
+  action null                              ; 393
+  yield L282                               ; 394
+L395:
+  arga 3                                   ; 395
+  push 0                                   ; 396
+  arga 13                                  ; 397
+  action isEqual                           ; 398
+  drop 1                                   ; 399
+  jz L407                                  ; 400
+  arga 4                                   ; 401
+  push 5                                   ; 402
+  arga 13                                  ; 403
+  action cbPrior                           ; 404
+  drop 1                                   ; 405
+  jmp L460                                 ; 406
+L407:
+  arga 3                                   ; 407
+  push 1                                   ; 408
+  arga 13                                  ; 409
+  action isEqual                           ; 410
+  drop 1                                   ; 411
+  jz L419                                  ; 412
+  arga 5                                   ; 413
+  push 5                                   ; 414
+  arga 13                                  ; 415
+  action cbPrior                           ; 416
+  drop 1                                   ; 417
+  jmp L460                                 ; 418
+L419:
+  arga 3                                   ; 419
+  push 2                                   ; 420
+  arga 13                                  ; 421
+  action isEqual                           ; 422
+  drop 1                                   ; 423
+  jz L431                                  ; 424
+  arga 6                                   ; 425
+  push 5                                   ; 426
+  arga 13                                  ; 427
+  action cbPrior                           ; 428
+  drop 1                                   ; 429
+  jmp L460                                 ; 430
+L431:
+  arga 3                                   ; 431
+  push 3                                   ; 432
+  arga 13                                  ; 433
+  action isEqual                           ; 434
+  drop 1                                   ; 435
+  jz L443                                  ; 436
+  arga 7                                   ; 437
+  push 5                                   ; 438
+  arga 13                                  ; 439
+  action cbPrior                           ; 440
+  drop 1                                   ; 441
+  jmp L460                                 ; 442
+L443:
+  arga 3                                   ; 443
+  push 4                                   ; 444
+  arga 13                                  ; 445
+  action isEqual                           ; 446
+  drop 1                                   ; 447
+  jz L455                                  ; 448
+  arga 8                                   ; 449
+  push 5                                   ; 450
+  arga 13                                  ; 451
+  action cbPrior                           ; 452
+  drop 1                                   ; 453
+  jmp L460                                 ; 454
+L455:
+  action true                              ; 455
+  jz L458                                  ; 456
+  jmp L240                                 ; 457
+L458:
+  action null                              ; 458
+  yield L395                               ; 459
+L460:
+  arga 1                                   ; 460
+  arga 2                                   ; 461
+  action timeGreater                       ; 462
+  jz L465                                  ; 463
+  jmp L240                                 ; 464
+L465:
+  action null                              ; 465
+  yield L460                               ; 466
+  alloc 1                                  ; 467
+  push 17                                  ; 468
+  push 18                                  ; 469
+  push 19                                  ; 470
+  push 20                                  ; 471
+  push 21                                  ; 472
+  push 22                                  ; 473
+  push 23                                  ; 474
+  push 24                                  ; 475
+  push 25                                  ; 476
+  push 26                                  ; 477
+  push 27                                  ; 478
+  jmp L480                                 ; 479
+L480:
+  argv -2                                  ; 480
+  action isDead                            ; 481
+  jz L484                                  ; 482
+  jmp L486                                 ; 483
+L484:
+  action null                              ; 484
+  yield L480                               ; 485
+L486:
+  action true                              ; 486
+  jz L494                                  ; 487
+  arga 1                                   ; 488
+  push 10                                  ; 489
+  arga 13                                  ; 490
+  action rand                              ; 491
+  drop 1                                   ; 492
+  jmp L496                                 ; 493
+L494:
+  action null                              ; 494
+  yield L486                               ; 495
+L496:
+  arga 1                                   ; 496
+  push 0                                   ; 497
+  arga 13                                  ; 498
+  action isEqual                           ; 499
+  drop 1                                   ; 500
+  jz L513                                  ; 501
+  arga 2                                   ; 502
+  push 1                                   ; 503
+  arga 13                                  ; 504
+  action cbPrior                           ; 505
+  drop 1                                   ; 506
+  arga 12                                  ; 507
+  push 3                                   ; 508
+  arga 13                                  ; 509
+  action cbPrior                           ; 510
+  drop 1                                   ; 511
+  ret 1                                    ; 512
+L513:
+  arga 1                                   ; 513
+  push 1                                   ; 514
+  arga 13                                  ; 515
+  action isEqual                           ; 516
+  drop 1                                   ; 517
+  jz L530                                  ; 518
+  arga 3                                   ; 519
+  push 1                                   ; 520
+  arga 13                                  ; 521
+  action cbPrior                           ; 522
+  drop 1                                   ; 523
+  arga 12                                  ; 524
+  push 3                                   ; 525
+  arga 13                                  ; 526
+  action cbPrior                           ; 527
+  drop 1                                   ; 528
+  ret 1                                    ; 529
+L530:
+  arga 1                                   ; 530
+  push 2                                   ; 531
+  arga 13                                  ; 532
+  action isEqual                           ; 533
+  drop 1                                   ; 534
+  jz L547                                  ; 535
+  arga 4                                   ; 536
+  push 1                                   ; 537
+  arga 13                                  ; 538
+  action cbPrior                           ; 539
+  drop 1                                   ; 540
+  arga 12                                  ; 541
+  push 3                                   ; 542
+  arga 13                                  ; 543
+  action cbPrior                           ; 544
+  drop 1                                   ; 545
+  ret 1                                    ; 546
+L547:
+  arga 1                                   ; 547
+  push 3                                   ; 548
+  arga 13                                  ; 549
+  action isEqual                           ; 550
+  drop 1                                   ; 551
+  jz L564                                  ; 552
+  arga 5                                   ; 553
+  push 1                                   ; 554
+  arga 13                                  ; 555
+  action cbPrior                           ; 556
+  drop 1                                   ; 557
+  arga 12                                  ; 558
+  push 3                                   ; 559
+  arga 13                                  ; 560
+  action cbPrior                           ; 561
+  drop 1                                   ; 562
+  ret 1                                    ; 563
+L564:
+  arga 1                                   ; 564
+  push 4                                   ; 565
+  arga 13                                  ; 566
+  action isEqual                           ; 567
+  drop 1                                   ; 568
+  jz L581                                  ; 569
+  arga 6                                   ; 570
+  push 1                                   ; 571
+  arga 13                                  ; 572
+  action cbPrior                           ; 573
+  drop 1                                   ; 574
+  arga 12                                  ; 575
+  push 3                                   ; 576
+  arga 13                                  ; 577
+  action cbPrior                           ; 578
+  drop 1                                   ; 579
+  ret 1                                    ; 580
+L581:
+  arga 1                                   ; 581
+  push 5                                   ; 582
+  arga 13                                  ; 583
+  action isEqual                           ; 584
+  drop 1                                   ; 585
+  jz L598                                  ; 586
+  arga 7                                   ; 587
+  push 1                                   ; 588
+  arga 13                                  ; 589
+  action cbPrior                           ; 590
+  drop 1                                   ; 591
+  arga 12                                  ; 592
+  push 3                                   ; 593
+  arga 13                                  ; 594
+  action cbPrior                           ; 595
+  drop 1                                   ; 596
+  ret 1                                    ; 597
+L598:
+  arga 1                                   ; 598
+  push 6                                   ; 599
+  arga 13                                  ; 600
+  action isEqual                           ; 601
+  drop 1                                   ; 602
+  jz L615                                  ; 603
+  arga 8                                   ; 604
+  push 1                                   ; 605
+  arga 13                                  ; 606
+  action cbPrior                           ; 607
+  drop 1                                   ; 608
+  arga 12                                  ; 609
+  push 3                                   ; 610
+  arga 13                                  ; 611
+  action cbPrior                           ; 612
+  drop 1                                   ; 613
+  ret 1                                    ; 614
+L615:
+  arga 1                                   ; 615
+  push 7                                   ; 616
+  arga 13                                  ; 617
+  action isEqual                           ; 618
+  drop 1                                   ; 619
+  jz L632                                  ; 620
+  arga 9                                   ; 621
+  push 1                                   ; 622
+  arga 13                                  ; 623
+  action cbPrior                           ; 624
+  drop 1                                   ; 625
+  arga 12                                  ; 626
+  push 3                                   ; 627
+  arga 13                                  ; 628
+  action cbPrior                           ; 629
+  drop 1                                   ; 630
+  ret 1                                    ; 631
+L632:
+  arga 1                                   ; 632
+  push 8                                   ; 633
+  arga 13                                  ; 634
+  action isEqual                           ; 635
+  drop 1                                   ; 636
+  jz L649                                  ; 637
+  arga 10                                  ; 638
+  push 1                                   ; 639
+  arga 13                                  ; 640
+  action cbPrior                           ; 641
+  drop 1                                   ; 642
+  arga 12                                  ; 643
+  push 3                                   ; 644
+  arga 13                                  ; 645
+  action cbPrior                           ; 646
+  drop 1                                   ; 647
+  ret 1                                    ; 648
+L649:
+  arga 1                                   ; 649
+  push 9                                   ; 650
+  arga 13                                  ; 651
+  action isEqual                           ; 652
+  drop 1                                   ; 653
+  jz L666                                  ; 654
+  arga 11                                  ; 655
+  push 1                                   ; 656
+  arga 13                                  ; 657
+  action cbPrior                           ; 658
+  drop 1                                   ; 659
+  arga 12                                  ; 660
+  push 3                                   ; 661
+  arga 13                                  ; 662
+  action cbPrior                           ; 663
+  drop 1                                   ; 664
+  ret 1                                    ; 665
+L666:
+  action null                              ; 666
+  yield L496                               ; 667
+  alloc 1                                  ; 668
+  push 28                                  ; 669
+  push 29                                  ; 670
+  push 30                                  ; 671
+  push 31                                  ; 672
+  jmp L674                                 ; 673
+L674:
+  argv -2                                  ; 674
+  action isDead                            ; 675
+  jz L678                                  ; 676
+  jmp L680                                 ; 677
+L678:
+  action null                              ; 678
+  yield L674                               ; 679
+L680:
+  action true                              ; 680
+  jz L688                                  ; 681
+  arga 1                                   ; 682
+  push 3                                   ; 683
+  arga 6                                   ; 684
+  action rand                              ; 685
+  drop 1                                   ; 686
+  jmp L690                                 ; 687
+L688:
+  action null                              ; 688
+  yield L680                               ; 689
+L690:
+  arga 1                                   ; 690
+  push 0                                   ; 691
+  arga 6                                   ; 692
+  action isEqual                           ; 693
+  drop 1                                   ; 694
+  jz L707                                  ; 695
+  arga 2                                   ; 696
+  push 1                                   ; 697
+  arga 6                                   ; 698
+  action cbPrior                           ; 699
+  drop 1                                   ; 700
+  arga 5                                   ; 701
+  push 3                                   ; 702
+  arga 6                                   ; 703
+  action cbPrior                           ; 704
+  drop 1                                   ; 705
+  ret 1                                    ; 706
+L707:
+  arga 1                                   ; 707
+  push 1                                   ; 708
+  arga 6                                   ; 709
+  action isEqual                           ; 710
+  drop 1                                   ; 711
+  jz L724                                  ; 712
+  arga 3                                   ; 713
+  push 1                                   ; 714
+  arga 6                                   ; 715
+  action cbPrior                           ; 716
+  drop 1                                   ; 717
+  arga 5                                   ; 718
+  push 3                                   ; 719
+  arga 6                                   ; 720
+  action cbPrior                           ; 721
+  drop 1                                   ; 722
+  ret 1                                    ; 723
+L724:
+  arga 1                                   ; 724
+  push 2                                   ; 725
+  arga 6                                   ; 726
+  action isEqual                           ; 727
+  drop 1                                   ; 728
+  jz L741                                  ; 729
+  arga 4                                   ; 730
+  push 1                                   ; 731
+  arga 6                                   ; 732
+  action cbPrior                           ; 733
+  drop 1                                   ; 734
+  arga 5                                   ; 735
+  push 3                                   ; 736
+  arga 6                                   ; 737
+  action cbPrior                           ; 738
+  drop 1                                   ; 739
+  ret 1                                    ; 740
+L741:
+  action null                              ; 741
+  yield L690                               ; 742
+  alloc 2                                  ; 743
+  push 15                                  ; 744
+  alloc 1                                  ; 745
+  push 32                                  ; 746
+  push 33                                  ; 747
+  push 34                                  ; 748
+  push 35                                  ; 749
+  push 36                                  ; 750
+  push 37                                  ; 751
+  push 38                                  ; 752
+  push 39                                  ; 753
+  push 40                                  ; 754
+  jmp L756                                 ; 755
+L756:
+  argv -2                                  ; 756
+  action isAttacked                        ; 757
+  jz L765                                  ; 758
+  argv -2                                  ; 759
+  arga 2                                   ; 760
+  action whoAttacked                       ; 761
+  arga 1                                   ; 762
+  action startTimer                        ; 763
+  jmp L767                                 ; 764
+L765:
+  action null                              ; 765
+  yield L756                               ; 766
+L767:
+  arga 2                                   ; 767
+  argv -3                                  ; 768
+  action isEqualId                         ; 769
+  jz L772                                  ; 770
+  jmp L777                                 ; 771
+L772:
+  action true                              ; 772
+  jz L775                                  ; 773
+  jmp L787                                 ; 774
+L775:
+  action null                              ; 775
+  yield L767                               ; 776
+L777:
+  action true                              ; 777
+  jz L785                                  ; 778
+  arga 4                                   ; 779
+  push 8                                   ; 780
+  arga 14                                  ; 781
+  action rand                              ; 782
+  drop 1                                   ; 783
+  jmp L797                                 ; 784
+L785:
+  action null                              ; 785
+  yield L777                               ; 786
+L787:
+  action true                              ; 787
+  jz L795                                  ; 788
+  arga 4                                   ; 789
+  push 15                                  ; 790
+  arga 14                                  ; 791
+  action rand                              ; 792
+  drop 1                                   ; 793
+  jmp L848                                 ; 794
+L795:
+  action null                              ; 795
+  yield L787                               ; 796
+L797:
+  arga 4                                   ; 797
+  push 0                                   ; 798
+  arga 14                                  ; 799
+  action isEqual                           ; 800
+  drop 1                                   ; 801
+  jz L810                                  ; 802
+  arga 5                                   ; 803
+  argv -2                                  ; 804
+  push 4                                   ; 805
+  arga 14                                  ; 806
+  action cbFromPrior                       ; 807
+  drop 1                                   ; 808
+  jmp L841                                 ; 809
+L810:
+  arga 4                                   ; 810
+  push 1                                   ; 811
+  arga 14                                  ; 812
+  action isEqual                           ; 813
+  drop 1                                   ; 814
+  jz L823                                  ; 815
+  arga 6                                   ; 816
+  argv -2                                  ; 817
+  push 4                                   ; 818
+  arga 14                                  ; 819
+  action cbFromPrior                       ; 820
+  drop 1                                   ; 821
+  jmp L841                                 ; 822
+L823:
+  arga 4                                   ; 823
+  push 2                                   ; 824
+  arga 14                                  ; 825
+  action isEqual                           ; 826
+  drop 1                                   ; 827
+  jz L836                                  ; 828
+  arga 7                                   ; 829
+  argv -2                                  ; 830
+  push 4                                   ; 831
+  arga 14                                  ; 832
+  action cbFromPrior                       ; 833
+  drop 1                                   ; 834
+  jmp L841                                 ; 835
+L836:
+  action true                              ; 836
+  jz L839                                  ; 837
+  jmp L756                                 ; 838
+L839:
+  action null                              ; 839
+  yield L797                               ; 840
+L841:
+  arga 1                                   ; 841
+  arga 3                                   ; 842
+  action timeGreater                       ; 843
+  jz L846                                  ; 844
+  jmp L756                                 ; 845
+L846:
+  action null                              ; 846
+  yield L841                               ; 847
+L848:
+  arga 4                                   ; 848
+  push 0                                   ; 849
+  arga 14                                  ; 850
+  action isEqual                           ; 851
+  drop 1                                   ; 852
+  jz L861                                  ; 853
+  arga 8                                   ; 854
+  argv -2                                  ; 855
+  push 4                                   ; 856
+  arga 14                                  ; 857
+  action cbFromPrior                       ; 858
+  drop 1                                   ; 859
+  jmp L841                                 ; 860
+L861:
+  arga 4                                   ; 861
+  push 1                                   ; 862
+  arga 14                                  ; 863
+  action isEqual                           ; 864
+  drop 1                                   ; 865
+  jz L874                                  ; 866
+  arga 9                                   ; 867
+  argv -2                                  ; 868
+  push 4                                   ; 869
+  arga 14                                  ; 870
+  action cbFromPrior                       ; 871
+  drop 1                                   ; 872
+  jmp L841                                 ; 873
+L874:
+  arga 4                                   ; 874
+  push 2                                   ; 875
+  arga 14                                  ; 876
+  action isEqual                           ; 877
+  drop 1                                   ; 878
+  jz L887                                  ; 879
+  arga 10                                  ; 880
+  argv -2                                  ; 881
+  push 4                                   ; 882
+  arga 14                                  ; 883
+  action cbFromPrior                       ; 884
+  drop 1                                   ; 885
+  jmp L841                                 ; 886
+L887:
+  arga 4                                   ; 887
+  push 3                                   ; 888
+  arga 14                                  ; 889
+  action isEqual                           ; 890
+  drop 1                                   ; 891
+  jz L900                                  ; 892
+  arga 11                                  ; 893
+  argv -2                                  ; 894
+  push 4                                   ; 895
+  arga 14                                  ; 896
+  action cbFromPrior                       ; 897
+  drop 1                                   ; 898
+  jmp L841                                 ; 899
+L900:
+  arga 4                                   ; 900
+  push 4                                   ; 901
+  arga 14                                  ; 902
+  action isEqual                           ; 903
+  drop 1                                   ; 904
+  jz L913                                  ; 905
+  arga 12                                  ; 906
+  argv -2                                  ; 907
+  push 4                                   ; 908
+  arga 14                                  ; 909
+  action cbFromPrior                       ; 910
+  drop 1                                   ; 911
+  jmp L841                                 ; 912
+L913:
+  arga 4                                   ; 913
+  push 5                                   ; 914
+  arga 14                                  ; 915
+  action isEqual                           ; 916
+  drop 1                                   ; 917
+  jz L926                                  ; 918
+  arga 13                                  ; 919
+  argv -2                                  ; 920
+  push 4                                   ; 921
+  arga 14                                  ; 922
+  action cbFromPrior                       ; 923
+  drop 1                                   ; 924
+  jmp L841                                 ; 925
+L926:
+  action true                              ; 926
+  jz L929                                  ; 927
+  jmp L756                                 ; 928
+L929:
+  action null                              ; 929
+  yield L848                               ; 930
+  alloc 2                                  ; 931
+  push 10                                  ; 932
+  alloc 1                                  ; 933
+  push 41                                  ; 934
+  push 42                                  ; 935
+  push 43                                  ; 936
+  jmp L938                                 ; 937
+L938:
+  argv -2                                  ; 938
+  action isAttacked                        ; 939
+  jz L947                                  ; 940
+  argv -2                                  ; 941
+  arga 2                                   ; 942
+  action whoAttacked                       ; 943
+  arga 1                                   ; 944
+  action startTimer                        ; 945
+  jmp L949                                 ; 946
+L947:
+  action null                              ; 947
+  yield L938                               ; 948
+L949:
+  arga 2                                   ; 949
+  argv -3                                  ; 950
+  action isEqualId                         ; 951
+  jz L954                                  ; 952
+  jmp L959                                 ; 953
+L954:
+  action true                              ; 954
+  jz L957                                  ; 955
+  jmp L938                                 ; 956
+L957:
+  action null                              ; 957
+  yield L949                               ; 958
+L959:
+  action true                              ; 959
+  jz L967                                  ; 960
+  arga 4                                   ; 961
+  push 3                                   ; 962
+  arga 8                                   ; 963
+  action rand                              ; 964
+  drop 1                                   ; 965
+  jmp L969                                 ; 966
+L967:
+  action null                              ; 967
+  yield L959                               ; 968
+L969:
+  arga 4                                   ; 969
+  push 0                                   ; 970
+  arga 8                                   ; 971
+  action isEqual                           ; 972
+  drop 1                                   ; 973
+  jz L982                                  ; 974
+  arga 5                                   ; 975
+  argv -2                                  ; 976
+  push 4                                   ; 977
+  arga 8                                   ; 978
+  action cbFromPrior                       ; 979
+  drop 1                                   ; 980
+  jmp L1013                                ; 981
+L982:
+  arga 4                                   ; 982
+  push 1                                   ; 983
+  arga 8                                   ; 984
+  action isEqual                           ; 985
+  drop 1                                   ; 986
+  jz L995                                  ; 987
+  arga 6                                   ; 988
+  argv -2                                  ; 989
+  push 4                                   ; 990
+  arga 8                                   ; 991
+  action cbFromPrior                       ; 992
+  drop 1                                   ; 993
+  jmp L1013                                ; 994
+L995:
+  arga 4                                   ; 995
+  push 2                                   ; 996
+  arga 8                                   ; 997
+  action isEqual                           ; 998
+  drop 1                                   ; 999
+  jz L1008                                 ; 1000
+  arga 7                                   ; 1001
+  argv -2                                  ; 1002
+  push 4                                   ; 1003
+  arga 8                                   ; 1004
+  action cbFromPrior                       ; 1005
+  drop 1                                   ; 1006
+  jmp L1013                                ; 1007
+L1008:
+  action true                              ; 1008
+  jz L1011                                 ; 1009
+  jmp L938                                 ; 1010
+L1011:
+  action null                              ; 1011
+  yield L969                               ; 1012
+L1013:
+  arga 1                                   ; 1013
+  arga 3                                   ; 1014
+  action timeGreater                       ; 1015
+  jz L1018                                 ; 1016
+  jmp L938                                 ; 1017
+L1018:
+  action null                              ; 1018
+  yield L1013                              ; 1019
+  alloc 2                                  ; 1020
+  push 44                                  ; 1021
+  push 45                                  ; 1022
+  push 46                                  ; 1023
+  push 47                                  ; 1024
+  push 48                                  ; 1025
+  push 49                                  ; 1026
+  push 50                                  ; 1027
+  push 51                                  ; 1028
+  push 52                                  ; 1029
+  jmp L1031                                ; 1030
+L1031:
+  argv -3                                  ; 1031
+  argv -4                                  ; 1032
+  push 275                                 ; 1033
+  arga 12                                  ; 1034
+  action isWithinSqNav                     ; 1035
+  drop 1                                   ; 1036
+  jz L1047                                 ; 1037
+  push 53                                  ; 1038
+  arga 12                                  ; 1039
+  push 2                                   ; 1040
+  arga 13                                  ; 1041
+  action cbPrior                           ; 1042
+  drop 2                                   ; 1043
+  arga 1                                   ; 1044
+  action startTimer                        ; 1045
+  jmp L1049                                ; 1046
+L1047:
+  action null                              ; 1047
+  yield L1031                              ; 1048
+L1049:
+  argv -3                                  ; 1049
+  argv -4                                  ; 1050
+  push 175                                 ; 1051
+  arga 12                                  ; 1052
+  action isWithinSqNav                     ; 1053
+  drop 1                                   ; 1054
+  jz L1065                                 ; 1055
+  push 54                                  ; 1056
+  arga 12                                  ; 1057
+  push 2                                   ; 1058
+  arga 13                                  ; 1059
+  action cbPrior                           ; 1060
+  drop 2                                   ; 1061
+  arga 1                                   ; 1062
+  action startTimer                        ; 1063
+  jmp L1074                                ; 1064
+L1065:
+  arga 1                                   ; 1065
+  push 30                                  ; 1066
+  arga 12                                  ; 1067
+  action timeGreater                       ; 1068
+  drop 1                                   ; 1069
+  jz L1072                                 ; 1070
+  jmp L1031                                ; 1071
+L1072:
+  action null                              ; 1072
+  yield L1049                              ; 1073
+L1074:
+  argv -3                                  ; 1074
+  argv -4                                  ; 1075
+  push 50                                  ; 1076
+  arga 12                                  ; 1077
+  action isWithinSqNav                     ; 1078
+  drop 1                                   ; 1079
+  jz L1088                                 ; 1080
+  push 7                                   ; 1081
+  arga 12                                  ; 1082
+  push 2                                   ; 1083
+  arga 13                                  ; 1084
+  action failAllObj                        ; 1085
+  drop 2                                   ; 1086
+  jmp L1097                                ; 1087
+L1088:
+  arga 1                                   ; 1088
+  push 30                                  ; 1089
+  arga 12                                  ; 1090
+  action timeGreater                       ; 1091
+  drop 1                                   ; 1092
+  jz L1095                                 ; 1093
+  jmp L1031                                ; 1094
+L1095:
+  action null                              ; 1095
+  yield L1074                              ; 1096
+L1097:
+  action true                              ; 1097
+  jz L1105                                 ; 1098
+  arga 2                                   ; 1099
+  push 9                                   ; 1100
+  arga 12                                  ; 1101
+  action rand                              ; 1102
+  drop 1                                   ; 1103
+  jmp L1107                                ; 1104
+L1105:
+  action null                              ; 1105
+  yield L1097                              ; 1106
+L1107:
+  arga 2                                   ; 1107
+  push 0                                   ; 1108
+  arga 12                                  ; 1109
+  action isEqual                           ; 1110
+  drop 1                                   ; 1111
+  jz L1119                                 ; 1112
+  arga 3                                   ; 1113
+  push 1                                   ; 1114
+  arga 12                                  ; 1115
+  action cbPrior                           ; 1116
+  drop 1                                   ; 1117
+  jmp L1217                                ; 1118
+L1119:
+  arga 2                                   ; 1119
+  push 1                                   ; 1120
+  arga 12                                  ; 1121
+  action isEqual                           ; 1122
+  drop 1                                   ; 1123
+  jz L1131                                 ; 1124
+  arga 4                                   ; 1125
+  push 1                                   ; 1126
+  arga 12                                  ; 1127
+  action cbPrior                           ; 1128
+  drop 1                                   ; 1129
+  jmp L1217                                ; 1130
+L1131:
+  arga 2                                   ; 1131
+  push 2                                   ; 1132
+  arga 12                                  ; 1133
+  action isEqual                           ; 1134
+  drop 1                                   ; 1135
+  jz L1143                                 ; 1136
+  arga 5                                   ; 1137
+  push 1                                   ; 1138
+  arga 12                                  ; 1139
+  action cbPrior                           ; 1140
+  drop 1                                   ; 1141
+  jmp L1217                                ; 1142
+L1143:
+  arga 2                                   ; 1143
+  push 3                                   ; 1144
+  arga 12                                  ; 1145
+  action isEqual                           ; 1146
+  drop 1                                   ; 1147
+  jz L1155                                 ; 1148
+  arga 6                                   ; 1149
+  push 1                                   ; 1150
+  arga 12                                  ; 1151
+  action cbPrior                           ; 1152
+  drop 1                                   ; 1153
+  jmp L1217                                ; 1154
+L1155:
+  arga 2                                   ; 1155
+  push 4                                   ; 1156
+  arga 12                                  ; 1157
+  action isEqual                           ; 1158
+  drop 1                                   ; 1159
+  jz L1167                                 ; 1160
+  arga 7                                   ; 1161
+  push 1                                   ; 1162
+  arga 12                                  ; 1163
+  action cbPrior                           ; 1164
+  drop 1                                   ; 1165
+  jmp L1217                                ; 1166
+L1167:
+  arga 2                                   ; 1167
+  push 5                                   ; 1168
+  arga 12                                  ; 1169
+  action isEqual                           ; 1170
+  drop 1                                   ; 1171
+  jz L1179                                 ; 1172
+  arga 8                                   ; 1173
+  push 1                                   ; 1174
+  arga 12                                  ; 1175
+  action cbPrior                           ; 1176
+  drop 1                                   ; 1177
+  jmp L1217                                ; 1178
+L1179:
+  arga 2                                   ; 1179
+  push 6                                   ; 1180
+  arga 12                                  ; 1181
+  action isEqual                           ; 1182
+  drop 1                                   ; 1183
+  jz L1191                                 ; 1184
+  arga 9                                   ; 1185
+  push 1                                   ; 1186
+  arga 12                                  ; 1187
+  action cbPrior                           ; 1188
+  drop 1                                   ; 1189
+  jmp L1217                                ; 1190
+L1191:
+  arga 2                                   ; 1191
+  push 7                                   ; 1192
+  arga 12                                  ; 1193
+  action isEqual                           ; 1194
+  drop 1                                   ; 1195
+  jz L1203                                 ; 1196
+  arga 10                                  ; 1197
+  push 1                                   ; 1198
+  arga 12                                  ; 1199
+  action cbPrior                           ; 1200
+  drop 1                                   ; 1201
+  jmp L1217                                ; 1202
+L1203:
+  arga 2                                   ; 1203
+  push 8                                   ; 1204
+  arga 12                                  ; 1205
+  action isEqual                           ; 1206
+  drop 1                                   ; 1207
+  jz L1215                                 ; 1208
+  arga 11                                  ; 1209
+  push 1                                   ; 1210
+  arga 12                                  ; 1211
+  action cbPrior                           ; 1212
+  drop 1                                   ; 1213
+  jmp L1217                                ; 1214
+L1215:
+  action null                              ; 1215
+  yield L1107                              ; 1216
+L1217:
+  argv -3                                  ; 1217
+  argv -4                                  ; 1218
+  push 100                                 ; 1219
+  arga 12                                  ; 1220
+  action isWithinSqNav                     ; 1221
+  drop 1                                   ; 1222
+  not                                      ; 1223
+  jz L1226                                 ; 1224
+  ret 3                                    ; 1225
+L1226:
+  argv -4                                  ; 1226
+  action isArrived                         ; 1227
+  jz L1230                                 ; 1228
+  jmp L1237                                ; 1229
+L1230:
+  argv -4                                  ; 1230
+  argv -3                                  ; 1231
+  push 45                                  ; 1232
+  arga 12                                  ; 1233
+  action goto                              ; 1234
+  drop 1                                   ; 1235
+  yield L1217                              ; 1236
+L1237:
+  argv -3                                  ; 1237
+  argv -4                                  ; 1238
+  push 200                                 ; 1239
+  arga 12                                  ; 1240
+  action isWithinSqNav                     ; 1241
+  drop 1                                   ; 1242
+  not                                      ; 1243
+  jz L1246                                 ; 1244
+  ret 3                                    ; 1245
+L1246:
+  argv -4                                  ; 1246
+  argv -2                                  ; 1247
+  push 45                                  ; 1248
+  arga 12                                  ; 1249
+  action goto                              ; 1250
+  drop 1                                   ; 1251
+  yield L1237                              ; 1252
+  alloc 2                                  ; 1253
+  push 55                                  ; 1254
+  push 56                                  ; 1255
+  push 57                                  ; 1256
+  push 58                                  ; 1257
+  push 59                                  ; 1258
+  push 60                                  ; 1259
+  push 61                                  ; 1260
+  push 62                                  ; 1261
+  jmp L1263                                ; 1262
+L1263:
+  argv -3                                  ; 1263
+  argv -4                                  ; 1264
+  push 275                                 ; 1265
+  arga 11                                  ; 1266
+  action isWithinSqNav                     ; 1267
+  drop 1                                   ; 1268
+  jz L1279                                 ; 1269
+  push 63                                  ; 1270
+  arga 11                                  ; 1271
+  push 2                                   ; 1272
+  arga 12                                  ; 1273
+  action cbPrior                           ; 1274
+  drop 2                                   ; 1275
+  arga 1                                   ; 1276
+  action startTimer                        ; 1277
+  jmp L1281                                ; 1278
+L1279:
+  action null                              ; 1279
+  yield L1263                              ; 1280
+L1281:
+  argv -3                                  ; 1281
+  argv -4                                  ; 1282
+  push 175                                 ; 1283
+  arga 11                                  ; 1284
+  action isWithinSqNav                     ; 1285
+  drop 1                                   ; 1286
+  jz L1297                                 ; 1287
+  push 64                                  ; 1288
+  arga 11                                  ; 1289
+  push 2                                   ; 1290
+  arga 12                                  ; 1291
+  action cbPrior                           ; 1292
+  drop 2                                   ; 1293
+  arga 1                                   ; 1294
+  action startTimer                        ; 1295
+  jmp L1306                                ; 1296
+L1297:
+  arga 1                                   ; 1297
+  push 30                                  ; 1298
+  arga 11                                  ; 1299
+  action timeGreater                       ; 1300
+  drop 1                                   ; 1301
+  jz L1304                                 ; 1302
+  jmp L1263                                ; 1303
+L1304:
+  action null                              ; 1304
+  yield L1281                              ; 1305
+L1306:
+  argv -3                                  ; 1306
+  argv -4                                  ; 1307
+  push 50                                  ; 1308
+  arga 11                                  ; 1309
+  action isWithinSqNav                     ; 1310
+  drop 1                                   ; 1311
+  jz L1320                                 ; 1312
+  push 6                                   ; 1313
+  arga 11                                  ; 1314
+  push 2                                   ; 1315
+  arga 12                                  ; 1316
+  action failAllObj                        ; 1317
+  drop 2                                   ; 1318
+  jmp L1329                                ; 1319
+L1320:
+  arga 1                                   ; 1320
+  push 30                                  ; 1321
+  arga 11                                  ; 1322
+  action timeGreater                       ; 1323
+  drop 1                                   ; 1324
+  jz L1327                                 ; 1325
+  jmp L1263                                ; 1326
+L1327:
+  action null                              ; 1327
+  yield L1306                              ; 1328
+L1329:
+  action true                              ; 1329
+  jz L1337                                 ; 1330
+  arga 2                                   ; 1331
+  push 8                                   ; 1332
+  arga 11                                  ; 1333
+  action rand                              ; 1334
+  drop 1                                   ; 1335
+  jmp L1339                                ; 1336
+L1337:
+  action null                              ; 1337
+  yield L1329                              ; 1338
+L1339:
+  arga 2                                   ; 1339
+  push 0                                   ; 1340
+  arga 11                                  ; 1341
+  action isEqual                           ; 1342
+  drop 1                                   ; 1343
+  jz L1351                                 ; 1344
+  arga 3                                   ; 1345
+  push 1                                   ; 1346
+  arga 11                                  ; 1347
+  action cbPrior                           ; 1348
+  drop 1                                   ; 1349
+  jmp L1437                                ; 1350
+L1351:
+  arga 2                                   ; 1351
+  push 1                                   ; 1352
+  arga 11                                  ; 1353
+  action isEqual                           ; 1354
+  drop 1                                   ; 1355
+  jz L1363                                 ; 1356
+  arga 4                                   ; 1357
+  push 1                                   ; 1358
+  arga 11                                  ; 1359
+  action cbPrior                           ; 1360
+  drop 1                                   ; 1361
+  jmp L1437                                ; 1362
+L1363:
+  arga 2                                   ; 1363
+  push 2                                   ; 1364
+  arga 11                                  ; 1365
+  action isEqual                           ; 1366
+  drop 1                                   ; 1367
+  jz L1375                                 ; 1368
+  arga 5                                   ; 1369
+  push 1                                   ; 1370
+  arga 11                                  ; 1371
+  action cbPrior                           ; 1372
+  drop 1                                   ; 1373
+  jmp L1437                                ; 1374
+L1375:
+  arga 2                                   ; 1375
+  push 3                                   ; 1376
+  arga 11                                  ; 1377
+  action isEqual                           ; 1378
+  drop 1                                   ; 1379
+  jz L1387                                 ; 1380
+  arga 6                                   ; 1381
+  push 1                                   ; 1382
+  arga 11                                  ; 1383
+  action cbPrior                           ; 1384
+  drop 1                                   ; 1385
+  jmp L1437                                ; 1386
+L1387:
+  arga 2                                   ; 1387
+  push 4                                   ; 1388
+  arga 11                                  ; 1389
+  action isEqual                           ; 1390
+  drop 1                                   ; 1391
+  jz L1399                                 ; 1392
+  arga 7                                   ; 1393
+  push 1                                   ; 1394
+  arga 11                                  ; 1395
+  action cbPrior                           ; 1396
+  drop 1                                   ; 1397
+  jmp L1437                                ; 1398
+L1399:
+  arga 2                                   ; 1399
+  push 5                                   ; 1400
+  arga 11                                  ; 1401
+  action isEqual                           ; 1402
+  drop 1                                   ; 1403
+  jz L1411                                 ; 1404
+  arga 8                                   ; 1405
+  push 1                                   ; 1406
+  arga 11                                  ; 1407
+  action cbPrior                           ; 1408
+  drop 1                                   ; 1409
+  jmp L1437                                ; 1410
+L1411:
+  arga 2                                   ; 1411
+  push 6                                   ; 1412
+  arga 11                                  ; 1413
+  action isEqual                           ; 1414
+  drop 1                                   ; 1415
+  jz L1423                                 ; 1416
+  arga 9                                   ; 1417
+  push 1                                   ; 1418
+  arga 11                                  ; 1419
+  action cbPrior                           ; 1420
+  drop 1                                   ; 1421
+  jmp L1437                                ; 1422
+L1423:
+  arga 2                                   ; 1423
+  push 7                                   ; 1424
+  arga 11                                  ; 1425
+  action isEqual                           ; 1426
+  drop 1                                   ; 1427
+  jz L1435                                 ; 1428
+  arga 10                                  ; 1429
+  push 1                                   ; 1430
+  arga 11                                  ; 1431
+  action cbPrior                           ; 1432
+  drop 1                                   ; 1433
+  jmp L1437                                ; 1434
+L1435:
+  action null                              ; 1435
+  yield L1339                              ; 1436
+L1437:
+  argv -3                                  ; 1437
+  argv -4                                  ; 1438
+  push 100                                 ; 1439
+  arga 11                                  ; 1440
+  action isWithinSqNav                     ; 1441
+  drop 1                                   ; 1442
+  not                                      ; 1443
+  jz L1446                                 ; 1444
+  ret 3                                    ; 1445
+L1446:
+  argv -4                                  ; 1446
+  action isArrived                         ; 1447
+  jz L1450                                 ; 1448
+  jmp L1457                                ; 1449
+L1450:
+  argv -4                                  ; 1450
+  argv -3                                  ; 1451
+  push 45                                  ; 1452
+  arga 11                                  ; 1453
+  action goto                              ; 1454
+  drop 1                                   ; 1455
+  yield L1437                              ; 1456
+L1457:
+  argv -3                                  ; 1457
+  argv -4                                  ; 1458
+  push 200                                 ; 1459
+  arga 11                                  ; 1460
+  action isWithinSqNav                     ; 1461
+  drop 1                                   ; 1462
+  not                                      ; 1463
+  jz L1466                                 ; 1464
+  ret 3                                    ; 1465
+L1466:
+  argv -4                                  ; 1466
+  argv -2                                  ; 1467
+  push 45                                  ; 1468
+  arga 11                                  ; 1469
+  action goto                              ; 1470
+  drop 1                                   ; 1471
+  yield L1457                              ; 1472
+  alloc 1                                  ; 1473
+  push 65                                  ; 1474
+  push 66                                  ; 1475
+  push 67                                  ; 1476
+  push 68                                  ; 1477
+  push 69                                  ; 1478
+  push 70                                  ; 1479
+  push 71                                  ; 1480
+  push 72                                  ; 1481
+  push 73                                  ; 1482
+  push 74                                  ; 1483
+  push 75                                  ; 1484
+  push 76                                  ; 1485
+  push 77                                  ; 1486
+  push 78                                  ; 1487
+  push 79                                  ; 1488
+  push 80                                  ; 1489
+  push 81                                  ; 1490
+  push 82                                  ; 1491
+  jmp L1493                                ; 1492
+L1493:
+  argv -2                                  ; 1493
+  action isGroovesFault                    ; 1494
+  jz L1497                                 ; 1495
+  jmp L1503                                ; 1496
+L1497:
+  argv -2                                  ; 1497
+  action isDead                            ; 1498
+  jz L1501                                 ; 1499
+  ret 1                                    ; 1500
+L1501:
+  action null                              ; 1501
+  yield L1493                              ; 1502
+L1503:
+  action true                              ; 1503
+  jz L1511                                 ; 1504
+  arga 1                                   ; 1505
+  push 35                                  ; 1506
+  arga 20                                  ; 1507
+  action rand                              ; 1508
+  drop 1                                   ; 1509
+  jmp L1513                                ; 1510
+L1511:
+  action null                              ; 1511
+  yield L1503                              ; 1512
+L1513:
+  arga 1                                   ; 1513
+  push 0                                   ; 1514
+  arga 20                                  ; 1515
+  action isEqual                           ; 1516
+  drop 1                                   ; 1517
+  jz L1525                                 ; 1518
+  arga 2                                   ; 1519
+  push 5                                   ; 1520
+  arga 20                                  ; 1521
+  action cbPrior                           ; 1522
+  drop 1                                   ; 1523
+  ret 1                                    ; 1524
+L1525:
+  arga 1                                   ; 1525
+  push 1                                   ; 1526
+  arga 20                                  ; 1527
+  action isEqual                           ; 1528
+  drop 1                                   ; 1529
+  jz L1537                                 ; 1530
+  arga 3                                   ; 1531
+  push 5                                   ; 1532
+  arga 20                                  ; 1533
+  action cbPrior                           ; 1534
+  drop 1                                   ; 1535
+  ret 1                                    ; 1536
+L1537:
+  arga 1                                   ; 1537
+  push 2                                   ; 1538
+  arga 20                                  ; 1539
+  action isEqual                           ; 1540
+  drop 1                                   ; 1541
+  jz L1549                                 ; 1542
+  arga 4                                   ; 1543
+  push 5                                   ; 1544
+  arga 20                                  ; 1545
+  action cbPrior                           ; 1546
+  drop 1                                   ; 1547
+  ret 1                                    ; 1548
+L1549:
+  arga 1                                   ; 1549
+  push 3                                   ; 1550
+  arga 20                                  ; 1551
+  action isEqual                           ; 1552
+  drop 1                                   ; 1553
+  jz L1561                                 ; 1554
+  arga 5                                   ; 1555
+  push 5                                   ; 1556
+  arga 20                                  ; 1557
+  action cbPrior                           ; 1558
+  drop 1                                   ; 1559
+  ret 1                                    ; 1560
+L1561:
+  arga 1                                   ; 1561
+  push 4                                   ; 1562
+  arga 20                                  ; 1563
+  action isEqual                           ; 1564
+  drop 1                                   ; 1565
+  jz L1573                                 ; 1566
+  arga 6                                   ; 1567
+  push 5                                   ; 1568
+  arga 20                                  ; 1569
+  action cbPrior                           ; 1570
+  drop 1                                   ; 1571
+  ret 1                                    ; 1572
+L1573:
+  arga 1                                   ; 1573
+  push 5                                   ; 1574
+  arga 20                                  ; 1575
+  action isEqual                           ; 1576
+  drop 1                                   ; 1577
+  jz L1585                                 ; 1578
+  arga 7                                   ; 1579
+  push 5                                   ; 1580
+  arga 20                                  ; 1581
+  action cbPrior                           ; 1582
+  drop 1                                   ; 1583
+  ret 1                                    ; 1584
+L1585:
+  arga 1                                   ; 1585
+  push 6                                   ; 1586
+  arga 20                                  ; 1587
+  action isEqual                           ; 1588
+  drop 1                                   ; 1589
+  jz L1597                                 ; 1590
+  arga 8                                   ; 1591
+  push 5                                   ; 1592
+  arga 20                                  ; 1593
+  action cbPrior                           ; 1594
+  drop 1                                   ; 1595
+  ret 1                                    ; 1596
+L1597:
+  arga 1                                   ; 1597
+  push 7                                   ; 1598
+  arga 20                                  ; 1599
+  action isEqual                           ; 1600
+  drop 1                                   ; 1601
+  jz L1609                                 ; 1602
+  arga 9                                   ; 1603
+  push 5                                   ; 1604
+  arga 20                                  ; 1605
+  action cbPrior                           ; 1606
+  drop 1                                   ; 1607
+  ret 1                                    ; 1608
+L1609:
+  arga 1                                   ; 1609
+  push 8                                   ; 1610
+  arga 20                                  ; 1611
+  action isEqual                           ; 1612
+  drop 1                                   ; 1613
+  jz L1621                                 ; 1614
+  arga 10                                  ; 1615
+  push 5                                   ; 1616
+  arga 20                                  ; 1617
+  action cbPrior                           ; 1618
+  drop 1                                   ; 1619
+  ret 1                                    ; 1620
+L1621:
+  arga 1                                   ; 1621
+  push 9                                   ; 1622
+  arga 20                                  ; 1623
+  action isEqual                           ; 1624
+  drop 1                                   ; 1625
+  jz L1633                                 ; 1626
+  arga 11                                  ; 1627
+  push 5                                   ; 1628
+  arga 20                                  ; 1629
+  action cbPrior                           ; 1630
+  drop 1                                   ; 1631
+  ret 1                                    ; 1632
+L1633:
+  arga 1                                   ; 1633
+  push 10                                  ; 1634
+  arga 20                                  ; 1635
+  action isEqual                           ; 1636
+  drop 1                                   ; 1637
+  jz L1645                                 ; 1638
+  arga 12                                  ; 1639
+  push 5                                   ; 1640
+  arga 20                                  ; 1641
+  action cbPrior                           ; 1642
+  drop 1                                   ; 1643
+  ret 1                                    ; 1644
+L1645:
+  arga 1                                   ; 1645
+  push 11                                  ; 1646
+  arga 20                                  ; 1647
+  action isEqual                           ; 1648
+  drop 1                                   ; 1649
+  jz L1657                                 ; 1650
+  arga 13                                  ; 1651
+  push 5                                   ; 1652
+  arga 20                                  ; 1653
+  action cbPrior                           ; 1654
+  drop 1                                   ; 1655
+  ret 1                                    ; 1656
+L1657:
+  arga 1                                   ; 1657
+  push 12                                  ; 1658
+  arga 20                                  ; 1659
+  action isEqual                           ; 1660
+  drop 1                                   ; 1661
+  jz L1669                                 ; 1662
+  arga 14                                  ; 1663
+  push 5                                   ; 1664
+  arga 20                                  ; 1665
+  action cbPrior                           ; 1666
+  drop 1                                   ; 1667
+  ret 1                                    ; 1668
+L1669:
+  arga 1                                   ; 1669
+  push 13                                  ; 1670
+  arga 20                                  ; 1671
+  action isEqual                           ; 1672
+  drop 1                                   ; 1673
+  jz L1681                                 ; 1674
+  arga 15                                  ; 1675
+  push 5                                   ; 1676
+  arga 20                                  ; 1677
+  action cbPrior                           ; 1678
+  drop 1                                   ; 1679
+  ret 1                                    ; 1680
+L1681:
+  arga 1                                   ; 1681
+  push 14                                  ; 1682
+  arga 20                                  ; 1683
+  action isEqual                           ; 1684
+  drop 1                                   ; 1685
+  jz L1693                                 ; 1686
+  arga 16                                  ; 1687
+  push 5                                   ; 1688
+  arga 20                                  ; 1689
+  action cbPrior                           ; 1690
+  drop 1                                   ; 1691
+  ret 1                                    ; 1692
+L1693:
+  arga 1                                   ; 1693
+  push 15                                  ; 1694
+  arga 20                                  ; 1695
+  action isEqual                           ; 1696
+  drop 1                                   ; 1697
+  jz L1705                                 ; 1698
+  arga 17                                  ; 1699
+  push 5                                   ; 1700
+  arga 20                                  ; 1701
+  action cbPrior                           ; 1702
+  drop 1                                   ; 1703
+  ret 1                                    ; 1704
+L1705:
+  arga 1                                   ; 1705
+  push 16                                  ; 1706
+  arga 20                                  ; 1707
+  action isEqual                           ; 1708
+  drop 1                                   ; 1709
+  jz L1717                                 ; 1710
+  arga 18                                  ; 1711
+  push 5                                   ; 1712
+  arga 20                                  ; 1713
+  action cbPrior                           ; 1714
+  drop 1                                   ; 1715
+  ret 1                                    ; 1716
+L1717:
+  arga 1                                   ; 1717
+  push 17                                  ; 1718
+  arga 20                                  ; 1719
+  action isEqual                           ; 1720
+  drop 1                                   ; 1721
+  jz L1729                                 ; 1722
+  arga 19                                  ; 1723
+  push 5                                   ; 1724
+  arga 20                                  ; 1725
+  action cbPrior                           ; 1726
+  drop 1                                   ; 1727
+  ret 1                                    ; 1728
+L1729:
+  action true                              ; 1729
+  jz L1732                                 ; 1730
+  ret 1                                    ; 1731
+L1732:
+  action null                              ; 1732
+  yield L1513                              ; 1733
+  alloc 1                                  ; 1734
+  push 83                                  ; 1735
+  push 84                                  ; 1736
+  push 85                                  ; 1737
+  push 86                                  ; 1738
+  push 87                                  ; 1739
+  push 88                                  ; 1740
+  push 89                                  ; 1741
+  push 90                                  ; 1742
+  push 91                                  ; 1743
+  push 92                                  ; 1744
+  push 93                                  ; 1745
+  push 94                                  ; 1746
+  push 95                                  ; 1747
+  push 96                                  ; 1748
+  push 97                                  ; 1749
+  push 98                                  ; 1750
+  push 99                                  ; 1751
+  push 100                                 ; 1752
+  push 101                                 ; 1753
+  push 102                                 ; 1754
+  push 103                                 ; 1755
+  push 104                                 ; 1756
+  jmp L1758                                ; 1757
+L1758:
+  argv -2                                  ; 1758
+  action isDead                            ; 1759
+  jz L1762                                 ; 1760
+  jmp L1764                                ; 1761
+L1762:
+  action null                              ; 1762
+  yield L1758                              ; 1763
+L1764:
+  action true                              ; 1764
+  jz L1772                                 ; 1765
+  arga 1                                   ; 1766
+  push 18                                  ; 1767
+  arga 24                                  ; 1768
+  action rand                              ; 1769
+  drop 1                                   ; 1770
+  jmp L1774                                ; 1771
+L1772:
+  action null                              ; 1772
+  yield L1764                              ; 1773
+L1774:
+  arga 1                                   ; 1774
+  push 0                                   ; 1775
+  arga 24                                  ; 1776
+  action isEqual                           ; 1777
+  drop 1                                   ; 1778
+  jz L1786                                 ; 1779
+  arga 17                                  ; 1780
+  push 5                                   ; 1781
+  arga 24                                  ; 1782
+  action cbPrior                           ; 1783
+  drop 1                                   ; 1784
+  jmp L1863                                ; 1785
+L1786:
+  arga 1                                   ; 1786
+  push 1                                   ; 1787
+  arga 24                                  ; 1788
+  action isEqual                           ; 1789
+  drop 1                                   ; 1790
+  jz L1798                                 ; 1791
+  arga 18                                  ; 1792
+  push 5                                   ; 1793
+  arga 24                                  ; 1794
+  action cbPrior                           ; 1795
+  drop 1                                   ; 1796
+  jmp L1863                                ; 1797
+L1798:
+  arga 1                                   ; 1798
+  push 2                                   ; 1799
+  arga 24                                  ; 1800
+  action isEqual                           ; 1801
+  drop 1                                   ; 1802
+  jz L1810                                 ; 1803
+  arga 19                                  ; 1804
+  push 5                                   ; 1805
+  arga 24                                  ; 1806
+  action cbPrior                           ; 1807
+  drop 1                                   ; 1808
+  jmp L1863                                ; 1809
+L1810:
+  arga 1                                   ; 1810
+  push 3                                   ; 1811
+  arga 24                                  ; 1812
+  action isEqual                           ; 1813
+  drop 1                                   ; 1814
+  jz L1822                                 ; 1815
+  arga 20                                  ; 1816
+  push 5                                   ; 1817
+  arga 24                                  ; 1818
+  action cbPrior                           ; 1819
+  drop 1                                   ; 1820
+  jmp L1863                                ; 1821
+L1822:
+  arga 1                                   ; 1822
+  push 4                                   ; 1823
+  arga 24                                  ; 1824
+  action isEqual                           ; 1825
+  drop 1                                   ; 1826
+  jz L1834                                 ; 1827
+  arga 21                                  ; 1828
+  push 5                                   ; 1829
+  arga 24                                  ; 1830
+  action cbPrior                           ; 1831
+  drop 1                                   ; 1832
+  jmp L1863                                ; 1833
+L1834:
+  arga 1                                   ; 1834
+  push 5                                   ; 1835
+  arga 24                                  ; 1836
+  action isEqual                           ; 1837
+  drop 1                                   ; 1838
+  jz L1846                                 ; 1839
+  arga 22                                  ; 1840
+  push 5                                   ; 1841
+  arga 24                                  ; 1842
+  action cbPrior                           ; 1843
+  drop 1                                   ; 1844
+  jmp L1863                                ; 1845
+L1846:
+  arga 1                                   ; 1846
+  push 6                                   ; 1847
+  arga 24                                  ; 1848
+  action isEqual                           ; 1849
+  drop 1                                   ; 1850
+  jz L1858                                 ; 1851
+  arga 23                                  ; 1852
+  push 5                                   ; 1853
+  arga 24                                  ; 1854
+  action cbPrior                           ; 1855
+  drop 1                                   ; 1856
+  jmp L1863                                ; 1857
+L1858:
+  action true                              ; 1858
+  jz L1861                                 ; 1859
+  jmp L1863                                ; 1860
+L1861:
+  action null                              ; 1861
+  yield L1774                              ; 1862
+L1863:
+  argv -2                                  ; 1863
+  action isGroovesFault                    ; 1864
+  jz L1867                                 ; 1865
+  jmp L1873                                ; 1866
+L1867:
+  argv -2                                  ; 1867
+  action isDead                            ; 1868
+  jz L1871                                 ; 1869
+  ret 1                                    ; 1870
+L1871:
+  action null                              ; 1871
+  yield L1863                              ; 1872
+L1873:
+  action true                              ; 1873
+  jz L1881                                 ; 1874
+  arga 1                                   ; 1875
+  push 40                                  ; 1876
+  arga 24                                  ; 1877
+  action rand                              ; 1878
+  drop 1                                   ; 1879
+  jmp L1883                                ; 1880
+L1881:
+  action null                              ; 1881
+  yield L1873                              ; 1882
+L1883:
+  arga 1                                   ; 1883
+  push 0                                   ; 1884
+  arga 24                                  ; 1885
+  action isEqual                           ; 1886
+  drop 1                                   ; 1887
+  jz L1895                                 ; 1888
+  arga 2                                   ; 1889
+  push 4                                   ; 1890
+  arga 24                                  ; 1891
+  action cbPrior                           ; 1892
+  drop 1                                   ; 1893
+  ret 1                                    ; 1894
+L1895:
+  arga 1                                   ; 1895
+  push 3                                   ; 1896
+  arga 24                                  ; 1897
+  action isEqual                           ; 1898
+  drop 1                                   ; 1899
+  jz L1907                                 ; 1900
+  arga 3                                   ; 1901
+  push 4                                   ; 1902
+  arga 24                                  ; 1903
+  action cbPrior                           ; 1904
+  drop 1                                   ; 1905
+  ret 1                                    ; 1906
+L1907:
+  arga 1                                   ; 1907
+  push 4                                   ; 1908
+  arga 24                                  ; 1909
+  action isEqual                           ; 1910
+  drop 1                                   ; 1911
+  jz L1919                                 ; 1912
+  arga 4                                   ; 1913
+  push 4                                   ; 1914
+  arga 24                                  ; 1915
+  action cbPrior                           ; 1916
+  drop 1                                   ; 1917
+  ret 1                                    ; 1918
+L1919:
+  arga 1                                   ; 1919
+  push 5                                   ; 1920
+  arga 24                                  ; 1921
+  action isEqual                           ; 1922
+  drop 1                                   ; 1923
+  jz L1931                                 ; 1924
+  arga 5                                   ; 1925
+  push 4                                   ; 1926
+  arga 24                                  ; 1927
+  action cbPrior                           ; 1928
+  drop 1                                   ; 1929
+  ret 1                                    ; 1930
+L1931:
+  arga 1                                   ; 1931
+  push 6                                   ; 1932
+  arga 24                                  ; 1933
+  action isEqual                           ; 1934
+  drop 1                                   ; 1935
+  jz L1943                                 ; 1936
+  arga 6                                   ; 1937
+  push 4                                   ; 1938
+  arga 24                                  ; 1939
+  action cbPrior                           ; 1940
+  drop 1                                   ; 1941
+  ret 1                                    ; 1942
+L1943:
+  arga 1                                   ; 1943
+  push 7                                   ; 1944
+  arga 24                                  ; 1945
+  action isEqual                           ; 1946
+  drop 1                                   ; 1947
+  jz L1955                                 ; 1948
+  arga 7                                   ; 1949
+  push 4                                   ; 1950
+  arga 24                                  ; 1951
+  action cbPrior                           ; 1952
+  drop 1                                   ; 1953
+  ret 1                                    ; 1954
+L1955:
+  arga 1                                   ; 1955
+  push 8                                   ; 1956
+  arga 24                                  ; 1957
+  action isEqual                           ; 1958
+  drop 1                                   ; 1959
+  jz L1967                                 ; 1960
+  arga 8                                   ; 1961
+  push 4                                   ; 1962
+  arga 24                                  ; 1963
+  action cbPrior                           ; 1964
+  drop 1                                   ; 1965
+  ret 1                                    ; 1966
+L1967:
+  arga 1                                   ; 1967
+  push 9                                   ; 1968
+  arga 24                                  ; 1969
+  action isEqual                           ; 1970
+  drop 1                                   ; 1971
+  jz L1979                                 ; 1972
+  arga 9                                   ; 1973
+  push 4                                   ; 1974
+  arga 24                                  ; 1975
+  action cbPrior                           ; 1976
+  drop 1                                   ; 1977
+  ret 1                                    ; 1978
+L1979:
+  arga 1                                   ; 1979
+  push 10                                  ; 1980
+  arga 24                                  ; 1981
+  action isEqual                           ; 1982
+  drop 1                                   ; 1983
+  jz L1991                                 ; 1984
+  arga 10                                  ; 1985
+  push 4                                   ; 1986
+  arga 24                                  ; 1987
+  action cbPrior                           ; 1988
+  drop 1                                   ; 1989
+  ret 1                                    ; 1990
+L1991:
+  arga 1                                   ; 1991
+  push 11                                  ; 1992
+  arga 24                                  ; 1993
+  action isEqual                           ; 1994
+  drop 1                                   ; 1995
+  jz L2003                                 ; 1996
+  arga 11                                  ; 1997
+  push 4                                   ; 1998
+  arga 24                                  ; 1999
+  action cbPrior                           ; 2000
+  drop 1                                   ; 2001
+  ret 1                                    ; 2002
+L2003:
+  arga 1                                   ; 2003
+  push 12                                  ; 2004
+  arga 24                                  ; 2005
+  action isEqual                           ; 2006
+  drop 1                                   ; 2007
+  jz L2015                                 ; 2008
+  arga 12                                  ; 2009
+  push 4                                   ; 2010
+  arga 24                                  ; 2011
+  action cbPrior                           ; 2012
+  drop 1                                   ; 2013
+  ret 1                                    ; 2014
+L2015:
+  arga 1                                   ; 2015
+  push 19                                  ; 2016
+  arga 24                                  ; 2017
+  action isEqual                           ; 2018
+  drop 1                                   ; 2019
+  jz L2022                                 ; 2020
+  jmp L2041                                ; 2021
+L2022:
+  arga 1                                   ; 2022
+  push 20                                  ; 2023
+  arga 24                                  ; 2024
+  action isEqual                           ; 2025
+  drop 1                                   ; 2026
+  jz L2029                                 ; 2027
+  jmp L2041                                ; 2028
+L2029:
+  arga 1                                   ; 2029
+  push 21                                  ; 2030
+  arga 24                                  ; 2031
+  action isEqual                           ; 2032
+  drop 1                                   ; 2033
+  jz L2036                                 ; 2034
+  jmp L2041                                ; 2035
+L2036:
+  arga 1                                   ; 2036
+  push 22                                  ; 2037
+  arga 24                                  ; 2038
+  action isEqual                           ; 2039
+  drop 1                                   ; 2040
+L2041:
+  jz L2048                                 ; 2041
+  arga 13                                  ; 2042
+  push 4                                   ; 2043
+  arga 24                                  ; 2044
+  action cbPrior                           ; 2045
+  drop 1                                   ; 2046
+  ret 1                                    ; 2047
+L2048:
+  arga 1                                   ; 2048
+  push 23                                  ; 2049
+  arga 24                                  ; 2050
+  action isEqual                           ; 2051
+  drop 1                                   ; 2052
+  jz L2055                                 ; 2053
+  jmp L2074                                ; 2054
+L2055:
+  arga 1                                   ; 2055
+  push 24                                  ; 2056
+  arga 24                                  ; 2057
+  action isEqual                           ; 2058
+  drop 1                                   ; 2059
+  jz L2062                                 ; 2060
+  jmp L2074                                ; 2061
+L2062:
+  arga 1                                   ; 2062
+  push 25                                  ; 2063
+  arga 24                                  ; 2064
+  action isEqual                           ; 2065
+  drop 1                                   ; 2066
+  jz L2069                                 ; 2067
+  jmp L2074                                ; 2068
+L2069:
+  arga 1                                   ; 2069
+  push 26                                  ; 2070
+  arga 24                                  ; 2071
+  action isEqual                           ; 2072
+  drop 1                                   ; 2073
+L2074:
+  jz L2081                                 ; 2074
+  arga 14                                  ; 2075
+  push 4                                   ; 2076
+  arga 24                                  ; 2077
+  action cbPrior                           ; 2078
+  drop 1                                   ; 2079
+  ret 1                                    ; 2080
+L2081:
+  arga 1                                   ; 2081
+  push 27                                  ; 2082
+  arga 24                                  ; 2083
+  action isEqual                           ; 2084
+  drop 1                                   ; 2085
+  jz L2088                                 ; 2086
+  jmp L2107                                ; 2087
+L2088:
+  arga 1                                   ; 2088
+  push 28                                  ; 2089
+  arga 24                                  ; 2090
+  action isEqual                           ; 2091
+  drop 1                                   ; 2092
+  jz L2095                                 ; 2093
+  jmp L2107                                ; 2094
+L2095:
+  arga 1                                   ; 2095
+  push 29                                  ; 2096
+  arga 24                                  ; 2097
+  action isEqual                           ; 2098
+  drop 1                                   ; 2099
+  jz L2102                                 ; 2100
+  jmp L2107                                ; 2101
+L2102:
+  arga 1                                   ; 2102
+  push 30                                  ; 2103
+  arga 24                                  ; 2104
+  action isEqual                           ; 2105
+  drop 1                                   ; 2106
+L2107:
+  jz L2114                                 ; 2107
+  arga 15                                  ; 2108
+  push 4                                   ; 2109
+  arga 24                                  ; 2110
+  action cbPrior                           ; 2111
+  drop 1                                   ; 2112
+  ret 1                                    ; 2113
+L2114:
+  arga 1                                   ; 2114
+  push 31                                  ; 2115
+  arga 24                                  ; 2116
+  action isEqual                           ; 2117
+  drop 1                                   ; 2118
+  jz L2121                                 ; 2119
+  jmp L2140                                ; 2120
+L2121:
+  arga 1                                   ; 2121
+  push 32                                  ; 2122
+  arga 24                                  ; 2123
+  action isEqual                           ; 2124
+  drop 1                                   ; 2125
+  jz L2128                                 ; 2126
+  jmp L2140                                ; 2127
+L2128:
+  arga 1                                   ; 2128
+  push 33                                  ; 2129
+  arga 24                                  ; 2130
+  action isEqual                           ; 2131
+  drop 1                                   ; 2132
+  jz L2135                                 ; 2133
+  jmp L2140                                ; 2134
+L2135:
+  arga 1                                   ; 2135
+  push 34                                  ; 2136
+  arga 24                                  ; 2137
+  action isEqual                           ; 2138
+  drop 1                                   ; 2139
+L2140:
+  jz L2147                                 ; 2140
+  arga 16                                  ; 2141
+  push 4                                   ; 2142
+  arga 24                                  ; 2143
+  action cbPrior                           ; 2144
+  drop 1                                   ; 2145
+  ret 1                                    ; 2146
+L2147:
+  action true                              ; 2147
+  jz L2150                                 ; 2148
+  ret 1                                    ; 2149
+L2150:
+  action null                              ; 2150
+  yield L1883                              ; 2151
+  jmp L2153                                ; 2152
+L2153:
+  argv -2                                  ; 2153
+  argv -3                                  ; 2154
+  push 50                                  ; 2155
+  arga 1                                   ; 2156
+  action isWithinSqNav                     ; 2157
+  drop 1                                   ; 2158
+  jz L2162                                 ; 2159
+  action pushCam                           ; 2160
+  jmp L2164                                ; 2161
+L2162:
+  action null                              ; 2162
+  yield L2153                              ; 2163
+L2164:
+  argv -2                                  ; 2164
+  argv -3                                  ; 2165
+  push 2500                                ; 2166
+  arga 1                                   ; 2167
+  action isWithinSqNav                     ; 2168
+  drop 1                                   ; 2169
+  not                                      ; 2170
+  jz L2173                                 ; 2171
+  ret 2                                    ; 2172
+L2173:
+  argv -2                                  ; 2173
+  push 300                                 ; 2174
+  arga 1                                   ; 2175
+  argv -3                                  ; 2176
+  action camPosObj                         ; 2177
+  drop 1                                   ; 2178
+  yield L2164                              ; 2179
+m0:
+  push 0                                   ; 2180
+  push 0                                   ; 2181
+  push 1                                   ; 2182
+  alloc 1                                  ; 2183
+  jmp L2185                                ; 2184
+L2185:
+  action true                              ; 2185  ()
+  jz L2191                                 ; 2186
+  arga 4                                   ; 2187
+  action startTimer                        ; 2188  (O:?)
+  action pushCam                           ; 2189  ()
+  jmp L2193                                ; 2190
+L2191:
+  action null                              ; 2191  ()
+  yield L2185                              ; 2192
+L2193:
+  arga 4                                   ; 2193
+  push 10                                  ; 2194
+  arga 5                                   ; 2195
+  action timeGreater                       ; 2196  (I:?, I:10)
+  drop 1                                   ; 2197
+  jz L2202                                 ; 2198
+  arga 4                                   ; 2199
+  action startTimer                        ; 2200  (O:?)
+  jmp L2221                                ; 2201
+L2202:
+  action isKeypress                        ; 2202  ()
+  jz L2205                                 ; 2203
+  ret 1                                    ; 2204
+L2205:
+  arga 1                                   ; 2205
+  push 280                                 ; 2206
+  arga 5                                   ; 2207
+  push -200                                ; 2208
+  arga 6                                   ; 2209
+  push 250                                 ; 2210
+  arga 7                                   ; 2211
+  push -2000                               ; 2212
+  arga 8                                   ; 2213
+  push 0                                   ; 2214
+  arga 9                                   ; 2215
+  push 14500                               ; 2216
+  arga 10                                  ; 2217
+  action camObjDir                         ; 2218  (E:0=sign, I:280, I:-200, I:250, I:-2000, I:0, I:14500)
+  drop 6                                   ; 2219
+  yield L2193                              ; 2220
+L2221:
+  arga 4                                   ; 2221
+  push 15                                  ; 2222
+  arga 5                                   ; 2223
+  action timeGreater                       ; 2224  (I:?, I:15)
+  drop 1                                   ; 2225
+  jz L2228                                 ; 2226
+  ret 1                                    ; 2227
+L2228:
+  action isKeypress                        ; 2228  ()
+  jz L2231                                 ; 2229
+  ret 1                                    ; 2230
+L2231:
+  arga 3                                   ; 2231
+  push 45                                  ; 2232
+  arga 5                                   ; 2233
+  argv -2                                  ; 2234
+  action camPosObj                         ; 2235  (P:1=cam2, I:45, E:p0)
+  drop 1                                   ; 2236
+  yield L2221                              ; 2237
+m1:
+  jmp L2239                                ; 2238
+L2239:
+  argv -7                                  ; 2239
+  action isDead                            ; 2240  (E:p0)
+  jz L2245                                 ; 2241
+  argv -2                                  ; 2242
+  action inc                               ; 2243  (O:p5)
+  ret 6                                    ; 2244
+L2245:
+  action true                              ; 2245  ()
+  jz L2253                                 ; 2246
+  argv -7                                  ; 2247
+  push 0                                   ; 2248
+  arga 1                                   ; 2249
+  action setAvoid                          ; 2250  (E:p0, I:0)
+  drop 1                                   ; 2251
+  jmp L2255                                ; 2252
+L2253:
+  action null                              ; 2253  ()
+  yield L2239                              ; 2254
+L2255:
+  argv -7                                  ; 2255
+  action isDead                            ; 2256  (E:p0)
+  jz L2261                                 ; 2257
+  argv -2                                  ; 2258
+  action inc                               ; 2259  (O:p5)
+  ret 6                                    ; 2260
+L2261:
+  argv -7                                  ; 2261
+  action isArrived                         ; 2262  (E:p0)
+  jz L2265                                 ; 2263
+  jmp L2272                                ; 2264
+L2265:
+  argv -7                                  ; 2265
+  argv -6                                  ; 2266
+  push 5                                   ; 2267
+  arga 1                                   ; 2268
+  action goto                              ; 2269  (E:p0, P:p1, I:5)
+  drop 1                                   ; 2270
+  yield L2255                              ; 2271
+L2272:
+  argv -7                                  ; 2272
+  action isDead                            ; 2273  (E:p0)
+  jz L2278                                 ; 2274
+  argv -2                                  ; 2275
+  action inc                               ; 2276  (O:p5)
+  ret 6                                    ; 2277
+L2278:
+  argv -7                                  ; 2278
+  action isArrived                         ; 2279  (E:p0)
+  jz L2282                                 ; 2280
+  jmp L2289                                ; 2281
+L2282:
+  argv -7                                  ; 2282
+  argv -5                                  ; 2283
+  push 5                                   ; 2284
+  arga 1                                   ; 2285
+  action goto                              ; 2286  (E:p0, P:p2, I:5)
+  drop 1                                   ; 2287
+  yield L2272                              ; 2288
+L2289:
+  argv -7                                  ; 2289
+  action isDead                            ; 2290  (E:p0)
+  jz L2295                                 ; 2291
+  argv -2                                  ; 2292
+  action inc                               ; 2293  (O:p5)
+  ret 6                                    ; 2294
+L2295:
+  argv -7                                  ; 2295
+  action isArrived                         ; 2296  (E:p0)
+  jz L2299                                 ; 2297
+  jmp L2306                                ; 2298
+L2299:
+  argv -7                                  ; 2299
+  argv -4                                  ; 2300
+  push 5                                   ; 2301
+  arga 1                                   ; 2302
+  action goto                              ; 2303  (E:p0, P:p3, I:5)
+  drop 1                                   ; 2304
+  yield L2289                              ; 2305
+L2306:
+  argv -7                                  ; 2306
+  action isDead                            ; 2307  (E:p0)
+  jz L2312                                 ; 2308
+  argv -2                                  ; 2309
+  action inc                               ; 2310  (O:p5)
+  ret 6                                    ; 2311
+L2312:
+  argv -7                                  ; 2312
+  action isArrived                         ; 2313  (E:p0)
+  jz L2316                                 ; 2314
+  jmp L2255                                ; 2315
+L2316:
+  argv -7                                  ; 2316
+  argv -3                                  ; 2317
+  push 8                                   ; 2318
+  arga 1                                   ; 2319
+  action goto                              ; 2320  (E:p0, P:p4, I:8)
+  drop 1                                   ; 2321
+  yield L2306                              ; 2322
+m5:
+  jmp L2324                                ; 2323
+L2324:
+  argv -4                                  ; 2324
+  action isDead                            ; 2325  (E:p0)
+  jz L2330                                 ; 2326
+  argv -2                                  ; 2327
+  action inc                               ; 2328  (O:p2)
+  ret 3                                    ; 2329
+L2330:
+  action true                              ; 2330  ()
+  jz L2338                                 ; 2331
+  argv -4                                  ; 2332
+  push 0                                   ; 2333
+  arga 1                                   ; 2334
+  action setAvoid                          ; 2335  (E:p0, I:0)
+  drop 1                                   ; 2336
+  jmp L2340                                ; 2337
+L2338:
+  action null                              ; 2338  ()
+  yield L2324                              ; 2339
+L2340:
+  argv -4                                  ; 2340
+  action isDead                            ; 2341  (E:p0)
+  jz L2346                                 ; 2342
+  argv -2                                  ; 2343
+  action inc                               ; 2344  (O:p2)
+  ret 3                                    ; 2345
+L2346:
+  argv -4                                  ; 2346
+  action isArrived                         ; 2347  (E:p0)
+  jz L2350                                 ; 2348
+  jmp L2340                                ; 2349
+L2350:
+  argv -4                                  ; 2350
+  argv -3                                  ; 2351
+  push 15                                  ; 2352
+  arga 1                                   ; 2353
+  action goto                              ; 2354  (E:p0, P:p1, I:15)
+  drop 1                                   ; 2355
+  yield L2340                              ; 2356
+m8:
+  jmp L2358                                ; 2357
+L2358:
+  argv -2                                  ; 2358
+  action isDead                            ; 2359  (E:p0)
+  jz L2368                                 ; 2360
+  push 10                                  ; 2361
+  arga 1                                   ; 2362
+  push 1                                   ; 2363
+  arga 2                                   ; 2364
+  action failAllObj                        ; 2365  (I:10, N:1)
+  drop 2                                   ; 2366
+  ret 1                                    ; 2367
+L2368:
+  action null                              ; 2368  ()
+  yield L2358                              ; 2369
+m7:
+  alloc 1                                  ; 2370
+  push 2                                   ; 2371
+  push 0                                   ; 2372
+  jmp L2374                                ; 2373
+L2374:
+  action true                              ; 2374  ()
+  jz L2392                                 ; 2375
+  argv -5                                  ; 2376
+  argv -3                                  ; 2377
+  push 15                                  ; 2378
+  arga 4                                   ; 2379
+  push 90                                  ; 2380
+  arga 5                                   ; 2381
+  action teleport                          ; 2382  (E:p0, P:p2, I:15, I:90)
+  drop 2                                   ; 2383
+  argv -5                                  ; 2384
+  push 1                                   ; 2385
+  arga 4                                   ; 2386
+  push 1                                   ; 2387
+  arga 5                                   ; 2388
+  action setSkill                          ; 2389  (E:p0, I:1, I:1)
+  drop 2                                   ; 2390
+  jmp L2394                                ; 2391
+L2392:
+  action null                              ; 2392  ()
+  yield L2374                              ; 2393
+L2394:
+  argv -5                                  ; 2394
+  action isArrived                         ; 2395  (E:p0)
+  jz L2400                                 ; 2396
+  arga 1                                   ; 2397
+  action startTimer                        ; 2398  (O:?)
+  jmp L2418                                ; 2399
+L2400:
+  action isKeypress                        ; 2400  ()
+  jz L2411                                 ; 2401
+  argv -5                                  ; 2402
+  arga 2                                   ; 2403
+  push 0                                   ; 2404
+  arga 4                                   ; 2405
+  push 90                                  ; 2406
+  arga 5                                   ; 2407
+  action teleport                          ; 2408  (E:p0, P:2=cutStart, I:0, I:90)
+  drop 2                                   ; 2409
+  jmp L2418                                ; 2410
+L2411:
+  argv -5                                  ; 2411
+  argv -3                                  ; 2412
+  push 15                                  ; 2413
+  arga 4                                   ; 2414
+  action goto                              ; 2415  (E:p0, P:p2, I:15)
+  drop 1                                   ; 2416
+  yield L2394                              ; 2417
+L2418:
+  arga 1                                   ; 2418
+  push 4                                   ; 2419
+  arga 4                                   ; 2420
+  action timeGreater                       ; 2421  (I:?, I:4)
+  drop 1                                   ; 2422
+  jz L2456                                 ; 2423
+  action popCam                            ; 2424  ()
+  push 105                                 ; 2425
+  arga 4                                   ; 2426
+  push 3                                   ; 2427
+  arga 5                                   ; 2428
+  action cbPrior                           ; 2429  (S:105=tmsjc01.wav, I:3)
+  drop 2                                   ; 2430
+  push 106                                 ; 2431
+  arga 4                                   ; 2432
+  push 3                                   ; 2433
+  arga 5                                   ; 2434
+  action cbPrior                           ; 2435  (S:106=tmsgc01.wav, I:3)
+  drop 2                                   ; 2436
+  push 107                                 ; 2437
+  arga 4                                   ; 2438
+  push 3                                   ; 2439
+  arga 5                                   ; 2440
+  action cbPrior                           ; 2441  (S:107=tmsjc02.wav, I:3)
+  drop 2                                   ; 2442
+  push 108                                 ; 2443
+  arga 4                                   ; 2444
+  push 3                                   ; 2445
+  arga 5                                   ; 2446
+  action cbPrior                           ; 2447  (S:108=tmsjc03.wav, I:3)
+  drop 2                                   ; 2448
+  push 109                                 ; 2449
+  arga 4                                   ; 2450
+  push 3                                   ; 2451
+  arga 5                                   ; 2452
+  action cbPrior                           ; 2453  (S:109=tmsjc04.wav, I:3)
+  drop 2                                   ; 2454
+  jmp L2459                                ; 2455
+L2456:
+  argv -5                                  ; 2456
+  action sit                               ; 2457  (E:p0)
+  yield L2418                              ; 2458
+L2459:
+  action isCBEmpty                         ; 2459  ()
+  jz L2464                                 ; 2460
+  arga 1                                   ; 2461
+  action startTimer                        ; 2462  (O:?)
+  jmp L2466                                ; 2463
+L2464:
+  action null                              ; 2464  ()
+  yield L2459                              ; 2465
+L2466:
+  arga 1                                   ; 2466
+  push 7                                   ; 2467
+  arga 4                                   ; 2468
+  action timeGreater                       ; 2469  (I:?, I:7)
+  drop 1                                   ; 2470
+  jz L2485                                 ; 2471
+  push 110                                 ; 2472
+  arga 4                                   ; 2473
+  push 3                                   ; 2474
+  arga 5                                   ; 2475
+  action cbPrior                           ; 2476  (S:110=tmsgc02.wav, I:3)
+  drop 2                                   ; 2477
+  push 111                                 ; 2478
+  arga 4                                   ; 2479
+  push 3                                   ; 2480
+  arga 5                                   ; 2481
+  action cbPrior                           ; 2482  (S:111=tmsjc05.wav, I:3)
+  drop 2                                   ; 2483
+  jmp L2487                                ; 2484
+L2485:
+  action null                              ; 2485  ()
+  yield L2466                              ; 2486
+L2487:
+  action isCBEmpty                         ; 2487  ()
+  jz L2492                                 ; 2488
+  arga 1                                   ; 2489
+  action startTimer                        ; 2490  (O:?)
+  jmp L2494                                ; 2491
+L2492:
+  action null                              ; 2492  ()
+  yield L2487                              ; 2493
+L2494:
+  arga 1                                   ; 2494
+  push 13                                  ; 2495
+  arga 4                                   ; 2496
+  action timeGreater                       ; 2497  (I:?, I:13)
+  drop 1                                   ; 2498
+  jz L2507                                 ; 2499
+  argv -4                                  ; 2500
+  argv -5                                  ; 2501
+  push 50                                  ; 2502
+  arga 4                                   ; 2503
+  action isWithinNav                       ; 2504  (P:p1, E:p0, I:50)
+  drop 1                                   ; 2505
+  not                                      ; 2506
+L2507:
+  jz L2545                                 ; 2507
+  push 112                                 ; 2508
+  arga 4                                   ; 2509
+  push 3                                   ; 2510
+  arga 5                                   ; 2511
+  action cbPrior                           ; 2512  (S:112=tmsjc06.wav, I:3)
+  drop 2                                   ; 2513
+  push 113                                 ; 2514
+  arga 4                                   ; 2515
+  push 3                                   ; 2516
+  arga 5                                   ; 2517
+  action cbPrior                           ; 2518  (S:113=tmsjc07.wav, I:3)
+  drop 2                                   ; 2519
+  push 114                                 ; 2520
+  arga 4                                   ; 2521
+  push 3                                   ; 2522
+  arga 5                                   ; 2523
+  action cbPrior                           ; 2524  (S:114=tmsjc08.wav, I:3)
+  drop 2                                   ; 2525
+  push 115                                 ; 2526
+  arga 4                                   ; 2527
+  push 3                                   ; 2528
+  arga 5                                   ; 2529
+  action cbPrior                           ; 2530  (S:115=tmsjc09.wav, I:3)
+  drop 2                                   ; 2531
+  push 116                                 ; 2532
+  arga 4                                   ; 2533
+  push 3                                   ; 2534
+  arga 5                                   ; 2535
+  action cbPrior                           ; 2536  (S:116=tmsjc10.wav, I:3)
+  drop 2                                   ; 2537
+  push 117                                 ; 2538
+  arga 4                                   ; 2539
+  push 3                                   ; 2540
+  arga 5                                   ; 2541
+  action cbPrior                           ; 2542  (S:117=tmsjc11.wav, I:3)
+  drop 2                                   ; 2543
+  jmp L2547                                ; 2544
+L2545:
+  action null                              ; 2545  ()
+  yield L2494                              ; 2546
+L2547:
+  action isCBEmpty                         ; 2547  ()
+  jz L2552                                 ; 2548
+  arga 1                                   ; 2549
+  action startTimer                        ; 2550  (O:?)
+  jmp L2554                                ; 2551
+L2552:
+  action null                              ; 2552  ()
+  yield L2547                              ; 2553
+L2554:
+  arga 1                                   ; 2554
+  push 3                                   ; 2555
+  arga 4                                   ; 2556
+  action timeGreater                       ; 2557  (I:?, I:3)
+  drop 1                                   ; 2558
+  jz L2573                                 ; 2559
+  push 118                                 ; 2560
+  arga 4                                   ; 2561
+  push 3                                   ; 2562
+  arga 5                                   ; 2563
+  action cbPrior                           ; 2564  (S:118=tmsjc12.wav, I:3)
+  drop 2                                   ; 2565
+  push 119                                 ; 2566
+  arga 4                                   ; 2567
+  push 3                                   ; 2568
+  arga 5                                   ; 2569
+  action cbPrior                           ; 2570  (S:119=tmsjc13.wav, I:3)
+  drop 2                                   ; 2571
+  jmp L2575                                ; 2572
+L2573:
+  action null                              ; 2573  ()
+  yield L2554                              ; 2574
+L2575:
+  action isCBEmpty                         ; 2575  ()
+  jz L2580                                 ; 2576
+  arga 1                                   ; 2577
+  action startTimer                        ; 2578  (O:?)
+  jmp L2582                                ; 2579
+L2580:
+  action null                              ; 2580  ()
+  yield L2575                              ; 2581
+L2582:
+  arga 1                                   ; 2582
+  push 5                                   ; 2583
+  arga 4                                   ; 2584
+  action timeGreater                       ; 2585  (I:?, I:5)
+  drop 1                                   ; 2586
+  jz L2601                                 ; 2587
+  push 120                                 ; 2588
+  arga 4                                   ; 2589
+  push 3                                   ; 2590
+  arga 5                                   ; 2591
+  action cbPrior                           ; 2592  (S:120=tmsjc14.wav, I:3)
+  drop 2                                   ; 2593
+  push 121                                 ; 2594
+  arga 4                                   ; 2595
+  push 3                                   ; 2596
+  arga 5                                   ; 2597
+  action cbPrior                           ; 2598  (S:121=tmsjc15.wav, I:3)
+  drop 2                                   ; 2599
+  jmp L2603                                ; 2600
+L2601:
+  action null                              ; 2601  ()
+  yield L2582                              ; 2602
+L2603:
+  action isCBEmpty                         ; 2603  ()
+  jz L2608                                 ; 2604
+  arga 1                                   ; 2605
+  action startTimer                        ; 2606  (O:?)
+  jmp L2610                                ; 2607
+L2608:
+  action null                              ; 2608  ()
+  yield L2603                              ; 2609
+L2610:
+  arga 1                                   ; 2610
+  push 5                                   ; 2611
+  arga 4                                   ; 2612
+  action timeGreater                       ; 2613  (I:?, I:5)
+  drop 1                                   ; 2614
+  jz L2623                                 ; 2615
+  push 122                                 ; 2616
+  arga 4                                   ; 2617
+  push 3                                   ; 2618
+  arga 5                                   ; 2619
+  action cbPrior                           ; 2620  (S:122=tmsjc16.wav, I:3)
+  drop 2                                   ; 2621
+  jmp L2625                                ; 2622
+L2623:
+  action null                              ; 2623  ()
+  yield L2610                              ; 2624
+L2625:
+  action isCBEmpty                         ; 2625  ()
+  jz L2630                                 ; 2626
+  arga 1                                   ; 2627
+  action startTimer                        ; 2628  (O:?)
+  jmp L2632                                ; 2629
+L2630:
+  action null                              ; 2630  ()
+  yield L2625                              ; 2631
+L2632:
+  argv -2                                  ; 2632
+  push 0                                   ; 2633
+  arga 4                                   ; 2634
+  action isGreater                         ; 2635  (I:p3, I:0)
+  drop 1                                   ; 2636
+  jz L2643                                 ; 2637
+  arga 1                                   ; 2638
+  push 4                                   ; 2639
+  arga 4                                   ; 2640
+  action timeGreater                       ; 2641  (I:?, I:4)
+  drop 1                                   ; 2642
+L2643:
+  jz L2663                                 ; 2643
+  push 123                                 ; 2644
+  arga 4                                   ; 2645
+  push 3                                   ; 2646
+  arga 5                                   ; 2647
+  action cbPrior                           ; 2648  (S:123=tmsjc17.wav, I:3)
+  drop 2                                   ; 2649
+  push 124                                 ; 2650
+  arga 4                                   ; 2651
+  push 3                                   ; 2652
+  arga 5                                   ; 2653
+  action cbPrior                           ; 2654  (S:124=tmsjc18.wav, I:3)
+  drop 2                                   ; 2655
+  push 125                                 ; 2656
+  arga 4                                   ; 2657
+  push 3                                   ; 2658
+  arga 5                                   ; 2659
+  action cbPrior                           ; 2660  (S:125=tmsjc19.wav, I:3)
+  drop 2                                   ; 2661
+  jmp L2665                                ; 2662
+L2663:
+  action null                              ; 2663  ()
+  yield L2632                              ; 2664
+L2665:
+  action isCBEmpty                         ; 2665  ()
+  jz L2670                                 ; 2666
+  arga 1                                   ; 2667
+  action startTimer                        ; 2668  (O:?)
+  jmp L2672                                ; 2669
+L2670:
+  action null                              ; 2670  ()
+  yield L2665                              ; 2671
+L2672:
+  arga 1                                   ; 2672
+  push 10                                  ; 2673
+  arga 4                                   ; 2674
+  action timeGreater                       ; 2675  (I:?, I:10)
+  drop 1                                   ; 2676
+  jz L2703                                 ; 2677
+  push 126                                 ; 2678
+  arga 4                                   ; 2679
+  push 3                                   ; 2680
+  arga 5                                   ; 2681
+  action cbPrior                           ; 2682  (S:126=tmsjc20.wav, I:3)
+  drop 2                                   ; 2683
+  push 127                                 ; 2684
+  arga 4                                   ; 2685
+  push 3                                   ; 2686
+  arga 5                                   ; 2687
+  action cbPrior                           ; 2688  (S:127=tmsgc03.wav, I:3)
+  drop 2                                   ; 2689
+  push 128                                 ; 2690
+  arga 4                                   ; 2691
+  push 3                                   ; 2692
+  arga 5                                   ; 2693
+  action cbPrior                           ; 2694  (S:128=tmsjc21.wav, I:3)
+  drop 2                                   ; 2695
+  push 129                                 ; 2696
+  arga 4                                   ; 2697
+  push 3                                   ; 2698
+  arga 5                                   ; 2699
+  action cbPrior                           ; 2700  (S:129=tmsjc22.wav, I:3)
+  drop 2                                   ; 2701
+  jmp L2705                                ; 2702
+L2703:
+  action null                              ; 2703  ()
+  yield L2672                              ; 2704
+L2705:
+  action isCBEmpty                         ; 2705  ()
+  jz L2710                                 ; 2706
+  arga 1                                   ; 2707
+  action startTimer                        ; 2708  (O:?)
+  jmp L2712                                ; 2709
+L2710:
+  action null                              ; 2710  ()
+  yield L2705                              ; 2711
+L2712:
+  arga 1                                   ; 2712
+  push 3                                   ; 2713
+  arga 4                                   ; 2714
+  action timeGreater                       ; 2715  (I:?, I:3)
+  drop 1                                   ; 2716
+  jz L2731                                 ; 2717
+  push 130                                 ; 2718
+  arga 4                                   ; 2719
+  push 3                                   ; 2720
+  arga 5                                   ; 2721
+  action cbPrior                           ; 2722  (S:130=tmsjc23.wav, I:3)
+  drop 2                                   ; 2723
+  push 131                                 ; 2724
+  arga 4                                   ; 2725
+  push 3                                   ; 2726
+  arga 5                                   ; 2727
+  action cbPrior                           ; 2728  (S:131=tmsjc24.wav, I:3)
+  drop 2                                   ; 2729
+  jmp L2733                                ; 2730
+L2731:
+  action null                              ; 2731  ()
+  yield L2712                              ; 2732
+L2733:
+  action isCBEmpty                         ; 2733  ()
+  jz L2738                                 ; 2734
+  arga 1                                   ; 2735
+  action startTimer                        ; 2736  (O:?)
+  jmp L2740                                ; 2737
+L2738:
+  action null                              ; 2738  ()
+  yield L2733                              ; 2739
+L2740:
+  arga 1                                   ; 2740
+  push 2                                   ; 2741
+  arga 4                                   ; 2742
+  action timeGreater                       ; 2743  (I:?, I:2)
+  drop 1                                   ; 2744
+  jz L2753                                 ; 2745
+  push 132                                 ; 2746
+  arga 4                                   ; 2747
+  push 3                                   ; 2748
+  arga 5                                   ; 2749
+  action cbPrior                           ; 2750  (S:132=tmsgc04.wav, I:3)
+  drop 2                                   ; 2751
+  jmp L2755                                ; 2752
+L2753:
+  action null                              ; 2753  ()
+  yield L2740                              ; 2754
+L2755:
+  arga 1                                   ; 2755
+  push 320                                 ; 2756
+  arga 4                                   ; 2757
+  action timeGreater                       ; 2758  (I:?, I:320)
+  drop 1                                   ; 2759
+  jz L2766                                 ; 2760
+  push 2                                   ; 2761
+  arga 4                                   ; 2762
+  action successAll                        ; 2763  (I:2)
+  drop 1                                   ; 2764
+  ret 4                                    ; 2765
+L2766:
+  action null                              ; 2766  ()
+  yield L2755                              ; 2767

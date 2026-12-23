@@ -1,0 +1,372 @@
+PRODUCTION TEAM
+
+Directed By
+Sean Vesce
+
+Produced By
+Scott Krager
+
+Lead Designed and Written By 
+Zachary Norman
+
+Interstate '76 Conceived By
+Zachary Norman
+Sean Vesce
+
+Lead Programmer 
+Dan Stanfill
+
+Art Director 
+Rick Glenn
+
+Associate Producer 
+Doug Pearson
+
+Technical Game Design
+David White
+
+Associate Designers  
+Lars Fuhrken-Batista 
+Michael Fletcher
+
+Assistant Designer
+Scot Kramarich
+
+Additional Mission Layout
+Brian Dean Jennings
+
+Additional Design Coordination 
+Chip James
+
+Engine Programmers
+Kurt Arnlund
+Scott T. Etherton 
+Marshall Robin
+Henry Yu
+
+3D Programmer
+Julio Jerez
+
+Artificial Intelligence Programmer
+Karl Meissner
+
+Audio Programmer
+Scott T. Etherton
+
+Multi-player Programmers
+Dan Kegel
+Marshall Robin
+Jerry Waldorf
+
+Vehicle Dynamics Programmer
+Dan Stanfill
+
+Engine Optimizations
+Jean-Marc Morel
+
+Tools Programmers
+Patrick Griffith
+Marshall Robin
+David White
+
+Additional Programmers
+Michael Douglas
+Glenn Eychaner
+John Northan
+Bill Nunan
+Dominik Weber
+
+3D Artists
+Lance Charnes
+Paul Waggonner
+
+2D Artists
+Gary Brunetti
+Jeff Jorczak
+Juan Carlos Rodriguez
+
+Production Coordinator 
+Chip James
+
+Assets Management
+David White
+Sung Yoo
+
+QA Project Lead
+Jason Wong
+
+Testers
+Chuck Bonini
+Jermaine Clarke
+James Coriston
+Chris Keim
+Todd Komesu
+Anthony Hatch Korotko
+Margie J. Luke
+Emily S. Moher
+Marietta Pashayan
+Matt Powers
+David Robkin
+Curtis Shenton
+Tony Villalobos
+
+Music Produced By
+Kelly W. Rogers
+Jason Slater
+
+Musical Direction By 
+Kelly W. Rogers
+Arion Salazar
+Jason Slater
+
+Original Music By
+Bullmark
+
+Music Written By
+Arion Salazar
+
+Music Performed By
+Jon Bendich
+Tom Coster
+Les Harris
+Brain Mantias
+Arion Salazar
+David Schul
+
+Additional Cutscene Music By
+Jeehun Hwang
+Jeremy Ruzumna
+
+Cutscene Animation by Mondo Media
+
+Project Supervisors
+Tova Adelman
+Melissa Kangeter
+
+Assistant Project Supervisor
+Vivian Barad
+
+Lead Artist
+Marco Bertoldo
+
+Artists
+
+Eric Chadwick
+Cody Chancellor
+Goose
+Dave Horowitz
+Manny Marquez
+Mat Smiley
+Donald Wang
+
+Sound Effects By Mix Magic Post Sound
+
+Project Supervisors
+Diana Blake
+Oscar Coy
+
+Sound Design and Mixing
+Derek Sample
+
+Additional Engineering
+Joel Avila
+Robert Corbett
+Mike Klinger
+Lou Thomas
+
+Simulation Weapon Sound Effects By SoundDelux, Inc.
+
+Additional Sound Effects and Engineering
+Michael Schwartz
+
+Vocal Direction
+Zachary Norman
+
+Voices
+Groove Champion.........Andrew Heckler
+Taurus..................Greg Eagles
+Skeeter.................Tom Kane
+Antonio Malochio........John DeLancie
+Jade Champion...........Lisa Picotte
+
+Additional Voices
+Kurt Arnlund
+Aaron Cammarata
+Lance Charnes
+Lars Fuhrken-Batista
+Jesse Donahue
+Greg Eagles
+Michael Fletcher
+Rick Glenn
+Sarah Hanlon
+Chris Hepburn
+Chip James
+Brian Dean Jennings
+Scott Lahman
+Tom Kane
+Michael Kirby
+Scott Krager
+Scot Kramarich
+Zachary Norman
+Doug Pearson
+Lisa Picotte
+Marshall Robin
+David Stohl
+Sean Vesce
+Travis
+
+
+Interstate '76 uses Smacker Video Technology.  
+Copyright 1994 by Invisible, Inc. d.b.a. RAD Software.
+
+Handwritten Font by T/Maker Company.  Copyright 1997.  
+All rights reserved.  ClickArt is a registered trademark 
+of T/Maker Company.  ClickArt Images copyright 1984-1994 
+by T/Maker Company.  All rights reserved. 
+
+
+ACTIVISION
+
+Executive Producer/Director of Production
+Frank Evers
+
+Director of Development
+Scott Lahman
+
+Vice President of Technology
+Stephen Crane
+
+Director of Multimedia Technology
+Henry Yu
+
+Director of QA and Customer Service
+Jim Summers
+
+QA Manager
+David Arnspiger
+
+Public Relations
+Kerstine Johnson
+
+Marketing 
+Henk Hartong
+
+Games Analysts
+John Harris 
+Jonathon Moses
+
+Documentation and Packaging
+Rick Glenn
+Erik Jensen
+Scott Krager
+Sylvia Orzel
+Mike Rivera
+Belinda Van Sickle
+
+Installer and Technical Help Files
+Adam Goldberg
+Mark Lamia
+Ronnie Lane
+Frankie Tam
+
+
+The Team Would Like To Thank The Following:
+
+Dion Brain
+Jack Burton
+Elizabeth Capps
+Gerald Chao
+John Clarke
+Jim Corbett
+Eveline Cureteu
+Eric Dandridge
+Woody England
+Maria Flagg
+J.J. Franzen
+Daren Friedendal
+Alan Gershenfeld
+Jamie Green
+David Grijns
+Matt Harmon
+Chris Hepburn
+Eric Johnson
+Brian Kelly
+Sean Kinnear
+Bobby Kotick
+Maryanne Lataif
+John Lemberger
+Jack Mamais
+Howard Marks
+Barbara Matias
+Veronica Milito
+Christi Moore
+Marc Norman
+Stephanie O
+Malley
+John Peck
+Lewis Petersen
+Huisok Pyon
+Kenny Ramirez
+Alec Tam
+Bob Troy
+Cindy Tse
+Trey Watkins
+Andy Zavattero
+
+
+Mr. Styles
+ Wardrobe Provided By
+Mr. Brown
+
+
+Vehicles Provided By
+ABX
+Dover-Picard Corporation
+Glenn, Inc.
+Major Motors
+Moth Trucks
+Phaedra Motor Company
+Vikea International
+
+
+Helicopters Provided By
+Quillery Helicopters of Lubbock
+
+
+No polygonal animals were harmed 
+during the making of this product
+
+
+
+
+
+
+
+
+
+
+
+
+
+"Do not follow where the path may lead. Go instead
+where there is no path and leave a trail."
+-Anonymous
+
+
+Dedicated to the memory of Joseph C. Vesce (1949-1995)
+
+
+
+
+
+
+
+
+
+
+
+
+
+STAY TUNED FOR THE NEXT 
+EPISODE OF INTERSTATE 
+76

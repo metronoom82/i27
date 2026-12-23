@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I76 RE — Live Monitor (BitTorrent-stijl, alleen echte metingen)</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111a2e; --panel2:#0e1728; --line:#1e2c47;
+    --txt:#e2e8f0; --muted:#8fa3c0; --cyan:#22d3ee; --amber:#fbbf24;
+    --green:#34d399; --red:#f87171; --grey:#64748b; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px 16px 30px}
+  .mono{font-family:Consolas,"Cascadia Code",Menlo,monospace}
+  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+  h1{font-size:19px;letter-spacing:.4px}
+  h1 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:1px;box-shadow:0 0 8px var(--green)}
+  .chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:13px;color:var(--muted)}
+  .chip b{color:var(--txt);font-weight:600}
+  .chip.real{border-color:#14532d}.chip.real b{color:var(--green)}
+  .chip.nodata b{color:var(--amber)}
+  .grow{flex:1}
+  .ring{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cyan) 0deg,#16233c 0deg)}
+  .ring .inner{width:66px;height:66px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:17px;font-weight:700;color:var(--cyan)}
+  .grid{display:grid;grid-template-columns:1.45fr 1fr;gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card h2{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:10px}
+  .full{grid-column:1 / -1}
+  /* NU BEZIG */
+  .now{grid-column:1 / -1;background:linear-gradient(135deg,#12203a,#0e1728);border:1px solid #23406e}
+  .now .big{font-size:20px;font-weight:650;line-height:1.3}
+  .now .meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .timer{font-size:32px;font-weight:700;color:var(--amber);letter-spacing:1px}
+  .bar{height:15px;background:#0a1322;border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0ea5e9,var(--cyan));transition:width .5s;border-radius:7px}
+  .bar>i.g{background:linear-gradient(90deg,#10b981,var(--green))}
+  .bar>i.a{background:linear-gradient(90deg,#f59e0b,var(--amber))}
+  .bar .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:700;color:#eaf6ff;text-shadow:0 1px 2px #000}
+  .pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--amber);animation:pl 1.2s infinite}
+  @keyframes pl{0%,100%{filter:brightness(1)}50%{filter:brightness(1.6)}}
+  /* LEEST NU */
+  .reading{margin-top:12px;background:#0a1120;border:1px solid #14532d;border-radius:10px;padding:10px 12px}
+  .reading .fname{font-size:15px;font-weight:650;color:var(--green);word-break:break-all}
+  .reading .rmeta{display:flex;gap:12px;flex-wrap:wrap;margin-top:7px;align-items:center;font-size:13px;color:var(--muted)}
+  /* BitTorrent-tabel */
+  table.torrent{width:100%;border-collapse:collapse;font-size:13px}
+  table.torrent th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);padding:5px 8px;border-bottom:1px solid var(--line)}
+  table.torrent td{padding:7px 8px;border-bottom:1px dashed var(--line);vertical-align:middle}
+  table.torrent tr:last-child td{border-bottom:none}
+  table.torrent .nm{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
+  .st.now{background:#422006;color:var(--amber)}
+  .st.wait{background:#16233c;color:var(--muted)}
+  .st.blocked{background:#3f1d1d;color:#fecaca}
+  .st.done{background:#052e1f;color:var(--green)}
+  .spd{color:var(--cyan)} .eta{color:var(--violet)} .none{color:var(--grey)}
+  /* stappen */
+  .steplist{list-style:none;max-height:300px;overflow:auto}
+  .steplist li{padding:6px 2px;border-bottom:1px dashed var(--line);font-size:13px;display:flex;gap:9px;align-items:baseline}
+  .steplist li:last-child{border-bottom:none}
+  .steplist .sname{flex:1}
+  .steplist .sdur{color:var(--green);white-space:nowrap}
+  .steplist .gapl{color:var(--grey);font-size:11.5px;white-space:nowrap}
+  .steplist .running .sdur{color:var(--amber)}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 10px;text-align:center}
+  .stat .v{font-size:18px;font-weight:700;color:var(--cyan)}
+  .stat .v.g{color:var(--green)}.stat .v.a{color:var(--amber)}.stat .v.v{color:var(--violet)}
+  .stat .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
+  /* categorieën */
+  .bar-row{margin:9px 0}
+  .bar-row .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+  .bar-row .top .pct{color:var(--cyan);font-weight:650}
+  .bar2{height:11px;background:#0a1322;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .bar2>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0ea5e9,var(--cyan));transition:width .7s;border-radius:6px}
+  .bar2>i.full{background:linear-gradient(90deg,#10b981,var(--green))}
+  .bar2>i.low{background:linear-gradient(90deg,#f59e0b,var(--amber))}
+  /* log */
+  .logbox{background:#0a1120;border:1px solid var(--line);border-radius:9px;padding:10px 12px;max-height:280px;overflow:auto;font-size:12.6px}
+  .logbox div{padding:1.5px 0;white-space:pre-wrap;word-break:break-word}
+  .lt{color:var(--grey)}.ldt{color:#3d4f6e;font-size:11px}
+  .k-start{color:var(--amber)}.k-done{color:var(--green)}.k-note{color:var(--cyan)}
+  .k-info{color:var(--muted)}.k-step{color:#c4b5fd}.k-read{color:#6ee7b7}.k-prog{color:#7dd3fc}
+  .offline{background:#3f1d1d;border:1px solid var(--red);color:#fecaca;padding:10px 14px;border-radius:10px;margin-bottom:12px;display:none}
+  .idlemark{color:var(--green)}
+  .hint{font-size:11.5px;color:var(--grey);margin-top:6px}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="offline" id="offline">⚠ Geen verbinding met de statusserver — probeer opnieuw…</div>
+<header>
+  <h1><span class="dot" id="hdot"></span>I76 RE — LIVE MONITOR</h1>
+  <div class="ring" id="ring"><div class="inner mono" id="ringpct">0%</div></div>
+  <div class="chip">sessie <b class="mono" id="sessie">–</b></div>
+  <div class="chip">klok <b class="mono" id="klok">–</b></div>
+  <div class="chip real">gemeten werktijd <b class="mono" id="werktime">–</b></div>
+  <div class="chip">pauzes <b class="mono" id="pausetime">–</b></div>
+  <div class="chip">acties <b class="mono" id="klaar">0</b> · wachtrij <b class="mono" id="wacht">0</b></div>
+  <div class="chip real">stappen <b class="mono" id="nstappen">0</b> · regels gelezen <b class="mono" id="nregels">0</b></div>
+  <div class="grow"></div>
+</header>
+
+<div class="grid">
+
+  <div class="card now">
+    <h2>Nu bezig — echte tijd, echte voortgang</h2>
+    <div id="nowwrap">
+      <div class="big"><span class="pulse"></span> <span id="nowtext">ophalen…</span></div>
+      <div class="meta">
+        <div class="timer mono" id="nowtimer">0:00</div>
+        <div style="flex:1;min-width:220px">
+          <div class="bar"><i id="progfill"></i><span class="pct mono" id="progpct">–</span></div>
+        </div>
+        <div class="chip real mono" id="speedchip">snelheid: nog geen meting</div>
+        <div class="chip mono" id="etachip">ETA: nog geen meting</div>
+        <div class="chip mono" id="gapchip">pauze vooraf: –</div>
+      </div>
+      <div class="hint" id="proglabel"></div>
+      <div class="reading" id="readbox">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:5px">Leest nu (live)</div>
+        <div class="fname mono" id="readfile">—</div>
+        <div class="rmeta">
+          <div style="flex:1;min-width:200px">
+            <div class="bar" style="height:12px"><i class="g" id="readfill"></i><span class="pct mono" id="readpct"></span></div>
+          </div>
+          <span class="mono spd" id="readspeed"></span>
+          <span class="mono eta" id="readeta"></span>
+          <span class="mono" id="readdetail" style="color:var(--muted)"></span>
+        </div>
+      </div>
+    </div>
+    <div id="idlewrap" style="display:none">
+      <div class="big idlemark">✓ Even niets actiefs — volgende taak start zodra de agent verder gaat.</div>
+      <div class="hint" id="idlehint"></div>
+    </div>
+  </div>
+
+  <div class="card full">
+    <h2>Overdracht — BitTorrent-stijl (alles uit echte metingen, niets geschat)</h2>
+    <table class="torrent">
+      <thead><tr>
+        <th style="width:34%">Naam</th><th style="width:22%">Voortgang</th><th style="width:12%">Gedaan</th>
+        <th style="width:12%">Snelheid</th><th style="width:12%">ETA / duur</th><th style="width:8%">Status</th>
+      </tr></thead>
+      <tbody id="torrentbody"></tbody>
+    </table>
+    <div class="hint" id="torrenthint"></div>
+  </div>
+
+  <div class="card">
+    <h2>Stappen van huidige activiteit — echt gemeten</h2>
+    <ul class="steplist" id="steplist"><li style="color:var(--muted)">nog geen stappen gemeten</li></ul>
+  </div>
+
+  <div class="card">
+    <h2>Metingen tussen stappen (echte klok)</h2>
+    <div class="stats" id="gapstats"></div>
+    <div class="hint" id="gaphint"></div>
+  </div>
+
+  <div class="card">
+    <h2>Categorieën — projectvoortgang</h2>
+    <div id="cats"></div>
+  </div>
+
+  <div class="card">
+    <h2>Tellers — echte stand</h2>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="card full">
+    <h2>Afgerond — echte duren, stappen en pauzes</h2>
+    <ul class="donelist steplist" id="done" style="max-height:220px"></ul>
+  </div>
+
+  <div class="card full">
+    <h2>Live log — met echte tussenpozen</h2>
+    <div class="logbox mono" id="log"></div>
+  </div>
+
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+function hms(s){s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  return h?`${h}:${pad(m)}:${pad(x)}`:`${m}:${pad(x)}`;}
+function dur(s){s=Number(s)||0;if(s<10)return s.toFixed(1)+'s';s=Math.round(s);
+  if(s<60)return s+'s';if(s<3600)return Math.floor(s/60)+'m '+pad(s%60)+'s';
+  return Math.floor(s/3600)+'u '+pad(Math.floor(s%3600/60))+'m';}
+function esc(t){return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+let D=null, off=0, fetchOK=false;
+async function poll(){
+  try{
+    const r=await fetch('/api/status?'+Date.now());
+    D=await r.json();
+    if(D.server_now) off=D.server_now-Date.now()/1000;
+    fetchOK=true;$('offline').style.display='none';
+  }catch(e){fetchOK=false;$('offline').style.display='block';}
+}
+function nowS(){return Date.now()/1000+off;}
+
+function measuredStats(){
+  // alles uit echte data
+  const done=D.done||[], c=D.current, n=nowS();
+  let work=done.reduce((a,d)=>a+(d.duration||0),0);
+  let pause=done.reduce((a,d)=>a+(d.gap_time||0),0);
+  let steps=done.reduce((a,d)=>a+(d.steps||0),0);
+  if(c){work+=n-c.started_at;steps+=(c.steps||[]).length+(c.step?1:0);}
+  const lines=(D.reads_recent||[]).reduce((a,r)=>a+(r.done||0),0);
+  return {work,pause,steps,lines,n};
+}
+
+function render(){
+  if(!D)return;
+  const n=nowS();
+  $('sessie').textContent=hms(n-(D.session_start||n));
+  $('klok').textContent=new Date(n*1000).toLocaleTimeString('nl-NL');
+  $('hdot').style.background=fetchOK?'var(--green)':'var(--red)';
+  $('hdot').style.boxShadow='0 0 8px '+(fetchOK?'var(--green)':'var(--red)');
+
+  const ms=measuredStats();
+  $('werktime').textContent=hms(ms.work);
+  $('pausetime').textContent=dur(ms.pause);
+  $('klaar').textContent=(D.done||[]).length;
+  $('wacht').textContent=(D.queue||[]).length;
+  $('nstappen').textContent=ms.steps;
+  $('nregels').textContent=ms.lines;
+
+  // ring: categorieën (echte stand)
+  const cats=D.categories||[];
+  const tDone=cats.reduce((a,c)=>a+(c.done||0),0), tTot=cats.reduce((a,c)=>a+(c.total||0),0);
+  const pctAll=tTot>0?100*tDone/tTot:0;
+  $('ringpct').textContent=Math.round(pctAll)+'%';
+  $('ring').style.background=`conic-gradient(var(--cyan) 0deg, var(--cyan) ${pctAll*3.6}deg, #16233c ${pctAll*3.6}deg)`;
+
+  renderNow(n);
+  renderTorrent(n);
+  renderSteps(n);
+  renderGaps(n);
+  renderCats(cats);
+  renderCounters();
+  renderDone();
+  renderLog();
+}
+
+function renderNow(n){
+  const c=D.current;
+  if(!c){
+    $('nowwrap').style.display='none';$('idlewrap').style.display='block';
+    const last=(D.done||[]).slice(-1)[0];
+    $('idlehint').textContent=last?'laatste actie duurde '+dur(last.duration)+' (echt gemeten) — einde '+last.text:'';
+    return;
+  }
+  $('nowwrap').style.display='block';$('idlewrap').style.display='none';
+  $('nowtext').textContent=c.text;
+  $('nowtimer').textContent=hms(n-c.started_at);
+  $('gapchip').textContent='pauze vooraf: '+(c.gap_before!=null?dur(c.gap_before):'–');
+  const el=n-c.started_at;
+
+  // voortgang: echte prog, anders stappen, anders gemeten snelheid
+  let pct=null, plabel='';
+  if(c.prog&&c.prog.total>0){
+    pct=100*c.prog.done/c.prog.total;
+    plabel=(c.prog.label||'voortgang')+' — '+c.prog.done+'/'+c.prog.total;
+  }else{
+    const doneSteps=(c.steps||[]).length;
+    if(c.step){pct=null;plabel='stap '+(doneSteps+1)+' actief — nog geen totaal opgegeven';}
+    else if(doneSteps>0){plabel=doneSteps+' stappen afgerond';}
+  }
+  if(pct!=null){
+    $('progfill').style.width=Math.min(100,pct).toFixed(1)+'%';
+    $('progfill').className=pct>=100?'g':'';
+    $('progpct').textContent=pct.toFixed(1)+'%';
+  }else{
+    $('progfill').style.width=(c.step?Math.min(95,((n-c.step.started_at)%3)/3*100):0)+'%';
+    $('progfill').className='a';
+    $('progpct').textContent=c.step?'meten…':'–';
+  }
+  $('proglabel').textContent=plabel;
+
+  // echte snelheid + ETA
+  let speed='snelheid: nog geen meting', eta='ETA: nog geen meting';
+  if(c.prog&&c.prog.done>0&&el>2){
+    const r=c.prog.done/el;
+    speed='snelheid: '+(r*60).toFixed(1)+' eenheden/min (echt gemeten)';
+    const rest=c.prog.total-c.prog.done;
+    eta='ETA: ~'+dur(rest/r)+' (o.b.v. gemeten snelheid)';
+  }else if((c.steps||[]).length>=2){
+    const tot=(c.steps||[]).reduce((a,s)=>a+s.duration,0);
+    const avg=tot/(c.steps||[]).length;
+    speed='stapduur gem. '+dur(avg)+' (echt gemeten)';
+    eta='ETA: geen totaal bekend — eerst voortgang meten';
+  }
+  $('speedchip').textContent=speed;
+  $('etachip').textContent=eta;
+
+  // leest nu
+  const r=(D.reading&&(n-D.reading.ts)<180)?D.reading:null;
+  if(r){
+    $('readfile').textContent=r.file;
+    if(r.total&&r.done!=null){
+      const p=100*r.done/r.total;
+      $('readfill').style.width=Math.min(100,p).toFixed(1)+'%';
+      $('readpct').textContent=p.toFixed(1)+'%';
+    }else{$('readfill').style.width='30%';$('readpct').textContent='bezig';}
+    $('readspeed').textContent=r.rate?('leessnelheid: '+r.rate+' regels/s (echt gemeten)'):'leessnelheid: meten…';
+    if(r.rate&&r.total&&r.done!=null&&r.total>r.done){
+      $('readeta').textContent='nog ~'+dur((r.total-r.done)/r.rate)+' (o.b.v. gemeten snelheid)';
+    }else $('readeta').textContent='';
+    $('readdetail').textContent=(r.detail?r.detail+' · ':'')+(r.total?((r.done!=null?r.done:'?')+'/'+r.total+' regels'):'');
+  }else{
+    const last=(D.reads_recent||[]).slice(-1)[0];
+    $('readfile').textContent=last?('laatst gelezen: '+last.file+' ('+dur(n-last.ts)+' geleden)'):'nog niets gelezen';
+    $('readfill').style.width='0%';$('readpct').textContent='';
+    $('readspeed').textContent='';$('readeta').textContent='';$('readdetail').textContent='';
+  }
+}
+
+function renderTorrent(n){
+  const rows=[];
+  const c=D.current;
+  // actieve regel
+  if(c){
+    let pct=0,plbl='–',done='–',spd='–',eta='–';
+    if(c.prog&&c.prog.total>0){
+      pct=100*c.prog.done/c.prog.total;plbl=pct.toFixed(1)+'%';
+      done=c.prog.done+'/'+c.prog.total;
+      const el=n-c.started_at;
+      if(c.prog.done>0&&el>2){const r=c.prog.done/el;spd=(r*60).toFixed(1)+'/min';
+        eta='~'+dur((c.prog.total-c.prog.done)/r);}
+      else spd='meten…';
+    }else if(c.step){
+      plbl='meten…';done=((c.steps||[]).length+1)+'e stap';spd='–';eta='–';
+    }else{plbl='–';done=(c.steps||[]).length+' stappen';}
+    rows.push({nm:'▶ '+c.text,pct,plbl,done,spd,eta,st:['now','bezig']});
+  }
+  // wachtrij
+  for(const q of (D.queue||[])){
+    const blocked=/GEBLOKKEERD|wacht op/i.test(q.text);
+    rows.push({nm:q.text,pct:0,plbl:'0%',done:'–',spd:'–',eta:'–',
+      st:blocked?['blocked','geblokkeerd']:['wait','wacht']});
+  }
+  // recent afgerond (laatste 6)
+  for(const d of (D.done||[]).slice(-6).reverse()){
+    rows.push({nm:'✔ '+d.text,pct:100,plbl:'100%',done:dur(d.duration),
+      spd:(d.steps?d.steps+' st.':'')+(d.gap_time?' · '+dur(d.gap_time)+' pauze':''),
+      eta:dur(d.duration),st:['done','klaar']});
+  }
+  $('torrentbody').innerHTML=rows.map(r=>`<tr>
+    <td class="nm" title="${esc(r.nm)}">${esc(r.nm)}</td>
+    <td><div class="bar" style="height:13px"><i class="${r.pct>=100?'g':(r.pct>0?'':'')}" style="width:${Math.min(100,r.pct)}%"></i><span class="pct mono">${esc(String(r.plbl))}</span></div></td>
+    <td class="mono">${esc(String(r.done))}</td>
+    <td class="mono spd">${esc(String(r.spd))}</td>
+    <td class="mono eta">${esc(String(r.eta))}</td>
+    <td><span class="st ${r.st[0]}">${r.st[1]}</span></td></tr>`).join('')
+    ||'<tr><td colspan="6" style="color:var(--muted)">geen regels</td></tr>';
+
+  // echte samenvatting
+  const done=D.done||[];
+  if(done.length){
+    const tot=done.reduce((a,d)=>a+d.duration,0),avg=tot/done.length;
+    const rem=(D.queue||[]).length+(c?1:0);
+    $('torrenthint').textContent='Echte metingen: '+done.length+' acties klaar, gemiddeld '+dur(avg)
+      +' per actie; resterende '+rem+' acties → ~'+dur(avg*rem)+' als het gemiddelde standhoudt'
+      +'; geen enkele ETA op dit scherm is geschat zonder meting.';
+  }else{
+    $('torrenthint').textContent='Nog geen afgeronde acties — zodra de eerste metingen er zijn, verschijnen hier echte gemiddelden en ETA’s.';
+  }
+}
+
+function renderSteps(n){
+  const c=D.current;
+  if(!c||!((c.steps||[]).length||c.step)){
+    $('steplist').innerHTML='<li style="color:var(--muted)">nog geen stappen gemeten</li>';return;
+  }
+  const items=[];
+  for(const s of (c.steps||[])){
+    items.push(`<li><span class="sname">${esc(s.text)}</span>
+      <span class="gapl">${s.gap_before!=null?'+'+dur(s.gap_before)+' pauze':''}</span>
+      <span class="sdur mono">${dur(s.duration)}</span></li>`);
+  }
+  if(c.step){
+    items.push(`<li class="running"><span class="sname"><span class="pulse"></span> ${esc(c.step.text)}</span>
+      <span class="gapl">${c.step.gap_before!=null?'+'+dur(c.step.gap_before)+' pauze':''}</span>
+      <span class="sdur mono">${dur(n-c.step.started_at)}…</span></li>`);
+  }
+  $('steplist').innerHTML=items.join('');
+}
+
+function renderGaps(n){
+  const c=D.current;
+  const steps=c?(c.steps||[]):[];
+  const gaps=steps.map(s=>s.gap_before).filter(g=>g!=null);
+  const durs=steps.map(s=>s.duration);
+  const allDone=D.done||[];
+  const doneGaps=allDone.map(d=>d.gap_time||0);
+  const stats=[
+    ['laatste pauze', gaps.length?dur(gaps[gaps.length-1]):'–','a'],
+    ['pauzes deze activiteit', gaps.length?dur(gaps.reduce((a,b)=>a+b,0)):'–','a'],
+    ['gem. pauze', gaps.length?dur(gaps.reduce((a,b)=>a+b,0)/gaps.length):'–','a'],
+    ['gem. stapduur', durs.length?dur(durs.reduce((a,b)=>a+b,0)/durs.length):'–','g'],
+    ['langste stap', durs.length?dur(Math.max(...durs)):'–','g'],
+    ['pauze vóór deze actie', c&&c.gap_before!=null?dur(c.gap_before):'–','v'],
+    ['pauzes totaal (sessie)', doneGaps.length?dur(doneGaps.reduce((a,b)=>a+b,0)):'–','v'],
+    ['stappen totaal (sessie)', String(allDone.reduce((a,d)=>a+(d.steps||0),0)+(c?steps.length+(c.step?1:0):0)),''],
+    ['lezingen recente', String((D.reads_recent||[]).length),'']
+  ];
+  $('gapstats').innerHTML=stats.map(s=>`<div class="stat"><div class="v mono ${s[2]||''}">${esc(String(s[1]))}</div><div class="l">${esc(s[0])}</div></div>`).join('');
+  $('gaphint').textContent='Elke waarde hierboven is een klokmeting tussen twee echte handelingen — niets is een schatting.';
+}
+
+function renderCats(cats){
+  $('cats').innerHTML=cats.length?cats.map(c=>{
+    const p=c.total>0?100*c.done/c.total:0;
+    const cls=p>=100?'full':(p<35?'low':'');
+    return `<div class="bar-row">
+      <div class="top"><span>${esc(c.name)} <span style="color:var(--grey)">${c.unit?esc(c.unit):''}</span></span>
+      <span class="pct mono">${Math.round(p)}% · ${c.done}/${c.total}</span></div>
+      <div class="bar2"><i class="${cls}" style="width:${p}%"></i></div></div>`;
+  }).join(''):'<div style="color:var(--muted)">geen categorieën</div>';
+}
+
+function renderCounters(){
+  const st=D.counters||{};
+  $('stats').innerHTML=Object.entries(st).map(([k,v])=>{
+    const val=(v&&typeof v==='object')?v.v:v, max=(v&&typeof v==='object')?(v.max||0):0;
+    const bar=max>0?`<div class="bar2" style="margin:6px auto 0"><i class="${val>=max?'full':''}" style="width:${Math.min(100,100*val/max)}%"></i></div>`:'';
+    return `<div class="stat"><div class="v mono">${esc(String(val))}${max>0?`<span style="font-size:11px;color:var(--grey)">/${max}</span>`:''}</div>
+      <div class="l">${esc(k.replace(/_/g,' '))}</div>${bar}</div>`;
+  }).join('')||'<div class="stat"><div class="l">geen tellers</div></div>';
+}
+
+function renderDone(){
+  const dn=(D.done||[]).slice(-12).reverse();
+  $('done').innerHTML=dn.length?dn.map(d=>{
+    const extra=[];
+    if(d.steps)extra.push(d.steps+' stappen');
+    if(d.step_time)extra.push(dur(d.step_time)+' stapwerk');
+    if(d.gap_time)extra.push(dur(d.gap_time)+' pauze');
+    if(d.nreads)extra.push(d.nreads+' lezingen');
+    return `<li><span class="sname">${esc(d.text)}</span>
+      <span class="gapl">${esc(extra.join(' · '))}</span>
+      <span class="sdur mono">${dur(d.duration)}</span></li>`;
+  }).join(''):'<li style="color:var(--muted)">nog niets afgerond in deze sessie</li>';
+}
+
+function renderLog(){
+  const lg=(D.log||[]).slice(-40);
+  $('log').innerHTML=lg.map(l=>{
+    const dt=(l.dt!=null&&l.dt>=1)?`<span class="ldt">+${dur(l.dt)}</span>`:'';
+    return `<div><span class="lt">${l.t}</span> ${dt} <span class="k-${l.kind}">${esc(l.text)}</span></div>`;
+  }).join('');
+  const lb=$('log');lb.scrollTop=lb.scrollHeight;
+}
+
+function tick(){
+  if(D&&D.current){
+    $('nowtimer').textContent=hms(nowS()-D.current.started_at);
+  }
+}
+poll().then(render);
+setInterval(async()=>{await poll();render();},1000);
+setInterval(tick,250);
+</script>
+</body>
+</html>

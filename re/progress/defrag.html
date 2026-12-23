@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Schijfdefragmentatie - I76 RE-voortgang</title>
+<style>
+  body { background:#008080; font-family:"MS Sans Serif",Tahoma,sans-serif; margin:0; padding:18px; }
+  .win { background:#c0c0c0; border:2px solid; border-color:#ffffff #404040 #404040 #ffffff; width:720px; margin:0 auto; box-shadow:2px 2px 0 rgba(0,0,0,.4); }
+  .title { background:linear-gradient(90deg,#000080,#1084d0); color:#fff; font-weight:bold; padding:3px 6px; font-size:13px; display:flex; justify-content:space-between; }
+  .title .btn { background:#c0c0c0; border:1px solid; border-color:#fff #404040 #404040 #fff; width:18px; height:16px; text-align:center; color:#000; font-size:11px; line-height:15px; font-weight:bold; }
+  .content { padding:10px; }
+  .frame { border:2px solid; border-color:#404040 #fff #fff #404040; background:#fff; padding:8px; }
+  .grid { display:grid; grid-template-columns:repeat(32,1fr); gap:2px; margin:6px 0 10px; }
+  .blk { height:12px; background:#ffffff; border:1px solid #c8c8c8; }
+  .done { background:#0000c8; border-color:#0000a0; }
+  .active { background:#00c800; border-color:#00a000; }
+  .error { background:#c80000; border-color:#a00000; }
+  .skip { background:#d8d8d8; border-color:#c0c0c0; }
+  .legend { font-size:11px; margin:4px 0; display:flex; gap:14px; flex-wrap:wrap; }
+  .legend span { display:inline-flex; align-items:center; gap:4px; }
+  .sw { width:11px; height:11px; border:1px solid #808080; display:inline-block; }
+  .barframe { border:2px solid; border-color:#404040 #fff #fff #404040; height:20px; background:#fff; padding:2px; margin:6px 0; }
+  .bar { height:100%; width:0; background:repeating-linear-gradient(90deg,#0000c8 0 10px,#c0c0c0 10px 12px); transition:width .5s; }
+  .pct { font-weight:bold; text-align:center; font-size:12px; margin:2px 0; }
+  table { width:100%; border-collapse:collapse; font-size:11px; margin-top:8px; }
+  td,th { border:1px solid #808080; padding:2px 5px; text-align:left; }
+  th { background:#c0c0c0; }
+  .log { margin-top:8px; border:2px solid; border-color:#404040 #fff #fff #404040; background:#000; color:#0f0; font-family:monospace; font-size:11px; height:110px; overflow-y:auto; padding:4px; white-space:pre-wrap; }
+  .state-done { color:#0000a0; font-weight:bold; }
+  .state-active { color:#008000; font-weight:bold; }
+  .state-error { color:#c80000; font-weight:bold; }
+  .state-todo { color:#606060; }
+  .updated { font-size:10px; color:#404040; text-align:right; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="title"><span>🪟 Schijfdefragmentatie — I76 RE-voortgang</span><span><span class="btn">_</span> <span class="btn">□</span> <span class="btn">×</span></span></div>
+  <div class="content">
+    <div class="pct" id="pct">0% voltooid — analyseren…</div>
+    <div class="barframe"><div class="bar" id="bar"></div></div>
+    <div class="frame">
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span><span class="sw" style="background:#0000c8"></span> voltooid</span>
+        <span><span class="sw" style="background:#00c800"></span> bezig</span>
+        <span><span class="sw" style="background:#ffffff"></span> te doen</span>
+        <span><span class="sw" style="background:#d8d8d8"></span> overgeslagen</span>
+        <span><span class="sw" style="background:#c80000"></span> fout</span>
+      </div>
+    </div>
+    <table id="tasks"><tr><th>taak</th><th>status</th><th>voortgang</th><th>detail</th></tr></table>
+    <div class="log" id="log"></div>
+    <div class="updated" id="updated"></div>
+  </div>
+</div>
+<script>
+const NBLK = 32*14; // 448 blokken
+const grid = document.getElementById('grid');
+for (let i=0;i<NBLK;i++){ const d=document.createElement('div'); d.className='blk'; grid.appendChild(d); }
+const blks = [...grid.children];
+async function tick(){
+  try{
+    const r = await fetch('status.json?'+Date.now());
+    const s = await r.json();
+    const total = s.tasks.reduce((a,t)=>a+(t.units||1),0);
+    const done  = s.tasks.reduce((a,t)=>a+(t.done||0),0);
+    const pct = total? Math.floor(done*1000/total)/10 : 0;
+    document.getElementById('pct').textContent =
+      pct.toFixed(1)+'% voltooid — '+done+' / '+total+' eenheden';
+    document.getElementById('bar').style.width = pct+'%';
+    // raster vullen
+    let idx = 0;
+    const per = NBLK/total;
+    s.tasks.forEach(t=>{
+      const u=t.units||1;
+      const cls = t.state==='done'?'done':t.state==='active'?'active':t.state==='error'?'error':'';
+      for(let i=0;i<u && idx<NBLK;i++,idx++){
+        const cell = blks[Math.min(NBLK-1,Math.floor(idx))];
+        cell.className = 'blk '+(i<(t.done||0)? (t.state==='error'?'error':'done') : (t.state==='active'&&i===(t.done||0)?'active':''));
+        if (t.state==='skip') cell.className='blk skip';
+      }
+    });
+    for(;idx<NBLK;idx++) blks[idx].className='blk';
+    // taken
+    const tbl = document.getElementById('tasks');
+    tbl.innerHTML = '<tr><th>taak</th><th>status</th><th>voortgang</th><th>detail</th></tr>' +
+      s.tasks.map(t=>{
+        const u=t.units||1, d=t.done||0;
+        return `<tr><td>${t.name}</td><td class="state-${t.state}">${t.state}</td>`+
+               `<td>${d}/${u} (${u?Math.floor(d*100/u):0}%)</td><td>${t.detail||''}</td></tr>`;
+      }).join('');
+    document.getElementById('log').textContent = (s.log||[]).slice(-40).join('\n');
+    document.getElementById('updated').textContent = 'bijgewerkt: '+(s.updated||'?');
+  }catch(e){ document.getElementById('pct').textContent='wacht op status.json…'; }
+}
+tick(); setInterval(tick, 1500);
+</script>
+</body>
+</html>

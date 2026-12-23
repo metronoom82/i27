@@ -1,0 +1,556 @@
+{
+ "vol_space": 171238,
+ "block_size": 2048,
+ "sectors": 319588,
+ "files": [
+  {
+   "path": "CUTSCENE/ANG05F01.SMK",
+   "lba": 22,
+   "size": 4684620
+  },
+  {
+   "path": "CUTSCENE/ANG06F01.SMK",
+   "lba": 2310,
+   "size": 9183812
+  },
+  {
+   "path": "CUTSCENE/ANG16F01.SMK",
+   "lba": 6795,
+   "size": 38628332
+  },
+  {
+   "path": "CUTSCENE/CREDF01.SMK",
+   "lba": 125962,
+   "size": 9132096
+  },
+  {
+   "path": "CUTSCENE/INT01F01.SMK",
+   "lba": 25657,
+   "size": 28849916
+  },
+  {
+   "path": "CUTSCENE/INT02F01.SMK",
+   "lba": 39744,
+   "size": 6769780
+  },
+  {
+   "path": "CUTSCENE/INT03F01.SMK",
+   "lba": 43050,
+   "size": 7827628
+  },
+  {
+   "path": "CUTSCENE/INT04F01.SMK",
+   "lba": 46873,
+   "size": 4206640
+  },
+  {
+   "path": "CUTSCENE/INT05F01.SMK",
+   "lba": 48928,
+   "size": 9004908
+  },
+  {
+   "path": "CUTSCENE/INT06F01.SMK",
+   "lba": 53325,
+   "size": 4841292
+  },
+  {
+   "path": "CUTSCENE/INT07F01.SMK",
+   "lba": 55689,
+   "size": 12386200
+  },
+  {
+   "path": "CUTSCENE/INT08F01.SMK",
+   "lba": 61737,
+   "size": 1230904
+  },
+  {
+   "path": "CUTSCENE/INT09F01.SMK",
+   "lba": 62339,
+   "size": 4368992
+  },
+  {
+   "path": "CUTSCENE/INT10F01.SMK",
+   "lba": 64473,
+   "size": 12673728
+  },
+  {
+   "path": "CUTSCENE/INT11F01.SMK",
+   "lba": 70662,
+   "size": 3442208
+  },
+  {
+   "path": "CUTSCENE/INT12F01.SMK",
+   "lba": 72343,
+   "size": 5342452
+  },
+  {
+   "path": "CUTSCENE/INT13F01.SMK",
+   "lba": 74952,
+   "size": 5924676
+  },
+  {
+   "path": "CUTSCENE/INT14F01.SMK",
+   "lba": 77845,
+   "size": 7412044
+  },
+  {
+   "path": "CUTSCENE/INT15F01.SMK",
+   "lba": 81465,
+   "size": 5082084
+  },
+  {
+   "path": "CUTSCENE/INT16F01.SMK",
+   "lba": 83947,
+   "size": 8049056
+  },
+  {
+   "path": "CUTSCENE/INTROF01.SMK",
+   "lba": 130422,
+   "size": 49783976
+  },
+  {
+   "path": "CUTSCENE/OUT01F01.SMK",
+   "lba": 87878,
+   "size": 5637952
+  },
+  {
+   "path": "CUTSCENE/OUT02F01.SMK",
+   "lba": 90631,
+   "size": 5344064
+  },
+  {
+   "path": "CUTSCENE/OUT03F01.SMK",
+   "lba": 93241,
+   "size": 10896044
+  },
+  {
+   "path": "CUTSCENE/OUT04F01.SMK",
+   "lba": 98562,
+   "size": 6079500
+  },
+  {
+   "path": "CUTSCENE/OUT08F01.SMK",
+   "lba": 101531,
+   "size": 8932652
+  },
+  {
+   "path": "CUTSCENE/OUT12F01.SMK",
+   "lba": 105893,
+   "size": 4631424
+  },
+  {
+   "path": "CUTSCENE/OUT15F01.SMK",
+   "lba": 108155,
+   "size": 19523956
+  },
+  {
+   "path": "CUTSCENE/OUT17F01.SMK",
+   "lba": 117689,
+   "size": 16941940
+  },
+  {
+   "path": "MISSIONS/A01.MSN",
+   "lba": 154931,
+   "size": 83713
+  },
+  {
+   "path": "MISSIONS/A01.TER",
+   "lba": 156662,
+   "size": 294912
+  },
+  {
+   "path": "MISSIONS/M01.MSN",
+   "lba": 154748,
+   "size": 25785
+  },
+  {
+   "path": "MISSIONS/M01.TER",
+   "lba": 156806,
+   "size": 294912
+  },
+  {
+   "path": "MISSIONS/M02.MSN",
+   "lba": 154761,
+   "size": 21061
+  },
+  {
+   "path": "MISSIONS/M02.TER",
+   "lba": 156950,
+   "size": 393216
+  },
+  {
+   "path": "MISSIONS/M03.MSN",
+   "lba": 154772,
+   "size": 44109
+  },
+  {
+   "path": "MISSIONS/M03.TER",
+   "lba": 157142,
+   "size": 294912
+  },
+  {
+   "path": "MISSIONS/M04.MSN",
+   "lba": 154794,
+   "size": 26525
+  },
+  {
+   "path": "MISSIONS/M04.TER",
+   "lba": 157286,
+   "size": 131072
+  },
+  {
+   "path": "MISSIONS/M05.MSN",
+   "lba": 154807,
+   "size": 26641
+  },
+  {
+   "path": "MISSIONS/M05.TER",
+   "lba": 157350,
+   "size": 163840
+  },
+  {
+   "path": "MISSIONS/M06.MSN",
+   "lba": 154821,
+   "size": 46641
+  },
+  {
+   "path": "MISSIONS/M06.TER",
+   "lba": 157430,
+   "size": 524288
+  },
+  {
+   "path": "MISSIONS/M07.MSN",
+   "lba": 154844,
+   "size": 64501
+  },
+  {
+   "path": "MISSIONS/M07.TER",
+   "lba": 157686,
+   "size": 393216
+  },
+  {
+   "path": "MISSIONS/M08.MSN",
+   "lba": 154876,
+   "size": 48045
+  },
+  {
+   "path": "MISSIONS/M08.TER",
+   "lba": 157878,
+   "size": 360448
+  },
+  {
+   "path": "MISSIONS/M09.MSN",
+   "lba": 154900,
+   "size": 63029
+  },
+  {
+   "path": "MISSIONS/M09.TER",
+   "lba": 158054,
+   "size": 262144
+  },
+  {
+   "path": "MISSIONS/M10.MSN",
+   "lba": 154733,
+   "size": 30017
+  },
+  {
+   "path": "MISSIONS/M10.TER",
+   "lba": 158182,
+   "size": 327680
+  },
+  {
+   "path": "MISSIONS/M11.MSN",
+   "lba": 154972,
+   "size": 44213
+  },
+  {
+   "path": "MISSIONS/M11.TER",
+   "lba": 158342,
+   "size": 294912
+  },
+  {
+   "path": "MISSIONS/M12.MSN",
+   "lba": 154994,
+   "size": 64609
+  },
+  {
+   "path": "MISSIONS/M12.TER",
+   "lba": 158486,
+   "size": 884736
+  },
+  {
+   "path": "MISSIONS/M13.MSN",
+   "lba": 155026,
+   "size": 54437
+  },
+  {
+   "path": "MISSIONS/M13.TER",
+   "lba": 158918,
+   "size": 851968
+  },
+  {
+   "path": "MISSIONS/M14.MSN",
+   "lba": 155053,
+   "size": 18953
+  },
+  {
+   "path": "MISSIONS/M14.TER",
+   "lba": 159334,
+   "size": 294912
+  },
+  {
+   "path": "MISSIONS/M15.MSN",
+   "lba": 155063,
+   "size": 14365
+  },
+  {
+   "path": "MISSIONS/M15.TER",
+   "lba": 159478,
+   "size": 294912
+  },
+  {
+   "path": "MISSIONS/S01.MSN",
+   "lba": 155071,
+   "size": 158221
+  },
+  {
+   "path": "MISSIONS/S01.TER",
+   "lba": 159622,
+   "size": 917504
+  },
+  {
+   "path": "MISSIONS/S02.MSN",
+   "lba": 155149,
+   "size": 163129
+  },
+  {
+   "path": "MISSIONS/S02.TER",
+   "lba": 160070,
+   "size": 786432
+  },
+  {
+   "path": "MISSIONS/S03.MSN",
+   "lba": 155229,
+   "size": 124793
+  },
+  {
+   "path": "MISSIONS/S03.TER",
+   "lba": 160454,
+   "size": 458752
+  },
+  {
+   "path": "MISSIONS/S04.MSN",
+   "lba": 155290,
+   "size": 132197
+  },
+  {
+   "path": "MISSIONS/S04.TER",
+   "lba": 160678,
+   "size": 589824
+  },
+  {
+   "path": "MISSIONS/S05.MSN",
+   "lba": 155355,
+   "size": 131349
+  },
+  {
+   "path": "MISSIONS/S05.TER",
+   "lba": 160966,
+   "size": 688128
+  },
+  {
+   "path": "MISSIONS/S06.MSN",
+   "lba": 155420,
+   "size": 153553
+  },
+  {
+   "path": "MISSIONS/S06.TER",
+   "lba": 161302,
+   "size": 786432
+  },
+  {
+   "path": "MISSIONS/S07.MSN",
+   "lba": 155495,
+   "size": 140601
+  },
+  {
+   "path": "MISSIONS/S07.TER",
+   "lba": 161686,
+   "size": 1081344
+  },
+  {
+   "path": "MISSIONS/T01.MSN",
+   "lba": 155564,
+   "size": 140365
+  },
+  {
+   "path": "MISSIONS/T01.TER",
+   "lba": 162214,
+   "size": 819200
+  },
+  {
+   "path": "MISSIONS/T02.MSN",
+   "lba": 155633,
+   "size": 188225
+  },
+  {
+   "path": "MISSIONS/T02.TER",
+   "lba": 162614,
+   "size": 1933312
+  },
+  {
+   "path": "MISSIONS/T03.MSN",
+   "lba": 155725,
+   "size": 113497
+  },
+  {
+   "path": "MISSIONS/T03.TER",
+   "lba": 163558,
+   "size": 1015808
+  },
+  {
+   "path": "MISSIONS/T04.MSN",
+   "lba": 155781,
+   "size": 78977
+  },
+  {
+   "path": "MISSIONS/T04.TER",
+   "lba": 164054,
+   "size": 294912
+  },
+  {
+   "path": "MISSIONS/T05.MSN",
+   "lba": 155820,
+   "size": 184837
+  },
+  {
+   "path": "MISSIONS/T05.TER",
+   "lba": 164198,
+   "size": 1572864
+  },
+  {
+   "path": "MISSIONS/T06.MSN",
+   "lba": 155911,
+   "size": 165793
+  },
+  {
+   "path": "MISSIONS/T06.TER",
+   "lba": 164966,
+   "size": 1310720
+  },
+  {
+   "path": "MISSIONS/T07.MSN",
+   "lba": 155992,
+   "size": 112105
+  },
+  {
+   "path": "MISSIONS/T07.TER",
+   "lba": 165606,
+   "size": 917504
+  },
+  {
+   "path": "MISSIONS/T08.MSN",
+   "lba": 156047,
+   "size": 105233
+  },
+  {
+   "path": "MISSIONS/T08.TER",
+   "lba": 166054,
+   "size": 917504
+  },
+  {
+   "path": "MISSIONS/T09.MSN",
+   "lba": 156099,
+   "size": 102709
+  },
+  {
+   "path": "MISSIONS/T09.TER",
+   "lba": 166502,
+   "size": 589824
+  },
+  {
+   "path": "MISSIONS/T10.MSN",
+   "lba": 156150,
+   "size": 141005
+  },
+  {
+   "path": "MISSIONS/T10.TER",
+   "lba": 166790,
+   "size": 1441792
+  },
+  {
+   "path": "MISSIONS/T11.MSN",
+   "lba": 156219,
+   "size": 184833
+  },
+  {
+   "path": "MISSIONS/T11.TER",
+   "lba": 167494,
+   "size": 1114112
+  },
+  {
+   "path": "MISSIONS/T12.MSN",
+   "lba": 156310,
+   "size": 124437
+  },
+  {
+   "path": "MISSIONS/T12.TER",
+   "lba": 168038,
+   "size": 557056
+  },
+  {
+   "path": "MISSIONS/T13.MSN",
+   "lba": 156371,
+   "size": 115937
+  },
+  {
+   "path": "MISSIONS/T13.TER",
+   "lba": 168310,
+   "size": 1179648
+  },
+  {
+   "path": "MISSIONS/T14.MSN",
+   "lba": 156428,
+   "size": 150393
+  },
+  {
+   "path": "MISSIONS/T14.TER",
+   "lba": 168886,
+   "size": 1540096
+  },
+  {
+   "path": "MISSIONS/T15.MSN",
+   "lba": 156502,
+   "size": 165797
+  },
+  {
+   "path": "MISSIONS/T15.TER",
+   "lba": 169638,
+   "size": 1179648
+  },
+  {
+   "path": "MISSIONS/T16.MSN",
+   "lba": 156583,
+   "size": 92005
+  },
+  {
+   "path": "MISSIONS/T16.TER",
+   "lba": 170214,
+   "size": 851968
+  },
+  {
+   "path": "MISSIONS/T17.MSN",
+   "lba": 156628,
+   "size": 68353
+  },
+  {
+   "path": "MISSIONS/T17.TER",
+   "lba": 170630,
+   "size": 1245184
+  }
+ ],
+ "dirs": [
+  "CUTSCENE",
+  "MISSIONS"
+ ]
+}

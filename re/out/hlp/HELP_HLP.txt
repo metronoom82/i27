@@ -1,0 +1,45 @@
+
+=== AutoPlay ===
+AutoPlay
+If the game title screen does not appear, try performing the following steps:1.With the disc in your CD-ROM drive, double-click on the My Computer icon on your desktop or right-click on it and select the Open option.2.In the View pull-down menu, select Refresh.3.Double-click on the CD icon in the window or right-click on it and choose the AutoPlay option.4.After the game title screen appears, click on the Play button (it will appear as Install before you have installed the game).
+If the title screen still does not appear, please check the following:1.Make sure the CD is clean and properly placed in the CD-ROM drive.2.Verify that your CD-ROM driver is optimized for use with Windows 95. To do this:
+a.Open the Control Panel and double-click on the System icon. Click on the Performance tab. If any of your hardware drivers are not fully optimized for use with Windows 95, they will be listed here with an explanation of the exact problem and suggestions on how to fix it. If you cannot get your system to perform optimally, please consult Microsoft support.
+b.Or, click here to begin the Hardware Conflicts Troubleshooter.
+3.Verify that the Auto-Insert Notification for your CD-ROM is enabled. To do this:
+a.Choose the System Properties dialog box by right-clicking on the My Computer icon and then clicking on Properties.
+b.Choose the Device Manager tab in the dialog box.
+c.Select and double click CD-ROM.
+d.Select your CD-ROM drive and click the Properties button.
+e.Select the Settings tab of the Properties dialog box.
+f.Make sure the Auto-insert notification box is checked. If not, click on it to make it checked.
+g.Click OK to accept your changes.
+4Double-click on the My Computer icon on your desktop. Select the Refresh option located in the View pull-down menu of your system window. When the game icon appears, double click on it. The game title screen should appear.
+If for some reason you do not wish to use AutoPlay, you can turn it off using the following steps:
+1.Choose the System Properties dialog box by right-clicking on the My Computer icon and then clicking on Properties.2.Choose the Device Manager tab in the dialog box.3.Select and double click CD-ROM.4.Select your CD-ROM drive and click the Properties button.5.Select the Settings tab of the Properties dialog box.6.Click the Auto-insert notification box so that it is unchecked.7.Click OK to accept your changes.
+
+=== Can I install the game to a compressed hard drive? ===
+Can I install the game to a compressed hard drive?
+We do not recommend installing this program to a compressed drive. Please install to a non-compressed drive and run the program from there.
+
+=== Changing Standard Windows 95 Cursors ===
+Changing Standard Windows 95 Cursors
+Check to make sure that you have not changed the standard Windows 95 cursors. Doing so may cause video corruption. We have especially found this to be the case with 3D and animated cursors.
+
+=== Checking Your Sound Card for Conflicting Settings ===
+Checking Your Sound Card for Conflicting Settings
+To check your sound card for conflicting settings:
+1.Left-click the Start button on your task bar. Select SettingsèControl Panel.2.Double-click on the System icon, then choose the Device Manager tab.3.Select and double click Sound, Video, and Game Controllers, then double-click on your specific sound card.4.Check the Device Status box to see if your card is working properly.5.Select the Resource tab and check the Conflicting device list for any conflicting devices.
+If you purchased your sound card before the release of Windows 95, you may obtain updated drivers from a variety of places. Most hardware retailers have access to the most recent drivers. Additionally, most sound card manufacturers maintain a BBS containing the latest drivers for free downloading. Drivers are also available on CompuServe, America Online, the Microsoft Network, and other popular online services. A list of sound card manufacturers and their Technical Support and BBS numbers is available in this document. Please make every effort to install the latest Windows 95 sound drivers before calling Activision Customer Support.
+
+=== Common Installation Problems ===
+Common Installation Problems
+I uninstalled the game and there is no option to re-install the game (i.e. I can only choose play as an option). What should I do?Can I install the game to a compressed hard drive?I have a Nexgen Pentium compatible processor, and it is not be detected correctly within the installation process. What do I do?I have a Cyrix processor, and it is not be detected correctly within the installation process. What do I do?
+
+=== Ctrl-Alt-Del Locks Up My System ===
+Ctrl-Alt-Del Locks Up My System
+Do not use the Ctrl-Alt-Del function to quit the game. Instead, select Quit from the Option menu to exit the game.
+
+=== Customer Support: Australia and Pacific Rim ===
+Customer Support: Australia and Pacific Rim
+ACTIVISION AUSTRALIA and PACIFIC RIMP.O. Box 873Epping, NSW 2121Australia
+Phone:1902 962 000

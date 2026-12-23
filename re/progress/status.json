@@ -1,0 +1,1314 @@
+{
+ "session_start": 1797997349.63602,
+ "session_start_t": "03:42:29",
+ "current": {
+  "text": "Pull request openen voor branch arena/0a25c73e-i27",
+  "started_at": 1798060285.3227997,
+  "eta": 60,
+  "gap_before": 339.32,
+  "steps": [],
+  "step": null,
+  "reading": null,
+  "prog": null,
+  "reads": []
+ },
+ "queue": [
+  {
+   "text": "P2-issue posten op vahokif/i26 zodra GitHub herkoppeld is",
+   "eta": 5
+  },
+  {
+   "text": "P6-vraag A: GarageRec mount-kind 1/2 \u2014 kruischeck I26-broncode + PARTS-REFERENCE.md + REVERSING.md",
+   "eta": 120
+  },
+  {
+   "text": "P6-vraag B: wapenklasse 3\u219211 (MrD-type) \u2014 kruischeck zelfde bronnen",
+   "eta": 120
+  },
+  {
+   "text": "P6-vraag C: MrD-type 6 (handgun?) \u2014 verifi\u00ebren tegen community-bronnen",
+   "eta": 90
+  },
+  {
+   "text": "P6-vraag D: betekenis schaal 1\u21925 (DamageScale) \u2014 bevestiging zoeken in bronnen",
+   "eta": 90
+  },
+  {
+   "text": "P6-vraag E: GarageRec 'naam +0x38'-discrepantie \u2014 oplossen met I26 OriginalSave + specs",
+   "eta": 120
+  },
+  {
+   "text": "Batch #2 (suspension-scale + garage-mounts) posten op vahokif/i26 \u2014 GEBLOKKEERD: wacht op GitHub-herkoppeling door gebruiker",
+   "eta": 5
+  },
+  {
+   "text": "I26 lokaal installeren/draaien (I26_INSTALLATIEMAP.md) \u2014 wacht op gebruiker",
+   "eta": 30
+  }
+ ],
+ "done": [
+  {
+   "text": "Dashboard test \u2014 live verbinding verifi\u00ebren",
+   "duration": 5.1,
+   "eta": 5
+  },
+  {
+   "text": "HELP.HLP + README.HLP uitpakken (WinHelp-formaat kraken)",
+   "duration": 1036.2,
+   "eta": 180
+  },
+  {
+   "text": "CDROM.SPD identificeren (laatste onbekende losse file)",
+   "duration": 249.1,
+   "eta": 90
+  },
+  {
+   "text": "MSN WRLD-chunks: missielogica + spawns uitpakken",
+   "duration": 534.4,
+   "eta": 600
+  },
+  {
+   "text": "I76EDIT.EXE decompileren: TER-schaal + .LVL-keten",
+   "duration": 361.4,
+   "eta": 600
+  },
+  {
+   "text": ".vdf-ETBL waarden uitlezen (voertuigtabellen)",
+   "duration": 232.3,
+   "eta": 480
+  },
+  {
+   "text": "DATABASE.MW2-codec kraakpoging (shell-resource-database)",
+   "duration": 236.0,
+   "eta": 420
+  },
+  {
+   "text": "MULTICAR.DEF eindstatus vastleggen (vermist)",
+   "duration": 207.4,
+   "eta": 120
+  },
+  {
+   "text": "savegame/career-bestanden classificeren",
+   "duration": 86.5,
+   "eta": 300
+  },
+  {
+   "text": "DEMO-mappen + Documentation .md classificeren",
+   "duration": 114.7,
+   "eta": 300
+  },
+  {
+   "text": "Einddocumentatie + commits + push",
+   "duration": 45.8,
+   "eta": 300
+  },
+  {
+   "text": "Restpunten RE dichttimmeren (ronde 2)",
+   "duration": 6.7,
+   "eta": 600
+  },
+  {
+   "text": "Cockpit-boekhouding 10/12 naar 12/12",
+   "duration": 11.5,
+   "eta": 30
+  },
+  {
+   "text": "MULTICAR-record +0x00..0x69 veld-voor-veld",
+   "duration": 226.8,
+   "eta": 240
+  },
+  {
+   "text": ".frc/FFB-formaat documenteren",
+   "duration": 69.6,
+   "eta": 180
+  },
+  {
+   "text": "DB.MW2 laadplekken 5 items + 1bpp-font-lezer",
+   "duration": 365.0,
+   "eta": 240
+  },
+  {
+   "text": "Gameplay-stats VDF/MSN velden verklaren",
+   "duration": 73.5,
+   "eta": 240
+  },
+  {
+   "text": "Savegame-formaat tegen voorbeeld verifi\u00ebren",
+   "duration": 169.4,
+   "eta": 180
+  },
+  {
+   "text": "I26 clonen + structuur/CHANGELOG in kaart",
+   "duration": 248.2,
+   "eta": 240
+  },
+  {
+   "text": "Analyse A: inventaris decompiled output + databestanden + parser-dekking",
+   "duration": 121.5,
+   "eta": 300
+  },
+  {
+   "text": "Analyse B: gap-analyse I26-codebase per systeem + koppel aan decompilatiefuncties",
+   "duration": 0.1,
+   "eta": 420
+  },
+  {
+   "text": "Rapport uitbrengen: tabellen A+B, top-5 prioriteiten, verticale slices",
+   "duration": 0.0,
+   "eta": 180
+  },
+  {
+   "text": "P1: I26-installatiemap bouwen + verifi\u00ebren (en bouw/test indien mogelijk)",
+   "duration": 296.0,
+   "eta": 300
+  },
+  {
+   "text": "P2: Unk_-bijdrage aan I26 klaarzetten (patch + PR-tekst)",
+   "duration": 371.0,
+   "eta": 240
+  },
+  {
+   "text": "P3: PartRec +0x42/+0x68 + GarageRec +0x864 oplossen via shell-RE",
+   "duration": 838.1,
+   "eta": 420
+  },
+  {
+   "text": "P4: I26 schade/wapens-formules kruisvergelijken met onze RE-docs",
+   "duration": 108.5,
+   "eta": 300
+  },
+  {
+   "text": "P5: Nitro-gat documenteren + eindrapport",
+   "duration": 65.6,
+   "eta": 300
+  },
+  {
+   "text": "P2-bijdrage posten op GitHub (vahokif/i26) + Nitro-besluit vastleggen",
+   "duration": 29.6,
+   "eta": 120
+  },
+  {
+   "text": "P6: GarageRec +0x864 sluiten + I26 SuspensionPart Unk_0x0c/0x10 (batch #2)",
+   "duration": 1395.6,
+   "eta": 420
+  },
+  {
+   "text": "Onderzoek 8 community-projecten voor I76\u2192Godot/I26-poort",
+   "duration": 594.5,
+   "eta": 900
+  },
+  {
+   "text": "Kruisvalidatie: P6-openstaande vragen toetsen aan community-bronnen (I26-code, i76-everywhere re/, Roanish REVERSING.md)",
+   "duration": 1611.0,
+   "eta": 600,
+   "steps": 17,
+   "step_time": 1052.5,
+   "gap_time": 1515.4,
+   "nreads": 16
+  }
+ ],
+ "log": [
+  {
+   "t": "03:42:29",
+   "kind": "info",
+   "text": "sessie gestart \u2014 live tracking actief"
+  },
+  {
+   "t": "03:42:50",
+   "kind": "start",
+   "text": "Dashboard test \u2014 live verbinding verifi\u00ebren (schatting 5s)"
+  },
+  {
+   "t": "03:42:53",
+   "kind": "note",
+   "text": "verbinding ok, timers tikken"
+  },
+  {
+   "t": "03:42:55",
+   "kind": "done",
+   "text": "Dashboard test \u2014 live verbinding verifi\u00ebren (5s)"
+  },
+  {
+   "t": "03:49:20",
+   "kind": "start",
+   "text": "HELP.HLP + README.HLP uitpakken (WinHelp-formaat kraken) (schatting 3m 00s)"
+  },
+  {
+   "t": "04:06:36",
+   "kind": "done",
+   "text": "HELP.HLP + README.HLP uitpakken (WinHelp-formaat kraken) (17m 16s, langer dan schatting 3m 00s)"
+  },
+  {
+   "t": "04:06:36",
+   "kind": "note",
+   "text": "HLP gekraakt: 7+20 topics, LZ77+phrases (Wine-algo), volledige manual-tekst"
+  },
+  {
+   "t": "04:06:36",
+   "kind": "start",
+   "text": "CDROM.SPD identificeren (laatste onbekende losse file) (schatting 1m 30s)"
+  },
+  {
+   "t": "04:10:45",
+   "kind": "done",
+   "text": "CDROM.SPD identificeren (laatste onbekende losse file) (4m 09s, langer dan schatting 1m 30s)"
+  },
+  {
+   "t": "04:10:46",
+   "kind": "note",
+   "text": "CDROM.SPD=MSVC4 PCH 'Emerson' (dev-leftover); 12 losse bestanden geclassificeerd -> 95/95 compleet"
+  },
+  {
+   "t": "04:10:46",
+   "kind": "start",
+   "text": "MSN WRLD-chunks: missielogica + spawns uitpakken (schatting 10m 00s)"
+  },
+  {
+   "t": "04:19:40",
+   "kind": "done",
+   "text": "MSN WRLD-chunks: missielogica + spawns uitpakken (8m 54s)"
+  },
+  {
+   "t": "04:19:40",
+   "kind": "note",
+   "text": "MSN/WRLD/FSM compleet: 40 scripts (112k regels), 186 spawn/regen, FSM-spec+tool overgenomen"
+  },
+  {
+   "t": "04:19:40",
+   "kind": "start",
+   "text": "I76EDIT.EXE decompileren: TER-schaal + .LVL-keten (schatting 10m 00s)"
+  },
+  {
+   "t": "04:25:42",
+   "kind": "done",
+   "text": "I76EDIT.EXE decompileren: TER-schaal + .LVL-keten (6m 01s)"
+  },
+  {
+   "t": "04:25:42",
+   "kind": "note",
+   "text": "TER gekraakt: 12-bit hoogte x0.1m, bit12 no-go, bits13-15 type->fysica/geluid; textuur = aparte laag (.MAP+palet)"
+  },
+  {
+   "t": "04:25:42",
+   "kind": "start",
+   "text": ".vdf-ETBL waarden uitlezen (voertuigtabellen) (schatting 8m 00s)"
+  },
+  {
+   "t": "04:29:34",
+   "kind": "done",
+   "text": ".vdf-ETBL waarden uitlezen (voertuigtabellen) (3m 52s)"
+  },
+  {
+   "t": "04:29:34",
+   "kind": "note",
+   "text": "ETBL = cockpit-HUD: 30 tabellen (radar/brackets/banden/gear/lampjes), mode0=rects mode1=posities"
+  },
+  {
+   "t": "04:29:34",
+   "kind": "start",
+   "text": "DATABASE.MW2-codec kraakpoging (shell-resource-database) (schatting 7m 00s)"
+  },
+  {
+   "t": "04:33:30",
+   "kind": "done",
+   "text": "DATABASE.MW2-codec kraakpoging (shell-resource-database) (3m 56s)"
+  },
+  {
+   "t": "04:33:30",
+   "kind": "note",
+   "text": "DB-codec open: LZSS+PCX achtergronden, MW2-shapes, fonts, WAVs; 83 items -> extracted/mw2db"
+  },
+  {
+   "t": "04:33:30",
+   "kind": "start",
+   "text": "MULTICAR.DEF eindstatus vastleggen (vermist) (schatting 2m 00s)"
+  },
+  {
+   "t": "04:36:58",
+   "kind": "done",
+   "text": "MULTICAR.DEF eindstatus vastleggen (vermist) (3m 27s, langer dan schatting 2m 00s)"
+  },
+  {
+   "t": "04:36:58",
+   "kind": "note",
+   "text": "MULTICAR.DEF = runtime state (u32+235B-records); niet verscheept, niets te herstellen"
+  },
+  {
+   "t": "04:36:58",
+   "kind": "start",
+   "text": "savegame/career-bestanden classificeren (schatting 5m 00s)"
+  },
+  {
+   "t": "04:38:24",
+   "kind": "done",
+   "text": "savegame/career-bestanden classificeren (1m 26s)"
+  },
+  {
+   "t": "04:38:24",
+   "kind": "note",
+   "text": "Savegame-formaat vastgelegd (referentie-geverifieerd); geen saves in corpus (runtime files)"
+  },
+  {
+   "t": "04:38:24",
+   "kind": "start",
+   "text": "DEMO-mappen + Documentation .md classificeren (schatting 5m 00s)"
+  },
+  {
+   "t": "04:40:19",
+   "kind": "done",
+   "text": "DEMO-mappen + Documentation .md classificeren (1m 54s)"
+  },
+  {
+   "t": "04:40:19",
+   "kind": "note",
+   "text": "DEMO=HyperBlade-demo (SHP=MW2-shapes, SMK=Smacker); docs=gebruikers app-project"
+  },
+  {
+   "t": "04:40:19",
+   "kind": "start",
+   "text": "Einddocumentatie + commits + push (schatting 5m 00s)"
+  },
+  {
+   "t": "04:41:05",
+   "kind": "done",
+   "text": "Einddocumentatie + commits + push (45s)"
+  },
+  {
+   "t": "04:41:05",
+   "kind": "note",
+   "text": "9 commits gepusht (5f724d3..6240754): 14 formaten + 6 diepe klussen compleet"
+  },
+  {
+   "t": "17:36:52",
+   "kind": "start",
+   "text": "Restpunten RE dichttimmeren (ronde 2) (schatting 10m 00s)"
+  },
+  {
+   "t": "17:36:58",
+   "kind": "done",
+   "text": "Restpunten RE dichttimmeren (ronde 2) (6s) \u2014 [afgesloten door nieuwe actie]"
+  },
+  {
+   "t": "17:36:58",
+   "kind": "start",
+   "text": "Cockpit-boekhouding 10/12 naar 12/12 (schatting 30s)"
+  },
+  {
+   "t": "17:37:10",
+   "kind": "done",
+   "text": "Cockpit-boekhouding 10/12 naar 12/12 (11s)"
+  },
+  {
+   "t": "17:37:10",
+   "kind": "note",
+   "text": "Boekhouding 12/12: alle docs (V10/V11 + tooling + eindstatus) gecommit+gepusht, repo schoon"
+  },
+  {
+   "t": "17:37:10",
+   "kind": "start",
+   "text": "MULTICAR-record +0x00..0x69 veld-voor-veld (schatting 4m 00s)"
+  },
+  {
+   "t": "17:37:14",
+   "kind": "note",
+   "text": "Let op: queue-pop hoort NA end; item teruggezet"
+  },
+  {
+   "t": "17:40:57",
+   "kind": "done",
+   "text": "MULTICAR-record +0x00..0x69 veld-voor-veld (3m 46s)"
+  },
+  {
+   "t": "17:40:57",
+   "kind": "note",
+   "text": "MULTICAR 100%: record = u32 n + 6x(hardpoint,gdf) + VFCF-blob; pipeline record->NVCL\\nvclN.vcf->spawn"
+  },
+  {
+   "t": "17:40:57",
+   "kind": "start",
+   "text": ".frc/FFB-formaat documenteren (schatting 3m 00s)"
+  },
+  {
+   "t": "17:42:06",
+   "kind": "done",
+   "text": ".frc/FFB-formaat documenteren (1m 09s)"
+  },
+  {
+   "t": "17:42:06",
+   "kind": "note",
+   "text": ".frc = RIFF FORC (DIEFFECT-recorden), 14 effecten (CANNON/ENGSTART/EXPLOSN/MISSILE/TIRE/WPN*); FFB = plugin i7_SFRCE.DLL"
+  },
+  {
+   "t": "17:42:07",
+   "kind": "start",
+   "text": "DB.MW2 laadplekken 5 items + 1bpp-font-lezer (schatting 4m 00s)"
+  },
+  {
+   "t": "17:48:11",
+   "kind": "done",
+   "text": "DB.MW2 laadplekken 5 items + 1bpp-font-lezer (6m 04s, langer dan schatting 4m 00s)"
+  },
+  {
+   "t": "17:48:12",
+   "kind": "note",
+   "text": "Laadplekken opgelost: 44 sites; 0x41/0x43/0x05/0x0f/0x11 nooit geladen; 1bpp-lezer bestaat niet (8bpp-only renderer)"
+  },
+  {
+   "t": "17:48:12",
+   "kind": "start",
+   "text": "Gameplay-stats VDF/MSN velden verklaren (schatting 4m 00s)"
+  },
+  {
+   "t": "17:49:25",
+   "kind": "done",
+   "text": "Gameplay-stats VDF/MSN velden verklaren (1m 13s)"
+  },
+  {
+   "t": "17:49:25",
+   "kind": "note",
+   "text": "Gameplay-stats compleet: alle formules (massa/drag/aandrijving/pantser/wapens) + oppervlakte-fysica; rest = bewezen ongebruikt"
+  },
+  {
+   "t": "17:49:25",
+   "kind": "start",
+   "text": "Savegame-formaat tegen voorbeeld verifi\u00ebren (schatting 3m 00s)"
+  },
+  {
+   "t": "17:52:15",
+   "kind": "done",
+   "text": "Savegame-formaat tegen voorbeeld verifi\u00ebren (2m 49s)"
+  },
+  {
+   "t": "17:52:15",
+   "kind": "note",
+   "text": "Savegame 100% geverifieerd tegen eigen binaries (elke byte: 4+60n, 0x8C4, 0x20+0x54) + sav.py parser/generator round-trip OK \u2014 ronde-2 queue LEEG"
+  },
+  {
+   "t": "17:52:19",
+   "kind": "info",
+   "text": "wachtrij geleegd"
+  },
+  {
+   "t": "17:52:19",
+   "kind": "note",
+   "text": "ALLE 6 ronde-2-items KLAAR \u2014 geen open queue meer; RE volledig gedocumenteerd, alle vragen beantwoord"
+  },
+  {
+   "t": "18:18:54",
+   "kind": "info",
+   "text": "wachtrij geleegd"
+  },
+  {
+   "t": "18:18:54",
+   "kind": "start",
+   "text": "I26 clonen + structuur/CHANGELOG in kaart (schatting 4m 00s)"
+  },
+  {
+   "t": "18:23:02",
+   "kind": "done",
+   "text": "I26 clonen + structuur/CHANGELOG in kaart (4m 08s)"
+  },
+  {
+   "t": "18:23:02",
+   "kind": "start",
+   "text": "Analyse A: inventaris decompiled output + databestanden + parser-dekking (schatting 5m 00s)"
+  },
+  {
+   "t": "18:23:02",
+   "kind": "note",
+   "text": "I26 gekloend (refs/i26): 1281 C#-bestanden, src/I76.Formats+Sim+Net+Server+Editor + game/; 0.13.0 nov-2026"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "done",
+   "text": "Analyse A: inventaris decompiled output + databestanden + parser-dekking (2m 01s)"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "note",
+   "text": "Analyse A compleet: 218 angr-functies + volledige Gold 1997-data (40 missies, 29 SMK, ZFS 3847) \u2014 niets ontbreekt behalve Nitro/.frc"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "start",
+   "text": "Analyse B: gap-analyse I26-codebase per systeem + koppel aan decompilatiefuncties (schatting 7m 00s)"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "note",
+   "text": "Analyse B: alle 9 systemen WORKS in I26 (VehicleStep/DamageModel/Combat/AiDriver/FsmVm/Trip/OriginalSave/Net); gaten = Unk_-velden (36) + deviations.md"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "done",
+   "text": "Analyse B: gap-analyse I26-codebase per systeem + koppel aan decompilatiefuncties (0s)"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "start",
+   "text": "Rapport uitbrengen: tabellen A+B, top-5 prioriteiten, verticale slices (schatting 3m 00s)"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "done",
+   "text": "Rapport uitbrengen: tabellen A+B, top-5 prioriteiten, verticale slices (0s)"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "note",
+   "text": "Rapport opgeleverd: re/out/PORT_INVENTARISATIE_EN_GAPS_I26.md + top-5 prioriteiten met verticale slices"
+  },
+  {
+   "t": "18:28:11",
+   "kind": "info",
+   "text": "wachtrij geleegd"
+  },
+  {
+   "t": "18:28:11",
+   "kind": "start",
+   "text": "P1: I26-installatiemap bouwen + verifi\u00ebren (en bouw/test indien mogelijk) (schatting 5m 00s)"
+  },
+  {
+   "t": "18:33:07",
+   "kind": "done",
+   "text": "P1: I26-installatiemap bouwen + verifi\u00ebren (en bouw/test indien mogelijk) (4m 55s)"
+  },
+  {
+   "t": "18:33:07",
+   "kind": "note",
+   "text": "P1 klaar: i76install/ gebouwd (396MB incl. 15 MP3 in I26-conventie); dry-run I26-detectie 29/29 OK; 1997-layout matcht TypeChunkSize1997 exact; uitvoeren kan niet in sandbox (release-CDN geblokkeerd)"
+  },
+  {
+   "t": "18:33:07",
+   "kind": "start",
+   "text": "P2: Unk_-bijdrage aan I26 klaarzetten (patch + PR-tekst) (schatting 4m 00s)"
+  },
+  {
+   "t": "18:39:18",
+   "kind": "done",
+   "text": "P2: Unk_-bijdrage aan I26 klaarzetten (patch + PR-tekst) (6m 11s, langer dan schatting 4m 00s)"
+  },
+  {
+   "t": "18:39:18",
+   "kind": "note",
+   "text": "P2 klaar: 3 Unk_-velden eerstehands bewezen in onze 1997-exe (far_clip 0x4931c8/0x4033bc/0x43c8f3; surface-pad 0 accessors; OBJ-bounds snap==0-only 0x494877); patch 8 bestanden + Engelse issue-tekst klaar \u2014 NIET gepost"
+  },
+  {
+   "t": "18:39:19",
+   "kind": "start",
+   "text": "P3: PartRec +0x42/+0x68 + GarageRec +0x864 oplossen via shell-RE (schatting 7m 00s)"
+  },
+  {
+   "t": "18:53:17",
+   "kind": "done",
+   "text": "P3: PartRec +0x42/+0x68 + GarageRec +0x864 oplossen via shell-RE (13m 58s, langer dan schatting 7m 00s)"
+  },
+  {
+   "t": "18:53:17",
+   "kind": "note",
+   "text": "P3 klaar: PartRec +0x42 = wapen-mountklasse (0x489930; 11=turret!), +0x68 = def-index (0x489516); GarageRec +0x864 = 1 write (altijd 0), geen lezers \u2014 rest eerlijk open; bonus: Skeet.TRS-formaat, conditie-degradatie, startinventaris"
+  },
+  {
+   "t": "18:53:17",
+   "kind": "start",
+   "text": "P4: I26 schade/wapens-formules kruisvergelijken met onze RE-docs (schatting 5m 00s)"
+  },
+  {
+   "t": "18:55:05",
+   "kind": "done",
+   "text": "P4: I26 schade/wapens-formules kruisvergelijken met onze RE-docs (1m 48s)"
+  },
+  {
+   "t": "18:55:05",
+   "kind": "note",
+   "text": "P4 klaar: I26 schade/wapens op 9 punten exact gelijk aan onze RE-kennis (GDFC/ORDF/XDFC-offsets, 2/1/0,75, 7,65, tier\u226510-driedubbel bevestigd); geen tegenstrijdigheden"
+  },
+  {
+   "t": "18:55:05",
+   "kind": "start",
+   "text": "P5: Nitro-gat documenteren + eindrapport (schatting 5m 00s)"
+  },
+  {
+   "t": "18:56:11",
+   "kind": "done",
+   "text": "P5: Nitro-gat documenteren + eindrapport (1m 05s)"
+  },
+  {
+   "t": "18:56:11",
+   "kind": "note",
+   "text": "P5 klaar: Nitro-gat gedocumenteerd + eindverslag P1-P5 in re/out/EINDVERSLAG_PRIORITEITEN.md \u2014 alle vijf prioriteiten afgerond"
+  },
+  {
+   "t": "18:56:17",
+   "kind": "note",
+   "text": "Eindverslag klaar en gepusht \u2014 wacht op gebruiker (posten P2-bijdrage? Nitro aanschaffen?)"
+  },
+  {
+   "t": "19:58:30",
+   "kind": "start",
+   "text": "P2-bijdrage posten op GitHub (vahokif/i26) + Nitro-besluit vastleggen (schatting 2m 00s)"
+  },
+  {
+   "t": "19:59:00",
+   "kind": "done",
+   "text": "P2-bijdrage posten op GitHub (vahokif/i26) + Nitro-besluit vastleggen (29s)"
+  },
+  {
+   "t": "19:59:00",
+   "kind": "note",
+   "text": "Nitro vervalt (besluit gebruiker, scope 1997-Gold); P2-post geblokkeerd: Arena-GitHub-token mag niet op andermans repo (403) \u2014 gebruiker moet GitHub opnieuw koppelen in Arena"
+  },
+  {
+   "t": "20:03:06",
+   "kind": "start",
+   "text": "P6: GarageRec +0x864 sluiten + I26 SuspensionPart Unk_0x0c/0x10 (batch #2) (schatting 7m 00s)"
+  },
+  {
+   "t": "20:09:45",
+   "kind": "note",
+   "text": "P6-mijlpaal: GarageRec +0x864 OPGELOST \u2014 het is de teller van wapen-mounts (0x489cf0 schrijft N; entries +0x868+12i = {waarde, soort, wapenklasse}); Mr. Damage-registry = schadelocaties ENGINE/SUSP/BRAKE/WHL FR..BL (types 2/3/4); armour-layout gecorrigeerd (+0x81C = budget); def-lader 0x484300 met chunk-parsers VCFC/SPEC/WEPN/EXIT en VCST/WLST/WPST/SALV gevonden. Nu I26 SuspensionPart.Unk_0x0c/0x10."
+  },
+  {
+   "t": "20:16:38",
+   "kind": "note",
+   "text": "P6-mijlpaal 2: SuspensionPart.Unk_0x0c/0x10 OPGELOST \u2014 +0x0c = huidige verings-schadeschaal (1\u21925), +0x10 = as-built-nominale (altijd 1,0); formule 5\u2212(5\u2212+0x10)\u00b7r bevestigd in 0x430580; GEEN lezers in 1997-exe of shell (I26's 'Nothing reads it' klopt); 7/7 I26-part-kinds (0x14 chassis, 0x15 engine, 0x16 brake, 0x17 suspension, 0x18 special, 0x1e wheel, 0x32 weapon) exact bevestigd tegen onze exe."
+  },
+  {
+   "t": "20:25:01",
+   "kind": "note",
+   "text": "P6 KLAAR: GarageRec +0x864 volledig opgelost (count + 4\u00d7{index,kind,class}; bewezen tegen 44 echte game-geschreven saveNNN.cmp's uit i76-everywhere-lab) \u00e9n SuspensionPart.Unk_0x0c/0x10 opgelost (DamageScale 1\u21925 / DamageScaleNominal=1, geen lezers in 1997-exe; 7/7 part-kinds bevestigd). Rapport re/out/P6_GARAGEREC_MOUNTS_SUSPENSION.md + SAVEGAME_FORMAT.md/P3 gecorrigeerd + I26-bijdrage batch #2 klaar (re/out/i26-bijdrage-2/)."
+  },
+  {
+   "t": "20:26:18",
+   "kind": "note",
+   "text": "Onderzoek gestart: 8 GitHub-repos clonen + metadata via api.github.com; lokale clones refs/i26 en refs/i76-everywhere verversen (fetch, working tree blijft met onze 8 patches onaangeraakt)."
+  },
+  {
+   "t": "20:26:22",
+   "kind": "done",
+   "text": "P6: GarageRec +0x864 sluiten + I26 SuspensionPart Unk_0x0c/0x10 (batch #2) (23m 15s) \u2014 [afgesloten door nieuwe actie]"
+  },
+  {
+   "t": "20:26:22",
+   "kind": "start",
+   "text": "Onderzoek 8 community-projecten voor I76\u2192Godot/I26-poort (schatting 15m 00s)"
+  },
+  {
+   "t": "20:26:22",
+   "kind": "note",
+   "text": "Onderzoek gestart: 8 GitHub-repos clonen + metadata via api.github.com; lokale clones verversen zonder onze 8 i26-patches te raken."
+  },
+  {
+   "t": "20:26:41",
+   "kind": "note",
+   "text": "Alle 8 repos gekloend/geverst. Nu metadata via api.github.com (sterren/forks/licentie/pushed_at/archived) + README-inhoud per project."
+  },
+  {
+   "t": "20:28:24",
+   "kind": "note",
+   "text": "Metadata + READMEs + licenties binnen. Kernbevindingen: lcosbr-fork = 20 v\u00f3\u00f3r/525 \u00e1chter op vahokif; Roanish/i76 = MIT met 2062-regels REVERSING.md; rob518183 draagt Tony's Filetypes_i76.md; i76-everywhere = MIT + re/ docs. Nu TODO/FIXME + open issues als gat-bewijs."
+  },
+  {
+   "t": "20:30:32",
+   "kind": "note",
+   "text": "Alle 8 projecten onderzocht met repo-inhoud als bewijs. Rapport wordt nu geschreven (10 velden per project + Top-3 + kruisbestuiving + volgorde)."
+  },
+  {
+   "t": "20:33:45",
+   "kind": "note",
+   "text": "Rapport ONDERZOEK_COMMUNITY_PROJECTEN.md geschreven: 8 projecten \u00d7 10 velden met bewijs op bestand+regel, Top-3, kruisbestuiving, volgorde, secties dode projecten + wat niet vast te stellen is."
+  },
+  {
+   "t": "20:36:16",
+   "kind": "done",
+   "text": "Onderzoek 8 community-projecten voor I76\u2192Godot/I26-poort (9m 54s)"
+  },
+  {
+   "t": "20:36:17",
+   "kind": "note",
+   "text": "Community-onderzoek afgerond en vastgelegd. Nu keuze vervolg: kruisvalidatie P6-open vragen / GitHub-herkoppeling / I26 lokaal draaien."
+  },
+  {
+   "t": "20:38:55",
+   "kind": "start",
+   "text": "Kruisvalidatie: P6-openstaande vragen toetsen aan community-bronnen (I26-code, i76-everywhere re/, Roanish REVERSING.md) (schatting 10m 00s)"
+  },
+  {
+   "t": "20:38:55",
+   "kind": "note",
+   "text": "Cockpit live bijgewerkt op verzoek gebruiker: gebruiker koos zojuist 'kruisvalidatie P6-open vragen' als vervolg (vorig antwoord gestopt v\u00f3\u00f3r uitvoering). Lopend item + 5 deelvragen + 2 geblokkeerde gebruikersacties staan nu in de wachtrij."
+  },
+  {
+   "t": "20:38:55",
+   "kind": "note",
+   "text": "Dashboard-verificatie: index.html pollt /api/status continu; server :8081 draait (HTTP 200). Elke st.py-actie is direct zichtbaar op het dashboard."
+  },
+  {
+   "t": "20:38:55",
+   "kind": "note",
+   "text": "Nog steeds geblokkeerd op gebruiker: (1) GitHub opnieuw koppelen in Arena \u2192 posten batch #1 (Unk_-hernoemingen) + batch #2 (suspension/garage-mounts); (2) I26 op eigen machine draaien als ijkpunt."
+  },
+  {
+   "t": "20:48:13",
+   "ts": 1798058893.4558134,
+   "kind": "note",
+   "text": "Cockpit-upgrade klaar: BitTorrent-stijl monitor met echte stap-timings, pauzemetingen, leestonnelling (bestand + regels + regels/s) en procentbalken \u2014 geen geschatte waarden meer. Dashboard ververst live.",
+   "dt": null
+  },
+  {
+   "t": "20:48:13",
+   "ts": 1798058893.4966173,
+   "kind": "step",
+   "text": "stap: Deelvraag A: GarageRec mount-kind 1/2 \u2014 I26-broncode lokaliseren en lezen",
+   "dt": 0.04
+  },
+  {
+   "t": "20:48:18",
+   "ts": 1798058898.4707716,
+   "kind": "read",
+   "text": "leest: refs/i26/src/I76.Sim/Weapons/Armory.cs \u2014 MountKind-definitie + wapenklasse [60/362 regels]",
+   "dt": 4.97
+  },
+  {
+   "t": "20:48:18",
+   "ts": 1798058898.5168798,
+   "kind": "read",
+   "text": "leest: refs/i26/src/I76.Formats/Save/OriginalSave.cs \u2014 Mounts-record: index/kind/class [120/154 regels]",
+   "dt": 0.05
+  },
+  {
+   "t": "20:48:31",
+   "ts": 1798058911.1874204,
+   "kind": "prog",
+   "text": "voortgang 0/5 (0.0%) \u2014 P6-openstaande vragen getoetst (A-E)",
+   "dt": 12.67
+  },
+  {
+   "t": "20:53:50",
+   "ts": 1798059230.2656806,
+   "kind": "step",
+   "text": "stap: Deelvraag A afronden: koppelt I26 save-Kind \u2192 Weapon.MountKind? (VehicleSave + game-code lezen) (vorige stap duurde 5m 37s) \u00b7 pauze 14m 55s",
+   "dt": 319.08
+  },
+  {
+   "t": "20:53:50",
+   "ts": 1798059230.3016458,
+   "kind": "read",
+   "text": "leest: refs/i26/src/I76.Sim/Save/VehicleSave.cs \u2014 waar MountKind uit de save komt [80/254 regels]",
+   "dt": 0.04
+  },
+  {
+   "t": "20:53:56",
+   "ts": 1798059236.1863308,
+   "kind": "read",
+   "text": "leest: refs/i26/src/I76.Sim/Weapons/Armory.cs \u2014 herkomst MountKind (regels 130-230) [230/362 regels]",
+   "dt": 5.88
+  },
+  {
+   "t": "20:54:18",
+   "ts": 1798059258.3606892,
+   "kind": "prog",
+   "text": "voortgang 1/5 (20.0%) \u2014 P6-openstaande vragen getoetst (A beantwoord: mount-kind 1=voor 2=achter)",
+   "dt": 22.17
+  },
+  {
+   "t": "20:54:18",
+   "ts": 1798059258.4278874,
+   "kind": "note",
+   "text": "Deelvraag A BEANTWOORD via I26: Armory.cs:19 documenteert MountKind '1 front, 2 rear, 4 turret, 8/0x10 dropper'; Armory.cs:202 leidt het af uit looprichting (Forward.Z<0\u21922); Combat.cs:574 gebruikt MountKind==2 als achter-boog. Onze Piranha-kinds 2,2,1,1 = twee achter, twee voor. Restpunt: I26 gebruikt 8/0x10 voor zowel droppers als handguns.",
+   "dt": 0.07
+  },
+  {
+   "t": "20:54:18",
+   "ts": 1798059258.4594736,
+   "kind": "step",
+   "text": "stap: Deelvraag B+C: wapenklassen + MrD-types in I26 (GizmoDef.Class/Kind, Part.Type) opzoeken (vorige stap duurde 28s) \u00b7 pauze 28s",
+   "dt": 0.03
+  },
+  {
+   "t": "20:54:25",
+   "ts": 1798059265.7627628,
+   "kind": "read",
+   "text": "leest: refs/i26/src/I76.Formats/Bwd2/Weapons.cs \u2014 GizmoDef: Class/Kind-betekenis [110/151 regels]",
+   "dt": 7.3
+  },
+  {
+   "t": "20:54:47",
+   "ts": 1798059287.6610997,
+   "kind": "step",
+   "text": "stap: Deelvraag B: eigen P6-bewijs herlezen (builder 0x489cf0 klasse\u2192type) en vergelijken met I26 GizmoDef.Class (vorige stap duurde 29s) \u00b7 pauze 29s",
+   "dt": 21.9
+  },
+  {
+   "t": "20:54:47",
+   "ts": 1798059287.702668,
+   "kind": "read",
+   "text": "leest: re/out/P6_GARAGEREC_MOUNTS_SUSPENSION.md \u2014 eigen P6-bewijs: mount-record + builder [110/218 regels]",
+   "dt": 0.04
+  },
+  {
+   "t": "20:55:10",
+   "ts": 1798059310.135576,
+   "kind": "read",
+   "text": "leest: re/out/P6_GARAGEREC_MOUNTS_SUSPENSION.md \u2014 vier-de-vierslag klassen\u2192types + MrD-typen [190/218 regels \u00b7 3.6 regels/s]",
+   "dt": 22.43
+  },
+  {
+   "t": "20:55:29",
+   "ts": 1798059329.0475082,
+   "kind": "step",
+   "text": "stap: Deelvraag B vervolg: I26 VCF-mountrecord lezen (WeaponMounts) \u2014 welke klasse-enum gebruikt I26 daar? (vorige stap duurde 41s) \u00b7 pauze 41s",
+   "dt": 18.91
+  },
+  {
+   "t": "20:55:51",
+   "ts": 1798059351.9167027,
+   "kind": "step",
+   "text": "stap: Deelvraag B bewijzen met eigen 1997-data: .gdf-bestanden zoeken en GDFC-klasse uitlezen (vorige stap duurde 23s) \u00b7 pauze 23s",
+   "dt": 22.87
+  },
+  {
+   "t": "20:56:05",
+   "ts": 1798059365.2589197,
+   "kind": "read",
+   "text": "leest: refs/i26/src/I76.Formats/Bwd2/Weapons.cs \u2014 GizmoDef.Read: exacte GDFC-offsets [151/151 regels]",
+   "dt": 13.34
+  },
+  {
+   "t": "20:56:12",
+   "ts": 1798059372.6761003,
+   "kind": "read",
+   "text": "leest: extracted/i76/*.gdf (43 bestanden) \u2014 GDFC-naam + klasse uit 1997-data parsen [43/43 regels]",
+   "dt": 7.42
+  },
+  {
+   "t": "20:57:10",
+   "ts": 1798059430.0375483,
+   "kind": "step",
+   "text": "stap: Deelvraag B hard bewijzen: mount-klasse \u2194 GDFC-klasse permutatie verifi\u00ebren uit echte save-bytes (44 bestanden) (vorige stap duurde 1m 18s) \u00b7 pauze 1m 18s",
+   "dt": 57.36
+  },
+  {
+   "t": "20:57:10",
+   "ts": 1798059430.0858624,
+   "kind": "read",
+   "text": "leest: re/out/SAVEGAME_FORMAT.md \u2014 GarageRec/MrD-recordlayout [93/93 regels]",
+   "dt": 0.05
+  },
+  {
+   "t": "20:57:23",
+   "ts": 1798059443.752724,
+   "kind": "read",
+   "text": "leest: refs/i76-everywhere/shared/saves/*.cmp (44 bestanden) \u2014 MrD-registry + mount-entries parsen voor permutatiebewijs [44/44 regels]",
+   "dt": 13.67
+  },
+  {
+   "t": "20:58:02",
+   "ts": 1798059482.4366207,
+   "kind": "step",
+   "text": "stap: Deelvraag B: verband mount-klasse \u2194 wapen uit alle 44 saves afleiden (echte bytes) (vorige stap duurde 52s) \u00b7 pauze 52s",
+   "dt": 38.68
+  },
+  {
+   "t": "20:58:40",
+   "ts": 1798059520.2441413,
+   "kind": "step",
+   "text": "stap: Deelvraag B+C hard bewijzen: bouwer 0x48a2b9\u20130x48a317 opnieuw disassembleren (volledige klasse\u2192type-tabel) (vorige stap duurde 38s) \u00b7 pauze 38s",
+   "dt": 37.81
+  },
+  {
+   "t": "20:58:55",
+   "ts": 1798059535.9485555,
+   "kind": "read",
+   "text": "leest: google_drive/I76SHELL.DLL \u2014 shell-disassembly: hertelling + loadoutscherm [1/1 regels]",
+   "dt": 15.7
+  },
+  {
+   "t": "21:00:25",
+   "ts": 1798059625.0344968,
+   "kind": "step",
+   "text": "stap: Deelvraag C: wie schrijft MrD-records met type 6? (scan I76SHELL.DLL + I76.EXE op imm6-schrijfacties) (vorige stap duurde 1m 45s) \u00b7 pauze 1m 45s",
+   "dt": 89.09
+  },
+  {
+   "t": "21:00:39",
+   "ts": 1798059639.4349277,
+   "kind": "step",
+   "text": "stap: Deelvraag C: MrD-type 6 zoeken in I26-savecode + i76-everywhere-docs (kruisbronnen) (vorige stap duurde 14s) \u00b7 pauze 14s",
+   "dt": 14.4
+  },
+  {
+   "t": "21:00:39",
+   "ts": 1798059639.4676545,
+   "kind": "read",
+   "text": "leest: refs/i26/src/I76.Formats/Save/OriginalSave.cs \u2014 volledige save-lezer incl. MrD-registry [154/154 regels]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:01:12",
+   "ts": 1798059672.9797394,
+   "kind": "step",
+   "text": "stap: Deelvraag C: alle .cmp/.spc in de hele workspace scannen op MrD-records met type 6 + stringbewijs (vorige stap duurde 34s) \u00b7 pauze 34s",
+   "dt": 33.51
+  },
+  {
+   "t": "21:01:57",
+   "ts": 1798059717.701897,
+   "kind": "step",
+   "text": "stap: Deelvraag C: alle MrD-record-creatieplaatsen zoeken via de naamconstanten ENGINE/WHL FR in exe + shell (vorige stap duurde 45s) \u00b7 pauze 45s",
+   "dt": 44.72
+  },
+  {
+   "t": "21:02:15",
+   "ts": 1798059735.4289703,
+   "kind": "read",
+   "text": "leest: refs/i76-everywhere/docs/engine/SAVE-FORMAT-GAPS.md \u2014 hun RE van de shell-registry (MrD-types) [171/171 regels]",
+   "dt": 17.73
+  },
+  {
+   "t": "21:02:40",
+   "ts": 1798059760.8814251,
+   "kind": "step",
+   "text": "stap: Deelvraag C+B kruischeck: i76-everywhere re/subsystems/damage.md lezen (MrD-typen in de GOG-build) (vorige stap duurde 43s) \u00b7 pauze 43s",
+   "dt": 25.45
+  },
+  {
+   "t": "21:02:40",
+   "ts": 1798059760.9135413,
+   "kind": "read",
+   "text": "leest: refs/i76-everywhere/re/subsystems/damage.md \u2014 MrD-damage-location types [210/210 regels]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:03:14",
+   "ts": 1798059794.2231507,
+   "kind": "step",
+   "text": "stap: Deelvraag B+C finale check: alle HLOC-records in alle VDF's op facing/style (bestaat stijl 3=turret en 6=handgun?) (vorige stap duurde 33s) \u00b7 pauze 33s",
+   "dt": 33.31
+  },
+  {
+   "t": "21:03:33",
+   "ts": 1798059813.8599625,
+   "kind": "step",
+   "text": "stap: Deelvraag B finale toets: type-11 registry-records + PartRec +0x42 bij turretgunnen in alle 46 bestanden (vorige stap duurde 20s) \u00b7 pauze 20s",
+   "dt": 19.64
+  },
+  {
+   "t": "21:04:10",
+   "ts": 1798059850.3595521,
+   "kind": "prog",
+   "text": "voortgang 3/5 (60.0%) \u2014 P6-vragen getoetst: A beantwoord (kind=facing), B beantwoord (3/11=turret), C onderzocht (type 6 komt in 1997 nooit voor)",
+   "dt": 36.5
+  },
+  {
+   "t": "21:04:10",
+   "ts": 1798059850.4538774,
+   "kind": "step",
+   "text": "stap: Deelvraag D+E: schaal 1\u21925 in community-bronnen + GarageRec +0x38 in echte bytes (vorige stap duurde 37s) \u00b7 pauze 37s",
+   "dt": 0.09
+  },
+  {
+   "t": "21:04:10",
+   "ts": 1798059850.4975457,
+   "kind": "read",
+   "text": "leest: refs/i76-everywhere/docs/engine/PARTS-REFERENCE.md \u2014 veringsschade-schaal 1\u21925 zoeken [218/218 regels]",
+   "dt": 0.04
+  },
+  {
+   "t": "21:04:20",
+   "ts": 1798059860.8231032,
+   "kind": "read",
+   "text": "leest: refs/i76-everywhere/re/subsystems/engine.md \u2014 suspension damage check: schaal 1\u21925? [191/191 regels]",
+   "dt": 10.33
+  },
+  {
+   "t": "21:05:45",
+   "ts": 1798059945.8756607,
+   "kind": "prog",
+   "text": "voortgang 5/5 (100.0%) \u2014 P6-openstaande vragen getoetst: A+B beantwoord, C verklaard, D open+kruisgevalideerd, E opgelost",
+   "dt": 85.05
+  },
+  {
+   "t": "21:05:45",
+   "ts": 1798059945.97304,
+   "kind": "note",
+   "text": "KRUISVALIDATIE KLAAR: A beantwoord (mount-kind = HLOC-facing, 1=voor 2=achter \u2014 4 bronnen), B beantwoord (3/11 = turret \u2014 5 bewijzen: bouwer-disasm, HLOC-style 0/100 stijl 3, I26 'forced by turret gizmo', PartRec+0x42=11 bij turrets 46/46, i76-everywhere), C verklaard (type 6 wordt in 1997-Gold nooit geschreven; defensieve tak in shell-hertelling; 0/46 bestanden), D blijft open maar in drie bronnen bevestigd + nieuw aanknopingspunt ('suspension damage check' bij hen), E opgelost (+0x38 = u32 1 in alle 44 bestanden).",
+   "dt": 0.1
+  },
+  {
+   "t": "21:05:46",
+   "ts": 1798059946.0067317,
+   "kind": "done",
+   "text": "Kruisvalidatie: P6-openstaande vragen toetsen aan community-bronnen (I26-code, i76-everywhere re/, Roanish REVERSING.md) (26m 51s, langer dan opgegeven schatting 10m 00s) \u2014 17 stappen, 17m 32s gemeten stapwerk",
+   "dt": 0.03
+  },
+  {
+   "t": "21:11:25",
+   "ts": 1798060285.3227997,
+   "kind": "start",
+   "text": "Pull request openen voor branch arena/0a25c73e-i27 \u2014 pauze sinds vorige actie: 5m 39s",
+   "dt": 339.32
+  }
+ ],
+ "counters": {
+  "bestanden_zfs": {
+   "v": 3847,
+   "max": 3847
+  },
+  "cd2_bestanden": {
+   "v": 109,
+   "max": 109
+  },
+  "wavs_totaal": {
+   "v": 655,
+   "max": 655
+  },
+  "missies_gekoppeld": {
+   "v": 40,
+   "max": 40
+  },
+  "audiotracks": {
+   "v": 15,
+   "max": 15
+  },
+  "commits": {
+   "v": 36,
+   "max": 0
+  },
+  "Ronde-2 items klaar": {
+   "v": 6,
+   "max": 6
+  },
+  "I26 C#-bestanden": {
+   "v": 1281,
+   "max": 1281
+  },
+  "Gedecompileerde functies (angr)": {
+   "v": 218,
+   "max": 218
+  },
+  "Installatie-verificatie checks": {
+   "v": 29,
+   "max": 29
+  },
+  "Unk-velden opgelost": {
+   "v": 3,
+   "max": 3
+  },
+  "P3-doelen opgelost": {
+   "v": 3,
+   "max": 3
+  },
+  "P4-punten vergeleken": {
+   "v": 9,
+   "max": 9
+  },
+  "Prioriteiten afgerond": {
+   "v": 5,
+   "max": 5
+  },
+  "P6 GarageRec-velden opgelost": {
+   "v": 3,
+   "max": 3
+  },
+  "Community-repos onderzocht": {
+   "v": 8,
+   "max": 8
+  },
+  "Rapport community-onderzoek": {
+   "v": 1,
+   "max": 1
+  },
+  "P6-openstaande vragen getoetst": {
+   "v": 5,
+   "max": 5
+  },
+  "I26-bijdrage-batches klaar (wacht op GitHub)": {
+   "v": 2,
+   "max": 2
+  }
+ },
+ "updated": "21:11:25",
+ "updated_ts": 1798060285.32319,
+ "categories": [
+  {
+   "name": "Drive-inventaris",
+   "done": 10,
+   "total": 10,
+   "unit": "mappen+clusters"
+  },
+  {
+   "name": "CD2-BIN + ruwe analyse",
+   "done": 13,
+   "total": 13,
+   "unit": "download/uitpak/ISO/audio"
+  },
+  {
+   "name": "Losse bestanden classificeren",
+   "done": 95,
+   "total": 95,
+   "unit": ""
+  },
+  {
+   "name": "Formaten gedocumenteerd",
+   "done": 14,
+   "total": 14,
+   "unit": ""
+  },
+  {
+   "name": "Missiedata-koppeling",
+   "done": 40,
+   "total": 40,
+   "unit": "MSN\u2194TER\u2194NPT"
+  },
+  {
+   "name": "HLP-handleidingen",
+   "done": 2,
+   "total": 2,
+   "unit": ""
+  },
+  {
+   "name": "Diepe RE (open klussen)",
+   "done": 6,
+   "total": 6,
+   "unit": ""
+  },
+  {
+   "name": "Documentatie + commits",
+   "done": 13,
+   "total": 13,
+   "unit": ""
+  },
+  {
+   "name": "Bestanden geclassificeerd",
+   "done": 95,
+   "total": 95,
+   "unit": ""
+  },
+  {
+   "name": "FSM-scripts gedesassembleerd",
+   "done": 40,
+   "total": 40,
+   "unit": ""
+  },
+  {
+   "name": "Kruisvalidatie P6-vragen",
+   "done": 5,
+   "total": 5,
+   "unit": "vragen"
+  },
+  {
+   "name": "Community-onderzoek",
+   "done": 8,
+   "total": 8,
+   "unit": "projecten"
+  }
+ ],
+ "reading": {
+  "file": "refs/i76-everywhere/re/subsystems/engine.md",
+  "detail": "suspension damage check: schaal 1\u21925?",
+  "done": 191,
+  "total": 191,
+  "ts": 1798059860.8231032,
+  "rate": null
+ },
+ "reads_recent": [
+  {
+   "file": "refs/i26/src/I76.Sim/Weapons/Armory.cs",
+   "ts": 1798058898.4707716,
+   "done": 60,
+   "total": 362
+  },
+  {
+   "file": "refs/i26/src/I76.Formats/Save/OriginalSave.cs",
+   "ts": 1798058898.5168798,
+   "done": 120,
+   "total": 154
+  },
+  {
+   "file": "refs/i26/src/I76.Sim/Save/VehicleSave.cs",
+   "ts": 1798059230.3016458,
+   "done": 80,
+   "total": 254
+  },
+  {
+   "file": "refs/i26/src/I76.Sim/Weapons/Armory.cs",
+   "ts": 1798059236.1863308,
+   "done": 230,
+   "total": 362
+  },
+  {
+   "file": "refs/i26/src/I76.Formats/Bwd2/Weapons.cs",
+   "ts": 1798059265.7627628,
+   "done": 110,
+   "total": 151
+  },
+  {
+   "file": "re/out/P6_GARAGEREC_MOUNTS_SUSPENSION.md",
+   "ts": 1798059287.702668,
+   "done": 110,
+   "total": 218
+  },
+  {
+   "file": "refs/i26/src/I76.Formats/Bwd2/Weapons.cs",
+   "ts": 1798059365.2589197,
+   "done": 151,
+   "total": 151
+  },
+  {
+   "file": "extracted/i76/*.gdf (43 bestanden)",
+   "ts": 1798059372.6761003,
+   "done": 43,
+   "total": 43
+  },
+  {
+   "file": "re/out/SAVEGAME_FORMAT.md",
+   "ts": 1798059430.0858624,
+   "done": 93,
+   "total": 93
+  },
+  {
+   "file": "refs/i76-everywhere/shared/saves/*.cmp (44 bestanden)",
+   "ts": 1798059443.752724,
+   "done": 44,
+   "total": 44
+  },
+  {
+   "file": "google_drive/I76SHELL.DLL",
+   "ts": 1798059535.9485555,
+   "done": 1,
+   "total": 1
+  },
+  {
+   "file": "refs/i26/src/I76.Formats/Save/OriginalSave.cs",
+   "ts": 1798059639.4676545,
+   "done": 154,
+   "total": 154
+  },
+  {
+   "file": "refs/i76-everywhere/docs/engine/SAVE-FORMAT-GAPS.md",
+   "ts": 1798059735.4289703,
+   "done": 171,
+   "total": 171
+  },
+  {
+   "file": "refs/i76-everywhere/re/subsystems/damage.md",
+   "ts": 1798059760.9135413,
+   "done": 210,
+   "total": 210
+  },
+  {
+   "file": "refs/i76-everywhere/docs/engine/PARTS-REFERENCE.md",
+   "ts": 1798059850.4975457,
+   "done": 218,
+   "total": 218
+  },
+  {
+   "file": "refs/i76-everywhere/re/subsystems/engine.md",
+   "ts": 1798059860.8231032,
+   "done": 191,
+   "total": 191
+  }
+ ],
+ "last_end_ts": 1798059946.0067317
+}
