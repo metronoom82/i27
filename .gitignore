@@ -1,0 +1,8 @@
+# Game data & binary blobs (large, sourced from Google Drive / CD images)
+google_drive/
+extracted/
+# External cloned reference repos
+refs/
+# Python
+__pycache__/
+*.pyc
