@@ -20,6 +20,7 @@ Dit project ontleedt de bestandsformaten van **Interstate '76 Gold (1997)** en w
 | `re/out/VOERTUIG_REFERENTIE_1997.md` | Idem voor de voertuigkant: 34 .vdf's, 280 .vcf's, 70 .wdf's + compnent.cdf — 15 velden groen, alle kruisverwijzingen kloppen |
 | `re/out/MISSIE_TER_REFERENTIE_1997.md` | Idem voor missies + terrein: 40 .msn's + 40 .ter's — WREV 8 in alle 40, 7 veldchecks groen, impassable-vlag 100,0000% bevestigd |
 | `re/out/GEO_FORMAAT_1997.md` | De 7 `.geo`'s + de 1997-loader uit I76.EXE: I26's vijf onbekende velden zijn bewezen ongelezen door de engine |
+| `POORT_MISSIE1_PLAN.md` | **Het plan voor de poort zelf**: eigen web-engine, missie A01 compleet werkend, fasen P0–P5 met meetpunten |
 | `re/out/i26-bijdrage/`, `re/out/i26-bijdrage-2/` | Klaargezette patches + issue-teksten voor vahokif/i26 (nog te posten) |
 | `re/tools/verify_i26_install.py` | Dry-run: bootst I26's install-detectie na + verifieert een I76-installatiemap (29 checks) |
 | `re/progress/` | **Live voortgangscockpit** (zie hieronder) |

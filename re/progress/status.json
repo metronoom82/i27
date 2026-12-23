@@ -1,7 +1,29 @@
 {
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
- "current": null,
+ "current": {
+  "text": "Verwachtingen voor de poort uitvragen (engine, doel, omvang)",
+  "started_at": 1798066155.9531162,
+  "eta": 300,
+  "gap_before": 182.32,
+  "steps": [
+   {
+    "text": "Sandbox-capaciteiten toetsen (node/npm/python/preview) als invoer voor engine-keuze",
+    "started_at": 1798066495.6292875,
+    "ended_at": 1798066570.326551,
+    "duration": 74.7,
+    "gap_before": null
+   }
+  ],
+  "step": {
+   "text": "Plan gepresenteerd; wachten op engine-bevestiging",
+   "started_at": 1798066570.326551,
+   "gap_before": 414.37
+  },
+  "reading": null,
+  "prog": null,
+  "reads": []
+ },
  "queue": [],
  "done": [
   {
@@ -1968,6 +1990,34 @@
    "kind": "done",
    "text": "Verder met de poort: missie-/terrein-data verifi\u00ebren + .geo-woorden oplossen (12m 28s) \u2014 18 stappen, 12m 28s gemeten stapwerk",
    "dt": 4.48
+  },
+  {
+   "t": "22:49:15",
+   "ts": 1798066155.9531162,
+   "kind": "start",
+   "text": "Verwachtingen voor de poort uitvragen (engine, doel, omvang) \u2014 pauze sinds vorige actie: 3m 02s",
+   "dt": 182.32
+  },
+  {
+   "t": "22:54:55",
+   "ts": 1798066495.6292875,
+   "kind": "step",
+   "text": "stap: Sandbox-capaciteiten toetsen (node/npm/python/preview) als invoer voor engine-keuze",
+   "dt": 339.68
+  },
+  {
+   "t": "22:56:10",
+   "ts": 1798066570.291803,
+   "kind": "note",
+   "text": "Plan geschreven: POORT_MISSIE1_PLAN.md \u2014 eigen web-engine (TS+WebGL2, hier draaibaar in de preview), mijlpaal A01 compleet, fasen P0-P5. Wacht op akkoord engine + daarna haalbaarheidsronde.",
+   "dt": 74.66
+  },
+  {
+   "t": "22:56:10",
+   "ts": 1798066570.326551,
+   "kind": "step",
+   "text": "stap: Plan gepresenteerd; wachten op engine-bevestiging (vorige stap duurde 1m 15s) \u00b7 pauze 6m 54s",
+   "dt": 0.03
   }
  ],
  "counters": {
@@ -2056,8 +2106,8 @@
    "max": 4
   }
  },
- "updated": "22:46:13",
- "updated_ts": 1798065973.6371279,
+ "updated": "22:56:10",
+ "updated_ts": 1798066570.32725,
  "categories": [
   {
    "name": "Drive-inventaris",
