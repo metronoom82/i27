@@ -79,6 +79,10 @@ Blijft uitsluitend praktijkwerk buiten de RE: twee-machine netwerktest en speelg
 de i76-everywhere's achtergehouden 68 notitiebestanden blijven optionele aanvulling voor de
 overige ~2.200 functienamen (de seed-map hier vult de kern aan).
 
+## 5b. Vervolg: enginesystemen (10 stappen)
+Zie **`re/V10_SYSTEMS.md`**: fysica, damage, wapen-steppers, AI, camera, frame loop,
+geluid, BWD2/ZFS-kant — 37 extra decompilaties, alles afgerond.
+
 ## 6. Reproduceren
 
 ```
