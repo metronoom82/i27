@@ -1,17 +1,8 @@
 {
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
- "current": {
-  "text": "Einddocumentatie + commits + push",
-  "started_at": 1798000819.796624,
-  "eta": 300
- },
- "queue": [
-  {
-   "text": "Documentatie updaten + commit",
-   "eta": 180
-  }
- ],
+ "current": null,
+ "queue": [],
  "done": [
   {
    "text": "Dashboard test \u2014 live verbinding verifi\u00ebren",
@@ -61,6 +52,11 @@
   {
    "text": "DEMO-mappen + Documentation .md classificeren",
    "duration": 114.7,
+   "eta": 300
+  },
+  {
+   "text": "Einddocumentatie + commits + push",
+   "duration": 45.8,
    "eta": 300
   }
  ],
@@ -224,6 +220,16 @@
    "t": "04:40:19",
    "kind": "start",
    "text": "Einddocumentatie + commits + push (schatting 5m 00s)"
+  },
+  {
+   "t": "04:41:05",
+   "kind": "done",
+   "text": "Einddocumentatie + commits + push (45s)"
+  },
+  {
+   "t": "04:41:05",
+   "kind": "note",
+   "text": "9 commits gepusht (5f724d3..6240754): 14 formaten + 6 diepe klussen compleet"
   }
  ],
  "counters": {
@@ -252,8 +258,8 @@
    "max": 0
   }
  },
- "updated": "04:40:19",
- "updated_ts": 1798000819.7966404,
+ "updated": "04:41:05",
+ "updated_ts": 1798000865.807503,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -302,6 +308,18 @@
    "done": 10,
    "total": 12,
    "unit": "V10/V11 + tooling"
+  },
+  {
+   "name": "Bestanden geclassificeerd",
+   "done": 95,
+   "total": 95,
+   "unit": ""
+  },
+  {
+   "name": "FSM-scripts gedesassembleerd",
+   "done": 40,
+   "total": 40,
+   "unit": ""
   }
  ]
 }
