@@ -1,6 +1,19 @@
 #!/usr/bin/env python3
-"""Live-dashboard server — serveert index.html, defrag.html + /api/status (altijd vers, geen cache)."""
-import json, os, sys
+"""Live-dashboard server (v2) — serveert index.html + pusht elke wijziging direct door.
+
+  /                 index.html  (het dashboard)
+  /defrag.html      defrag-weergave
+  /api/stream       Server-Sent Events: duwt de volledige status bij ELKE wijziging,
+                    plus elke seconde een tik met live klok, hartslag en verse logregels
+                    van geregistreerde lopende processen -> het scherm staat nooit stil
+  /api/status       volledige status als JSON (blijft bestaan)
+  /api/ping         leeft het
+
+Belangrijk: de server leest de logbestanden van geregistreerde processen ZELF uit bij elke tik.
+Een build die draait verschijnt dus vanzelf met zijn echte laatste regels, zonder dat de agent
+iets hoeft door te geven.
+"""
+import json, os, sys, time, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -8,13 +21,90 @@ STATUS = os.path.join(HERE, "status.json")
 INDEX = os.path.join(HERE, "index.html")
 DEFRAG = os.path.join(HERE, "defrag.html")
 
+TICK = 1.0            # elke seconde een tik naar alle luisteraars
+TAIL_LINES = 40       # zoveel laatste regels per gevolgd logbestand
+LOCK = threading.Lock()
+PROCHIST = {}        # {pid: [(ts, bytes), ...]} — echte groei over het laatste seconde-venster
+
+
+def read_status():
+    try:
+        with open(STATUS) as f:
+            return json.load(f)
+    except Exception as e:
+        return {"error": str(e), "updated_ts": time.time()}
+
+
+def tail_file(pad, n, max_bytes=128 * 1024):
+    try:
+        with open(pad, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            size = f.tell()
+            blok = min(size, max_bytes)
+            f.seek(size - blok)
+            rauw = f.read().decode("utf-8", "replace")
+            mtime = os.fstat(f.fileno()).st_mtime
+        regels = rauw.splitlines()
+        return {"lines": regels[-n:], "bytes": size, "mtime": mtime,
+                "total_lines_hint": rauw.count("\n")}
+    except Exception as e:
+        return {"lines": ["[log niet leesbaar: %s]" % e], "bytes": 0, "mtime": 0, "error": str(e)}
+
+
+def live_status():
+    """Status + alles wat de server er ZELF bij meet: klok, hartslag, verse proceslogs."""
+    d = read_status()
+    now = time.time()
+    d["server_now"] = now
+    beat = d.get("beat") or {}
+    beat["server_ts"] = now
+    beat["server_t"] = time.strftime("%H:%M:%S")
+    d["beat"] = beat
+    d["server_tick"] = int(now)                     # verandert elke seconde -> beeld leeft altijd
+    d["server_t"] = time.strftime("%H:%M:%S")
+
+    # lopend werk: logbestanden zelf uitlezen (echte verse regels, echte bestandsgroei per seconde)
+    for p in (d.get("processes") or []):
+        pad = p.get("log")
+        if pad and os.path.exists(pad):
+            t = tail_file(pad, TAIL_LINES)
+            p["out_tail"] = t["lines"]
+            p["log_bytes"] = t["bytes"]
+            p["log_mtime"] = t["mtime"]
+            pid = p.get("id")
+            with LOCK:
+                hist = PROCHIST.setdefault(pid, [])
+                hist.append((now, t["bytes"]))
+                hist[:] = [h for h in hist if h[0] >= now - 3.0] or hist[-1:]
+                # zoek het meetpunt dat ongeveer 1 seconde geleden lag
+                oud = None
+                for ts, b in hist:
+                    if now - ts >= 0.9:
+                        oud = (ts, b)
+                if oud is None and len(hist) >= 2:
+                    oud = hist[0]
+            if oud and now - oud[0] > 0.05:
+                p["log_groei"] = int(round((t["bytes"] - oud[1]) / (now - oud[0])))   # echte B/s
+            else:
+                p["log_groei"] = 0
+            p["log_leeft"] = (now - t["mtime"]) if t["mtime"] else None   # hoe lang geleden groeide het log
+        else:
+            p["log_groei"] = 0
+            p["log_leeft"] = None
+    return d
+
 
 class H(BaseHTTPRequestHandler):
-    def _send(self, code, ctype, data):
+    protocol_version = "HTTP/1.1"
+
+    def _send(self, code, ctype, data, extra=None):
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
         self.send_header("Access-Control-Allow-Origin", "*")
+        if extra:
+            for k, v in extra:
+                self.send_header(k, v)
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -31,18 +121,39 @@ class H(BaseHTTPRequestHandler):
             else:
                 self._send(404, "text/plain", b"defrag.html ontbreekt")
         elif path in ("/status.json", "/api/status"):
-            try:
-                import time as _t
-                with open(STATUS, "r") as f:
-                    data = json.load(f)
-                data["server_now"] = _t.time()   # kloksync + live ticking
-                self._send(200, "application/json", json.dumps(data).encode())
-            except Exception as e:
-                self._send(500, "application/json", json.dumps({"error": str(e)}).encode())
+            self._send(200, "application/json", json.dumps(live_status()).encode())
         elif path == "/api/ping":
-            self._send(200, "application/json", b'{"ok":true}')
+            self._send(200, "application/json", json.dumps({"ok": True, "t": time.time()}).encode())
+        elif path == "/api/stream":
+            self._stream()
         else:
             self._send(404, "text/plain", b"404")
+
+    def _stream(self):
+        """SSE: direct een eerste beeld, daarna bij elke wijziging + elke seconde een tik."""
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+        self.send_header("Connection", "keep-alive")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.end_headers()
+        laatste_seq = None
+        laatste_tick = None
+        try:
+            self.wfile.write(b"retry: 1000\n\n")
+            self.wfile.flush()
+            while True:
+                d = live_status()
+                seq = (d.get("beat") or {}).get("seq")
+                tick = d.get("server_tick")
+                if seq != laatste_seq or tick != laatste_tick:
+                    laatste_seq, laatste_tick = seq, tick
+                    payload = json.dumps(d).encode()
+                    self.wfile.write(b"data: " + payload + b"\n\n")
+                    self.wfile.flush()
+                time.sleep(0.25)          # vier keer per seconde kijken; verzenden alleen bij nieuws/tik
+        except (BrokenPipeError, ConnectionResetError, OSError):
+            return
 
     def log_message(self, *a):
         pass  # stil
@@ -51,5 +162,6 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8081
     srv = ThreadingHTTPServer(("0.0.0.0", port), H)
-    print(f"live dashboard op poort {port}")
+    srv.daemon_threads = True
+    print(f"live dashboard (v2, push) op poort {port}", flush=True)
     srv.serve_forever()

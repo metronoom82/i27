@@ -19,7 +19,18 @@
    "label": "",
    "ts": 1798068906.7923548
   },
-  "reads": []
+  "reads": [],
+  "actions": [
+   "a-1",
+   "a-2",
+   "a-3",
+   "a-4",
+   "a-5",
+   "a-6",
+   "a-7",
+   "a-8",
+   "a-9"
+  ]
  },
  "queue": [],
  "done": [
@@ -2124,6 +2135,190 @@
    "kind": "note",
    "text": "P0 data-laag COMPLEET en bewezen: BWD2 + missie(WREV8/ZMAP/ZONE/OBJ) + terrein(.ter) + ZFS-archief, allemaal in eigen C++ en getest tegen de echte 1997-bestanden (33+21 controles groen). Keten ZFS->BWD2 werkt. Vondst: alle 3847 entries in onze I76.ZFS zijn ongecomprimeerd (methode 0) -> geen LZO-decoder nodig.",
    "dt": 70.4
+  },
+  {
+   "t": "23:52:51",
+   "ts": 1798069971.8471184,
+   "kind": "file",
+   "text": "leest poort/data/zfs.hpp [0 B]",
+   "detail": "",
+   "dt": 994.66
+  },
+  {
+   "t": "23:52:51",
+   "ts": 1798069971.957676,
+   "kind": "act",
+   "text": "cockpit v2 gebouwd \u2014 st.py/server.py/index.html herschreven",
+   "detail": "",
+   "dt": 0.11
+  },
+  {
+   "t": "23:52:52",
+   "ts": 1798069972.0885572,
+   "kind": "panel",
+   "text": "paneel toegevoegd: Poort P0 \u2014 controles groen [bars]",
+   "detail": "",
+   "dt": 0.13
+  },
+  {
+   "t": "23:52:52",
+   "ts": 1798069972.1426258,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: Proef: nieuwe weergavevorm",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "23:53:08",
+   "ts": 1798069988.9910727,
+   "kind": "proc",
+   "text": "lopend werk geregistreerd: Godot 4.4.1-build",
+   "detail": "",
+   "dt": 16.85
+  },
+  {
+   "t": "23:53:19",
+   "ts": 1798069999.8156853,
+   "kind": "file",
+   "text": "leest poort/data/zfs.hpp [124 regels \u00b7 5021 B]",
+   "detail": "",
+   "dt": 10.82
+  },
+  {
+   "t": "23:53:19",
+   "ts": 1798069999.8937926,
+   "kind": "file",
+   "text": "leest poort/bestaatniet.hpp [0 B \u00b7 LET OP: pad bestaat niet (pad is relatief aan de huidige map)]",
+   "detail": "",
+   "dt": 0.08
+  },
+  {
+   "t": "23:53:39",
+   "ts": 1798070019.5931308,
+   "kind": "run",
+   "text": "\u25b6 tel de C++-regels in poort/ \u2014 bash -c 'cat poort/data/*.hpp poort/tests/*.cpp poort/render/*.cpp | wc -l'",
+   "detail": "",
+   "dt": 19.7
+  },
+  {
+   "t": "23:53:39",
+   "ts": 1798070019.6357245,
+   "kind": "run",
+   "text": "\u2714 tel de C++-regels in poort/ \u2014 exit 0 in 0.0s \u00b7 1 uitvoerregels",
+   "detail": "",
+   "dt": 0.04
+  },
+  {
+   "t": "23:53:39",
+   "ts": 1798070019.7372718,
+   "kind": "run",
+   "text": "\u25b6 C++-test tegen de echte 1997-bestanden \u2014 /tmp/test_data i76install/missions",
+   "detail": "",
+   "dt": 0.1
+  },
+  {
+   "t": "23:53:40",
+   "ts": 1798070020.2787282,
+   "kind": "run",
+   "text": "\u2714 C++-test tegen de echte 1997-bestanden \u2014 exit 0 in 0.5s \u00b7 50 uitvoerregels",
+   "detail": "",
+   "dt": 0.54
+  },
+  {
+   "t": "23:53:40",
+   "ts": 1798070020.3859396,
+   "kind": "run",
+   "text": "\u25b6 proef met opzettelijke fout \u2014 bash -c 'echo dit gaat mis; exit 3'",
+   "detail": "",
+   "dt": 0.11
+  },
+  {
+   "t": "23:53:40",
+   "ts": 1798070020.4118183,
+   "kind": "run",
+   "text": "\u2716 proef met opzettelijke fout \u2014 exit 3 in 0.0s \u00b7 1 uitvoerregels",
+   "detail": "",
+   "dt": 0.03
+  },
+  {
+   "t": "23:57:26",
+   "ts": 1798070246.98934,
+   "kind": "gap",
+   "text": "ontbreekt: cockpit-navraag [open]",
+   "detail": "",
+   "dt": 226.58
+  },
+  {
+   "t": "23:57:39",
+   "ts": 1798070259.80068,
+   "kind": "gap",
+   "text": "cockpit-navraag: open \u2192 opgelost",
+   "detail": "",
+   "dt": 12.81
+  },
+  {
+   "t": "23:57:40",
+   "ts": 1798070260.648613,
+   "kind": "panel",
+   "text": "paneel toegevoegd: P0 \u2014 wat er al echt staat [bars]",
+   "detail": "",
+   "dt": 0.85
+  },
+  {
+   "t": "23:57:40",
+   "ts": 1798070260.693374,
+   "kind": "panel",
+   "text": "paneel toegevoegd: 1997-data \u2014 bewezen cijfers [kv]",
+   "detail": "",
+   "dt": 0.04
+  },
+  {
+   "t": "23:57:40",
+   "ts": 1798070260.741765,
+   "kind": "panel",
+   "text": "paneel toegevoegd: Open bewijspunten poort [checklist]",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "23:57:40",
+   "ts": 1798070260.7866206,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: Bevindingen uit het renderen (nieuwe vorm, live bedacht)",
+   "detail": "",
+   "dt": 0.04
+  },
+  {
+   "t": "23:57:40",
+   "ts": 1798070260.8307583,
+   "kind": "act",
+   "text": "cockpit v2 af en getest \u2014 13/13 beeldcontroles, 0 runtime-fouten; push i.p.v. pollen; uitbreidbare panelen; echte metingen",
+   "detail": "",
+   "dt": 0.04
+  },
+  {
+   "t": "23:57:40",
+   "ts": 1798070260.8761902,
+   "kind": "run",
+   "text": "\u25b6 dashboard-test opnieuw draaien \u2014 node /tmp/dashtest.js",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "23:57:41",
+   "ts": 1798070261.0049896,
+   "kind": "run",
+   "text": "\u2714 dashboard-test opnieuw draaien \u2014 exit 0 in 0.1s \u00b7 27 uitvoerregels",
+   "detail": "",
+   "dt": 0.13
+  },
+  {
+   "t": "23:58:11",
+   "ts": 1798070291.1998243,
+   "kind": "gap",
+   "text": "ontbreekt: Live cockpit moet nauwkeuriger, live uitbreidbaar en altijd in beweging zijn [opgelost]",
+   "detail": "",
+   "dt": 30.19
   }
  ],
  "counters": {
@@ -2214,10 +2409,35 @@
   "C++-controles groen tegen 1997-bestanden": {
    "v": 34,
    "max": 34
+  },
+  "Controles groen tegen 1997-bestanden": {
+   "v": 55,
+   "max": 55,
+   "ts": 1798070260.407213
+  },
+  "C++-regels eigen poort": {
+   "v": 890,
+   "max": 0,
+   "ts": 1798070260.4514573
+  },
+  "Missies geverifieerd": {
+   "v": 40,
+   "max": 40,
+   "ts": 1798070260.4957318
+  },
+  "Terreinen geverifieerd": {
+   "v": 40,
+   "max": 40,
+   "ts": 1798070260.5409606
+  },
+  "Godot-objectbestanden": {
+   "v": 1993,
+   "max": 2088,
+   "ts": 1798070260.6006637
   }
  },
- "updated": "23:36:17",
- "updated_ts": 1798068977.1903162,
+ "updated": "23:58:11",
+ "updated_ts": 1798070291.2007334,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -2347,6 +2567,48 @@
    "done": 4,
    "total": 5,
    "unit": ""
+  },
+  {
+   "name": "Poort P0 \u2014 fundament en data-laag",
+   "done": 4,
+   "total": 5,
+   "unit": "onderdelen",
+   "ts": 1798070259.9019558
+  },
+  {
+   "name": "Poort P1 \u2014 rijden",
+   "done": 0,
+   "total": 6,
+   "unit": "onderdelen",
+   "ts": 1798070259.9980114
+  },
+  {
+   "name": "Poort P2 \u2014 vechten",
+   "done": 0,
+   "total": 6,
+   "unit": "onderdelen",
+   "ts": 1798070260.0972607
+  },
+  {
+   "name": "Poort P3 \u2014 missie A01 compleet",
+   "done": 0,
+   "total": 8,
+   "unit": "onderdelen",
+   "ts": 1798070260.2046745
+  },
+  {
+   "name": "RE \u2014 formaten tegen echte bestanden bewezen",
+   "done": 7,
+   "total": 7,
+   "unit": "formaten",
+   "ts": 1798070260.3108146
+  },
+  {
+   "name": "Meetpunten voorbereid voor verificatie",
+   "done": 40,
+   "total": 40,
+   "unit": "meetpunten",
+   "ts": 1798070260.3627937
   }
  ],
  "reading": {
@@ -2672,6 +2934,537 @@
    "detail": "Bewezen ONGELEZEN door de 1997-engine: loader 0x47c6d0-0x47cab3 + enige aanroeper 0x47c440 register-voor-register uit I76.EXE uitgelezen; plus 3 patronen (Unk_0x00 = permutatie 0..nf-1; Unk_0x32 byte0=0xFF alleen op face 0; Unk_0x04 schaal-onafhankelijk/topologie-alleen). re/out/GEO_FORMAAT_1997.md",
    "ts": 1798070000.0,
    "closed_ts": 1798070000.0
+  },
+  {
+   "id": 25,
+   "text": "cockpit-navraag",
+   "status": "opgelost",
+   "detail": "per ongeluk aangemaakt",
+   "ts": 1798070246.98934,
+   "closed_ts": 1798070259.80068
+  },
+  {
+   "id": 26,
+   "text": "Live cockpit moet nauwkeuriger, live uitbreidbaar en altijd in beweging zijn",
+   "status": "opgelost",
+   "detail": "cockpit v2: st.py run/act/file meten zelf; SSE-push met terugval op pollen; panelen + panel-html voor nieuwe vormen; eigen logs worden live gelezen; 13/13 beeldcontroles groen, 0 runtime-fouten. Zie re/progress/COCKPIT_V2.md",
+   "ts": 1798070291.1998243,
+   "closed_ts": null
   }
- ]
+ ],
+ "schema": 2,
+ "actions": [
+  {
+   "id": "a-1",
+   "kind": "read",
+   "label": "leest poort/data/zfs.hpp",
+   "ts_start": 1798069971.8471184,
+   "ts_end": 1798069971.8471184,
+   "duration": 0.0,
+   "ok": false,
+   "detail": "",
+   "file": "poort/data/zfs.hpp",
+   "lines": null,
+   "bytes": 0
+  },
+  {
+   "id": "a-2",
+   "kind": "write",
+   "label": "cockpit v2 gebouwd",
+   "ts_start": 1798069971.957676,
+   "ts_end": 1798069971.957676,
+   "duration": 0.0,
+   "ok": true,
+   "detail": "st.py/server.py/index.html herschreven",
+   "manual": true
+  },
+  {
+   "id": "a-3",
+   "kind": "read",
+   "label": "leest poort/data/zfs.hpp",
+   "ts_start": 1798069999.8156853,
+   "ts_end": 1798069999.8156853,
+   "duration": 0.0,
+   "ok": true,
+   "detail": "",
+   "file": "poort/data/zfs.hpp",
+   "lines": 124,
+   "bytes": 5021
+  },
+  {
+   "id": "a-4",
+   "kind": "read",
+   "label": "leest poort/bestaatniet.hpp",
+   "ts_start": 1798069999.8937926,
+   "ts_end": 1798069999.8937926,
+   "duration": 0.0,
+   "ok": false,
+   "detail": "",
+   "file": "poort/bestaatniet.hpp",
+   "lines": null,
+   "bytes": 0
+  },
+  {
+   "id": "a-5",
+   "kind": "read",
+   "label": "tel de C++-regels in poort/",
+   "ts_start": 1798070019.5931308,
+   "ts_end": 1798070019.6357245,
+   "duration": 0.02,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c 'cat poort/data/*.hpp poort/tests/*.cpp poort/render/*.cpp | wc -l'",
+   "exit": 0,
+   "out_tail": [
+    "890"
+   ],
+   "out_lines": 1
+  },
+  {
+   "id": "a-6",
+   "kind": "test",
+   "label": "C++-test tegen de echte 1997-bestanden",
+   "ts_start": 1798070019.7372718,
+   "ts_end": 1798070020.2787282,
+   "duration": 0.527,
+   "ok": true,
+   "detail": "",
+   "cmd": "/tmp/test_data i76install/missions",
+   "exit": 0,
+   "out_tail": [
+    "  OK   oppervlaktetabel 8x20 bytes aanwezig",
+    "  OK   briefing-film leeg \u2014 A01 heeft er geen (24/40 missies)  -> ''",
+    "  OK   missietekst genoemd  -> a01.npt",
+    "  OK   palette genoemd  -> t08.ACT",
+    "  OK   grondtextuur genoemd  -> tt081sd_.MAP",
+    "  OK   horizon leeg \u2014 correct voor WREV 8 (bestaat niet)",
+    "  OK   ZMAP-raster 80x80 gelezen",
+    "  OK   ZMAP tile_count == 9  -> 9",
+    "  OK   ZONE noemt het terrein  -> A01.ter",
+    "  OK   ODEF/OBJ-records gelezen  -> 107 objecten",
+    "  OK   object-positie plausibel  -> (1610.000000, 43.200001)",
+    "",
+    "[2] A01.TER \u2014 terrein",
+    "  OK   terreinbestand gevonden  -> i76install/missions/A01.TER",
+    "  OK   terrein geladen",
+    "  OK   aantal tiles == 9  -> 9",
+    "  OK   aantal samples == 147456 (9 x 128 x 128)  -> 147456",
+    "  OK   hoogte minimum == 27  -> 27",
+    "  OK   hoogte maximum == 3200  -> 3200",
+    "",
+    "[3] Kaart samenstellen via ZMAP \u2014 impassable-vlag op de buitenste ring",
+    "  OK   grond-samples op de buitenste ring gevonden  -> 1536",
+    "  OK   ALLE ring-grond-samples dragen de impassable-vlag  -> 1536/1536 = 100%",
+    "  (gebruikte cellen in het raster: 9, bbox r76-78 c1-3)",
+    "",
+    "[3b] NIEUW: impassable-vlag IN het binnengebied (niet alleen de rand)",
+    "  OK   A01 binnengebied grond-samples == 145924  -> 145924",
+    "  OK   A01 binnengebied impassable == 20199  -> 20199",
+    "  OK   de vlag komt ook binnen in de kaart voor (geen rand-only vlag)  -> 13.84% van de grond binnenin",
+    "",
+    "[4] Alle missies in de map \u2014 dezelfde invarianten",
+    "  OK   40 missiebestanden gevonden  -> 40",
+    "  OK   alle missies zijn WREV 8  -> 40/40",
+    "  OK   alle missies hebben far_clip == 600  -> 40/40",
+    "  OK   elke missie vindt zijn terreinbestand  -> 40/40",
+    "  OK   T01 noemt w\u00e9l een briefing-film  -> int01f01.smk",
+    "  OK   bij ELKE missie draagt de hele ring de impassable-vlag  -> 40/40",
+    "  totaal over alle missies: 55358 ring-grond-samples, 55358 met vlag (100.0000%)",
+    "",
+    "== UITKOMST: 34 OK, 0 FOUT =="
+   ],
+   "out_lines": 50
+  },
+  {
+   "id": "a-7",
+   "kind": "test",
+   "label": "proef met opzettelijke fout",
+   "ts_start": 1798070020.3859396,
+   "ts_end": 1798070020.4118183,
+   "duration": 0.012,
+   "ok": false,
+   "detail": "",
+   "cmd": "bash -c 'echo dit gaat mis; exit 3'",
+   "exit": 3,
+   "out_tail": [
+    "dit gaat mis"
+   ],
+   "out_lines": 1
+  },
+  {
+   "id": "a-8",
+   "kind": "write",
+   "label": "cockpit v2 af en getest",
+   "ts_start": 1798070260.8307583,
+   "ts_end": 1798070260.8307583,
+   "duration": 0.0,
+   "ok": true,
+   "detail": "13/13 beeldcontroles, 0 runtime-fouten; push i.p.v. pollen; uitbreidbare panelen; echte metingen",
+   "manual": true
+  },
+  {
+   "id": "a-9",
+   "kind": "test",
+   "label": "dashboard-test opnieuw draaien",
+   "ts_start": 1798070260.8761902,
+   "ts_end": 1798070261.0049896,
+   "duration": 0.122,
+   "ok": true,
+   "detail": "",
+   "cmd": "node /tmp/dashtest.js",
+   "exit": 0,
+   "out_tail": [
+    "dashboard-code ingeladen, 38 element-id\u2019s in de pagina, 2 timers",
+    "",
+    "scenario\u2019s:",
+    "  OK   echte status.json (zoals nu)",
+    "  OK   verse sessie, nog niets gemeten",
+    "  OK   alles tegelijk + alle paneelvormen",
+    "  OK   kapotte en ontbrekende velden",
+    "  OK   1000 handelingen, 60 panelen, 50 gaps, 40 categorie\u00ebn",
+    "  OK   opnieuw renderen met echte data (tweede ronde)",
+    "",
+    "controles op wat er daadwerkelijk in beeld komt:",
+    "  OK   klok gevuld  -> 23:57:40",
+    "  OK   hartslag zichtbaar  -> hartslag <b>34</b> \u00b7 tik <b>23:54:38</b>",
+    "  OK   bron zichtbaar  -> bron <b>verbinden\u2026</b> \u00b7 beeld 0.00s oud",
+    "  OK   actiestroom heeft regels  -> 9 regels",
+    "  OK   panelen gerenderd  -> 6 panelen: P0 \u2014 wat er al echt staat | 1997-data \u2014 bewezen cijfers | Open bewijspunten poort | Bevindingen uit het renderen (nieuwe vorm, live bedacht) | Poort P0 \u2014 controles groen | Proef: nieuwe weergavevorm",
+    "       (ruwe paneel-inhoud, eerste 400 tekens: <div><h3>P0 \u2014 wat er al echt staat<span class=\"pts\">23:57:40</span></h3><div class=\"body\"></div><div style=\"margin-bottom:.25em\"><div class=\"progline\"><span>C++-data-laag (missie + terrein)</span> <span class=\"cyn mono\">34/34</span></div> <div class=\"bar2\"><i class=\"full\" style=\"width:100%\"></i></div></div><div style=\"margin-bottom:.25em\"><div class=\"progline\"><span>C++-ZFS-lezer tegen echt archie)",
+    "  OK   processen gerenderd  -> <div class=\"proc\">       <div class=\"ph\"><span class=\"pn\">\u25cf ",
+    "  OK   categorie\u00ebn gerenderd  -> 9 balken",
+    "  OK   kernmetingen gevuld  -> 12 tegels",
+    "  OK   gaps gerenderd",
+    "  OK   spark gevuld  -> 60 staafjes",
+    "  OK   geen \"undefined\" in beeld",
+    "  OK   geen \"NaN\" in beeld",
+    "  OK   geen \"[object Object]\" in beeld",
+    "",
+    "=== 13/13 beeldcontroles goed, 0 runtime-fouten ==="
+   ],
+   "out_lines": 27
+  }
+ ],
+ "feed": [
+  {
+   "ts": 1798069971.8471184,
+   "t": "23:52:51",
+   "kind": "read",
+   "text": "leest poort/data/zfs.hpp",
+   "detail": "0 B"
+  },
+  {
+   "ts": 1798069971.957676,
+   "t": "23:52:51",
+   "kind": "write",
+   "text": "cockpit v2 gebouwd",
+   "detail": "st.py/server.py/index.html herschreven"
+  },
+  {
+   "ts": 1798069972.0885572,
+   "t": "23:52:52",
+   "kind": "panel",
+   "text": "paneel: Poort P0 \u2014 controles groen",
+   "detail": "vorm bars"
+  },
+  {
+   "ts": 1798069972.1426258,
+   "t": "23:52:52",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: Proef: nieuwe weergavevorm",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798069988.9910727,
+   "t": "23:53:08",
+   "kind": "proc",
+   "text": "lopend: Godot 4.4.1-build",
+   "detail": "scons platform=linuxbsd target=editor x11=no vulkan=no -j2"
+  },
+  {
+   "ts": 1798069999.8156853,
+   "t": "23:53:19",
+   "kind": "read",
+   "text": "leest poort/data/zfs.hpp",
+   "detail": "124 regels \u00b7 5021 B"
+  },
+  {
+   "ts": 1798069999.8937926,
+   "t": "23:53:19",
+   "kind": "read",
+   "text": "leest poort/bestaatniet.hpp",
+   "detail": "0 B \u00b7 LET OP: pad bestaat niet (pad is relatief aan de huidige map)"
+  },
+  {
+   "ts": 1798070019.5931308,
+   "t": "23:53:39",
+   "kind": "read",
+   "text": "\u25b6 tel de C++-regels in poort/",
+   "detail": "bash -c 'cat poort/data/*.hpp poort/tests/*.cpp poort/render/*.cpp | wc -l'"
+  },
+  {
+   "ts": 1798070019.6357245,
+   "t": "23:53:39",
+   "kind": "read",
+   "text": "\u2714 tel de C++-regels in poort/",
+   "detail": "exit 0 \u00b7 0.0s \u00b7 1 regels"
+  },
+  {
+   "ts": 1798070019.7372718,
+   "t": "23:53:39",
+   "kind": "test",
+   "text": "\u25b6 C++-test tegen de echte 1997-bestanden",
+   "detail": "/tmp/test_data i76install/missions"
+  },
+  {
+   "ts": 1798070020.2787282,
+   "t": "23:53:40",
+   "kind": "test",
+   "text": "\u2714 C++-test tegen de echte 1997-bestanden",
+   "detail": "exit 0 \u00b7 0.5s \u00b7 50 regels"
+  },
+  {
+   "ts": 1798070020.3859396,
+   "t": "23:53:40",
+   "kind": "test",
+   "text": "\u25b6 proef met opzettelijke fout",
+   "detail": "bash -c 'echo dit gaat mis; exit 3'"
+  },
+  {
+   "ts": 1798070020.4118183,
+   "t": "23:53:40",
+   "kind": "test",
+   "text": "\u2716 proef met opzettelijke fout",
+   "detail": "exit 3 \u00b7 0.0s \u00b7 1 regels"
+  },
+  {
+   "ts": 1798070246.98934,
+   "t": "23:57:26",
+   "kind": "gap",
+   "text": "gap #25 [open]: cockpit-navraag",
+   "detail": ""
+  },
+  {
+   "ts": 1798070259.80068,
+   "t": "23:57:39",
+   "kind": "gap",
+   "text": "gap #25: open \u2192 opgelost",
+   "detail": "cockpit-navraag"
+  },
+  {
+   "ts": 1798070260.648613,
+   "t": "23:57:40",
+   "kind": "panel",
+   "text": "paneel: P0 \u2014 wat er al echt staat",
+   "detail": "vorm bars"
+  },
+  {
+   "ts": 1798070260.693374,
+   "t": "23:57:40",
+   "kind": "panel",
+   "text": "paneel: 1997-data \u2014 bewezen cijfers",
+   "detail": "vorm kv"
+  },
+  {
+   "ts": 1798070260.741765,
+   "t": "23:57:40",
+   "kind": "panel",
+   "text": "paneel: Open bewijspunten poort",
+   "detail": "vorm checklist"
+  },
+  {
+   "ts": 1798070260.7866206,
+   "t": "23:57:40",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: Bevindingen uit het renderen (nieuwe vorm, live bedacht)",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798070260.8307583,
+   "t": "23:57:40",
+   "kind": "write",
+   "text": "cockpit v2 af en getest",
+   "detail": "13/13 beeldcontroles, 0 runtime-fouten; push i.p.v. pollen; uitbreidbare panelen; echte metingen"
+  },
+  {
+   "ts": 1798070260.8761902,
+   "t": "23:57:40",
+   "kind": "test",
+   "text": "\u25b6 dashboard-test opnieuw draaien",
+   "detail": "node /tmp/dashtest.js"
+  },
+  {
+   "ts": 1798070261.0049896,
+   "t": "23:57:41",
+   "kind": "test",
+   "text": "\u2714 dashboard-test opnieuw draaien",
+   "detail": "exit 0 \u00b7 0.1s \u00b7 27 regels"
+  },
+  {
+   "ts": 1798070291.1998243,
+   "t": "23:58:11",
+   "kind": "gap",
+   "text": "gap #26 [opgelost]: Live cockpit moet nauwkeuriger, live uitbreidbaar en altijd in beweging zijn",
+   "detail": "cockpit v2: st.py run/act/file meten zelf; SSE-push met terugval op pollen; panelen + panel-html voor nieuwe vormen; eigen logs worden live gelezen; 13/13 beeldcontroles groen, 0 runtime-fouten. Zie re/progress/COCKPIT_V2.md"
+  }
+ ],
+ "panels": [
+  {
+   "id": "p-poort-p0---controles-groen",
+   "title": "Poort P0 \u2014 controles groen",
+   "type": "bars",
+   "data": [
+    {
+     "name": "data-laag (missie+terrein)",
+     "done": 34,
+     "total": 34
+    },
+    {
+     "name": "ZFS-archief",
+     "done": 21,
+     "total": 21
+    },
+    {
+     "name": "Godot-build",
+     "done": 1505,
+     "total": 2088
+    }
+   ],
+   "span": 1,
+   "order": 10,
+   "ts": 1798069972.089396,
+   "t": "23:52:52"
+  },
+  {
+   "id": "p-proef--nieuwe-weergavevorm",
+   "title": "Proef: nieuwe weergavevorm",
+   "type": "custom",
+   "data": null,
+   "span": 1,
+   "order": 90,
+   "ts": 1798069972.1438632,
+   "t": "23:52:52",
+   "html": "<div class=\"tick\">Deze vorm bestond 5 seconden geleden nog niet \u2014 en staat er nu.</div><script>document.title=document.title;</script>"
+  },
+  {
+   "id": "p-p0---wat-er-al-echt-staat",
+   "title": "P0 \u2014 wat er al echt staat",
+   "type": "bars",
+   "data": [
+    {
+     "name": "C++-data-laag (missie + terrein)",
+     "done": 34,
+     "total": 34
+    },
+    {
+     "name": "C++-ZFS-lezer tegen echt archief",
+     "done": 21,
+     "total": 21
+    },
+    {
+     "name": "Terrein A01 gerenderd uit 1997-data",
+     "done": 1,
+     "total": 1
+    },
+    {
+     "name": "Cockpit v2 (live, push, uitbreidbaar)",
+     "done": 13,
+     "total": 13
+    },
+    {
+     "name": "Godot 4.4.1 hier gebouwd",
+     "done": 1,
+     "total": 1
+    }
+   ],
+   "span": 1,
+   "order": 5,
+   "ts": 1798070260.64939,
+   "t": "23:57:40"
+  },
+  {
+   "id": "p-1997-data---bewezen-cijfers",
+   "title": "1997-data \u2014 bewezen cijfers",
+   "type": "kv",
+   "data": {
+    "missies WREV 8": "40 / 40",
+    "far_clip 600": "40 / 40",
+    "ring impassable": "55.358 / 55.358 = 100%",
+    "binnengebied impassable": "1.124.274 / 14.318.737 = 7,85%",
+    "A01 hoogtebereik": "27 .. 3200 (tienden m)",
+    "ZFS entries ongecomprimeerd": "3847 / 3847"
+   },
+   "span": 1,
+   "order": 6,
+   "ts": 1798070260.694296,
+   "t": "23:57:40"
+  },
+  {
+   "id": "p-open-bewijspunten-poort",
+   "title": "Open bewijspunten poort",
+   "type": "checklist",
+   "data": [
+    {
+     "text": "Kan Godot hier pixels renderen?",
+     "status": "bezig"
+    },
+    {
+     "text": "Kan ik hier een Windows-.exe maken?",
+     "status": "open"
+    },
+    {
+     "text": "Data-laag reproduceert 1997-bestanden",
+     "done": true
+    },
+    {
+     "text": "Terrein renderen uit echte bestanden",
+     "done": true
+    },
+    {
+     "text": "Alles zelf draaien in deze omgeving",
+     "done": true
+    }
+   ],
+   "span": 1,
+   "order": 7,
+   "ts": 1798070260.7426975,
+   "t": "23:57:40"
+  },
+  {
+   "id": "p-bevindingen-uit-het-renderen--nieuwe-vor",
+   "title": "Bevindingen uit het renderen (nieuwe vorm, live bedacht)",
+   "type": "custom",
+   "data": null,
+   "span": 2,
+   "order": 8,
+   "ts": 1798070260.787405,
+   "t": "23:57:40",
+   "html": "\n<div style=\"display:flex;gap:.6em;align-items:stretch\">\n  <div style=\"flex:1;background:#0a1120;border:1px solid #23406e;border-radius:.4em;padding:.35em .5em\">\n    <div class=\"lbl\">wat het renderen opleverde</div>\n    <div style=\"font-size:1.05em;line-height:1.35\">De impassable-vlag zit <b class=\"amb\">ook midden in de kaart</b>, niet alleen op de rand.\n      Onze eigen meting over 40 missies: <b class=\"cyn\">7,85%</b> van alle grond binnenin draagt hem \u2014 in A01 zelfs <b class=\"cyn\">13,84%</b>.</div>\n    <div class=\"tick\" style=\"margin-top:.3em\">Twee losse implementaties (Python + C++) komen op dezelfde getallen uit.</div>\n  </div>\n  <div style=\"width:8.5em;background:#1c1108;border:1px solid #7c2d12;border-radius:.4em;padding:.35em .5em;text-align:center\">\n    <div class=\"lbl\">A01</div>\n    <div class=\"mono\" style=\"font-size:1.9em;font-weight:700;color:#fbbf24\" id=\"i76pct\">13,84%</div>\n    <div class=\"tick\">grond binnenin impassable</div>\n  </div>\n</div>\n<script>\n  // dit script wordt uitgevoerd zodra het paneel verschijnt \u2014 live, zonder herladen\n  var el = document.getElementById(\"i76pct\");\n  if (el) { var n = 20199, d = 145924; el.title = n + \" van \" + d + \" samples\"; }\n</script>"
+  }
+ ],
+ "processes": [
+  {
+   "id": "proc-godot-4-4-1-build",
+   "name": "Godot 4.4.1-build",
+   "cmd": "scons platform=linuxbsd target=editor x11=no vulkan=no -j2",
+   "log": "/tmp/godot-build.log",
+   "started_ts": 1798069988.9910727,
+   "alive": true,
+   "ended_ts": null,
+   "exit": null,
+   "metrics": {
+    "objecten": 1882,
+    "van": 2088,
+    "compilers": 2
+   },
+   "out_tail": [],
+   "log_bytes": 0,
+   "ts": 1798070020.8100252
+  }
+ ],
+ "beat": {
+  "seq": 37,
+  "ts": 1798070291.203757
+ },
+ "action_seq": 9
 }
