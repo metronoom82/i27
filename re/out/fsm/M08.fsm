@@ -1,0 +1,10 @@
+; I'76 mission script M08.MSN
+; syntax: data\FSM.md. Re-assemble with data\fmt\fsm.py assemble()
+
+section actions        ; ACTION operand -> name -> engine prototype (match_prototype 0x410a10)
+section entities       ; label = placed-object instance name
+section sounds
+section paths
+section consts
+section machines       ; start label, n_args, arg slots (global-pool indices); pad = slots past n_args when non-zero
+section code
