@@ -12,42 +12,97 @@ eerst verwachtingen (✅ binnen), dan dit plan, en pas dán de haalbaarheidsrond
 | Omvang | **de eerste missie compleet werkend** | **A01** is de mijlpaal: van briefing tot einde speelbaar |
 | Platform | **moderne pc, tot 4K** | 4K-rendering is een eis, geen extra |
 | Regie | **jij; privé; community mag helpen bij vastlopen of bijna klaar** | jij beslist per fase; hulp is een optie, geen verplichting |
-| Engine | **beste resultaat + wat wij al hebben + wat jij hier in arena.ai kunt draaien** | zie §2 |
+| Engine | **beste resultaat + wat wij al hebben + wat jij hier in arena.ai kunt draaien** | geen web — zie §2 voor de serieuze opties |
 
 ## 1. De opdracht in één zin
 
 Een eigen, moderne herbouw van Interstate '76 die **missie A01 van begin tot eind speelbaar**
 maakt op een moderne pc (tot 4K), met de originele 1997-bestanden als bron, alle vier de
-ziel-systemen aanwezig, en die **hier in arena.ai live te zien is** terwijl we eraan bouwen.
+ziel-systemen aanwezig, gebouwd op een echte engine — en met onze RE als specificatie.
 
-## 2. Engine-voorstel: eigen web-engine (TypeScript + WebGL2), hier in de repo
+## 2. De engine — serieuze opties
 
-Waarom dit de beste uitkomst is op precies jouw drie criteria:
+Eerst wat ik vandaag in deze sandbox heb aangetoond, want dat bepaalt wat "wat jij hier in
+arena.ai kunt draaien" betekent:
 
-1. **Beste resultaat voor deze game.** 3D-terrein, voertuigen, fysica, wapens, instrumenten-HUD,
-   audio en garage-UI kunnen allemaal in WebGL2 — en 4K op een moderne pc is waarvoor dit gemaakt
-   is. Juist "modern gemak" (resolutie, bediening, saves, QoL) is in een eigen codebasis triviaal;
-   dat is de winst bovenop andermans project.
-2. **Werkt met wat we al hebben.** Elke datasoort is door ons bewezen tegen echte 1997-bytes
-   (wapens, voertuigen, missies, terrein, `.geo`, saves). Die parsers zetten we één op één om naar
-   TypeScript — geen giswerk, geen onbekenden. **Onze RE-kennis is de specificatie.**
-3. **Kan hier in arena.ai draaien** — zoals je vroeg. Zojuist getest: Node 22 + npm + Vite +
-   three.js draaien hier, en de preview-poort werkt (de cockpit draait al op :8081). Ik kan je dus
-   **elke stap live laten zien** terwijl we bouwen, in plaats van alleen te beschrijven.
-4. **Schoon qua rechten.** Eigen code, gebaseerd op onze eigen RE-documentatie. I26 (GPLv3)
-   gebruiken we alleen als **ijkpunt** om tegenaan te meten, niet als broncode — dat houdt jouw
-   regie en eventuele latere community-hulp vrij.
-5. **Levering naar jouw pc.** Browser fullscreen op 4K, of later een kleine desktop-wrapper
-   (Tauri) voor een echte applicatie — geen installatiegedoe.
-
-**Alternatieven, eerlijk gewogen:**
-
-| optie | waarom (niet) |
+| wél aanwezig / aangetoond | niet mogelijk |
 |---|---|
-| **Voortbouwen op I26 (Godot/.NET)** | Het compleetste resultaat dat nú bestaat (campaign, multiplayer, editor, 1997-modus) en hun parsers zijn door ons geverifieerd. Maar: andermans codebasis (GPLv3 — jouw regie wordt gedeeld) en **ik kan het hier niet draaien** (geen .NET/Godot in deze sandbox). Blijft wél ons ijkpunt. |
-| **Eigen Godot-project, vanaf nul** | Sterke engine, maar hier niet draaibaar en web-export is zwaar → jij zou niets live zien. |
-| **Unity / Unreal** | Zelfde bezwaar, plus zwaarder en licentiegevoeliger. |
-| **Native C++/SDL of Rust/Bevy** | Uitstekend voor 4K en fysica, maar ik kan het hier niet aan je tonen (geen preview) en de bouwtijd ligt hoger. |
+| **g++ 12.2 + GNU Make 4.3** — volwaardige C++23-compiler, hier gedraaid | engine-binaries downloaden (GitHub-release-assets zitten dicht) |
+| **Broncode ophalen via codeload.github.com** — SDL3 (16 MB) en CMake (11,7 MB) zojuist opgehaald | Rust-toolchain (static.rust-lang.org geblokkeerd) |
+| **CMake uit bron te bouwen** — `./bootstrap` + `make`, met alleen g++ en make die er al zijn | .NET SDK en NuGet (geblokkeerd) |
+| Onze volledige RE-tooling (Python + capstone) + de originele 1997-bestanden | GPU of beeldscherm → **ik kan hier bouwen, compileren en testen, maar geen beeld tonen** |
+
+Dat laatste is precies de rolverdeling die bij jouw wens past: **jij houdt de regie en draait het
+op jouw pc; ik zorg dat wat daar komt klopt** — hier geverifieerd tegen de originele bestanden.
+
+### Optie A — Eigen engine in C++20 + SDL3, met een eigen renderer ⭐ mijn voorstel
+
+**Wat het is.** Een native C++-engine, zoals het origineel er een was: eigen renderer (OpenGL of
+Vulkan), eigen fysica, eigen audio, eigen UI. Geen engine die ons in zijn mal dwingt.
+
+**Waarom dit het beste resultaat geeft voor déze game.** Interstate '76 is geen doorsnee game.
+Wat haar Interstate '76 maakt zit precies in de dingen waar een eigen renderer volledige
+controle over geeft: het terrein (5-meter-samples, oppervlaktetypes, de impassable-vlag op de
+kaartrand), de voertuigfysica (vering, banden, gewicht, schade aan losse onderdelen), de
+wapens en hun montages, en de cockpit-instrumenten. Wij kunnen **beide** looks bouwen uit
+dezelfde data: de 1997-look (palette-lighting, Gouraud, de hemelband uit de `.lum`-rijen — de
+formule `((h+2)%24)*8/24` hebben we uit de exe) én moderne 4K-rendering erbovenop. Dat is
+precies "1997-spel, modern gemak".
+
+**Waarom dit werkt met wat we al hebben.** Wij bouwen niet op een vermoeden, wij bouwen op drie
+pilaren:
+1. **De bestanden** — jouw eigen 1997-installatie, 32/32 in orde.
+2. **De bytes** — elk formaat tegen echte bestanden bewezen: 43 wapens, 384 voertuigbestanden,
+   80 missie- en terreinbestanden, 57 saves, 7 `.geo`'s.
+3. **De executable** — I76.EXE als woordenboek. Wij weten niet alleen wát er staat, maar ook wat
+   de originele engine ermee doet (welke velden zij leest, welke niet — zoals de vijf
+   `.geo`-velden die aantoonbaar ongelezen zijn).
+Daar komt een vierde bij: **I26 als ijkpunt** — hun gedocumenteerde gedrag is onze meetlat.
+
+**Wat ik hier in arena.ai doe.** Compileren met g++12.2, CMake en SDL3 uit bron bouwen, en
+**elke parser en elk systeem hier testen tegen de originele 1997-bestanden** vóór jij het op je
+pc draait. Wat ik hier niet kan: beeld tonen (geen GPU).
+
+**Levering.** Een echte Windows-applicatie, 4K, geen browser, geen installatiegedoe.
+
+**Eerlijk nadeel.** Je bouwt renderer, fysica, audio en UI zelf — dat is het meeste werk van alle
+opties. Voor één missie is het een afgebakende klus; voor een hele campaign telt het zwaarder.
+
+### Optie B — Godot 4 (MIT), met een eigen native data-laag (C++ / GDExtension)
+
+**Wat het is.** Godot als motor (3D, Jolt-physics, audio, UI, 4K-export naar Windows/Linux),
+met daaronder onze eigen C++-bibliotheek die ZFS, bwd2, `.ter`, `.geo`, `.vdf`, `.gdf` rechtstreeks
+leest — onze RE, in code.
+
+**Waarom sterk.** I26 bewijst dat deze game volledig in Godot kán, inclusief 1997-modus naast
+moderne graphics. Godot is vrij (MIT), volwassen, en je hoeft geen renderer of physics-engine
+zelf te schrijven — dat scheelt maanden.
+
+**Eerlijk nadeel voor jouw derde criterium.** De Godot-binary is hier **niet** op te halen
+(release-assets zitten dicht). Ik kan de C++-data-laag hier wél compileren en testen, maar de
+engine zelf draait op jouw pc — ik kan hem hier dus niet voor je aan de praat krijgen. Dat is
+het echte verschil met optie A. En: als we code uit I26 overnemen geldt GPLv3; als we alleen hun
+gedrag als ijkpunt gebruiken, niet.
+
+### Optie C — Voortbouwen op I26 zelf (Godot, C#, GPLv3)
+
+**Wat het is.** I26 ís al een complete, werkende, door ons geverifieerde herbouw: 1997-modus,
+campaign, garage, kaart-editor, multiplayer. Wij bouwen daarop voort naar jouw wensen — missie
+A01 als eerste complete ervaring, jouw regie, moderne QoL.
+
+**Waarom sterk.** Het snelste pad naar "het beste resultaat voor deze game": dat resultaat
+bestaat al en draait.
+
+**Eerlijk nadeel.** Andermans codebasis (C#/Godot, GPLv3 — jouw regie wordt gedeeld met hun
+regels), geen .NET in deze sandbox, en je bent afhankelijk van hun keuzes. Het is het
+pragmatische alternatief als "eigen engine" te veel werk blijkt.
+
+### Optie D — Unreal Engine 5 (C++) — eerlijk genoemd, niet aangeraden
+
+Het maximale grafische geweld (Lumen, Nanite), maar voor een game die "1997 + modern gemak"
+moet zijn is het kanonnenvuur op een mug: enorm zwaar, GPU nodig om te bouwen (hier niet
+mogelijk), en je zit aan Epic's voorwaarden. Alleen het noemen waard als je ooit richting een
+volledige grafische remake wilt.
 
 ## 3. Wat "A01 compleet werkend" concreet betekent — de stuklijst
 
@@ -65,13 +120,13 @@ Elk onderdeel hiervan is door ons al tegen de echte bytes geverifieerd.
 
 ## 4. Fasering — elke fase eindigt met iets dat jij kunt zien
 
-| fase | inhoud | meetpunt (jij kijkt mee) |
+| fase | inhoud | meetpunt |
 |---|---|---|
-| **P0** Fundament & data-laag | TS-project leest onze originele bestanden; A01's terrein + lucht + camera, 4K-capable | A01-landschap **live in de preview** |
+| **P0** Fundament & data-laag | buildomgeving + native data-laag die onze originele bestanden leest; A01's terrein, lucht en camera worden opgebouwd en hier tegen de echte bytes getest | jij draait het op je pc: **A01-landschap in beeld, 4K** |
 | **P1** Rijden | auto uit echte `.vdf`/`.vcf`/`.wdf`; vering, banden, gewicht; terrein-fysica via de echte oppervlaktetabel | **jij rijdt rond in A01** |
 | **P2** Vechten | wapens uit `.gdf`/`.xdf`; schade aan onderdelen; vijanden; instrumenten-HUD | gevecht in A01 |
 | **P3** Missie compleet | FSM-logica, doelen, briefing, geluid/radio, garage/onderdelen, opslaan/laden | **A01 van begin tot eind speelbaar** |
-| **P4** Modern gemak & 4K | instellingen, bediening, QoL, schaling naar 4K, desktop-verpakking | draait op jouw pc op 4K |
+| **P4** Modern gemak & 4K | instellingen, bediening, QoL, 4K-verfijning, afwerking | draait af op jouw pc |
 | **P5** Daarna — jouw regie | rest van de campaign, multiplayer, eventuele community-hulp | — |
 
 ## 5. Wat ons RE-werk per fase al oplevert (onze voorsprong)
@@ -82,22 +137,22 @@ Elk onderdeel hiervan is door ons al tegen de echte bytes geverifieerd.
   projectielsnelheid = exact 500 of 1000).
 - **P3** — savegames **57/57** geparsed, FSM-scripts gedesassembleerd (40 missies), `.geo`- en
   `.sdf`-formaten bekend en gedocumenteerd.
-- **Doorlopend** — I26 als **ijkpunt**: hun gedocumenteerde gedrag (1997-modus, afwijkingen) is
-  onze meetlat, niet onze broncode.
+- **Doorlopend** — I26 als **ijkpunt**, niet als broncode.
 
 ## 6. Wat ik nu al als risico zie (nog NIET opgelost)
 
 Zoals je vroeg — eerst het plan, dán pas haalbaarheid. Dit zijn de echte onbekenden:
 
-1. **Smacker-filmpjes (`.smk`)** in de browser afspelen — decodering moet nog blijken.
+1. **Smacker-filmpjes (`.smk`)** afspelen — decodering moet nog blijken (I26 heeft er zelf een
+   geschreven; wij moeten weten of dat in onze gekozen opzet kan).
 2. **Geluid**: `.wav`/`.pak` en de funk-radio (mengen, streaming).
 3. **Het rijgevoel** — de fysica "zwaar en authentiek" krijgen is echt werk, geen dataparsing.
 4. **FSM-script** — de missielogica interpreteren (opcode-lijst hebben we, de semantiek is werk).
-5. **Eerlijke randvoorwaarde**: deze sandbox heeft 2 cores en geen GPU. Ik kan hier bouwen en
-   draaien, maar de 4K-framerate moet op jóuw pc blijken — precies waar P4 voor is.
+5. **Beeld in deze sandbox**: ik kan hier compileren en testen, maar geen beeld tonen — dus elke
+   visuele stap komt op jóuw pc tot leven, met mijn tests als vangnet.
 
 ## 7. Volgende stap (jouw volgorde)
 
-Dit is het plan. Nu de **haalbaarheidsronde** die je vroeg: elk risico uit §6 uitzoeken op wat
-wél en niet kan, en voor elk "niet" een alternatieve aanpak — vóór we één regel productiecode
-schrijven.
+Dit is het plan, met de engine-keuze als enige openstaande punt. Zodra jij die kiest, maak ik het
+plan af en doen we de **haalbaarheidsronde** die je vroeg: elk risico uit §6 uitzoeken op wat wél
+en niet kan, en voor elk "niet" een alternatieve aanpak — vóór we één regel productiecode schrijven.

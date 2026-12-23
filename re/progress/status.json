@@ -13,12 +13,19 @@
     "ended_at": 1798066570.326551,
     "duration": 74.7,
     "gap_before": null
+   },
+   {
+    "text": "Plan gepresenteerd; wachten op engine-bevestiging",
+    "started_at": 1798066570.326551,
+    "ended_at": 1798066769.2198186,
+    "duration": 198.89,
+    "gap_before": 414.37
    }
   ],
   "step": {
-   "text": "Plan gepresenteerd; wachten op engine-bevestiging",
-   "started_at": 1798066570.326551,
-   "gap_before": 414.37
+   "text": "Echte toolchains in sandbox toetsen (compilers, build, engines)",
+   "started_at": 1798066769.2198186,
+   "gap_before": 198.89
   },
   "reading": null,
   "prog": null,
@@ -2018,6 +2025,20 @@
    "kind": "step",
    "text": "stap: Plan gepresenteerd; wachten op engine-bevestiging (vorige stap duurde 1m 15s) \u00b7 pauze 6m 54s",
    "dt": 0.03
+  },
+  {
+   "t": "22:59:29",
+   "ts": 1798066769.2198186,
+   "kind": "step",
+   "text": "stap: Echte toolchains in sandbox toetsen (compilers, build, engines) (vorige stap duurde 3m 19s) \u00b7 pauze 3m 19s",
+   "dt": 198.89
+  },
+  {
+   "t": "23:01:19",
+   "ts": 1798066879.5003273,
+   "kind": "note",
+   "text": "Engine-voorstel herzien na terecht bezwaar gebruiker (geen web). Toolchain feitelijk getoetst: g++12.2+make aanwezig, SDL3- en CMake-bron opgehaald via codeload.github.com, CMake bootstrap-baar; engine-binaries (release-assets) geblokkeerd, geen GPU/display. Plan herschreven met 4 serieuze opties: A eigen C++20+SDL3 met eigen renderer (mijn voorstel), B Godot 4 + eigen C++-data-laag, C voortbouwen op I26, D Unreal (afgeraden).",
+   "dt": 110.28
   }
  ],
  "counters": {
@@ -2106,8 +2127,8 @@
    "max": 4
   }
  },
- "updated": "22:56:10",
- "updated_ts": 1798066570.32725,
+ "updated": "23:01:19",
+ "updated_ts": 1798066879.5009453,
  "categories": [
   {
    "name": "Drive-inventaris",
