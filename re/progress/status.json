@@ -6,11 +6,19 @@
   "started_at": 1798067199.7301652,
   "eta": 420,
   "gap_before": 1226.09,
-  "steps": [],
+  "steps": [
+   {
+    "text": "Bevindingen verwerken in vergelijking + plan",
+    "started_at": 1798067278.0568736,
+    "ended_at": 1798068140.4238288,
+    "duration": 862.37,
+    "gap_before": null
+   }
+  ],
   "step": {
-   "text": "Bevindingen verwerken in vergelijking + plan",
-   "started_at": 1798067278.0568736,
-   "gap_before": null
+   "text": "Onderzoeksbevindingen verwerken: advies herzien naar Godot",
+   "started_at": 1798068140.4238288,
+   "gap_before": 940.69
   },
   "reading": null,
   "prog": null,
@@ -2061,6 +2069,13 @@
    "kind": "step",
    "text": "stap: Bevindingen verwerken in vergelijking + plan",
    "dt": 78.33
+  },
+  {
+   "t": "23:22:20",
+   "ts": 1798068140.4238288,
+   "kind": "step",
+   "text": "stap: Onderzoeksbevindingen verwerken: advies herzien naar Godot (vorige stap duurde 14m 22s) \u00b7 pauze 15m 41s",
+   "dt": 862.37
   }
  ],
  "counters": {
@@ -2149,8 +2164,8 @@
    "max": 4
   }
  },
- "updated": "23:07:58",
- "updated_ts": 1798067278.0575702,
+ "updated": "23:22:20",
+ "updated_ts": 1798068140.4244838,
  "categories": [
   {
    "name": "Drive-inventaris",

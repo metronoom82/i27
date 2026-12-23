@@ -68,7 +68,9 @@ pc draait. Wat ik hier niet kan: beeld tonen (geen GPU).
 **Eerlijk nadeel.** Je bouwt renderer, fysica, audio en UI zelf — dat is het meeste werk van alle
 opties. Voor één missie is het een afgebakende klus; voor een hele campaign telt het zwaarder.
 
-### Optie B — Godot 4 (MIT), met een eigen native data-laag (C++ / GDExtension)
+### Optie B — Godot 4 (MIT), met een eigen native data-laag (C++ / GDExtension) ⭐ **nu mijn voorstel**
+*(Herzien 2026-12-23: ik schreef eerst dat Godot hier niet kon draaien. Dat was onjuist — de build
+loopt op dit moment wél in deze sandbox. Zie `ENGINE_VERGELIJKING.md` §5b.)*
 
 **Wat het is.** Godot als motor (3D, Jolt-physics, audio, UI, 4K-export naar Windows/Linux),
 met daaronder onze eigen C++-bibliotheek die ZFS, bwd2, `.ter`, `.geo`, `.vdf`, `.gdf` rechtstreeks
@@ -78,11 +80,18 @@ leest — onze RE, in code.
 moderne graphics. Godot is vrij (MIT), volwassen, en je hoeft geen renderer of physics-engine
 zelf te schrijven — dat scheelt maanden.
 
-**Eerlijk nadeel voor jouw derde criterium.** De Godot-binary is hier **niet** op te halen
-(release-assets zitten dicht). Ik kan de C++-data-laag hier wél compileren en testen, maar de
-engine zelf draait op jouw pc — ik kan hem hier dus niet voor je aan de praat krijgen. Dat is
-het echte verschil met optie A. En: als we code uit I26 overnemen geldt GPLv3; als we alleen hun
-gedrag als ijkpunt gebruiken, niet.
+**Stand van zaken vandaag.** De Godot-bron is hier opgehaald (4.4.1, 55 MB) en **de build draait
+in deze sandbox** — 337+ object-bestanden, twee compilers actief. Wat ik daarvoor heb moeten
+doen: `pkg-config` uit bron bouwen en `scons` installeren, en de build-vlaggen
+`x11=no vulkan=no` gebruiken (Godot's eigen PR toont aan dat er dan geen X11/GL-headers nodig zijn).
+
+**Twee dingen moet ik nog bewijzen voordat dit hard is** (en dat doe ik in de haalbaarheidsronde):
+1. of Godot hier **pixels** kan producereren (headless gebruikt een dummy-renderer; de weg is
+   Xvfb + Mesa llvmpipe, en die kunnen we hier in principe uit bron bouwen — meson en ninja zijn
+   al geïnstalleerd);
+2. of ik hier een **Windows-`.exe`** kan maken (daarvoor is een mingw-cross-compiler nodig, die uit
+   bron te bouwen is; gcc- en mingw-w64-bronnen zijn bereikbaar).
+Als we code uit I26 overnemen geldt GPLv3; als we alleen hun gedrag als ijkpunt gebruiken, niet.
 
 ### Optie C — Voortbouwen op I26 zelf (Godot, C#, GPLv3)
 

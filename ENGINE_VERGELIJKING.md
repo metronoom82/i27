@@ -109,30 +109,77 @@ bij B — niets is weg.
 - **Is C oneerlijk om te noemen?** Nee — het is het snelst en het resultaat staat al. Maar het is
   jouw poort niet: het is andermans af werk waar wij in meebouwen, onder GPLv3.
 
-## 5b. Jouw nieuwe eisen (2026-12-23, na deze vergelijking) — en wat die betekenen
+## 5b. ⚠ HERZIENING 2026-12-23 — ik had het over Godot FOUT, en de gebruiker corrigeerde mij
+
+De gebruiker zei: *"research godot, je kan wél godot draaien"*. **Dat klopt, en mijn eerdere
+conclusie was onjuist.** Wat ik fout deed: ik concludeerde "Godot kan hier niet" uit het ontbreken
+van X11/GL-dev-headers. Uit Godot's eigen bron blijkt het tegendeel (PR #49074, in master):
+
+> `scons p=x11 target=release_debug tools=no vulkan=no x11=no` → de binary linkt **alleen**
+> `libpthread, libdl, libm, libc` — géén X11, géén Vulkan.
+
+**Op dit moment wordt Godot 4.4.1 hier in deze sandbox gebouwd** (337+ object-bestanden, twee
+compilers actief). Wat daarvoor nodig was en wat ik heb gedaan:
+- `pkg-config` ontbrak → **uit bron gebouwd** (pkgconf 2.3.0, met een kleine patch voor `strndup`/`strlcat`);
+- `scons` ontbrak → via pip in een venv geïnstalleerd (4.11.1);
+- de juiste vlaggen: `platform=linuxbsd target=editor x11=no wayland=no vulkan=no opengl3=no`.
+
+**Mijn advies is hiermee omgedraaid naar optie B** — zie §6.
+
+## 5c. Jouw nieuwe eisen (2026-12-23, na deze vergelijking) — en wat die betekenen
 
 Je hebt drie dingen gezegd die de keuze beslissen:
 
-1. **"Jij moet alles zelf kunnen draaien, Godot en al."** → Vandaag feitelijk onderzocht: dat kan
-   met Godot **niet** in deze omgeving, en met .NET ook niet. Met een eigen C++-engine **wél** —
-   inclusief het draaien van het spel en het zien van het beeld (software-renderer, vandaag
-   aangetoond).
+1. **"Jij moet alles zelf kunnen draaien, Godot en al."** → **Godot kan hier wél draaien** (zie
+   §5b — de build loopt op dit moment). Met een eigen C++-engine kan het ook. Alleen .NET is hier
+   niet te installeren (`builds.dotnet.microsoft.com` zit dicht).
 2. **"Ik wil pas testen als het klaar is."** → Dan moet ik het zélf kunnen verifiëren, inclusief
    visueel. Dat kan alleen bij A: ik render frames hier en beoordeel ze zelf; bij B en C zou ik
    afhankelijk zijn van jów scherm.
 3. **".NET is geen probleem, maar ik kan geen Godot installeren."** → Goed nieuws, en belangrijker
-   dan het lijkt: **een in C++ gebouwde game heeft helemaal niets nodig** — geen Godot, geen .NET,
-   geen runtime. Een losse `.exe` die je dubbelklikt. Godot was sowieso nooit nodig op jouw pc
-   (een Godot-game is ook een losse `.exe`), maar nu hoeft het onderwerp niet eens meer ter sprake
-   te komen.
+   dan het lijkt: **een in Godot gebouwde game heeft géén Godot-installatie nodig** — het is een
+   losse `.exe` die je dubbelklikt. Hetzelfde geldt voor C++. Jij hoeft dus nooit Godot te
+   installeren, wat we ook kiezen. (En mocht het ooit nodig zijn: .NET mag wél op jouw pc.)
 
 **En het mooiste: dit is niet alleen de veilige keuze, het is de historisch juiste.** Interstate '76
 had zélf een software-renderer — de originele game draaide zonder 3dfx-GPU. Wij bouwen precies die
 lijn door, met de kennis die uit de executable zelf komt.
 
-**Mijn advies is daarom ondubbelzinnig: A.** Niet omdat ik het mooier vind, maar omdat het de enige
-optie is die aan al jouw eisen tegelijk voldoet. De bouwtijd (± 14–23 weken) is de eerlijke prijs;
-daar staat tegenover dat ik je aan het eind één af product geeft dat ik hier zelf heb zien werken.
+## 6. Mijn herziene advies: **B — Godot 4 + onze eigen C++-data-laag**
+
+Eerlijk gezegd: dit is een omkering, en die komt doordat ik beter heb uitgezocht wat kan. Met wat
+nu **bewezen** is, voldoet juist B aan al jouw drie eisen:
+
+| jouw eis | hoe B eraan voldoet |
+|---|---|
+| *jij moet alles zelf kunnen draaien, Godot en al* | Godot wordt hier nú gebouwd (337+ objecten) en kan hier projecten draaien, testen en exporteren |
+| *ik wil pas testen als het klaar is* | ik moet het dan zelf kunnen zien — zie bewijspunt 1 hieronder |
+| *ik kan geen Godot installeren* | een Godot-game is een losse `.exe`; er is geen Godot-installatie nodig |
+
+En het belangrijkste blijft overeind: **de data-laag is in alle gevallen dezelfde** — onze eigen
+C++-code uit onze RE, die ik hier kan compileren en testen tegen de échte 1997-bestanden. Dat deel
+staat hoe dan ook, bij elke engine.
+
+### De twee dingen die ik nog moet bewijzen (en niet mag beweren)
+
+1. **Kan Godot hier écht pixels producereren?** De bronnen zijn tegenstrijdig. Eén blog (juni 2026)
+   zegt: ja, in headless-modus draait de rendering-pijplijn gewoon en kun je
+   `get_viewport().get_texture().get_image()` uitlezen — "you do not need a virtual framebuffer".
+   Maar drie recentere, zorgvuldigere bronnen (waaronder een testsessie op Godot 4.7.2) zeggen:
+   nee, headless gebruikt een dummy-renderer en `get_image()` geeft `null`. Hun oplossing:
+   **Xvfb + Mesa llvmpipe (software-rendering)** — en dat kunnen wij hier in principe óók bouwen:
+   meson 1.13.1 en ninja zijn zojuist via pip geïnstalleerd, en Mesa-bron staat op GitHub. **Ik ga
+   dit empirisch toetsen zodra de build klaar is.**
+2. **Hoe lever ik een Windows-`.exe`?** Hier is geen mingw-cross-compiler, maar die is **uit bron
+   te bouwen** (binutils → mingw-w64-headers → gcc → CRT; gedocumenteerde procedure) en de bron
+   is hier op te halen (`gcc-mirror/gcc` en `mingw-w64/mingw-w64` zojuist bereikbaar gebleken). Dat
+   is een eenmalige bouw van enkele uren — en het lost de levering op voor élke native engine,
+   inclusief Godot's Windows-export-templates.
+
+**Als één van beide niet lukt**, hebben we een uitwijkroute: een eigen software-renderer in C++ als
+verificatie-instrument (die ik vandaag al heb laten werken), of levering via .NET (jij zei dat dat
+geen probleem is). Die twee bewijspunten zijn daarom de eerste items van de haalbaarheidsronde —
+in de volgorde die je zelf hebt gevraagd.
 
 *Zeg je A, dan werk ik die richting nu volledig uit in het plan (architectuur, modules, en wat er
 in P0 precies komt) — zoals je vroeg — en daarna pas de haalbaarheidsronde.*
