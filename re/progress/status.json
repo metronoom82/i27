@@ -1,7 +1,17 @@
 {
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
- "current": null,
+ "current": {
+  "text": "Pull request openen voor branch arena/0a25c73e-i27",
+  "started_at": 1798060285.3227997,
+  "eta": 60,
+  "gap_before": 339.32,
+  "steps": [],
+  "step": null,
+  "reading": null,
+  "prog": null,
+  "reads": []
+ },
  "queue": [
   {
    "text": "P2-issue posten op vahokif/i26 zodra GitHub herkoppeld is",
@@ -1031,6 +1041,13 @@
    "kind": "done",
    "text": "Kruisvalidatie: P6-openstaande vragen toetsen aan community-bronnen (I26-code, i76-everywhere re/, Roanish REVERSING.md) (26m 51s, langer dan opgegeven schatting 10m 00s) \u2014 17 stappen, 17m 32s gemeten stapwerk",
    "dt": 0.03
+  },
+  {
+   "t": "21:11:25",
+   "ts": 1798060285.3227997,
+   "kind": "start",
+   "text": "Pull request openen voor branch arena/0a25c73e-i27 \u2014 pauze sinds vorige actie: 5m 39s",
+   "dt": 339.32
   }
  ],
  "counters": {
@@ -1111,8 +1128,8 @@
    "max": 2
   }
  },
- "updated": "21:05:46",
- "updated_ts": 1798059946.0071719,
+ "updated": "21:11:25",
+ "updated_ts": 1798060285.32319,
  "categories": [
   {
    "name": "Drive-inventaris",
