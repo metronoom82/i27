@@ -1,0 +1,346 @@
+[
+ {
+  "name": "ai_nearestEnemy",
+  "addr": "0x409590",
+  "size": 467,
+  "callees": [
+   "sub_407370",
+   "sub_409590",
+   "sub_41f440",
+   "sub_42d5e0",
+   "sub_461900",
+   "sub_495d30"
+  ],
+  "floats": []
+ },
+ {
+  "name": "ai_nearestBlg",
+  "addr": "0x40b190",
+  "size": 315,
+  "callees": [
+   "sub_402c80",
+   "sub_40b190",
+   "sub_41f440",
+   "sub_42e5a0",
+   "sub_46b1e0",
+   "sub_46b230",
+   "sub_495d30"
+  ],
+  "floats": []
+ },
+ {
+  "name": "ai_canSee",
+  "addr": "0x413570",
+  "size": 589,
+  "callees": [
+   "sub_413570",
+   "sub_4223e0",
+   "sub_42e570",
+   "sub_450e50",
+   "sub_450e60",
+   "sub_45cfd0",
+   "sub_46a1d0",
+   "sub_46b1e0",
+   "sub_46b230",
+   "sub_471b30",
+   "sub_476610"
+  ],
+  "floats": [
+   3.0
+  ]
+ },
+ {
+  "name": "ai_driveControl",
+  "addr": "0x41a900",
+  "size": 403,
+  "callees": [
+   "sub_402c80",
+   "sub_407470",
+   "sub_41a900",
+   "sub_42d380",
+   "sub_42d5e0"
+  ],
+  "floats": [
+   1.0
+  ]
+ },
+ {
+  "name": "ai_driveAt",
+  "addr": "0x41ab50",
+  "size": 160,
+  "callees": [
+   "sub_409bc0",
+   "sub_41a820",
+   "sub_41ab50",
+   "sub_42d380",
+   "sub_42d500",
+   "sub_42d5e0"
+  ],
+  "floats": [
+   1.0
+  ]
+ },
+ {
+  "name": "ai_control",
+  "addr": "0x41aaa0",
+  "size": 166,
+  "callees": [
+   "sub_41a900",
+   "sub_41aaa0",
+   "sub_42d380",
+   "sub_42d5e0",
+   "sub_496690"
+  ],
+  "floats": []
+ },
+ {
+  "name": "ai_402c80",
+  "addr": "0x402c80",
+  "size": 1,
+  "callees": [
+   "sub_402c80"
+  ],
+  "floats": []
+ },
+ {
+  "name": "ai_408c40",
+  "addr": "0x408c40",
+  "size": 170,
+  "callees": [
+   "sub_402c80",
+   "sub_4089d0",
+   "sub_408c40",
+   "sub_454f80",
+   "sub_455080"
+  ],
+  "floats": []
+ },
+ {
+  "name": "ai_409b80",
+  "addr": "0x409b80",
+  "size": 49,
+  "callees": [
+   "sub_409b80",
+   "sub_423fc0",
+   "sub_461900"
+  ],
+  "floats": []
+ },
+ {
+  "name": "ai_417a10",
+  "addr": "0x417a10",
+  "size": 6,
+  "callees": [
+   "sub_417a10"
+  ],
+  "floats": []
+ },
+ {
+  "name": "ai_41f440",
+  "addr": "0x41f440",
+  "size": 104,
+  "callees": [
+   "sub_41f440"
+  ],
+  "floats": []
+ },
+ {
+  "name": "ai_41f6f0",
+  "addr": "0x41f6f0",
+  "size": 358,
+  "callees": [
+   "sub_41f5e0",
+   "sub_41f6f0",
+   "sub_41f860",
+   "sub_4258c0",
+   "sub_42e680",
+   "sub_43a400",
+   "sub_47c030",
+   "sub_47da30"
+  ],
+  "floats": []
+ },
+ {
+  "name": "ai_42d5e0",
+  "addr": "0x42d5e0",
+  "size": 8,
+  "callees": [
+   "sub_42d5e0"
+  ],
+  "floats": []
+ },
+ {
+  "name": "zfs_hash_495390",
+  "addr": "0x495390",
+  "size": 20,
+  "callees": [
+   "sub_495390",
+   "sub_4953b0"
+  ],
+  "floats": []
+ },
+ {
+  "name": "zfs_48cc40",
+  "addr": "0x48cc40",
+  "size": 87,
+  "callees": [
+   "sub_48c460",
+   "sub_48cc40",
+   "sub_498480"
+  ],
+  "floats": []
+ },
+ {
+  "name": "vcf_parse_487d60",
+  "addr": "0x487d60",
+  "size": 232,
+  "callees": [
+   "sub_4848d0",
+   "sub_484980",
+   "sub_484a30",
+   "sub_487d60"
+  ],
+  "floats": []
+ },
+ {
+  "name": "vcf_492c50",
+  "addr": "0x492c50",
+  "size": 158,
+  "callees": [],
+  "floats": []
+ },
+ {
+  "name": "vcf_492570",
+  "addr": "0x492570",
+  "size": 16,
+  "callees": [
+   "sub_492570",
+   "sub_492580"
+  ],
+  "floats": []
+ },
+ {
+  "name": "io_495fe0",
+  "addr": "0x495fe0",
+  "size": 349,
+  "callees": [
+   "sub_495fe0",
+   "sub_499400"
+  ],
+  "floats": []
+ },
+ {
+  "name": "heli_432920",
+  "addr": "0x432920",
+  "size": 110,
+  "callees": [
+   "sub_4286c0",
+   "sub_432920",
+   "sub_47db20"
+  ],
+  "floats": []
+ },
+ {
+  "name": "heli_432ab0",
+  "addr": "0x432ab0",
+  "size": 26,
+  "callees": [
+   "sub_432ab0"
+  ],
+  "floats": []
+ },
+ {
+  "name": "phys_4719a0",
+  "addr": "0x4719a0",
+  "size": 67,
+  "callees": [
+   "sub_4719a0"
+  ],
+  "floats": []
+ },
+ {
+  "name": "phys_471d40",
+  "addr": "0x471d40",
+  "size": 171,
+  "callees": [
+   "sub_4518e0",
+   "sub_4527c0",
+   "sub_471d40"
+  ],
+  "floats": []
+ },
+ {
+  "name": "wpn_45f830",
+  "addr": "0x45f830",
+  "size": 125,
+  "callees": [
+   "sub_45f830"
+  ],
+  "floats": []
+ },
+ {
+  "name": "wpn_468580",
+  "addr": "0x468580",
+  "size": 65,
+  "callees": [
+   "sub_423fc0",
+   "sub_467260",
+   "sub_468580"
+  ],
+  "floats": []
+ },
+ {
+  "name": "wpn_475db0",
+  "addr": "0x475db0",
+  "size": 168,
+  "callees": [
+   "sub_452740",
+   "sub_452910",
+   "sub_475db0",
+   "sub_476020"
+  ],
+  "floats": []
+ },
+ {
+  "name": "sound_mci_4783e0",
+  "addr": "0x4783e0",
+  "size": 44,
+  "callees": [
+   "sub_4783e0"
+  ],
+  "floats": []
+ },
+ {
+  "name": "sweep_46a9b0",
+  "addr": "0x46a9b0",
+  "size": 1042,
+  "callees": [
+   "sub_42e6d0",
+   "sub_450e50",
+   "sub_450e60",
+   "sub_452740",
+   "sub_452910",
+   "sub_45d7c0",
+   "sub_469f30",
+   "sub_46a1d0",
+   "sub_46a9b0",
+   "sub_46b1e0",
+   "sub_46b230",
+   "sub_471b30",
+   "sub_476610"
+  ],
+  "floats": []
+ },
+ {
+  "name": "act_0x480720_62",
+  "addr": "0x480720",
+  "size": 110,
+  "callees": [
+   "sub_44fc00",
+   "sub_4806a0",
+   "sub_480720",
+   "sub_4812b0"
+  ],
+  "floats": []
+ }
+]

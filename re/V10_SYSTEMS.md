@@ -129,6 +129,10 @@ De huidige camera-functie wordt bewaard in `g_4db350` (self-check voorkomt herin
   + `NVCL\nvcl%1x.vcf`-bestanden; spawn via 0x462820 (spawn-enum, gedeeld met netwerk §7
   van V10_SEMANTICS) en 0x462b90 (plaatsing); foutstring "Opponent vehicle file not found…".
 
+## 9b. Diepteslag (vervolg)
+Zie **`re/V10_DEEP.md`**: universele BWD2-chunk-engine, VCF-formaat byte-vast,
+A*-kern, schadeketen, DS3D + force feedback, 144 extra decompilaties.
+
 ## 10. Status van het volledige project
 
 Alles wat de oorspronkelijke opdracht vroeg is nu af:
