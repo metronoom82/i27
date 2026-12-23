@@ -1,0 +1,11 @@
+seed	gog_addr	str_va	ref_funcs	anchor
+bwd2_entity_lookup	GOG 0x457630	0x4a91c8	0x40c970	FSM - instance id for %s does not exist in mission file
+fsm_behave_stub	-	0x4a89ac	0x40a550	FSM: behave is not implimented
+whoRammed_impl	-	0x4a90b4	0x40bf40	whoRammed
+whoShot_impl	-	0x4a90ac	0x40bf40	whoShot
+setHeliHeight_impl	-	0x4a8e50	0x40bf40	setHeliHeight
+isGroovesFault_impl	-	0x4a8d54	0x40bf40	isGroovesFault
+nearestEnemy_impl	-	0x4a9050	0x40bf40	nearestEnemy
+i76shell_load	-	0x4a8400	0x401290	I76SHELL.DLL
+ddraw_init	-	0x609178	-	DirectDrawCreate
+race_impl	-	0x4a8d2c	0x40bf40	race

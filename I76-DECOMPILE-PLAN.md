@@ -302,3 +302,27 @@ de *praktische* volgorde:
 
 *De blauwdruk bestaat; het werk dat overblijft is het decompileren van de gameplay-simulatie en het
 ooslaan van alles wat al is gespecificeerd — precies de conclusie van §6.*
+
+---
+
+## 12. DEEL 3 — Decompilatie afgerond (2026-12-23)
+
+De decompileringsfase is uitgevoerd tot een compleet tussenresultaat. Omdat Ghidra in de
+sandbox niet installeerbaar is (GitHub release-assets + Maven Central geblokkeerd; details in
+`re/V10_DECOMP_RESULTS.md` §0), is het werk gedaan met **angr's C-decompiler** + capstone —
+dezelfde artefacten als een Ghidra-headless-run zou opleveren. Kernresultaten:
+
+- **2.636 functies** gekaart; **27 gedecompileerd** tot C (`re/out/v10_decomp_*.c`).
+- **FSM-VM volledig open**: `match_prototype` 0x40bf40 (96-naams ladder),
+  `fsm_opcode_vm` 0x40ebb0 (14 opcodes, FSM.md bevestigd op C-niveau),
+  `fsm_action_dispatch` 0x40d0d0 (96 case-bodies = alle actie-implementaties inline).
+- **Prioriteitsdoelen behaald**: flamer-keten (0x46ce90 + 4 gedragsfuncties), heli-check
+  (`setHeliHeight` → type 9 = helikopter), oil-slick/napalm/smokescreen-animtabellen,
+  en de volledige anetdll-netwerklaag (12 functies, `dpSend`-keten t/m 0x466470).
+- v1.0↔GOG-adressen herlegd per anker (deltas lopen uiteen: −0x4AD0 … −0x5AC0; per-functie
+  herlegging nodig, geen uniforme offset).
+- Kant-en-klare Ghidra-procedure voor lokaal gebruik: `ghidra/V10-RUNBOOK.md`.
+
+Volledig rapport: `re/V10_DECOMP_RESULTS.md`. Conform de scope-beslissing blijven de
+resterende punten (flamer-damageformules valideren, heli-flightmodel 0x4328f0-keten,
+twee-machine netwerktest) open als *lees-/testwerk*, niet als decompileringswerk.

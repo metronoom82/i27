@@ -1,0 +1,97 @@
+idx	action	stub	handler(s)
+0	?	0x40ea04	
+1	behave	0x40d110	
+2	attack	0x40d155	
+3	sit	0x40d1c5	
+4	goto	0x40d20d	
+5	guard	0x40d289	
+6	do	0x40d2f9	
+7	set	0x40d33e	
+8	inc	0x40d357	
+9	dec	0x40d368	
+10	rand	0x40d379	0x496200
+11	whoRammed	0x40d398	
+12	whoShot	0x40d3e3	
+13	startTimer	0x40d42e	0x450e80,0x496690
+14	success	0x40d44f	0x41f130
+15	successAll	0x40d469	0x450e80
+16	fail	0x40d49b	0x41f1e0
+17	failAll	0x40d4b5	0x450e80
+18	failAllObj	0x40d4e7	0x450e80
+19	cb	0x40d520	
+20	cbPrior	0x40d557	
+21	cbFromPrior	0x40d585	
+22	playScene	0x40d0f8	0x402c80,0x496be0
+23	nearestEnemy	0x40d5e0	
+24	nearestBlg	0x40d62d	
+25	true	0x40d678	
+26	false	0x40d68b	
+27	isEqual	0x40d69e	
+28	isGreater	0x40d6c4	
+29	isLesser	0x40d6ea	
+30	test	0x40d710	
+31	isWithin	0x40d75b	
+32	isShot	0x40d7d0	
+33	hpLesser	0x40d812	
+34	ammoLesser	0x40d864	
+35	isRammed	0x40d8b6	
+36	isDead	0x40d8f8	
+37	isLit	0x40d93a	
+38	timeGreater	0x40d97c	0x450e80,0x496690
+39	timeLesser	0x40d9ca	0x450e80,0x496690
+40	isArrived	0x40da18	
+41	isEqualId	0x40da5a	
+42	isWithinNav	0x40dac1	
+43	isWithinSqNav	0x40db22	
+44	isWithinEnemy	0x40db83	
+45	isAttacked	0x40dbce	
+46	whoAttacked	0x40dc10	
+47	setId	0x40dc5b	
+48	follow	0x40dc74	
+49	teleport	0x40dd6a	
+50	destroy	0x40ddd0	
+51	playMovie	0x40de0c	
+52	pushCam	0x40de4a	0x428880,0x480990,0x4809a0
+53	popCam	0x40de81	0x452d60
+54	camObjObj	0x40de8b	
+55	camObjDir	0x40df08	
+56	camPosObj	0x40df70	
+57	camPosDir	0x40dfcb	
+58	camTransObj	0x40e010	
+59	camF12	0x40e070	
+60	camTransDir	0x40e0e6	
+61	camIsArrived	0x40e130	0x453050,0x480720
+62	isKeypress	0x40e144	0x480720
+63	triggerGate	0x40e158	
+64	evade	0x40e194	
+65	toggleAvoid	0x40e236	
+66	allBlgDead	0x40e272	0x40b2d0
+67	allEnemyDead	0x40e286	
+68	setHeliHeight	0x40e2c8	
+69	setSkill	0x40e30d	
+70	isAtFollow	0x40e359	
+71	control	0x40e39b	
+72	controlAll	0x40e3e7	
+73	driveControl	0x40e44f	
+74	controlDone	0x40e48b	
+75	reveal	0x40e4cd	0x40b540
+76	isCBEmpty	0x40e4e5	0x40b630
+77	setAgg	0x40e4f9	
+78	setUserRadar	0x40e53e	0x40b670
+79	cbFrom	0x40e556	
+80	killCB	0x40e5a9	0x46fd20
+81	salvage	0x40e5b8	
+82	setSiren	0x40e5df	
+83	setAvoid	0x40e624	
+84	setMaxAttackers	0x40e669	
+85	canSee	0x40e6ae	
+86	isAirborne	0x40e71c	
+87	teleportOffset	0x40e75e	
+88	isGroovesFault	0x40e7ce	
+89	hide	0x40e810	
+90	startCar	0x40e858	
+91	setLights	0x40e894	
+92	race	0x40e8d9	
+93	setArtillery	0x40e97b	
+94	setArtilleryRate	0x40e9bd	
+95	stopCB	0x40e9ff	0x40b700
