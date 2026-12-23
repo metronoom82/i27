@@ -134,6 +134,11 @@ setLights race setArtillery setArtilleryRate stopCB
 
 ## Status
 
+**Volledige ZFS-audit**: zie `re/V10_ZFS_AUDIT.md` (3.847 bestanden, 814/814 BWD2
+schoon gewalkt, recordlayouts vcf/wdf/cdf/vdf gedecodeerd, chunkmap in
+`re/out/v10_zfs_chunkmap.json`).
+
+
 Elke vaste naam-/magictabel uit de exe staat nu als TSV in `re/out/v10_tables/`
 (6 bestanden + FSM-lijst). De numerieke stat-tabellen (schade per wapen, HP-drempels)
 zijn runtime-BSS (`g_5e1a40`-familie) en worden uit **bestanden** geladen
