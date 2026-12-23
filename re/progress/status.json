@@ -1,75 +1,94 @@
 {
- "updated": "03:11:41",
- "tasks": [
+ "session_start": 1797997349.63602,
+ "session_start_t": "03:42:29",
+ "current": null,
+ "queue": [
   {
-   "name": "CD2-archief downloaden (6\u00d7100MiB)",
-   "units": 6,
-   "done": 6,
-   "state": "done",
-   "detail": "628.516.874 B compleet"
+   "text": "HELP.HLP + README.HLP uitpakken (officiele handleidingen)",
+   "eta": 120
   },
   {
-   "name": "CD2.7z uitpakken \u2192 I76_CD2.BIN",
-   "units": 2,
-   "done": 2,
-   "state": "done",
-   "detail": "751.670.976 B, md5 5a17002e\u2026"
+   "text": "CFGS-profielen + CDROM.SPD identificeren",
+   "eta": 90
   },
   {
-   "name": "Ruwe BIN analyseren (ISO/sectoren/audio)",
-   "units": 5,
-   "done": 5,
-   "state": "done",
-   "detail": "Mode1 2352B, ISO 109 bestanden, 15 audiotracks"
+   "text": "MSN WRLD-chunks: missielogica + spawns",
+   "eta": 600
   },
   {
-   "name": "CD2-bestanden classificeren",
-   "units": 5,
-   "done": 5,
-   "state": "done",
-   "detail": "29 SMK + 40 MSN + 40 TER volledig"
+   "text": "I76EDIT.EXE decompileren -> TER-schaal + .LVL",
+   "eta": 600
   },
   {
-   "name": "Losse CD1-Drive-bestanden analyseren",
-   "units": 8,
-   "done": 8,
-   "state": "done",
-   "detail": "alle clusters: kern/netwerk/editor/installer/drivers/demo/persoonlijk"
+   "text": ".TER typebyte -> textuurkoppeling",
+   "eta": 300
   },
   {
-   "name": "WAV-lijst kruisen met ZFS + SNDFILES.LST",
-   "units": 3,
-   "done": 3,
-   "state": "done",
-   "detail": "507 ZFS + 148 los + tabellen gekoppeld"
+   "text": ".vdf-ETBL waarden uitlezen",
+   "eta": 480
   },
   {
-   "name": "I76EDIT.EXE + BUILDER.DOC (editor)",
-   "units": 3,
-   "done": 3,
-   "state": "done",
-   "detail": "formaten .ASC/.LVL/.I76/.NPT; handleiding uitgelezen"
+   "text": "DATABASE.MW2-codec kraakpoging",
+   "eta": 420
   },
   {
-   "name": "MSN\u2194NPT\u2194TER koppelen (40 missies)",
-   "units": 2,
-   "done": 2,
-   "state": "done",
-   "detail": "40/40 + paletten; msn_ter_npt.tsv"
+   "text": ".FNT fontformaat decoderen",
+   "eta": 240
   },
   {
-   "name": "Documentatie + commit",
-   "units": 2,
-   "done": 2,
-   "state": "done",
-   "detail": "V11_DRIVE_AUDIT.md"
+   "text": "MULTICAR.DEF opsporen (vermist)",
+   "eta": 120
+  },
+  {
+   "text": "Savegame/career-formaat",
+   "eta": 300
+  },
+  {
+   "text": "DEMO-mappen + resterende bestanden classificeren",
+   "eta": 120
+  },
+  {
+   "text": "Documentatie updaten + commit",
+   "eta": 180
+  }
+ ],
+ "done": [
+  {
+   "text": "Dashboard test \u2014 live verbinding verifi\u00ebren",
+   "duration": 5.1,
+   "eta": 5
   }
  ],
  "log": [
-  "DATABASE.MW2: 83 records + 11 WAV-embeds + credits",
-  "MW2-erfgoed verklaard (MechWarrior II input-maps)",
-  "HyperBlade-demo materiaal geclassificeerd",
-  "V11_DRIVE_AUDIT.md geschreven",
-  "ALLE TAKEN KLAAR"
- ]
+  {
+   "t": "03:42:29",
+   "kind": "info",
+   "text": "sessie gestart \u2014 live tracking actief"
+  },
+  {
+   "t": "03:42:50",
+   "kind": "start",
+   "text": "Dashboard test \u2014 live verbinding verifi\u00ebren (schatting 5s)"
+  },
+  {
+   "t": "03:42:53",
+   "kind": "note",
+   "text": "verbinding ok, timers tikken"
+  },
+  {
+   "t": "03:42:55",
+   "kind": "done",
+   "text": "Dashboard test \u2014 live verbinding verifi\u00ebren (5s)"
+  }
+ ],
+ "counters": {
+  "bestanden_zfs": 3847,
+  "cd2_bestanden": 109,
+  "wavs_totaal": 655,
+  "missies_gekoppeld": 40,
+  "audiotracks": 15,
+  "commits": 10
+ },
+ "updated": "03:42:55",
+ "updated_ts": 1797997376.0034065
 }

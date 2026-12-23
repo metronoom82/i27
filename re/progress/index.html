@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I76 RE — Live Control</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111a2e; --panel2:#0e1728; --line:#1e2c47;
+    --txt:#e2e8f0; --muted:#8fa3c0; --cyan:#22d3ee; --amber:#fbbf24;
+    --green:#34d399; --red:#f87171; --grey:#64748b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px 16px 30px}
+  .mono{font-family:Consolas,"Cascadia Code",Menlo,monospace}
+  header{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+  h1{font-size:19px;letter-spacing:.4px}
+  h1 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:1px;box-shadow:0 0 8px var(--green)}
+  .chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:13px;color:var(--muted)}
+  .chip b{color:var(--txt);font-weight:600}
+  .grow{flex:1}
+  .pbar{height:10px;background:#0a1322;border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:220px}
+  .pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0ea5e9,var(--cyan));transition:width .6s}
+  .grid{display:grid;grid-template-columns:1.45fr 1fr;gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card h2{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:10px}
+  /* NU BEZIG */
+  .now{grid-column:1 / -1;background:linear-gradient(135deg,#12203a,#0e1728);border:1px solid #23406e}
+  .now .big{font-size:21px;font-weight:650;line-height:1.3}
+  .now .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .timer{font-size:34px;font-weight:700;color:var(--amber);letter-spacing:1px}
+  .etabar{height:12px;background:#0a1322;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex:1;min-width:200px;position:relative}
+  .etabar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,var(--amber));transition:width .4s}
+  .etabar.over>i{background:linear-gradient(90deg,#ef4444,var(--red))}
+  .pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--amber);animation:pl 1.2s infinite}
+  @keyframes pl{0%,100%{opacity:1}50%{opacity:.25}}
+  /* lijsten */
+  ol.queue{list-style:none}
+  ol.queue li{display:flex;gap:10px;align-items:baseline;padding:7px 2px;border-bottom:1px dashed var(--line)}
+  ol.queue li:last-child{border-bottom:none}
+  .num{color:var(--grey);min-width:22px}
+  .eta{margin-left:auto;color:var(--cyan);font-size:12.5px;white-space:nowrap}
+  .eta .cum{color:var(--grey)}
+  .donelist{list-style:none;max-height:330px;overflow:auto}
+  .donelist li{display:flex;gap:10px;padding:5px 2px;border-bottom:1px dashed var(--line);font-size:13.5px}
+  .donelist li:last-child{border-bottom:none}
+  .ok{color:var(--green)}
+  .dur{margin-left:auto;color:var(--green);white-space:nowrap}
+  .slow{color:var(--amber)}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 10px;text-align:center}
+  .stat .v{font-size:19px;font-weight:700;color:var(--cyan)}
+  .stat .l{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
+  /* log */
+  .log{grid-column:1 / -1}
+  .log\boxed{background:#0a1120;border:1px solid var(--line);border-radius:9px;padding:10px 12px;max-height:260px;overflow:auto;font-size:12.8px}
+  .logbox div{padding:1.5px 0;white-space:pre-wrap;word-break:break-word}
+  .lt{color:var(--grey)}
+  .k-start{color:var(--amber)} .k-done{color:var(--green)} .k-note{color:var(--cyan)} .k-info{color:var(--muted)}
+  .offline{background:#3f1d1d;border:1px solid var(--red);color:#fecaca;padding:10px 14px;border-radius:10px;margin-bottom:12px;display:none}
+  .idlemark{color:var(--green)}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="offline" id="offline">⚠ Geen verbinding met de statusserver — probeer opnieuw…</div>
+<header>
+  <h1><span class="dot" id="hdot"></span>I76 RE — LIVE CONTROL</h1>
+  <div class="chip">sessie <b class="mono" id="sessie">–</b></div>
+  <div class="chip">klok <b class="mono" id="klok">–</b></div>
+  <div class="grow"></div>
+  <div class="chip">voortgang <b class="mono" id="pct">0%</b></div>
+  <div class="pbar"><i id="pbarfill"></i></div>
+</header>
+
+<div class="grid">
+  <div class="card now">
+    <h2>Nu bezig</h2>
+    <div id="nowwrap">
+      <div class="big"><span class="pulse"></span> <span id="nowtext">ophalen…</span></div>
+      <div class="meta">
+        <div class="timer mono" id="nowtimer">0:00</div>
+        <div class="etabar" id="etawrap"><i id="etafill"></i></div>
+        <div class="chip mono" id="etainfo">schatting –</div>
+        <div class="chip mono" id="nowstart">start –</div>
+      </div>
+    </div>
+    <div id="idlewrap" style="display:none">
+      <div class="big idlemark">✓ Even niets actiefs — volgende taak start zodra de agent verder gaat.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Wachtrij — wat er nog komt</h2>
+    <ol class="queue" id="queue"><li class="mono" style="color:var(--muted)">wachtrij leeg</li></ol>
+  </div>
+
+  <div>
+    <div class="card" style="margin-bottom:12px">
+      <h2>Tellers</h2>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="card">
+      <h2>Afgerond (echt gemeten)</h2>
+      <ul class="donelist" id="done"><li style="color:var(--muted)">nog niets afgerond in deze sessie</li></ul>
+    </div>
+  </div>
+
+  <div class="card log">
+    <h2>Live log</h2>
+    <div class="logbox mono" id="log"></div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+function hms(s){s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  return h?`${h}:${pad(m)}:${pad(x)}`:`${m}:${pad(x)}`;}
+function dur(s){s=Math.round(s);if(s<60)return s+'s';if(s<3600)return Math.floor(s/60)+'m '+pad(s%60)+'s';
+  return Math.floor(s/3600)+'u '+pad(Math.floor(s%3600/60))+'m';}
+function etaTxt(s){if(!s)return 'geen schatting';return '~'+dur(s);}
+function esc(t){return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+let D=null, off=0, fetchOK=false;
+async function poll(){
+  try{
+    const r=await fetch('/api/status?'+Date.now());
+    D=await r.json();
+    if(D.server_now) off=D.server_now-Date.now()/1000;
+    fetchOK=true;$('offline').style.display='none';
+  }catch(e){fetchOK=false;$('offline').style.display='block';}
+}
+function nowS(){return Date.now()/1000+off;}
+
+function render(){
+  if(!D)return;
+  const n=nowS();
+  // sessie + klok
+  $('sessie').textContent=hms(n-(D.session_start||n));
+  $('klok').textContent=new Date((n)*1000).toLocaleTimeString('nl-NL');
+  $('hdot').style.background=fetchOK?'var(--green)':'var(--red)';
+  $('hdot').style.boxShadow='0 0 8px '+(fetchOK?'var(--green)':'var(--red)');
+
+  // NU BEZIG
+  const c=D.current;
+  if(c){
+    $('nowwrap').style.display='block';$('idlewrap').style.display='none';
+    $('nowtext').textContent=c.text;
+    $('nowtimer').textContent=hms(n-c.started_at);
+    $('nowstart').textContent='start '+new Date(c.started_at*1000).toLocaleTimeString('nl-NL');
+    const el=n-c.started_at;
+    if(c.eta>0){
+      const p=Math.min(1,el/c.eta);
+      $('etafill').style.width=(p*100).toFixed(1)+'%';
+      $('etawrap').classList.toggle('over',el>c.eta*1.15);
+      const rest=Math.max(0,c.eta-el);
+      $('etainfo').textContent=el>c.eta*1.15
+        ? 'loopt '+dur(el-c.eta)+' uit op schatting '+dur(c.eta)
+        : 'schatting '+dur(c.eta)+' — nog ~'+dur(rest);
+    }else{
+      $('etafill').style.width='35%';
+      $('etawrap').classList.remove('over');
+      $('etainfo').textContent='bezig…';
+    }
+  }else{
+    $('nowwrap').style.display='none';$('idlewrap').style.display='block';
+  }
+
+  // WACHTRIJ
+  const q=D.queue||[];
+  let cum=0; const planned=(D.done||[]).reduce((a,d)=>a+(d.eta||d.duration||0),0)
+            +(c?(c.eta||0):0)+q.reduce((a,x)=>a+(x.eta||0),0);
+  const completed=(D.done||[]).reduce((a,d)=>a+(d.eta||d.duration||0),0);
+  $('pct').textContent=(planned>0?Math.round(100*completed/planned):0)+'%';
+  $('pbarfill').style.width=(planned>0?100*completed/planned:0).toFixed(1)+'%';
+
+  if(q.length===0){
+    $('queue').innerHTML='<li class="mono" style="color:var(--muted)">wachtrij leeg</li>';
+  }else{
+    $('queue').innerHTML=q.map((x,i)=>{
+      cum+=x.eta||0;
+      return `<li><span class="num mono">${i+1}</span><span>${esc(x.text)}</span>`+
+        `<span class="eta mono">${etaTxt(x.eta)} <span class="cum">(over ~${dur(cum)})</span></span></li>`;
+    }).join('');
+  }
+
+  // STATS
+  const st=D.counters||{};
+  $('stats').innerHTML=Object.entries(st).map(([k,v])=>
+    `<div class="stat"><div class="v mono">${esc(String(v))}</div><div class="l">${esc(k.replace(/_/g,' '))}</div></div>`).join('')
+    ||'<div class="stat"><div class="l">geen tellers</div></div>';
+
+  // DONE
+  const dn=(D.done||[]).slice(-12).reverse();
+  $('done').innerHTML=dn.length?dn.map(d=>{
+    const slow=d.eta&&d.duration>d.eta*1.5?` <span class="slow mono" title="trager dan schatting">▲</span>`:'';
+    return `<li><span class="ok">✔</span><span>${esc(d.text)}${slow}</span>`+
+      `<span class="dur mono">${dur(d.duration)}</span></li>`;
+  }).join(''):'<li style="color:var(--muted)">nog niets afgerond in deze sessie</li>';
+
+  // LOG
+  const lg=(D.log||[]).slice(-26);
+  $('log').innerHTML=lg.map(l=>
+    `<div><span class="lt">${l.t}</span> <span class="k-${l.kind}">${esc(l.text)}</span></div>`).join('');
+  const lb=$('log');lb.scrollTop=lb.scrollHeight;
+}
+
+function tick(){
+  if(D&&D.current){
+    $('nowtimer').textContent=hms(nowS()-D.current.started_at);
+    const el=nowS()-D.current.started_at;
+    if(D.current.eta>0){
+      const rest=Math.max(0,D.current.eta-el);
+      if(el<=D.current.eta*1.15)
+        $('etainfo').textContent='schatting '+dur(D.current.eta)+' — nog ~'+dur(rest);
+    }
+  }
+}
+
+poll().then(render);
+setInterval(async()=>{await poll();render();},1000);
+setInterval(tick,250);
+</script>
+</body>
+</html>
