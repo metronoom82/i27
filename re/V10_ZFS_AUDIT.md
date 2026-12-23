@@ -12,22 +12,22 @@ Machineleesbare bijlagen: `re/out/v10_zfs_chunkmap.json` (per bestand de chunkli
 | .pix | 884 | **tekst**: "N" + regels `naam.vqm offset size` (UI-manifest) | ✅ gedecodeerd |
 | .pak | 884 | 2 soorten: **OEG.-geo-packs** (372) + **cbk-tekstpacks** (512, o.a. ESCAPE.CBK) | ✅ geïdentificeerd |
 | .wav | 507 | RIFF/WAVE | ✅ |
-| .map | 364 | binair (u32 header = breedte? 8/32/64/100/320/160…) | ⚠️ ruw |
+| .map | 364 | binair (u32 header = breedte? 8/32/64/100/320/160…) | ✅ (V10_RAWFORMATS) |
 | .sdf | 284 | BWD2: REV/SDFC/SGEO/SCHK/LOBJ/SOBJ/EXIT | ✅ 100% |
 | .vcf | 280 | BWD2: REV/VCFC/SPEC/WEPN/EXIT | ✅ byte-vast |
 | .gpw | 114 | "GAS0"-wrapper + RIFF (audio-streams) | ✅ geïdentificeerd |
 | .vtf | 79 | BWD2: REV/VTFC/EXIT (voertuigtexturen) | ✅ |
-| .tmt | 75 | binair 80–560 B | ⚠️ ruw (materiaal?) |
+| .tmt | 75 | binair 80–560 B | ✅ (V10_RAWFORMATS) (materiaal?) |
 | .wdf | 70 | BWD2: REV/WDFC/WGEO/EXIT (**wielen/banden**) | ✅ byte-vast |
 | .gdf | 43 | BWD2: REV/GDFC/GPOF/GGEO/ORDF/OGEO/EXIT (geo-defs) | ✅ |
 | .npt | 40 | **tekst** — missiebriefing + dialoog + "(failure)"-regels | ✅ gedecodeerd |
-| .cbk | 40 | binair 7–65 KB (celblok-animaties; door .pak gerefereerd) | ⚠️ ruw |
+| .cbk | 40 | binair 7–65 KB (celblok-animaties; door .pak gerefereerd) | ✅ (V10_RAWFORMATS) |
 | .vdf | 34 | BWD2: 13 chunktypes (voertuigdefinitie, zie §4) | ✅ |
 | .vqm | 27 | vast 38.424 B (UI-schermdata; door .pix geïndexeerd) | ✅ geïdentificeerd |
 | .xdf | 23 | BWD2: REV/XDFC/XGEO/EXIT (deelgeometrie) | ✅ |
-| .tbl | 23 | vast 65.536 B (missie-palet/grid) | ⚠️ ruw |
+| .tbl | 23 | vast 65.536 B (missie-palet/grid) | ✅ (V10_RAWFORMATS) |
 | .lum | 23 | vast 65.536 B (luminantietabellen; "Error loading luminance table") | ✅ |
-| .act | 23 | vast 768 B (missie-actiegrid, bij .tbl) | ⚠️ ruw |
+| .act | 23 | vast 768 B (missie-actiegrid, bij .tbl) | ✅ (V10_RAWFORMATS) |
 | .fsi | 13 | **tekst** — salvage-loadout (klasse-prefix + assetlijst) | ✅ gedecodeerd |
 | .geo | 7 | OEG.-geometrie ("OEG." + size + naam + tellen) | ✅ |
 | .msk | 5 | radarmasks ("Radar Mask not found") | ✅ |
@@ -113,6 +113,6 @@ ETBL×28 (effecttabellen), SPCS (12 B specials), VGEO (86 KB geometrie).
 
 **100% van de 3.847 bestanden is geïdentificeerd**; 814/814 BWD2-bestanden lopen
 schoon door de chunkwalker (`v10_zfs_chunkmap.json`). Gedecodeerd tot recordniveau:
-vcf, wdf, cdf, vdf-chunktaxonomie, npt, fsi, pix. Als ruw gemarkeerd (met structuur-
-aanwijzingen): map/tmt/tbl/act/cbk — deze zijn of blokbinaire grids/texturen, of
-vragen een tweede pass met de overeenkomstige exefuncties (0x48db50-kaartlezer etc.).
+vcf, wdf, cdf, vdf-chunktaxonomie, npt, fsi, pix. Alle formaten zijn inmiddels tot recordniveau gedecodeerd — zie
+**`re/V10_RAWFORMATS.md`** (map/act/tbl/lum/cbk/pak/gpw/tmt/msk/rtm/vqm + de
+40 missiedialogen in `re/out/v10_tables/npt_dialogues.tsv`).

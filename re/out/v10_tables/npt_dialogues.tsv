@@ -1,0 +1,223 @@
+mission	section	line_idx	text
+a01	briefing	0	Listen to Jade's tape and do what she says.
+a01	briefing	1	Hit escape to cancel your training.
+a01	failure	0	Wow. Let that be a lesson to you: Learn to drive right. This ain't no game.
+m01	briefing	0	So you think you can handle the bowl, eh?
+m01	briefing	1	Those other cars are out to get you. Get them first!
+m01	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m01	failure	1	This time you've gone too far.
+m02	briefing	0	This is a vast desert so don't get lost.
+m02	briefing	1	I mean it. Vast.
+m02	briefing	2	Note: Try pounding sand up their tailpipe.
+m02	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m02	failure	1	This time you've gone too far.
+m03	briefing	0	Welcome to the Nihlist International Fortified Airport: NIFA
+m03	briefing	1	Only one guarded road in and out -- unless you fly the friendly skies that is.
+m03	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m03	failure	1	This time you've gone too far.
+m04	briefing	0	Sure, the suburbs are a pleasant place to live ... during the day.
+m04	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m04	failure	1	This time you've gone too far.
+m05	briefing	0	Ahhh. Nothing like breaking in a set of wheels on a spankin' new track.
+m05	briefing	1	Only one problem: The track is so new they haven't quite finished it yet.
+m05	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m05	failure	1	This time you've gone too far.
+m06	briefing	0	Deserted town -- Open terrain -- Lock and load
+m06	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m06	failure	1	This time you've gone too far.
+m07	briefing	0	The Hope Springs Recreational Facility Staff Members welcomes you to Hope Springs National Park.
+m07	briefing	1	Due to this parks large area, we suggest that you buddy up for safety.
+m07	briefing	2	Thank you and enjoy your stay.
+m07	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m07	failure	1	This time you've gone too far.
+m08	briefing	0	Are those damn creepers smokin' you?
+m08	briefing	1	You'll find sanctuary at the far end.
+m08	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m08	failure	1	This time you've gone too far.
+m09	briefing	0	The mesas are you best friend and your worst enemy.
+m09	briefing	1	Too fast and you are road kill.
+m09	briefing	2	Too slow and you wake up in plaster and gauz.
+m09	briefing	3	Good luck.
+m09	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m09	failure	1	This time you've gone too far.
+m10	briefing	0	It's salty.
+m10	briefing	1	It's flat.
+m10	briefing	2	It's a salt flat.
+m10	briefing	3	What did you expect?
+m10	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m10	failure	1	This time you've gone too far.
+m11	briefing	0	Welcome to Clover Field Exposition and Review.
+m11	briefing	1	Just one piece of advice, friend: Look before you leap.
+m11	briefing	2	Enjoy.
+m11	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m11	failure	1	This time you've gone too far.
+m12	briefing	0	A long stretch of desert highway is laid out before you. What will YOU do with it?
+m12	briefing	1	"""The big hand is on 120. The little hand is on ""E""."""
+m12	briefing	2	   -- TMBG
+m12	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m12	failure	1	This time you've gone too far.
+m13	briefing	0	Pyrite Mining Corp. closed this years ago.
+m13	briefing	1	It is one of the more inaccessible mining locations in the rocky mountains.
+m13	briefing	2	Note: Don't fall in. That first step is a doosy.
+m13	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m13	failure	1	This time you've gone too far.
+m14	briefing	0	Jorczak's Peak is legendary.
+m14	briefing	1	Only the best drivers survive the climb.
+m14	briefing	2	Of those, only the best gunners survive the top.
+m14	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m14	failure	1	This time you've gone too far.
+m15	briefing	0	For all those with V-10s and want to avoid fish-tailing in the dirt: You can now fish-tail on asphalt.
+m15	briefing	1	Note: Your binoculars are a very helpful thing. Use them.
+m15	failure	0	Ouch. Doubt you can drive in that condition. Can we say traction?
+m15	failure	1	This time you've gone too far.
+s01	briefing	0	Find and destroy the baddies trailerpark
+s01	briefing	1	Kill all creepers in the area
+s01	briefing	2	(hidden) Creeper at the Truck Stop! Get Em!
+s01	briefing	3	(hidden) Stop that runner!
+s01	briefing	4	(Failure)
+s01	briefing	5	Nice. You're Dead!
+s01	briefing	6	That's not the trailerpark, wrong way!
+s01	briefing	7	That runner got away! 
+s02	briefing	0	Race Taurus to the MondoBurger
+s02	briefing	1	(hidden)Defend last great hamburger joint
+s02	failure	0	Your dead, fool!
+s02	failure	1	Your lost again, read the map and listen!
+s02	failure	2	Taurus beat your dusty butt
+s02	failure	3	Taurus died because of you!
+s02	failure	4	The Mondo is ashes, loser!
+s03	briefing	0	Get to the oilfield before it's leveled!
+s03	briefing	1	Kill all baddies destroying the oilwells.
+s03	failure	0	You Died!
+s03	failure	1	That's not the way to the oilfied.
+s03	failure	2	Our precious natural resources have been depleted! You lose!
+s03	failure	3	You are 100 meters in the air with nowhere to go but down.
+s04	briefing	0	Get to the town of Seminole before the post office is leveled!
+s04	briefing	1	Stop the wrecking crew but don't shoot the normals!
+s04	failure	0	You're dead
+s04	failure	1	Wrong way to Seminole
+s04	failure	2	There will be no mail for Seminole, they're all dead!
+s05	briefing	0	Get the bus back to the school safely and kill any sucker who try's to stop you!
+s05	briefing	1	(Hidden)Go to the school and make sure those kids are alright.
+s05	failure	0	You died and left the children unprotected
+s05	failure	1	That's not the way back to the school
+s05	failure	2	Your job is to protect the School Bus!
+s05	failure	3	Find another way across the chasm! Head off those baddies before they can blow the bridge.
+s06	briefing	0	Shake the Fuzz and  get across the New Mexico state line!
+s06	failure	0	Can't outrun the long arm of the law, you're dead!
+s06	failure	1	You're in Texas, New Mexico is west!
+s07	briefing	0	Destroy the truck loaded with munitions before it reaches the compound!
+s07	briefing	1	Take out any guards escorting the convoy! 
+s07	failure	0	You Died Sucker
+s07	failure	1	You got lost
+s07	failure	2	The Baddies reached the safety of thier compound! We're in some serious trouble!
+t01	briefing	0	(HIDDEN)Follow Taurus to Seagraves
+t01	briefing	1	(HIDDEN)Blow up the Fireworks shack on the corner
+t01	briefing	2	(HIDDEN)Follow Taurus to the Wagon Wheel Diner and defend it!
+t01	briefing	3	(HIDDEN)Kill all fleeing baddies!
+t01	failure	0	Would you please try not to die? Thanks.
+t01	failure	1	You can't just run away like that...
+t01	failure	2	See, you have to keep up with Taurus, otherwise you lose him.
+t01	failure	3	Wait for Taurus man!
+t01	failure	4	"You have to blow up the fireworks stand. Check your notepad, ""N"", and your map, ""M""."
+t01	failure	5	Don't treat Taurus like that! He's your partner!
+t01	failure	6	The Wagon Wheel Diner was destroyed, along with the innocent people inside. You must protect it at ALL costs!
+t01	failure	7	Taurus needs to stay alive! No Taurus, no saving the world! Dig?
+t02	briefing	0	(hidden)Start up and follow Taurus.
+t02	briefing	1	(hidden)Race Taurus forward to the road. And do good!!
+t02	briefing	2	(hidden)Kill Leadsled gang before they blowup the school in Levelland.
+t02	failure	0	That's gotta hurt.
+t02	failure	1	You can't just leave.
+t02	failure	2	You gotta line-up to race.
+t02	failure	3	Taurus died!
+t02	failure	4	They got the school.
+t02	failure	5	You didn't even come in a close second!
+t02	failure	6	Cheaters are losers!
+t02	failure	7	This is the last line.
+t03	briefing	0	(hidden)Destroy the Bar-D
+t03	briefing	1	(hidden)Kill creepers on the way to the Bar-D 
+t03	briefing	2	(hidden)Kill creepers defending the Bar-D
+t03	failure	0	You died and they got away.
+t03	failure	1	You can't just leave!
+t03	failure	2	Taurus died.
+t03	failure	3	whatever goes here
+t04	briefing	0	(HIDDEN)Race Patriot and his buddies for 4 laps
+t04	briefing	1	(HIDDEN)Kill Patriot and take care of his buddies
+t04	failure	0	You are not supposed to die, fool!
+t04	failure	1	You have to race them, not run away!
+t04	failure	2	"Confucius says: ""Win the race; then kill. Otherwise, you coward."""
+t04	failure	3	They won the race...because you let them!
+t05	briefing	0	(hidden)Find Taurus, Try I87 South
+t05	briefing	1	(hidden)Kill any creepers and Get Taurus
+t05	briefing	2	(hidden)Meet Skeeter at Fisher's Field, and Hurry!
+t05	briefing	3	(hidden)Kill anybody that follows you.
+t05	failure	0	So much for rescuing Taurus!
+t05	failure	1	You can't just leave.
+t05	failure	2	You gotta save Taurus!
+t05	failure	3	You were too late, they killed Skeeter.
+t06	briefing	0	Get Gas!!
+t06	briefing	1	(hidden)Protect the gas station
+t06	briefing	2	(hidden)Kill all Creepers
+t06	failure	0	You died. Oh, and you're out of gas.
+t06	failure	1	You won't make it far without gas.
+t06	failure	2	There goes the GasParade and you're out of gas?
+t07	briefing	0	Head west on 380 and get to Plains.
+t07	briefing	1	(HIDDEN)Get rid of the pigs! They have been paid to bring you in!
+t07	failure	0	You should be more careful...try to stay alive.
+t07	failure	1	Wrong way! Plains is in the other direction, take 380 West.
+t08	briefing	0	"Go to Plains and find the ""Fletcher & Sons"" Warehouse"
+t08	briefing	1	(HIDDEN)Don't let anything happen to the Warehouse! Defend it!
+t08	failure	0	You should try to stay alive.
+t08	failure	1	You are supposed to save America, not run away!
+t08	failure	2	The Warehouse got destroyed. And it's all your fault.
+t09	briefing	0	Disable Calisto's car, but be careful not to kill him!
+t09	failure	0	You died and Calisto got away.
+t09	failure	1	Why are your running away man? Are you affraid?
+t09	failure	2	You are supposed to DISABLE his car, man, not kill him!
+t09	failure	3	Calisto got away. How will you get the information you need to stop that bomb now?
+t10	briefing	0	(HIDDEN)Check out what's up ahead...it seems the pigs are on to something...
+t10	briefing	1	(HIDDEN)Lure the cops away from the roadblock! See if they will follow you somewhere...
+t10	briefing	2	(HIDDEN)Defend the van until it gets to the town of Tatum!
+t10	failure	0	You died a horrible death and no one cares.
+t10	failure	1	Leaving Taurus and Skeeter in trouble? You rat.
+t10	failure	2	The van got destroyed, and you were not there to protect it. You don't have any friends left.
+t11	briefing	0	Get across the Pecos River alive!
+t11	briefing	1	(HIDDEN)Rendezvous with Taurus on 380 West
+t11	failure	0	You need to cross the river and rendezvouz with Taurus! You can't just die!
+t11	failure	1	Fleeing again huh? What, gotta go visit grandma?  
+t11	failure	2	Both Taurus and Skeeter are dead. What now?
+t12	briefing	0	(hidden)Find and identify V and N Pneumatics.
+t12	briefing	1	(hidden)Take out the helicopter
+t12	briefing	2	(hidden)Kill Disco
+t12	briefing	3	(hidden)Find a way out of the Komplex.
+t12	failure	0	Ouch.
+t12	failure	1	That's the wrong way.
+t12	failure	2	Now you'll never get inside.
+t12	failure	3	Guess I should've killed Disco.
+t12	failure	4	I guess I wasn't subtle.
+t12	failure	5	Burning rubble is bad for your car.
+t13	briefing	0	(hidden)Defend Spanner's Truckstop
+t13	briefing	1	(hidden)Find the Tanker
+t13	briefing	2	(hidden)Wait for the Van
+t13	failure	0	Hope you were wearing clean underwear.
+t13	failure	1	You can't just leave!
+t13	failure	2	You let 'em get Spanner's!
+t14	briefing	0	(HIDDEN)Protect the van at the truckstop until Taurus can start it up!
+t14	briefing	1	(HIDDEN)Escort and defend the van to the county line!
+t14	failure	0	You died. Again. 
+t14	failure	1	Hey, why are you running scared? This is not the LAPD after all!
+t14	failure	2	You let Taurus and Skeeter die in the van. Who's gonna change the oil now, huh?
+t14	failure	3	The truckstop blew up with the van right next to it. That is just WRONG!
+t15	briefing	0	(HIDDEN)Find the path to Fort Davis!
+t15	failure	0	You need to find a way to get to Fort Davis...
+t15	failure	1	You can't get to Fort Davis going that way!
+t16	briefing	0	(hidden)Cover the van's get away!
+t16	briefing	1	(hidden)Find a way into Fort Davis.
+t16	briefing	2	(hidden)Take out the tanks and get inside Fort Davis.
+t16	failure	0	You didn't get inside Fort Davis.
+t16	failure	1	Fort Davis is the other away!
+t16	failure	2	You can't just let 'em keep the tanks!
+t16	failure	3	They got the van.
+t17	briefing	0	(hidden)Kill Malocchio 
+t17	briefing	1	(hidden)And anybody that gets in the way
+t17	failure	0	Jade was more of a champion!
+t17	failure	1	You're a coward after all.
