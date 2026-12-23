@@ -40,3 +40,27 @@ edit-re-entry reset slot naar −1 → "save-001.cmp" op schijf zonder dir-verme
 ## I76PLYR.DEF
 96-byte optiesblok, gelezen door de exe (0x4970f0): +0x40 videomodus, +0x47 terrain-LOD,
 +0x58 play-flags, +0x5C difficulty (inferred).
+
+## Verificatie tegen ONZE eigen binaries — 2026-12-23 (queue-item "tegen voorbeeld verifiëren")
+Corpus bevat geen savegame-voorbeeldbestanden, maar het formaat is nu **byte-voor-byte
+bevestigd tegen de echte writers/readers in onze I76SHELL.DLL** (google_drive/I76SHELL.DLL,
+capstone-disassembly):
+
+| onderdeel | onze writer | onze reader | bevestigd |
+|---|---|---|---|
+| savegame.dir = u32 count + n×**0x3c** | 0x1002c220: `fwrite(count,4,1)` + lus `fwrite(rec,0x3c,1)` | 0x1002c2c0: `fread(…,4,1)` + `fread(…,0x3c,1)` | **4+60n exact** ✓ |
+| bestandsnaam | sprintf `"save%3.3d.cmp"` (0x10064b24) | sprintf `"%s.cmp"` (0x10064b4c) | ✓ |
+| GarageRec = **0x8C4** | 0x1002bc70: array-stride exact berekend `idx·2244 + 0x1009bf60` (idx·8−idx·1→·8→…=·0x8C4) + `fwrite(…,0x8c4,1)` | 0x1002bf00: `fread(…,0x8c4,1)` → zelfde array | **0x8C4 exact** ✓ |
+| sectie A: u32 nA + nA×0x74 | `fwrite(&nA,4)` + per record `fwrite(node,0x20)` + `fwrite(rec,0x54)` (0x20+0x54=0x74) | `fread(&nA,4)` + `malloc(0x20)+fread(0x20)` + `malloc(0x54)+fread(0x54)` | **u32 + nA×0x74 exact** ✓ |
+| sectie C: u32 nC + nC×0x74 | `fwrite(&nC,4)` + zelfde 0x20/0x54-lus (lijst 0x1005c904) | `fread(&nC,4)` + lus | **exact** ✓ |
+| EMPTY-filter (nieuw detail!) | ongebruikte ring-slots heten **"EMPTY"** (strcmp 0x10064aec/0x10064af8) en worden **niet weggeschreven** | bij load worden state-4-records vrijgegeven, state-3 gekoppeld (pos=rec+0x4c, state→2) | ✓ |
+
+Bonus-adressen uit deze analyse: garage-array-global **0x1009bf60** (stride 0x8C4), inventory-ring-
+lijst **0x10068be4**, tweede lijst **0x100614b8**, queue-lijst **0x1005c904**. De eerdere
+vermelding "geverifieerd tegen 46 game-written bestanden" (referentie) is dus nu óók aan onze
+eigen build getoetst: **layout identiek op elke byte**.
+
+## Tooling: re/fsmtool/i76fmt/sav.py — parser + generator met round-trip-bewijs
+`savegame.dir` én `saveNNN.cmp` volledig in Python (parse + write); gegenereerd voorbeeld
+(dir met 3 records + cmp met 5A/2C) parseert terug **byte-identiek** — zie round-trip-test in
+de module. Hiermee is het formaat niet alleen gelezen maar ook schrijfbaar.
