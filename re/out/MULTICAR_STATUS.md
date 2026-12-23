@@ -14,27 +14,40 @@ runtime-gegenereerd netplay/melee-statusbestand.**
 - **NitroPack-evenknie**: `nitmcar.def` (zelfde rol); GOG-installaties onderling "verschillen"
   juist op dit bestand (i76-everywhere records) — het is per-machine state.
 
-## Bestandsformaat (uit onze I76SHELL.DLL gededuceerd)
-`u32 count` + count × **235 (0xEB) byte-records**. De packer (VA 0x10025820) vult per record:
+## Bestandsformaat — nu VOLLEDIG veld-voor-veld (2026-12-23, ronde 2)
+`u32 count` + count × **235 (0xEB) byte-records**.
 
-| offset | veld |
-|---|---|
-| +0x00..0x69 | overige velden (kopieën/initialisatie; deels via call 0x100348a0) |
+| offset | grootte | veld | bewijs |
+|---|---|---|---|
+| +0x00 | u32 | **wapen-aantal** (0..6) — aantal geldige WEPN-entries | reader: `v10` by value als argument a3 → vcf_parse lust count entries |
+| +0x04 | 6×17 | **wapen-array**: 6 entries van 17 bytes = precies een WEPN-chunk `{u32 hardpoint, char[13] gdf-naam}` (l_vcf.py). Entry[i] op +0x04+17i. **Lege gdf-naam (entry[4] == 0x00, de lege-string-constante op 0x4a8454) → entry overgeslagen** | vcf_parse 0x487d60 rauwe disasm: `cmp al,[0x4a8454]` + WEPN-write 0x11 bytes; (0x6A−4)/17 = 6 exact |
+| +0x6A | 129 | **VFCF-blob** — de auto-configuratie, letterlijk als VFCF-chunk in de gegenereerde .vcf | `push 0x81; push a1(record+0x6A); push "VFCF"; call schrijf` |
+| +0xEB | | einde (235) | |
+
+Inhoud van de 129-byte VFCF-blob (gepakt door shell-packer VA 0x10025820):
 | +0x6A | string ← entry-record +0x14 (rijdersnaam) |
-| +0x7A | string ← entry-record +0x820 |
-| +0x87 | string ← entry-record +0x82d |
-| +0x94/+0x98/+0x9C | u32 ×3 ge-resolveerde selectie-indexen (lookup-keys 2/3/4; strlen(name+0x31)−1) |
-| +0xA0 | string ← lookup-resultaat +0x3b (onderdeel/naam 1) |
+| +0x7A | string ← entry-record +0x820 (vdf-naam) |
+| +0x87 | string ← entry-record +0x82d (vtf-naam) |
+| +0x94/+0x98/+0x9C | u32 ×3 ge-resolveerde selectie-indexen (lookup-keys 2/3/4) |
+| +0xA0 | string ← lookup-resultaat +0x3b (onderdeel 1) |
 | +0xAD | string ← constante 0x10063760 |
-| +0xBA | string ← lookup-resultaat +0x3b (onderdeel/naam 2) |
+| +0xBA | string ← lookup-resultaat +0x3b (onderdeel 2) |
 | +0xC7 | 12 B ← entry-record +0x7fc |
 | +0xD7 | 16 B ← entry-record +0x80c |
 | +0xE7 | u32 ← entry-record +0x81c |
-| = 0xEB (235) | |
 
-De writer-logica (0x10025b30): fopen("multicar.def","wb") → fwrite u32 (count−1 in de
-kopie-teller; de exe-reader verwacht count records) → per record call 0x10025820 +
+### Lezer + pipeline (onze eigen angr-decompilatie `v10_decomp_vehicle_load_0x407070.c`)
+1. `NVCL\*.vcf` opruimen / map aanmaken
+2. `fopen("multicar.def","rb")` — ontbreekt: *"Opponent vehicle file not found. This is going to be a boring game!"*
+3. `fread u32 count`; per record (235 B):
+   - `sprintf("nvcl%1x.vcf", i)` → pad `NVCL\nvclN.vcf`
+   - **vcf_parse 0x487d60** schrijft de .vcf met FOURCC-chunks (BWD2-stijl):
+     `VFCF` ← record+0x6A (129 B) · `SPEC` ×3 ← 12 nulbytes (flag2/3/4) · `WEPN` ×n ← 17 B per entry · `EXIT` ← 8 B nul
+   - .vcf laden als voertuig (sub_495fe0/sub_492880) → spawn
+
+### Writer (i76shell.dll VA 0x10025b30)
+fopen("multicar.def","wb") → fwrite u32 (count−1) → per record call 0x10025820 (packer) +
 fwrite 0xEB bytes → fclose.
 
-Conclusie voor het RE-project: **geen actie vereist** — er valt niets te herstellen of
-uit te pakken; het formaat is hiermee volledig gedocumenteerd.
+Conclusie: **het formaat is 100% veld-voor-veld gedecodeerd**; er valt niets te herstellen of
+uit te pakken (het bestand is runtime-state).
