@@ -6,3 +6,4 @@ refs/
 # Python
 __pycache__/
 *.pyc
+i76install/
