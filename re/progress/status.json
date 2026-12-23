@@ -1,52 +1,12 @@
 {
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
- "current": null,
+ "current": {
+  "text": "Einddocumentatie + commits + push",
+  "started_at": 1798000819.796624,
+  "eta": 300
+ },
  "queue": [
-  {
-   "text": "HELP.HLP + README.HLP uitpakken (officiele handleidingen)",
-   "eta": 120
-  },
-  {
-   "text": "CFGS-profielen + CDROM.SPD identificeren",
-   "eta": 90
-  },
-  {
-   "text": "MSN WRLD-chunks: missielogica + spawns",
-   "eta": 600
-  },
-  {
-   "text": "I76EDIT.EXE decompileren -> TER-schaal + .LVL",
-   "eta": 600
-  },
-  {
-   "text": ".TER typebyte -> textuurkoppeling",
-   "eta": 300
-  },
-  {
-   "text": ".vdf-ETBL waarden uitlezen",
-   "eta": 480
-  },
-  {
-   "text": "DATABASE.MW2-codec kraakpoging",
-   "eta": 420
-  },
-  {
-   "text": ".FNT fontformaat decoderen",
-   "eta": 240
-  },
-  {
-   "text": "MULTICAR.DEF opsporen (vermist)",
-   "eta": 120
-  },
-  {
-   "text": "Savegame/career-formaat",
-   "eta": 300
-  },
-  {
-   "text": "DEMO-mappen + resterende bestanden classificeren",
-   "eta": 120
-  },
   {
    "text": "Documentatie updaten + commit",
    "eta": 180
@@ -57,6 +17,51 @@
    "text": "Dashboard test \u2014 live verbinding verifi\u00ebren",
    "duration": 5.1,
    "eta": 5
+  },
+  {
+   "text": "HELP.HLP + README.HLP uitpakken (WinHelp-formaat kraken)",
+   "duration": 1036.2,
+   "eta": 180
+  },
+  {
+   "text": "CDROM.SPD identificeren (laatste onbekende losse file)",
+   "duration": 249.1,
+   "eta": 90
+  },
+  {
+   "text": "MSN WRLD-chunks: missielogica + spawns uitpakken",
+   "duration": 534.4,
+   "eta": 600
+  },
+  {
+   "text": "I76EDIT.EXE decompileren: TER-schaal + .LVL-keten",
+   "duration": 361.4,
+   "eta": 600
+  },
+  {
+   "text": ".vdf-ETBL waarden uitlezen (voertuigtabellen)",
+   "duration": 232.3,
+   "eta": 480
+  },
+  {
+   "text": "DATABASE.MW2-codec kraakpoging (shell-resource-database)",
+   "duration": 236.0,
+   "eta": 420
+  },
+  {
+   "text": "MULTICAR.DEF eindstatus vastleggen (vermist)",
+   "duration": 207.4,
+   "eta": 120
+  },
+  {
+   "text": "savegame/career-bestanden classificeren",
+   "duration": 86.5,
+   "eta": 300
+  },
+  {
+   "text": "DEMO-mappen + Documentation .md classificeren",
+   "duration": 114.7,
+   "eta": 300
   }
  ],
  "log": [
@@ -79,6 +84,146 @@
    "t": "03:42:55",
    "kind": "done",
    "text": "Dashboard test \u2014 live verbinding verifi\u00ebren (5s)"
+  },
+  {
+   "t": "03:49:20",
+   "kind": "start",
+   "text": "HELP.HLP + README.HLP uitpakken (WinHelp-formaat kraken) (schatting 3m 00s)"
+  },
+  {
+   "t": "04:06:36",
+   "kind": "done",
+   "text": "HELP.HLP + README.HLP uitpakken (WinHelp-formaat kraken) (17m 16s, langer dan schatting 3m 00s)"
+  },
+  {
+   "t": "04:06:36",
+   "kind": "note",
+   "text": "HLP gekraakt: 7+20 topics, LZ77+phrases (Wine-algo), volledige manual-tekst"
+  },
+  {
+   "t": "04:06:36",
+   "kind": "start",
+   "text": "CDROM.SPD identificeren (laatste onbekende losse file) (schatting 1m 30s)"
+  },
+  {
+   "t": "04:10:45",
+   "kind": "done",
+   "text": "CDROM.SPD identificeren (laatste onbekende losse file) (4m 09s, langer dan schatting 1m 30s)"
+  },
+  {
+   "t": "04:10:46",
+   "kind": "note",
+   "text": "CDROM.SPD=MSVC4 PCH 'Emerson' (dev-leftover); 12 losse bestanden geclassificeerd -> 95/95 compleet"
+  },
+  {
+   "t": "04:10:46",
+   "kind": "start",
+   "text": "MSN WRLD-chunks: missielogica + spawns uitpakken (schatting 10m 00s)"
+  },
+  {
+   "t": "04:19:40",
+   "kind": "done",
+   "text": "MSN WRLD-chunks: missielogica + spawns uitpakken (8m 54s)"
+  },
+  {
+   "t": "04:19:40",
+   "kind": "note",
+   "text": "MSN/WRLD/FSM compleet: 40 scripts (112k regels), 186 spawn/regen, FSM-spec+tool overgenomen"
+  },
+  {
+   "t": "04:19:40",
+   "kind": "start",
+   "text": "I76EDIT.EXE decompileren: TER-schaal + .LVL-keten (schatting 10m 00s)"
+  },
+  {
+   "t": "04:25:42",
+   "kind": "done",
+   "text": "I76EDIT.EXE decompileren: TER-schaal + .LVL-keten (6m 01s)"
+  },
+  {
+   "t": "04:25:42",
+   "kind": "note",
+   "text": "TER gekraakt: 12-bit hoogte x0.1m, bit12 no-go, bits13-15 type->fysica/geluid; textuur = aparte laag (.MAP+palet)"
+  },
+  {
+   "t": "04:25:42",
+   "kind": "start",
+   "text": ".vdf-ETBL waarden uitlezen (voertuigtabellen) (schatting 8m 00s)"
+  },
+  {
+   "t": "04:29:34",
+   "kind": "done",
+   "text": ".vdf-ETBL waarden uitlezen (voertuigtabellen) (3m 52s)"
+  },
+  {
+   "t": "04:29:34",
+   "kind": "note",
+   "text": "ETBL = cockpit-HUD: 30 tabellen (radar/brackets/banden/gear/lampjes), mode0=rects mode1=posities"
+  },
+  {
+   "t": "04:29:34",
+   "kind": "start",
+   "text": "DATABASE.MW2-codec kraakpoging (shell-resource-database) (schatting 7m 00s)"
+  },
+  {
+   "t": "04:33:30",
+   "kind": "done",
+   "text": "DATABASE.MW2-codec kraakpoging (shell-resource-database) (3m 56s)"
+  },
+  {
+   "t": "04:33:30",
+   "kind": "note",
+   "text": "DB-codec open: LZSS+PCX achtergronden, MW2-shapes, fonts, WAVs; 83 items -> extracted/mw2db"
+  },
+  {
+   "t": "04:33:30",
+   "kind": "start",
+   "text": "MULTICAR.DEF eindstatus vastleggen (vermist) (schatting 2m 00s)"
+  },
+  {
+   "t": "04:36:58",
+   "kind": "done",
+   "text": "MULTICAR.DEF eindstatus vastleggen (vermist) (3m 27s, langer dan schatting 2m 00s)"
+  },
+  {
+   "t": "04:36:58",
+   "kind": "note",
+   "text": "MULTICAR.DEF = runtime state (u32+235B-records); niet verscheept, niets te herstellen"
+  },
+  {
+   "t": "04:36:58",
+   "kind": "start",
+   "text": "savegame/career-bestanden classificeren (schatting 5m 00s)"
+  },
+  {
+   "t": "04:38:24",
+   "kind": "done",
+   "text": "savegame/career-bestanden classificeren (1m 26s)"
+  },
+  {
+   "t": "04:38:24",
+   "kind": "note",
+   "text": "Savegame-formaat vastgelegd (referentie-geverifieerd); geen saves in corpus (runtime files)"
+  },
+  {
+   "t": "04:38:24",
+   "kind": "start",
+   "text": "DEMO-mappen + Documentation .md classificeren (schatting 5m 00s)"
+  },
+  {
+   "t": "04:40:19",
+   "kind": "done",
+   "text": "DEMO-mappen + Documentation .md classificeren (1m 54s)"
+  },
+  {
+   "t": "04:40:19",
+   "kind": "note",
+   "text": "DEMO=HyperBlade-demo (SHP=MW2-shapes, SMK=Smacker); docs=gebruikers app-project"
+  },
+  {
+   "t": "04:40:19",
+   "kind": "start",
+   "text": "Einddocumentatie + commits + push (schatting 5m 00s)"
   }
  ],
  "counters": {
@@ -107,8 +252,8 @@
    "max": 0
   }
  },
- "updated": "03:46:29",
- "updated_ts": 1797997589.5456212,
+ "updated": "04:40:19",
+ "updated_ts": 1798000819.7966404,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -124,15 +269,15 @@
   },
   {
    "name": "Losse bestanden classificeren",
-   "done": 92,
+   "done": 95,
    "total": 95,
-   "unit": "nog: CDROM.SPD, DFT*, MW24xx"
+   "unit": ""
   },
   {
    "name": "Formaten gedocumenteerd",
-   "done": 13,
+   "done": 14,
    "total": 14,
-   "unit": "TER-celbetekenis open"
+   "unit": ""
   },
   {
    "name": "Missiedata-koppeling",
@@ -142,15 +287,15 @@
   },
   {
    "name": "HLP-handleidingen",
-   "done": 0,
+   "done": 2,
    "total": 2,
-   "unit": "HELP.HLP + README.HLP"
+   "unit": ""
   },
   {
    "name": "Diepe RE (open klussen)",
-   "done": 0,
+   "done": 6,
    "total": 6,
-   "unit": "WRLD/edit/ETBL/codec/FNT/save"
+   "unit": ""
   },
   {
    "name": "Documentatie + commits",
