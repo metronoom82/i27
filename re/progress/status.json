@@ -2,30 +2,15 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "Verwachtingen voor de poort uitvragen (engine, doel, omvang)",
-  "started_at": 1798066155.9531162,
-  "eta": 300,
-  "gap_before": 182.32,
-  "steps": [
-   {
-    "text": "Sandbox-capaciteiten toetsen (node/npm/python/preview) als invoer voor engine-keuze",
-    "started_at": 1798066495.6292875,
-    "ended_at": 1798066570.326551,
-    "duration": 74.7,
-    "gap_before": null
-   },
-   {
-    "text": "Plan gepresenteerd; wachten op engine-bevestiging",
-    "started_at": 1798066570.326551,
-    "ended_at": 1798066769.2198186,
-    "duration": 198.89,
-    "gap_before": 414.37
-   }
-  ],
+  "text": "Haalbaarheid: kan ik hier zelf een game-engine draaien? (Godot/.NET/software-renderer)",
+  "started_at": 1798067199.7301652,
+  "eta": 420,
+  "gap_before": 1226.09,
+  "steps": [],
   "step": {
-   "text": "Echte toolchains in sandbox toetsen (compilers, build, engines)",
-   "started_at": 1798066769.2198186,
-   "gap_before": 198.89
+   "text": "Bevindingen verwerken in vergelijking + plan",
+   "started_at": 1798067278.0568736,
+   "gap_before": null
   },
   "reading": null,
   "prog": null,
@@ -258,6 +243,15 @@
    "gap_time": 729.0,
    "nreads": 3,
    "nlines": 470
+  },
+  {
+   "text": "Verwachtingen voor de poort uitvragen (engine, doel, omvang)",
+   "duration": 1043.8,
+   "eta": 300,
+   "steps": 3,
+   "step_time": 704.1,
+   "gap_time": 613.3,
+   "nlines": 0
   }
  ],
  "log": [
@@ -2039,6 +2033,34 @@
    "kind": "note",
    "text": "Engine-voorstel herzien na terecht bezwaar gebruiker (geen web). Toolchain feitelijk getoetst: g++12.2+make aanwezig, SDL3- en CMake-bron opgehaald via codeload.github.com, CMake bootstrap-baar; engine-binaries (release-assets) geblokkeerd, geen GPU/display. Plan herschreven met 4 serieuze opties: A eigen C++20+SDL3 met eigen renderer (mijn voorstel), B Godot 4 + eigen C++-data-laag, C voortbouwen op I26, D Unreal (afgeraden).",
    "dt": 110.28
+  },
+  {
+   "t": "23:03:23",
+   "ts": 1798067003.298403,
+   "kind": "note",
+   "text": "ENGINE_VERGELIJKING.md geschreven: stuklijst A01 x A/B/C per onderdeel, bouwtijd (A 14-23 wk, B 8-14 wk, C 5-8 wk), wat hier in sandbox kan (A volledig / B deels / C nauwelijks), regie+rechten, uitwijkroutes (A en B delen dezelfde data-laag).",
+   "dt": 123.8
+  },
+  {
+   "t": "23:06:39",
+   "ts": 1798067199.7301652,
+   "kind": "done",
+   "text": "Verwachtingen voor de poort uitvragen (engine, doel, omvang) (17m 24s) \u2014 [afgesloten door nieuwe actie]",
+   "dt": 196.43
+  },
+  {
+   "t": "23:06:39",
+   "ts": 1798067199.7301652,
+   "kind": "start",
+   "text": "Haalbaarheid: kan ik hier zelf een game-engine draaien? (Godot/.NET/software-renderer) \u2014 pauze sinds vorige actie: 20m 26s",
+   "dt": 0.0
+  },
+  {
+   "t": "23:07:58",
+   "ts": 1798067278.0568736,
+   "kind": "step",
+   "text": "stap: Bevindingen verwerken in vergelijking + plan",
+   "dt": 78.33
   }
  ],
  "counters": {
@@ -2127,8 +2149,8 @@
    "max": 4
   }
  },
- "updated": "23:01:19",
- "updated_ts": 1798066879.5009453,
+ "updated": "23:07:58",
+ "updated_ts": 1798067278.0575702,
  "categories": [
   {
    "name": "Drive-inventaris",

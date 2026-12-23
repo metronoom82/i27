@@ -12,7 +12,7 @@ eerst verwachtingen (✅ binnen), dan dit plan, en pas dán de haalbaarheidsrond
 | Omvang | **de eerste missie compleet werkend** | **A01** is de mijlpaal: van briefing tot einde speelbaar |
 | Platform | **moderne pc, tot 4K** | 4K-rendering is een eis, geen extra |
 | Regie | **jij; privé; community mag helpen bij vastlopen of bijna klaar** | jij beslist per fase; hulp is een optie, geen verplichting |
-| Engine | **beste resultaat + wat wij al hebben + wat jij hier in arena.ai kunt draaien** | geen web — zie §2 voor de serieuze opties |
+| Engine | **beste resultaat + wat wij al hebben + wat jij hier in arena.ai kunt draaien** | geen web; en **"jij moet alles zelf kunnen draaien"** — zie §2 |
 
 ## 1. De opdracht in één zin
 
@@ -122,12 +122,19 @@ Elk onderdeel hiervan is door ons al tegen de echte bytes geverifieerd.
 
 | fase | inhoud | meetpunt |
 |---|---|---|
-| **P0** Fundament & data-laag | buildomgeving + native data-laag die onze originele bestanden leest; A01's terrein, lucht en camera worden opgebouwd en hier tegen de echte bytes getest | jij draait het op je pc: **A01-landschap in beeld, 4K** |
-| **P1** Rijden | auto uit echte `.vdf`/`.vcf`/`.wdf`; vering, banden, gewicht; terrein-fysica via de echte oppervlaktetabel | **jij rijdt rond in A01** |
-| **P2** Vechten | wapens uit `.gdf`/`.xdf`; schade aan onderdelen; vijanden; instrumenten-HUD | gevecht in A01 |
-| **P3** Missie compleet | FSM-logica, doelen, briefing, geluid/radio, garage/onderdelen, opslaan/laden | **A01 van begin tot eind speelbaar** |
-| **P4** Modern gemak & 4K | instellingen, bediening, QoL, 4K-verfijning, afwerking | draait af op jouw pc |
-| **P5** Daarna — jouw regie | rest van de campaign, multiplayer, eventuele community-hulp | — |
+*Jij hebt gezegd: **"ik wil pas testen als het klaar is"**. Elke fase hieronder rond ik daarom af
+met eigen verificatie — geautomatiseerde tests tegen de originele 1997-bestanden én gerenderde
+frames die ik zelf beoordeel. Jij hoeft tussendoor niets te doen en niets te installeren.*
+
+| fase | inhoud | hoe ik hem zelf verifieer |
+|---|---|---|
+| **P0** Fundament & data-laag | buildomgeving + native data-laag die onze originele bestanden leest; A01's terrein, lucht en camera | tests op alle 80 missie-/terreinbestanden + **gerenderde A01-frames die ik zelf bekijk** |
+| **P1** Rijden | auto uit echte `.vdf`/`.vcf`/`.wdf`; vering, banden, gewicht; terrein-fysica via de echte oppervlaktetabel | fysica-tests tegen onze voertuig-referentie + frames van een rijdende auto |
+| **P2** Vechten | wapens uit `.gdf`/`.xdf`; schade aan onderdelen; vijanden; instrumenten-HUD | schade-/bereiktests tegen onze wapen-referentie + frames van een gevecht |
+| **P3** Missie compleet | FSM-logica, doelen, briefing, geluid/radio, garage/onderdelen, opslaan/laden | **A01 van begin tot eind automatisch doorspeeld** + frames per stadium |
+| **P4** Modern gemak & 4K | instellingen, bediening, QoL, 4K-verfijning, afwerking | 4K-frames die ik beoordeel + prestatietests |
+| **P5** Oplevering — jouw regie | één af product: losse `.exe` voor Windows, geen installatie nodig | **jij test nu voor het eerst — en het is af** |
+| **P6** Daarna | rest van de campaign, multiplayer, eventuele community-hulp | — |
 
 ## 5. Wat ons RE-werk per fase al oplevert (onze voorsprong)
 
@@ -148,8 +155,9 @@ Zoals je vroeg — eerst het plan, dán pas haalbaarheid. Dit zijn de echte onbe
 2. **Geluid**: `.wav`/`.pak` en de funk-radio (mengen, streaming).
 3. **Het rijgevoel** — de fysica "zwaar en authentiek" krijgen is echt werk, geen dataparsing.
 4. **FSM-script** — de missielogica interpreteren (opcode-lijst hebben we, de semantiek is werk).
-5. **Beeld in deze sandbox**: ik kan hier compileren en testen, maar geen beeld tonen — dus elke
-   visuele stap komt op jóuw pc tot leven, met mijn tests als vangnet.
+5. ~~Beeld in deze sandbox~~ — **opgelost op 2026-12-23**: een software-renderer in pure C++ draait
+   hier, schrijft PNG's en die kan ik zelf bekijken en beoordelen (vandaag aangetoond). Er is geen
+   GPU of beeldscherm voor nodig. Dat betekent dat ik het hele spel hier kan draaien én zien.
 
 ## 7. Volgende stap (jouw volgorde)
 
