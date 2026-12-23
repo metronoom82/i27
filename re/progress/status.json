@@ -58,6 +58,41 @@
    "text": "Einddocumentatie + commits + push",
    "duration": 45.8,
    "eta": 300
+  },
+  {
+   "text": "Restpunten RE dichttimmeren (ronde 2)",
+   "duration": 6.7,
+   "eta": 600
+  },
+  {
+   "text": "Cockpit-boekhouding 10/12 naar 12/12",
+   "duration": 11.5,
+   "eta": 30
+  },
+  {
+   "text": "MULTICAR-record +0x00..0x69 veld-voor-veld",
+   "duration": 226.8,
+   "eta": 240
+  },
+  {
+   "text": ".frc/FFB-formaat documenteren",
+   "duration": 69.6,
+   "eta": 180
+  },
+  {
+   "text": "DB.MW2 laadplekken 5 items + 1bpp-font-lezer",
+   "duration": 365.0,
+   "eta": 240
+  },
+  {
+   "text": "Gameplay-stats VDF/MSN velden verklaren",
+   "duration": 73.5,
+   "eta": 240
+  },
+  {
+   "text": "Savegame-formaat tegen voorbeeld verifi\u00ebren",
+   "duration": 169.4,
+   "eta": 180
   }
  ],
  "log": [
@@ -230,6 +265,121 @@
    "t": "04:41:05",
    "kind": "note",
    "text": "9 commits gepusht (5f724d3..6240754): 14 formaten + 6 diepe klussen compleet"
+  },
+  {
+   "t": "17:36:52",
+   "kind": "start",
+   "text": "Restpunten RE dichttimmeren (ronde 2) (schatting 10m 00s)"
+  },
+  {
+   "t": "17:36:58",
+   "kind": "done",
+   "text": "Restpunten RE dichttimmeren (ronde 2) (6s) \u2014 [afgesloten door nieuwe actie]"
+  },
+  {
+   "t": "17:36:58",
+   "kind": "start",
+   "text": "Cockpit-boekhouding 10/12 naar 12/12 (schatting 30s)"
+  },
+  {
+   "t": "17:37:10",
+   "kind": "done",
+   "text": "Cockpit-boekhouding 10/12 naar 12/12 (11s)"
+  },
+  {
+   "t": "17:37:10",
+   "kind": "note",
+   "text": "Boekhouding 12/12: alle docs (V10/V11 + tooling + eindstatus) gecommit+gepusht, repo schoon"
+  },
+  {
+   "t": "17:37:10",
+   "kind": "start",
+   "text": "MULTICAR-record +0x00..0x69 veld-voor-veld (schatting 4m 00s)"
+  },
+  {
+   "t": "17:37:14",
+   "kind": "note",
+   "text": "Let op: queue-pop hoort NA end; item teruggezet"
+  },
+  {
+   "t": "17:40:57",
+   "kind": "done",
+   "text": "MULTICAR-record +0x00..0x69 veld-voor-veld (3m 46s)"
+  },
+  {
+   "t": "17:40:57",
+   "kind": "note",
+   "text": "MULTICAR 100%: record = u32 n + 6x(hardpoint,gdf) + VFCF-blob; pipeline record->NVCL\\nvclN.vcf->spawn"
+  },
+  {
+   "t": "17:40:57",
+   "kind": "start",
+   "text": ".frc/FFB-formaat documenteren (schatting 3m 00s)"
+  },
+  {
+   "t": "17:42:06",
+   "kind": "done",
+   "text": ".frc/FFB-formaat documenteren (1m 09s)"
+  },
+  {
+   "t": "17:42:06",
+   "kind": "note",
+   "text": ".frc = RIFF FORC (DIEFFECT-recorden), 14 effecten (CANNON/ENGSTART/EXPLOSN/MISSILE/TIRE/WPN*); FFB = plugin i7_SFRCE.DLL"
+  },
+  {
+   "t": "17:42:07",
+   "kind": "start",
+   "text": "DB.MW2 laadplekken 5 items + 1bpp-font-lezer (schatting 4m 00s)"
+  },
+  {
+   "t": "17:48:11",
+   "kind": "done",
+   "text": "DB.MW2 laadplekken 5 items + 1bpp-font-lezer (6m 04s, langer dan schatting 4m 00s)"
+  },
+  {
+   "t": "17:48:12",
+   "kind": "note",
+   "text": "Laadplekken opgelost: 44 sites; 0x41/0x43/0x05/0x0f/0x11 nooit geladen; 1bpp-lezer bestaat niet (8bpp-only renderer)"
+  },
+  {
+   "t": "17:48:12",
+   "kind": "start",
+   "text": "Gameplay-stats VDF/MSN velden verklaren (schatting 4m 00s)"
+  },
+  {
+   "t": "17:49:25",
+   "kind": "done",
+   "text": "Gameplay-stats VDF/MSN velden verklaren (1m 13s)"
+  },
+  {
+   "t": "17:49:25",
+   "kind": "note",
+   "text": "Gameplay-stats compleet: alle formules (massa/drag/aandrijving/pantser/wapens) + oppervlakte-fysica; rest = bewezen ongebruikt"
+  },
+  {
+   "t": "17:49:25",
+   "kind": "start",
+   "text": "Savegame-formaat tegen voorbeeld verifi\u00ebren (schatting 3m 00s)"
+  },
+  {
+   "t": "17:52:15",
+   "kind": "done",
+   "text": "Savegame-formaat tegen voorbeeld verifi\u00ebren (2m 49s)"
+  },
+  {
+   "t": "17:52:15",
+   "kind": "note",
+   "text": "Savegame 100% geverifieerd tegen eigen binaries (elke byte: 4+60n, 0x8C4, 0x20+0x54) + sav.py parser/generator round-trip OK \u2014 ronde-2 queue LEEG"
+  },
+  {
+   "t": "17:52:19",
+   "kind": "info",
+   "text": "wachtrij geleegd"
+  },
+  {
+   "t": "17:52:19",
+   "kind": "note",
+   "text": "ALLE 6 ronde-2-items KLAAR \u2014 geen open queue meer; RE volledig gedocumenteerd, alle vragen beantwoord"
   }
  ],
  "counters": {
@@ -256,10 +406,14 @@
   "commits": {
    "v": 10,
    "max": 0
+  },
+  "Ronde-2 items klaar": {
+   "v": 6,
+   "max": 6
   }
  },
- "updated": "04:41:05",
- "updated_ts": 1798000865.807503,
+ "updated": "17:52:19",
+ "updated_ts": 1798048339.3332605,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -305,9 +459,9 @@
   },
   {
    "name": "Documentatie + commits",
-   "done": 10,
-   "total": 12,
-   "unit": "V10/V11 + tooling"
+   "done": 13,
+   "total": 13,
+   "unit": ""
   },
   {
    "name": "Bestanden geclassificeerd",
