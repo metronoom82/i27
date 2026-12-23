@@ -57,5 +57,8 @@ ontwikkelbasis (Gold + Nitro deelden een build-boom), **geen bruikbare Nitro-con
 3. **Accepteren en documenteren** (huidige situatie): alles wat Gold is, is bij ons volledig
    gedocumenteerd en geverifieerd; Nitro-content is een gedocumenteerd, begrensd gat.
 
-**Aanbeveling**: optie 1 zodra de gebruiker de aanschaf wil doen; tot dan optie 3 — het gat is nu
-precies in kaart gebracht en veroorzaakt geen onduidelijkheid in de bestaande docs.
+## BESLUIT GEBRUIKER (2026-12-23)
+**Nitro is niet nodig — alleen deze versie (de complete Interstate '76 Gold 1997 in ons corpus).**
+Het gat is daarmee **geaccepteerd en gesloten als besluit**: scope van dit project = de 1997-Gold-
+versie. Optie 3 hierboven is de definitieve situatie; opties 1 en 2 vervallen. De p01–p05-restanten
+en `bnitro.gpw` blijven gedocumenteerd als dode data uit de gedeelde ontwikkelbasis.

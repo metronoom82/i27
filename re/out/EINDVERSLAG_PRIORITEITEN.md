@@ -55,7 +55,12 @@ SCENARIO.DAT/P01–P19+B01/.cbt-.cf2-.cf3-.cf4-.rac/14 .frc/i7_SFRCE.DLL), wat w
 corpus (14 p01–p05-restanten + bnitro.gpw = dode restanten, geen bruikbare content), wat het gat
 blokkeert, en drie opties om te sluiten (aanschaf GOG / community-map-pack / accepteren).
 
-## Openstaande acties voor de gebruiker
-1. **P2-bijdrage posten?** — issue/PR-tekst + patch liggen klaar; pas posten na expliciet akkoord.
-2. **Nitro Pack aanschaffen?** — dan kan P5 echt dicht en opent de tweede helft van de content.
-3. Commits staan lokaal op branch `arena/0a25c73e-i27` (worden bewaard door het platform).
+## Besluiten gebruiker (2026-12-23)
+1. **P2-bijdrage posten op GitHub: JA** — geprobeerd, maar geblokkeerd: de Arena-GitHub-koppeling in
+   deze sandbox is een integratie-token dat alleen bij onze eigen repo mag (403 "Resource not
+   accessible by integration" op issue-create, fork én gist bij vahokif/i26). Actie gebruiker:
+   GitHub opnieuw koppelen in Arena (user-token met repo-scope), dan post ik direct.
+2. **Nitro Pack aanschaffen: NEE** — "nitro is niet nodig, alleen deze versie". P5 is daarmee
+   afgesloten als geaccepteerd gat; projectscope = de 1997-Gold-versie. Zie NITRO_GAT.md.
+
+Commits staan op branch `arena/0a25c73e-i27` (gepusht).
