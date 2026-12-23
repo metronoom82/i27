@@ -100,6 +100,7 @@
   <div class="chip">pauzes <b class="mono" id="pausetime">–</b></div>
   <div class="chip">acties <b class="mono" id="klaar">0</b> · wachtrij <b class="mono" id="wacht">0</b></div>
   <div class="chip real">stappen <b class="mono" id="nstappen">0</b> · regels gelezen <b class="mono" id="nregels">0</b></div>
+  <a class="chip" href="/defrag.html" style="text-decoration:none;color:var(--cyan)" title="Windows95-stijl defragmentatie-weergave van de projectvoortgang">🪟 defrag-weergave</a>
   <div class="grow"></div>
 </header>
 
@@ -148,6 +149,12 @@
       <tbody id="torrentbody"></tbody>
     </table>
     <div class="hint" id="torrenthint"></div>
+  </div>
+
+  <div class="card full">
+    <h2>Wat ontbreekt er nog — live gap-lijst (echte stand)</h2>
+    <div id="gaps"></div>
+    <div class="hint" id="gapshint"></div>
   </div>
 
   <div class="card">
@@ -211,7 +218,9 @@ function measuredStats(){
   let pause=done.reduce((a,d)=>a+(d.gap_time||0),0);
   let steps=done.reduce((a,d)=>a+(d.steps||0),0);
   if(c){work+=n-c.started_at;steps+=(c.steps||[]).length+(c.step?1:0);}
-  const lines=(D.reads_recent||[]).reduce((a,r)=>a+(r.done||0),0);
+  // echte regel-teller: alle afgeronde acties (nlines) + wat nu gelezen wordt
+  let lines=done.reduce((a,d)=>a+(d.nlines||0),0);
+  if(c) lines+=Object.values(c.lines_by_file||{}).reduce((a,b)=>a+(b||0),0);
   return {work,pause,steps,lines,n};
 }
 
@@ -244,6 +253,7 @@ function render(){
   renderGaps(n);
   renderCats(cats);
   renderCounters();
+  renderOpenGaps();
   renderDone();
   renderLog();
 }
@@ -433,6 +443,23 @@ function renderCounters(){
     return `<div class="stat"><div class="v mono">${esc(String(val))}${max>0?`<span style="font-size:11px;color:var(--grey)">/${max}</span>`:''}</div>
       <div class="l">${esc(k.replace(/_/g,' '))}</div>${bar}</div>`;
   }).join('')||'<div class="stat"><div class="l">geen tellers</div></div>';
+}
+
+function renderOpenGaps(){
+  const gs=D.gaps||[];
+  const order={open:0,bezig:1,opgelost:2};
+  const sorted=[...gs].sort((a,b)=>(order[a.status]??3)-(order[b.status]??3)||a.id-b.id);
+  const kleur={open:'var(--red)',bezig:'var(--amber)',opgelost:'var(--green)'};
+  $('gaps').innerHTML=gs.length?sorted.map(g=>`<div class="bar-row">
+    <div class="top"><span><span style="color:${kleur[g.status]||'var(--muted)'}">●</span> ${esc(g.text)}</span>
+      <span class="pct mono">${esc(g.status)}</span></div>
+    ${g.detail?`<div class="hint">${esc(g.detail)}</div>`:''}</div>`).join('')
+    :'<div style="color:var(--muted)">geen openstaande punten geregistreerd</div>';
+  const open=gs.filter(g=>g.status!=='opgelost').length;
+  $('gapshint').textContent=gs.length
+    ?(open?open+' van '+gs.length+' punten nog niet opgelost — echte stand uit status.json (st.py gap).'
+         :'Alles opgelost ('+gs.length+'/'+gs.length+').')
+    :'Nog geen gap-lijst gevuld — de agent registreert ontbrekende onderdelen met st.py gap.';
 }
 
 function renderDone(){

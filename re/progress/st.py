@@ -97,6 +97,7 @@ def main():
     sub.add_parser("queue-pop"); sub.add_parser("queue-clear")
     c = sub.add_parser("counter"); c.add_argument("name"); c.add_argument("value"); c.add_argument("--max", type=int, default=0)
     k = sub.add_parser("cat"); k.add_argument("name"); k.add_argument("done", type=int); k.add_argument("total", type=int); k.add_argument("--unit", default="")
+    g = sub.add_parser("gap"); g.add_argument("text"); g.add_argument("--status", default="open", choices=["open", "bezig", "opgelost"]); g.add_argument("--id", type=int, default=0); g.add_argument("--detail", default="")
     a = ap.parse_args()
     now = time.time()
 
@@ -104,7 +105,7 @@ def main():
         s = {
             "session_start": now, "session_start_t": time.strftime("%H:%M:%S"),
             "current": None, "queue": [], "done": [], "log": [],
-            "counters": {}, "categories": [], "last_end_ts": None,
+            "counters": {}, "categories": [], "gaps": [], "last_end_ts": None,
             "reading": None, "reads_recent": [],
         }
         log(s, "info", "sessie gestart — live tracking actief (alleen echte metingen)", now)
@@ -124,7 +125,8 @@ def main():
             close_step(s, now)
             s["done"].append({"text": cur["text"], "duration": round(d, 1), "eta": cur.get("eta", 0),
                               "steps": len(cur.get("steps", [])), "step_time": round(sum(x["duration"] for x in cur.get("steps", [])), 1),
-                              "gap_time": round(sum(x.get("gap_before") or 0 for x in cur.get("steps", [])), 1)})
+                              "gap_time": round(sum(x.get("gap_before") or 0 for x in cur.get("steps", [])), 1),
+                              "nlines": sum((cur.get("lines_by_file") or {}).values())})
             log(s, "done", f"{cur['text']} ({fmt_dur(d)}) — [afgesloten door nieuwe actie]", now)
         gap = None
         if s.get("last_end_ts"):
@@ -169,6 +171,11 @@ def main():
         entry = {"file": a.pad, "detail": a.detail, "done": a.done if a.done >= 0 else None,
                  "total": a.total if a.total >= 0 else None, "ts": now, "rate": rate}
         s["reading"] = entry
+        # echte regel-teller: hoogste gelezen stand per bestand binnen deze activiteit
+        if cur and a.done >= 0:
+            lbf = cur.setdefault("lines_by_file", {})
+            if a.done > lbf.get(a.pad, 0):
+                lbf[a.pad] = a.done
         rr = s.setdefault("reads_recent", [])
         if not rr or rr[-1]["file"] != a.pad:
             rr.append({"file": a.pad, "ts": now, "done": entry["done"], "total": entry["total"]})
@@ -208,6 +215,7 @@ def main():
                 "step_time": round(sum(x["duration"] for x in steps), 1),
                 "gap_time": round(sum(x.get("gap_before") or 0 for x in steps), 1),
                 "nreads": len(cur.get("reads", [])),
+                "nlines": sum((cur.get("lines_by_file") or {}).values()),
             })
             s["last_end_ts"] = now
             over = ""
@@ -265,6 +273,38 @@ def main():
         save(s)
         pct = round(100 * a.done / a.total) if a.total else 0
         print(f"cat {a.name}: {a.done}/{a.total} ({pct}%)")
+
+    elif a.cmd == "gap":
+        gaps = s.setdefault("gaps", [])
+        hit = None
+        if a.id:
+            for gg in gaps:
+                if gg["id"] == a.id:
+                    hit = gg
+                    break
+        if hit is None:
+            for gg in gaps:
+                if gg["text"] == a.text:
+                    hit = gg
+                    break
+        if hit is None:
+            nid = max([gg["id"] for gg in gaps], default=0) + 1
+            hit = {"id": nid, "text": a.text, "status": a.status, "detail": a.detail,
+                   "ts": now, "closed_ts": None}
+            gaps.append(hit)
+            log(s, "gap", f"ontbreekt: {a.text} [{a.status}]", now)
+        else:
+            old = hit["status"]
+            hit["status"] = a.status
+            hit["text"] = a.text
+            if a.detail:
+                hit["detail"] = a.detail
+            if a.status == "opgelost" and not hit.get("closed_ts"):
+                hit["closed_ts"] = now
+            if old != a.status:
+                log(s, "gap", f"{a.text}: {old} → {a.status}", now)
+        save(s)
+        print(f"gap #{hit['id']} [{hit['status']}]: {hit['text']}")
 
 
 if __name__ == "__main__":

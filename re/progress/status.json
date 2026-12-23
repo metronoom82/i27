@@ -1,17 +1,7 @@
 {
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
- "current": {
-  "text": "Pull request openen voor branch arena/0a25c73e-i27",
-  "started_at": 1798060285.3227997,
-  "eta": 60,
-  "gap_before": 339.32,
-  "steps": [],
-  "step": null,
-  "reading": null,
-  "prog": null,
-  "reads": []
- },
+ "current": null,
  "queue": [
   {
    "text": "P2-issue posten op vahokif/i26 zodra GitHub herkoppeld is",
@@ -205,6 +195,33 @@
    "step_time": 1052.5,
    "gap_time": 1515.4,
    "nreads": 16
+  },
+  {
+   "text": "Pull request openen voor branch arena/0a25c73e-i27",
+   "duration": 34.6,
+   "eta": 60,
+   "steps": 0,
+   "step_time": 0,
+   "gap_time": 0,
+   "nreads": 0
+  },
+  {
+   "text": "Wachten op keuze gebruiker: vervolgvragen voorgelegd",
+   "duration": 2144.7,
+   "eta": 300,
+   "steps": 0,
+   "step_time": 0,
+   "gap_time": 0
+  },
+  {
+   "text": "Audit: wat ontbreekt er nog? cockpit + tooling + rapporten",
+   "duration": 300.0,
+   "eta": 300,
+   "steps": 9,
+   "step_time": 288.8,
+   "gap_time": 289.5,
+   "nreads": 6,
+   "nlines": 550
   }
  ],
  "log": [
@@ -1048,6 +1065,265 @@
    "kind": "start",
    "text": "Pull request openen voor branch arena/0a25c73e-i27 \u2014 pauze sinds vorige actie: 5m 39s",
    "dt": 339.32
+  },
+  {
+   "t": "21:11:59",
+   "ts": 1798060319.9080908,
+   "kind": "note",
+   "text": "Pull request #1 geopend op metronoom82/i27: arena/0a25c73e-i27 \u2192 main, 37 commits (volledig RE-project P1\u2013P6 + community-onderzoek + kruisvalidatie + live cockpit).",
+   "dt": 34.59
+  },
+  {
+   "t": "21:11:59",
+   "ts": 1798060319.9404325,
+   "kind": "done",
+   "text": "Pull request openen voor branch arena/0a25c73e-i27 (35s) \u2014 0 stappen, 0.0s gemeten stapwerk",
+   "dt": 0.03
+  },
+  {
+   "t": "21:13:29",
+   "ts": 1798060409.812285,
+   "kind": "start",
+   "text": "Wachten op keuze gebruiker: vervolgvragen voorgelegd \u2014 pauze sinds vorige actie: 1m 30s",
+   "dt": 89.87
+  },
+  {
+   "t": "21:13:29",
+   "ts": 1798060409.851743,
+   "kind": "note",
+   "text": "Gebruiker gevraagd om vragen te stellen; vier keuzes voorgelegd (hoofdrichting, community-bijdragen posten, I26 lokaal draaien, PR #1). Volgende stap volgt uit antwoord.",
+   "dt": 0.04
+  },
+  {
+   "t": "21:49:14",
+   "ts": 1798062554.526366,
+   "kind": "done",
+   "text": "Wachten op keuze gebruiker: vervolgvragen voorgelegd (35m 45s) \u2014 [afgesloten door nieuwe actie]",
+   "dt": 2144.67
+  },
+  {
+   "t": "21:49:14",
+   "ts": 1798062554.526366,
+   "kind": "start",
+   "text": "Audit: wat ontbreekt er nog? cockpit + tooling + rapporten \u2014 pauze sinds vorige actie: 37m 15s",
+   "dt": 0.0
+  },
+  {
+   "t": "21:49:25",
+   "ts": 1798062565.7090318,
+   "kind": "step",
+   "text": "stap: Cockpit-bestanden doorlezen op ontbrekende onderdelen",
+   "dt": 11.18
+  },
+  {
+   "t": "21:49:25",
+   "ts": 1798062565.7474835,
+   "kind": "read",
+   "text": "leest: re/progress/index.html \u2014 dashboard: panelen vs bestelling [471/471 regels]",
+   "dt": 0.04
+  },
+  {
+   "t": "21:49:47",
+   "ts": 1798062587.4465513,
+   "kind": "read",
+   "text": "leest: re/progress/st.py \u2014 bugzoektocht: notes/tellers verdwijnen [271/271 regels]",
+   "dt": 21.7
+  },
+  {
+   "t": "21:49:56",
+   "ts": 1798062596.5505683,
+   "kind": "read",
+   "text": "leest: re/progress/index.html \u2014 JS-deel: panelen + data-binding [471/471 regels]",
+   "dt": 9.1
+  },
+  {
+   "t": "21:50:16",
+   "ts": 1798062616.6348424,
+   "kind": "step",
+   "text": "stap: Workspace-audit: welke deliverables/scripts ontbreken of zijn incompleet? (vorige stap duurde 51s) \u00b7 pauze 1m 02s",
+   "dt": 20.08
+  },
+  {
+   "t": "21:50:40",
+   "ts": 1798062640.7608442,
+   "kind": "step",
+   "text": "stap: Cockpit repareren: defrag-route + gap-paneel + echte regels-teller (vorige stap duurde 24s) \u00b7 pauze 24s",
+   "dt": 24.13
+  },
+  {
+   "t": "21:50:40",
+   "ts": 1798062640.793695,
+   "kind": "read",
+   "text": "leest: re/progress/index.html \u2014 HTML-structuur voor nieuwe panelen [182/471 regels]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:51:47",
+   "ts": 1798062707.5148904,
+   "kind": "step",
+   "text": "stap: Server herstarten (server.py gewijzigd) + routes verifi\u00ebren (vorige stap duurde 1m 07s) \u00b7 pauze 1m 07s",
+   "dt": 66.72
+  },
+  {
+   "t": "21:52:00",
+   "ts": 1798062720.586368,
+   "kind": "note",
+   "text": "Cockpit gereparet: defrag-weergave werkt weer (route + nieuw schema), gap-paneel 'Wat ontbreekt er nog' toegevoegd, echte regels-teller (nlines) + link naar defrag. Server herstart op :8081 (pid 50137).",
+   "dt": 13.07
+  },
+  {
+   "t": "21:52:12",
+   "ts": 1798062732.496585,
+   "kind": "step",
+   "text": "stap: Tooling echt draaien: sav.py round-trip + verify_i26_install.py dry-run (vorige stap duurde 25s) \u00b7 pauze 25s",
+   "dt": 11.91
+  },
+  {
+   "t": "21:52:12",
+   "ts": 1798062732.5295734,
+   "kind": "read",
+   "text": "leest: README.md \u2014 actueel of verouderd? [200/200 regels]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:52:18",
+   "ts": 1798062738.9862247,
+   "kind": "step",
+   "text": "stap: Kapotte tooling repareren: roundtrip.py (hardcoded pad) + verify_i26_install.py (vlaggen) (vorige stap duurde 6.5s) \u00b7 pauze 6.5s",
+   "dt": 6.46
+  },
+  {
+   "t": "21:52:19",
+   "ts": 1798062739.021533,
+   "kind": "read",
+   "text": "leest: re/fsmtool/i76fmt/roundtrip.py \u2014 hardcoded pad fixen [100/100 regels]",
+   "dt": 0.04
+  },
+  {
+   "t": "21:52:29",
+   "ts": 1798062749.5713308,
+   "kind": "step",
+   "text": "stap: Gerepareerde tooling verifi\u00ebren: roundtrip op eigen ZFS + install-check (vorige stap duurde 11s) \u00b7 pauze 11s",
+   "dt": 10.55
+  },
+  {
+   "t": "21:53:04",
+   "ts": 1798062784.8601863,
+   "kind": "step",
+   "text": "stap: Poortplan opstellen \u2014 aansluiten op bestaande gap-analyse (vorige stap duurde 35s) \u00b7 pauze 35s",
+   "dt": 35.29
+  },
+  {
+   "t": "21:53:04",
+   "ts": 1798062784.8983877,
+   "kind": "read",
+   "text": "leest: re/out/PORT_INVENTARISATIE_EN_GAPS_I26.md \u2014 gap-analyse + top-5 prioriteiten als basis [250/250 regels]",
+   "dt": 0.04
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.04063,
+   "kind": "step",
+   "text": "stap: Gap-lijst vullen met echte audit-uitkomsten + categorie\u00ebn bijwerken (vorige stap duurde 59s) \u00b7 pauze 59s",
+   "dt": 59.14
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.0729988,
+   "kind": "gap",
+   "text": "ontbreekt: Cockpit: defrag-weergave werkte niet (geen route + oud gegevensschema) [opgelost]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.1075082,
+   "kind": "gap",
+   "text": "ontbreekt: Cockpit: geen live 'wat ontbreekt er nog'-paneel [opgelost]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.1403825,
+   "kind": "gap",
+   "text": "ontbreekt: Cockpit: 'regels gelezen'-teller was een ondergrens (telde alleen laatste 20 lezingen) [opgelost]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.172196,
+   "kind": "gap",
+   "text": "ontbreekt: README.md was leeg (alleen '# i27') [opgelost]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.2059135,
+   "kind": "gap",
+   "text": "ontbreekt: roundtrip.py had een hardcoded Windows-labpad (faalde hier) [opgelost]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.2412105,
+   "kind": "gap",
+   "text": "ontbreekt: Geen poortplan: onduidelijke weg van RE naar de poort [opgelost]",
+   "dt": 0.04
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.2765114,
+   "kind": "gap",
+   "text": "ontbreekt: I26 is nog nooit gedraaid met onze bestanden \u2014 het ijkpunt ontbreekt [open]",
+   "dt": 0.04
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.3098693,
+   "kind": "gap",
+   "text": "ontbreekt: Geen verificatie-slice: I26-gedrag nog niet naast 1997-exe-formules gelegd [open]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.3494437,
+   "kind": "gap",
+   "text": "ontbreekt: Twee I26-bijdragen klaar maar niet gepost [open]",
+   "dt": 0.04
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.382276,
+   "kind": "gap",
+   "text": "ontbreekt: I26 lokaal draaien (ijkpunt op eigen machine) [open]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.4194133,
+   "kind": "gap",
+   "text": "ontbreekt: RE-restanten: doel schaal 1\u21925, GarageRec +0x38 (u32=1), klasse-3-paden, .geo-woorden [open]",
+   "dt": 0.04
+  },
+  {
+   "t": "21:54:04",
+   "ts": 1798062844.4529128,
+   "kind": "gap",
+   "text": "ontbreekt: Nitro-content ontbreekt volledig (missies, nitshell.dll, nitro.zfs) [open]",
+   "dt": 0.03
+  },
+  {
+   "t": "21:54:14",
+   "ts": 1798062854.4457955,
+   "kind": "prog",
+   "text": "voortgang 12/12 (100.0%) \u2014 Audit afgerond: 12 gaten gevonden, 6 direct opgelost, 6 openstaand met eigenaar",
+   "dt": 9.99
+  },
+  {
+   "t": "21:54:14",
+   "ts": 1798062854.541607,
+   "kind": "done",
+   "text": "Audit: wat ontbreekt er nog? cockpit + tooling + rapporten (5m 00s) \u2014 9 stappen, 4m 49s gemeten stapwerk",
+   "dt": 0.1
   }
  ],
  "counters": {
@@ -1128,8 +1404,8 @@
    "max": 2
   }
  },
- "updated": "21:11:25",
- "updated_ts": 1798060285.32319,
+ "updated": "21:54:14",
+ "updated_ts": 1798062854.5422215,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -1202,29 +1478,35 @@
    "done": 8,
    "total": 8,
    "unit": "projecten"
+  },
+  {
+   "name": "Fase 0 \u2014 wat ontbreekt op orde",
+   "done": 6,
+   "total": 6,
+   "unit": "onderdelen"
+  },
+  {
+   "name": "Poortfasering (POORT_PLAN.md)",
+   "done": 1,
+   "total": 5,
+   "unit": "fasen"
+  },
+  {
+   "name": "Cockpit volledig",
+   "done": 4,
+   "total": 4,
+   "unit": "reparaties"
   }
  ],
  "reading": {
-  "file": "refs/i76-everywhere/re/subsystems/engine.md",
-  "detail": "suspension damage check: schaal 1\u21925?",
-  "done": 191,
-  "total": 191,
-  "ts": 1798059860.8231032,
+  "file": "re/out/PORT_INVENTARISATIE_EN_GAPS_I26.md",
+  "detail": "gap-analyse + top-5 prioriteiten als basis",
+  "done": 250,
+  "total": 250,
+  "ts": 1798062784.8983877,
   "rate": null
  },
  "reads_recent": [
-  {
-   "file": "refs/i26/src/I76.Sim/Weapons/Armory.cs",
-   "ts": 1798058898.4707716,
-   "done": 60,
-   "total": 362
-  },
-  {
-   "file": "refs/i26/src/I76.Formats/Save/OriginalSave.cs",
-   "ts": 1798058898.5168798,
-   "done": 120,
-   "total": 154
-  },
   {
    "file": "refs/i26/src/I76.Sim/Save/VehicleSave.cs",
    "ts": 1798059230.3016458,
@@ -1308,7 +1590,141 @@
    "ts": 1798059860.8231032,
    "done": 191,
    "total": 191
+  },
+  {
+   "file": "re/progress/index.html",
+   "ts": 1798062565.7474835,
+   "done": 471,
+   "total": 471
+  },
+  {
+   "file": "re/progress/st.py",
+   "ts": 1798062587.4465513,
+   "done": 271,
+   "total": 271
+  },
+  {
+   "file": "re/progress/index.html",
+   "ts": 1798062596.5505683,
+   "done": 471,
+   "total": 471
+  },
+  {
+   "file": "README.md",
+   "ts": 1798062732.5295734,
+   "done": 200,
+   "total": 200
+  },
+  {
+   "file": "re/fsmtool/i76fmt/roundtrip.py",
+   "ts": 1798062739.021533,
+   "done": 100,
+   "total": 100
+  },
+  {
+   "file": "re/out/PORT_INVENTARISATIE_EN_GAPS_I26.md",
+   "ts": 1798062784.8983877,
+   "done": 250,
+   "total": 250
   }
  ],
- "last_end_ts": 1798059946.0067317
+ "last_end_ts": 1798062854.541607,
+ "gaps": [
+  {
+   "id": 1,
+   "text": "Cockpit: defrag-weergave werkte niet (geen route + oud gegevensschema)",
+   "status": "opgelost",
+   "detail": "server.py: /defrag.html-route toegevoegd; defrag.html herschreven op huidig /api/status-schema (categories/gaps/log-objecten)",
+   "ts": 1798062844.0729988,
+   "closed_ts": null
+  },
+  {
+   "id": 2,
+   "text": "Cockpit: geen live 'wat ontbreekt er nog'-paneel",
+   "status": "opgelost",
+   "detail": "Nieuw paneel in index.html + st.py gap-commando (open/bezig/opgelost)",
+   "ts": 1798062844.1075082,
+   "closed_ts": null
+  },
+  {
+   "id": 3,
+   "text": "Cockpit: 'regels gelezen'-teller was een ondergrens (telde alleen laatste 20 lezingen)",
+   "status": "opgelost",
+   "detail": "st.py telt nu nlines per afgeronde actie + lines_by_file; dashboard toont echt sessietotaal",
+   "ts": 1798062844.1403825,
+   "closed_ts": null
+  },
+  {
+   "id": 4,
+   "text": "README.md was leeg (alleen '# i27')",
+   "status": "opgelost",
+   "detail": "Nieuwe README: projectoverzicht, repo-structuur, cockpit- en tooling-instructies, kernresultaten",
+   "ts": 1798062844.172196,
+   "closed_ts": null
+  },
+  {
+   "id": 5,
+   "text": "roundtrip.py had een hardcoded Windows-labpad (faalde hier)",
+   "status": "opgelost",
+   "detail": "Auto-detectie i76install/ of google_drive/; gate R PASS over 81 bestanden, 0 verschillen",
+   "ts": 1798062844.2059135,
+   "closed_ts": null
+  },
+  {
+   "id": 6,
+   "text": "Geen poortplan: onduidelijke weg van RE naar de poort",
+   "status": "opgelost",
+   "detail": "POORT_PLAN.md: I26 als drager (leest originele bestanden), 5 fasen met acceptatiecriteria",
+   "ts": 1798062844.2412105,
+   "closed_ts": null
+  },
+  {
+   "id": 7,
+   "text": "I26 is nog nooit gedraaid met onze bestanden \u2014 het ijkpunt ontbreekt",
+   "status": "open",
+   "detail": "Fase 1 van POORT_PLAN.md; gebruikerstraject (sandbox heeft geen .NET SDK). Installatiemap + draaiboek liggen klaar (29/29 OK)",
+   "ts": 1798062844.2765114,
+   "closed_ts": null
+  },
+  {
+   "id": 8,
+   "text": "Geen verificatie-slice: I26-gedrag nog niet naast 1997-exe-formules gelegd",
+   "status": "open",
+   "detail": "Fase 2; meetpuntenlijst + 1997-referentiewaarden kan ik nu al voorbereiden uit bestaande RE-docs",
+   "ts": 1798062844.3098693,
+   "closed_ts": null
+  },
+  {
+   "id": 9,
+   "text": "Twee I26-bijdragen klaar maar niet gepost",
+   "status": "open",
+   "detail": "Wacht op besluit gebruiker (koos: nog niet); patches + issue-teksten liggen in re/out/i26-bijdrage{,-2}/",
+   "ts": 1798062844.3494437,
+   "closed_ts": null
+  },
+  {
+   "id": 10,
+   "text": "I26 lokaal draaien (ijkpunt op eigen machine)",
+   "status": "open",
+   "detail": "Wacht op gebruiker (koos: later); handleiding re/out/I26_INSTALLATIEMAP.md",
+   "ts": 1798062844.382276,
+   "closed_ts": null
+  },
+  {
+   "id": 11,
+   "text": "RE-restanten: doel schaal 1\u21925, GarageRec +0x38 (u32=1), klasse-3-paden, .geo-woorden",
+   "status": "open",
+   "detail": "Blokkeren de poort niet; fase 4. Drie bronnen kennen geen lezer voor de schaal",
+   "ts": 1798062844.4194133,
+   "closed_ts": null
+  },
+  {
+   "id": 12,
+   "text": "Nitro-content ontbreekt volledig (missies, nitshell.dll, nitro.zfs)",
+   "status": "open",
+   "detail": "Buiten scope: gebruiker koos 1997-Gold; gat gedocumenteerd in re/out/NITRO_GAT.md",
+   "ts": 1798062844.4529128,
+   "closed_ts": null
+  }
+ ]
 }

@@ -1,1 +1,56 @@
-# i27
+# i27 — Interstate '76 (1997) reverse-engineering & poortproject
+
+Dit project ontleedt de bestandsformaten van **Interstate '76 Gold (1997)** en werkt toe naar het **porteren van de game naar Godot via [I26](https://github.com/vahokif/i26)** (C#, Godot 4.7 .NET). Alles wat hier staat is gemeten aan echte game-bestanden (44 echte savegames, de 1997-binaries `I76.EXE`/`I76SHELL.DLL`, de originele data-cd), niet uit documentatie overgeschreven.
+
+## Wat er in deze repo staat
+
+| Map / bestand | Inhoud |
+|---|---|
+| `KRUISVALIDATIE_P6_VRAGEN.md` | Antwoorden op 5 openstaande P6-vragen, getoetst aan 3 community-bronnen + eigen bytes (A+B beantwoord, C verklaard, E opgelost, D open) |
+| `ONDERZOEK_COMMUNITY_PROJECTEN.md` | 8 community-projecten onderzocht op repo-inhoud (bewijs op bestand+regel), top-3 en aanbevolen volgorde |
+| `P6_GARAGEREC_MOUNTS_SUSPENSION.md` | P6: GarageRec +0x864 opgelost (wapen-mount-loadout), SuspensionPart-schalen opgelost |
+| `I76-DECOMPILE-PLAN.md` | Analyse: decompileren is niet nodig — community-RE (i76-everywhere + I26) + eigen metingen volstaan |
+| `POORT_PLAN.md` | **Draaiboek I76 → Godot/I26**: wat we hebben, wat ontbreekt, fasering met acceptatiecriteria |
+| `re/` | Alle RE-documentatie: `V10_*.md`, `V11_DRIVE_AUDIT.md`, `out/` (formaatdocumentatie per formaat) en `fsmtool/i76fmt/` (eigen Python-parsers: zfs, bwd2, ter, images, fnt, frc, sav) |
+| `re/out/SAVEGAME_FORMAT.md` | Savegame-formaat (.cmp GarageRec + PartRec, byte-bewezen tegen 44 echte saves) |
+| `re/out/I26_INSTALLATIEMAP.md` | Handleiding: I26 lokaal installeren en draaien als ijkpunt |
+| `re/out/i26-bijdrage/`, `re/out/i26-bijdrage-2/` | Klaargezette patches + issue-teksten voor vahokif/i26 (nog te posten) |
+| `re/tools/verify_i26_install.py` | Dry-run: bootst I26's install-detectie na + verifieert een I76-installatiemap (29 checks) |
+| `re/progress/` | **Live voortgangscockpit** (zie hieronder) |
+| `google_drive/` | Originele 1997-bestanden (I76.EXE, I76SHELL.DLL, data, MSN/TER, MW2, …) |
+| `i76install/` | Complete, geverifieerde I76-installatiemap (ZFS + 40 missies + films + muziek) |
+
+## Live cockpit
+
+De voortgang van het project is realtime te volgen op **poort 8081** — een BitTorrent-stijl monitor met uitsluitend échte klokmetingen (stappen, pauzes tussen stappen, leesactiviteit met regels/s, procentbalken, wachtrij, gap-lijst):
+
+```bash
+cd re/progress && python3 server.py 8081     # dashboard op http://localhost:8081
+cd re/progress && python3 st.py --help       # status-engine die de agent per handeling bijwerkt
+```
+
+- `/` — live monitor (nu bezig, overdracht, stappen, pauzemetingen, categorieën, tellers, gap-lijst, log)
+- `/defrag.html` — Windows 95-stijl "schijfdefragmentatie"-weergave van dezelfde echte stand
+
+## Gereedschap draaien
+
+```bash
+# Savegame-round-trip over de volledige game-data (verwacht: gate R PASS, 0 verschillen)
+python3 re/fsmtool/i76fmt/roundtrip.py
+
+# I26-install-detectie + structuurcheck op de gebouwde installatiemap (verwacht: 29 OK, 0 FAIL)
+python3 re/tools/verify_i26_install.py i76install
+```
+
+## Kernresultaten (kort)
+
+- **Bestandsformaten gekraakt en gedocumenteerd:** ZFS, BWD2 (VDF/VCF/GDF/WDF/XDF/MSN/…), TER, LVL, MSN/WRLD/ODEF/FSM, ETBL, DB.MW2 (LZSS+PCX+shapes+fonts), HLP (WinHelp), MULTICAR.DEF, FRC/FFB, .FNT, savegame (.cmp/.spc).
+- **Savegames volledig verklaard:** GarageRec +0x864 = wapen-mount-loadout `count + 4×{index,kind,class}`, bewezen tegen 44 echte saves; `{index,kind,class} = {HLOC-id, facing, style}` 4/4 tegen de VDF's; PartRec +0x42 = 11 ⟺ turret-wapen (46/46 bestanden).
+- **1997-binaries ontleed:** de game-bouwer van de garage-registry, de shell-hertelling {6,7,8,11}, het loadoutscherm met de labels Fwd/Top/Rear/Dropper — MrD-type 11 = turret-mount, type 6 wordt in 1997 nooit geschreven.
+- **Community-toets:** I26's GDFC-klassen, mount-kind 1/2 en hardpoint-styles zijn tegen de échte 1997-data bevestigd; twee kant-en-klare bijdragen voor I26 liggen klaar.
+
+## Openstaand
+
+- **Richting de poort:** er is nog geen Godot-project, geen asset-conversie en geen poortimplementatie — zie `POORT_PLAN.md` voor de fasering en acceptatiecriteria.
+- Twee I26-bijdragen posten op vahokif/i26 (wacht op GitHub-koppeling) en I26 lokaal draaien (wacht op gebruiker).
+- RE-restanten: doel van de 1→5-schadeschaal, betekenis GarageRec +0x38 (u32=1), wanneer klasse-3-mounts ontstaan.

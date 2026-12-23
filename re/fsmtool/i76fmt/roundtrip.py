@@ -74,11 +74,21 @@ def run_files(fam, paths, ext_of=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--game", default=(__import__("os").path.expanduser("~") + r"\i76-uncap-lab\game"))
+    ap.add_argument("--game", default=None,
+                    help="map met I76.ZFS (default: auto-detectie in deze repo: i76install/ of google_drive/)")
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.dirname(HERE)), "status", "roundtrip.json"))
     ap.add_argument("--repack-out", default=None, help="also write the stored-mode repack to this path (never inside --game)")
     ap.add_argument("--quick", action="store_true", help="skip the archive payload loop (directory + loose files only)")
     a = ap.parse_args()
+    if a.game is None:
+        repo = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+        for cand in (os.path.join(repo, "i76install"), os.path.join(repo, "google_drive")):
+            if os.path.isfile(os.path.join(cand, "I76.ZFS")):
+                a.game = cand
+                break
+        else:
+            a.game = os.path.expanduser("~") + r"\i76-uncap-lab\game"
+        print("game-map: " + a.game)
     G = a.game
     if a.repack_out and os.path.abspath(a.repack_out).lower().startswith(os.path.abspath(G).lower()):
         print("REFUSE: --repack-out inside the game folder"); return 2

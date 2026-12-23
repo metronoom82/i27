@@ -1,0 +1,131 @@
+{
+ "time": "2026-12-23T21:52:31",
+ "game": "/home/user/i27/i76install",
+ "families": [
+  {
+   "family": "zfs-archive",
+   "files": 1,
+   "bytes": 63800101,
+   "parsed": 1,
+   "parse_errors": [],
+   "diff_files": 0,
+   "diffs": [],
+   "method": "zfs.parse -> zfs.serialise (offsets/ids/flags re-emitted as parsed, gaps copied and counted) -> byte compare -> zfs.parse again -> directory compare",
+   "md5": "73d08e169a68b9f9b77b9f4ea224fadd",
+   "directory": {
+    "blocks": 39,
+    "per_block": 100,
+    "n_files_header": 3847,
+    "entries": 3847,
+    "xor_key": 0,
+    "unmodelled_gap_bytes": 0,
+    "trailing_bytes": 0,
+    "reparse_directory_equal": true,
+    "method": "directory chain walk from header dir0; count = non-empty name slots"
+   }
+  },
+  {
+   "family": "msn",
+   "files": 40,
+   "bytes": 3914988,
+   "parsed": 40,
+   "parse_errors": [],
+   "diff_files": 0,
+   "diffs": [],
+   "method": "parse -> serialise -> parse; byte compare of the serialised blob against the input"
+  },
+  {
+   "family": "lvl",
+   "files": 0,
+   "bytes": 0,
+   "parsed": 0,
+   "parse_errors": [],
+   "diff_files": 0,
+   "diffs": [],
+   "method": "parse -> serialise -> parse; byte compare of the serialised blob against the input"
+  },
+  {
+   "family": "ter",
+   "files": 40,
+   "bytes": 29851648,
+   "parsed": 40,
+   "parse_errors": [],
+   "diff_files": 0,
+   "diffs": [],
+   "method": "parse -> serialise -> parse; byte compare of the serialised blob against the input"
+  },
+  {
+   "family": "vcf-vsf-loose",
+   "files": 0,
+   "bytes": 0,
+   "parsed": 0,
+   "parse_errors": [],
+   "diff_files": 0,
+   "diffs": [],
+   "method": "parse -> serialise -> parse; byte compare of the serialised blob against the input"
+  },
+  {
+   "family": "fnt",
+   "files": 0,
+   "bytes": 0,
+   "parsed": 0,
+   "parse_errors": [],
+   "diff_files": 0,
+   "diffs": [],
+   "method": "parse -> serialise -> parse; byte compare of the serialised blob against the input"
+  },
+  {
+   "family": "frc",
+   "files": 0,
+   "bytes": 0,
+   "parsed": 0,
+   "parse_errors": [],
+   "diff_files": 0,
+   "diffs": [],
+   "method": "parse -> serialise -> parse; byte compare of the serialised blob against the input"
+  },
+  {
+   "family": "cbk-loose",
+   "files": 0,
+   "bytes": 0,
+   "parsed": 0,
+   "parse_errors": [],
+   "diff_files": 0,
+   "diffs": [],
+   "method": "parse -> serialise -> parse; byte compare of the serialised blob against the input"
+  },
+  {
+   "family": "map-loose",
+   "files": 0,
+   "bytes": 0,
+   "parsed": 0,
+   "parse_errors": [],
+   "diff_files": 0,
+   "diffs": [],
+   "method": "parse -> serialise -> parse; byte compare of the serialised blob against the input"
+  }
+ ],
+ "corpus": {
+  "zfs_payloads": 3847,
+  "msn": 40,
+  "lvl": 0,
+  "ter": 40,
+  "vcf-vsf-loose": 0,
+  "fnt": 0,
+  "frc": 0,
+  "cbk-loose": 0,
+  "map-loose": 0
+ },
+ "lzo_recompression_identity": "not measured: no LZO 1.00 compressor available (gate R records it, never requires it)",
+ "tool": "tools/i76fmt/roundtrip.py",
+ "i76fmt_version": "0.1.0",
+ "totals": {
+  "families": 9,
+  "files": 81,
+  "parsed": 81,
+  "diff_files": 0,
+  "parse_errors": 0,
+  "seconds": 3.8
+ },
+ "verdict": "PASS"
+}
