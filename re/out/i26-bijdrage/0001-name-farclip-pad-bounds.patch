@@ -1,0 +1,186 @@
+diff --git a/game/Scripts/World/MissionBuilder.cs b/game/Scripts/World/MissionBuilder.cs
+index 4a882be..4590802 100644
+--- a/game/Scripts/World/MissionBuilder.cs
++++ b/game/Scripts/World/MissionBuilder.cs
+@@ -434,7 +434,7 @@ public sealed class MissionBuilder(AssetVfs vfs)
+     }
+     public I76.Formats.Mission.WorldSettings? Settings { get; private set; }
+     /// <summary>The map's far clip, the 1997 look's (WRLD's Far Clip Dist; 600 on every stock map: DrawDistance.MapClip).</summary>
+-    public float FarClip1997 => I76.Formats.Imaging.DrawDistance.MapClip(Settings?.Unk_0x137);
++    public float FarClip1997 => I76.Formats.Imaging.DrawDistance.MapClip(Settings?.FarClip);
+     public I76.Formats.Mission.LightPreset Light { get; private set; } = I76.Formats.Mission.Lighting.ForHour(12);
+     public Texture2DArray? Horizon { get; private set; }
+     /// <summary>The horizon panels' images (kept for the modern look's distant terrain, which measures them off the main thread).</summary>
+diff --git a/src/I76.Formats/Mission/MissionFile.cs b/src/I76.Formats/Mission/MissionFile.cs
+index ad86640..09fcfe9 100644
+--- a/src/I76.Formats/Mission/MissionFile.cs
++++ b/src/I76.Formats/Mission/MissionFile.cs
+@@ -8,8 +8,12 @@ namespace I76.Formats.Mission;
+ public sealed record PlacedObject(string Name, byte Flags, float[] Rotation, Vector3 Position, byte[] Raw)
+ {
+     public bool IsKeyword => MissionFile.Keywords.Contains(Name.ToLowerInvariant());
+-    /// <summary>OBJ payload from 0x38 to 0x5b: not yet mapped.</summary>
+-    public ReadOnlySpan<byte> Unk_0x38 => Raw.AsSpan(0x38, 0x24);
++    /// <summary>OBJ payload from 0x38 to 0x5b: the placement's bounds — 8 unused bytes, then the centre at +0x40 (vec3),
++    /// the radius at +0x4c (f32) and the half extents at +0x50 (vec3) — read only when the placement's snap argument is 0
++    /// (1997 retail executable: placement 0x494790 skips the whole block when snap is non-zero). The mission loader always
++    /// passes snap 1 (OBJ reader 0x493560 pushes 1), so in a mission these 36 bytes are never used and world Y is snapped to
++    /// the terrain instead.</summary>
++    public ReadOnlySpan<byte> Bounds => Raw.AsSpan(0x38, 0x24);
+     /// <summary>+0x5c: the object type (obj+0x6c): 1 vehicle, 3 mesh scenery, 4 sphere, 0xb–0xd structures, 0x52 road pieces…</summary>
+     public uint ObjectType => Raw.Length >= 0x60 ? BitConverter.ToUInt32(Raw, 0x5c) : 0;
+     /// <summary>+0x60: the object's flags (obj+0x10); 0x10 marks the player's car.</summary>
+diff --git a/src/I76.Formats/Mission/SurfaceTable.cs b/src/I76.Formats/Mission/SurfaceTable.cs
+index a895676..07653e1 100644
+--- a/src/I76.Formats/Mission/SurfaceTable.cs
++++ b/src/I76.Formats/Mission/SurfaceTable.cs
+@@ -3,15 +3,17 @@ namespace I76.Formats.Mission;
+ /// <summary>
+ /// One row of a map's surface table (WRLD +0x97, docs/map-editor.md "Surface table"): what the ground of one surface id does to a car.
+ /// <paramref name="Grip"/> scales every tyre force (drive, brake, cornering, holding on a slope); <paramref name="Rolling"/> the rolling
+-/// resistance; <paramref name="Bump"/> the suspension's roughness input; <paramref name="Unk_0x0c"/> is read by nothing (0 in every stock
+-/// map); <paramref name="Damage"/> is the hit points a second a car takes driving forward faster than 7.65 m/s on it.
++/// resistance; <paramref name="Bump"/> the suspension's roughness input; <paramref name="Pad"/> is read by nothing (0 in every stock
++/// map; proven against the 1997 retail executable: the four surface accessors read +0x00, +0x04, +0x08 and +0x10 only —
++/// 0x48e330/0x48e340/0x48e350/0x48e360 — and no instruction anywhere reads the +0x0c dword of the runtime table at 0x5e3020);
++/// <paramref name="Damage"/> is the hit points a second a car takes driving forward faster than 7.65 m/s on it.
+ /// </summary>
+-public readonly record struct SurfaceRow(float Grip, float Rolling, float Bump, float Unk_0x0c, int Damage)
++public readonly record struct SurfaceRow(float Grip, float Rolling, float Bump, float Pad, int Damage)
+ {
+     /// <summary>The same bits (a row read and written back is the same row; NaN equals itself).</summary>
+     public bool Same(SurfaceRow o) =>
+         BitConverter.SingleToInt32Bits(Grip) == BitConverter.SingleToInt32Bits(o.Grip) && BitConverter.SingleToInt32Bits(Rolling) == BitConverter.SingleToInt32Bits(o.Rolling)
+-        && BitConverter.SingleToInt32Bits(Bump) == BitConverter.SingleToInt32Bits(o.Bump) && BitConverter.SingleToInt32Bits(Unk_0x0c) == BitConverter.SingleToInt32Bits(o.Unk_0x0c)
++        && BitConverter.SingleToInt32Bits(Bump) == BitConverter.SingleToInt32Bits(o.Bump) && BitConverter.SingleToInt32Bits(Pad) == BitConverter.SingleToInt32Bits(o.Pad)
+         && Damage == o.Damage;
+ }
+ 
+@@ -70,8 +72,8 @@ public sealed class SurfaceTable : IEquatable<SurfaceTable>
+         return new SurfaceTable(rows);
+     }
+ 
+-    /// <summary>The table of the game's settings (<see cref="WorldSettings.Unk_0x97"/>).</summary>
+-    public static SurfaceTable Of(WorldSettings w) => Read(w.Unk_0x97, 9, -At)!;
++    /// <summary>The table of the game's settings (<see cref="WorldSettings.Surfaces"/>).</summary>
++    public static SurfaceTable Of(WorldSettings w) => Read(w.Surfaces, 9, -At)!;
+ 
+     /// <summary>Writes the rows that differ into a WRLD payload of this WREV (a table read and written back changes nothing).</summary>
+     public void WriteTo(byte[] wrld, uint revision, int offset = 0)
+@@ -85,7 +87,7 @@ public sealed class SurfaceTable : IEquatable<SurfaceTable>
+             var p = wrld.AsSpan(at + i * Stride, Stride);
+             var r = _rows[i];
+             BitConverter.TryWriteBytes(p, r.Grip); BitConverter.TryWriteBytes(p[4..], r.Rolling); BitConverter.TryWriteBytes(p[8..], r.Bump);
+-            BitConverter.TryWriteBytes(p[12..], r.Unk_0x0c); BitConverter.TryWriteBytes(p[16..], r.Damage);
++            BitConverter.TryWriteBytes(p[12..], r.Pad); BitConverter.TryWriteBytes(p[16..], r.Damage);
+         }
+     }
+ 
+diff --git a/src/I76.Formats/Mission/WorldSettings.cs b/src/I76.Formats/Mission/WorldSettings.cs
+index 0e6ff6e..2b9f481 100644
+--- a/src/I76.Formats/Mission/WorldSettings.cs
++++ b/src/I76.Formats/Mission/WorldSettings.cs
+@@ -20,8 +20,8 @@ public sealed record WorldSettings(
+     string Overview,       // +0x79, the map screen
+     string Horizon,        // +0x86 .hzd
+     int Hour,              // +0x93: time of day, picks the light preset
+-    byte[] Unk_0x97,       // +0x97..0x136: 8 x 20 bytes
+-    int Unk_0x137)         // +0x137 as a float (600 in every campaign mission)
++    byte[] Surfaces,       // +0x97..0x136: the surface table, 8 x 20 bytes (at +0x8a in a WREV 8 level)
++    int FarClip)          // +0x137 (at +0x12a in a WREV 8 level): the mission's view distance, read as a float; 600 in every stock mission
+ {
+     /// <summary>WREV 8's WRLD (the 1997 release, I76EDIT's .lvl files): no horizon field, so everything from +0x86 is 13 bytes earlier.</summary>
+     public const int OldLayoutShift = 13;
+@@ -63,7 +63,7 @@ public sealed record WorldSettings(
+ 
+     /// <summary>
+     /// The WRLD settings. A WREV 8 level (no horizon) is read in its own layout, as the 1997 engine read it: horizon empty,
+-    /// the hour at +0x86, the light table at +0x8a, the last word at +0x12a. The 1998 engines read every WRLD in the WREV 9
++    /// the hour at +0x86, the light table at +0x8a, the far clip at +0x12a. The 1998 engines read every WRLD in the WREV 9
+     /// layout and so misread such a level's hour, lights and horizon (docs/deviations.md).
+     /// </summary>
+     public static WorldSettings? Read(MissionFile msn)
+diff --git a/src/I76.Sim/Terrain/Ground.cs b/src/I76.Sim/Terrain/Ground.cs
+index 9628cc9..c08f9a3 100644
+--- a/src/I76.Sim/Terrain/Ground.cs
++++ b/src/I76.Sim/Terrain/Ground.cs
+@@ -6,7 +6,7 @@ namespace I76.Sim.Terrain;
+ 
+ /// <summary>One entry of the surface table: eight of them, stride 20 bytes.</summary>
+ /// <summary>A surface record (stride 0x14): grip, rolling, bump, ?, and the rough-terrain damage per second (an int).</summary>
+-public readonly record struct Surface(float Grip, float Rolling, float Bump, float Unk_0x0c, int Damage);
++public readonly record struct Surface(float Grip, float Rolling, float Bump, float Pad, int Damage);
+ 
+ /// <summary>What the vehicle code asks of the world.</summary>
+ public interface IGround
+diff --git a/tests/I76.Formats.Tests/CustomMapTests.cs b/tests/I76.Formats.Tests/CustomMapTests.cs
+index 97c6b51..2fd7478 100644
+--- a/tests/I76.Formats.Tests/CustomMapTests.cs
++++ b/tests/I76.Formats.Tests/CustomMapTests.cs
+@@ -158,9 +158,9 @@ public class CustomMapTests(ITestOutputHelper output)
+     [CustomMapsFact]
+     public void ThePacksMapsCarryTheirOwnFarClip()
+     {
+-        Assert.Equal(400, WorldSettings.Read(new MissionFile(Pack("miss16", "btlgrot.cbt")))!.Unk_0x137);
+-        Assert.Equal(300, WorldSettings.Read(new MissionFile(Pack("miss16", "isle4n.rac")))!.Unk_0x137);
+-        Assert.Equal(700, WorldSettings.Read(new MissionFile(Pack("miss16", "elim2.cbt")))!.Unk_0x137);
++        Assert.Equal(400, WorldSettings.Read(new MissionFile(Pack("miss16", "btlgrot.cbt")))!.FarClip);
++        Assert.Equal(300, WorldSettings.Read(new MissionFile(Pack("miss16", "isle4n.rac")))!.FarClip);
++        Assert.Equal(700, WorldSettings.Read(new MissionFile(Pack("miss16", "elim2.cbt")))!.FarClip);
+     }
+ 
+     [CustomMapsFact]
+@@ -191,8 +191,8 @@ public class CustomMapTests(ITestOutputHelper output)
+         Assert.Equal("", a.Horizon);
+         Assert.Equal("n02_16.HZD", b.Horizon);
+         Assert.Equal(15, a.Hour);
+-        Assert.Equal(b.Unk_0x97, a.Unk_0x97);       // the same surface table, read from its own offset
+-        Assert.Equal(b.Unk_0x137, a.Unk_0x137);
++        Assert.Equal(b.Surfaces, a.Surfaces);       // the same surface table, read from its own offset
++        Assert.Equal(b.FarClip, a.FarClip);
+         Assert.Equal("t14.ACT", a.Palette);
+     }
+ 
+diff --git a/tests/I76.Formats.Tests/DrawDistanceTests.cs b/tests/I76.Formats.Tests/DrawDistanceTests.cs
+index 95370f0..db13ccf 100644
+--- a/tests/I76.Formats.Tests/DrawDistanceTests.cs
++++ b/tests/I76.Formats.Tests/DrawDistanceTests.cs
+@@ -52,11 +52,11 @@ public class DrawDistanceTests
+     public void AMapsFarClipIsReadFromItsWorld()
+     {
+         var p = MapProject.CreateBlank("farclip", "Far Clip");
+-        Assert.Equal(600, p.Mission.World!.Unk_0x137);
++        Assert.Equal(600, p.Mission.World!.FarClip);
+         BitConverter.TryWriteBytes(p.Mission.WorldPayload.AsSpan(0x137), 1500);
+         var world = WorldSettings.Read(new MissionFile("farclip.cbt", p.Mission.Tree.ToBytes()))!;
+-        Assert.Equal(1500, world.Unk_0x137);
+-        Assert.Equal(1500f, DrawDistance.MapClip(world.Unk_0x137));
++        Assert.Equal(1500, world.FarClip);
++        Assert.Equal(1500f, DrawDistance.MapClip(world.FarClip));
+     }
+ 
+     [Fact]
+diff --git a/tests/I76.Formats.Tests/SurfaceTableTests.cs b/tests/I76.Formats.Tests/SurfaceTableTests.cs
+index 52e9f95..7abe021 100644
+--- a/tests/I76.Formats.Tests/SurfaceTableTests.cs
++++ b/tests/I76.Formats.Tests/SurfaceTableTests.cs
+@@ -34,8 +34,8 @@ public class SurfaceTableTests
+         // the game's reader sees it
+         var w = WorldSettings.Read(new MissionFile("surftst.cbt", bytes))!;
+         Assert.Equal(table, SurfaceTable.Of(w));
+-        Assert.Equal(0.2f, BitConverter.ToSingle(w.Unk_0x97, 3 * 20));
+-        Assert.Equal(200, BitConverter.ToInt32(w.Unk_0x97, 5 * 20 + 16));
++        Assert.Equal(0.2f, BitConverter.ToSingle(w.Surfaces, 3 * 20));
++        Assert.Equal(200, BitConverter.ToInt32(w.Surfaces, 5 * 20 + 16));
+         // only rows 3 and 5 differ
+         var wrld = back.WorldPayload!;
+         for (int i = 0; i < wrld.Length; i++)
+@@ -76,7 +76,7 @@ public class SurfaceTableTests
+     public void RowsCompareByTheirBits()
+     {
+         Assert.Equal(SurfaceTable.Stock, new SurfaceTable(SurfaceTable.Stock.Rows));
+-        Assert.NotEqual(SurfaceTable.Stock, SurfaceTable.Stock.With(7, SurfaceTable.Stock[7] with { Unk_0x0c = 1 }));
++        Assert.NotEqual(SurfaceTable.Stock, SurfaceTable.Stock.With(7, SurfaceTable.Stock[7] with { Pad = 1 }));
+         Assert.Throws<ArgumentException>(() => new SurfaceTable(SurfaceTable.Stock.Rows.Take(7)));
+     }
+ 
