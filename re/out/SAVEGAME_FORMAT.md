@@ -26,9 +26,22 @@ Sectie C = byte-kopieën van state-3 ringrecords in bench-volgorde; bij load ter
 +0x000 char[20] autonaam; +0x014 char[20] variant ("Stock (Orange)"); +0x028 char[16] id;
 +0x03C Mr. Damage-registry (count + 32B-records: {u32 type, char[16] naam, u32 x, u32 y});
 +0x400 char[14][30] **uitgeruste delen bij naam** (motor, vering, remmen, banden FR/FL/RR/RL,
-wapens ×4, specials ×3; leeg = "Empty"); +0x7FC u32[8] **pantser in tienden** F/R/L/achter +
-chassis F/R/L/achter; +0x820 char[13] vdf (vppirnha.vdf); +0x82D char[13] vtf (paint —
-vervangen = overschilderen); +0x83A wheel-wdf voor/midden/achter; +0x864 13×u32 slot-klassen.
+wapens ×4 **in registryvolgorde**, specials ×3; leeg = "Empty"); +0x7FC u32[8] **pantser in
+tienden** F/R/L/achter + chassis F/R/L/achter; +0x81C u32 **pantser-spare** (nog niet verdeelde
+punten; 0 in 44 onderzochte bestanden); +0x820 char[13] vdf (vppirnha.vdf); +0x82D char[13] vtf
+(paint — vervangen = overschilderen); +0x83A wheel-wdf voor/midden/achter;
+**+0x864 = u32 aantal wapen-mounts, +0x868+12i (i<count, max 4) = {u32 index, u32 kind, u32 class}**
+— de wapen-loadout (2026-12-23 opgelost; zie `P6_GARAGEREC_MOUNTS_SUSPENSION.md` §1):
+de telling = aantal Mr. Damage-records met type 6/7/8/11 (shell-herberekening 0x1001c710; de
+game-bouwer 0x489cf0 schrijft de def-telling — met quirk naar record 0, gecorrigeerd door de
+herberekening); `index` = 0..3 (lijst-itemwaarde in het loadoutscherm 0x10006c20); `kind` =
+zijde-/positietype (3/4 = links/rechts bij handguns; 1/2 niet benoemd); `class` = VCF-mountklasse
+(4 → registry-type 8 dropper, 6 → 9/10 handgun L/R, 3 → 11 [open], overige → 7 geweer-mount).
+**Mr. Damage-types** (uit 44 echte game-geschreven saveNNN.cmp's, i76-everywhere-lab):
+2 ENGINE, 3 SUSP, 4 BRAKE, 5 WHEEL (WHL FR/FL/MR/ML/BR/BL), 7 geweer-mount, 8 dropper-mount,
+9/10 handgun rechts/links, 11 open, **12 SPECIAL** ('Structo Bmpr', 'NitrousOxide', …), 6 open.
+(Let op: PartRec +0x3E heeft een ÁNDERE typetelling: 2 motor, 3 vering, 4 remmen, 5 wiel,
+7 geweer, 8 dropper, 13 special.)
 **Conditie-kleuren**: level = floor(3×cond/full): 0 rood, 1 geel, 2 groen, 3 = 100% ongemarkeerd.
 
 ## savegame.dir
@@ -64,3 +77,17 @@ eigen build getoetst: **layout identiek op elke byte**.
 `savegame.dir` én `saveNNN.cmp` volledig in Python (parse + write); gegenereerd voorbeeld
 (dir met 3 records + cmp met 5A/2C) parseert terug **byte-identiek** — zie round-trip-test in
 de module. Hiermee is het formaat niet alleen gelezen maar ook schrijfbaar.
+
+## Aanvulling 2026-12-23 (P6) — herkomst en afwezigheid
+
+**Herkomst van de Mr. Damage-registry en de mount-entries**: de game-bouwer 0x489cf0 vult ze uit de
+**geladen auto-def** (VCF-bestand, buffer esp+0x2c in 0x489cf0): de mount-records van de def (0xFC
+bytes per mount; velden o.a. index/kind/class en x/y-woorden) worden gekopieerd naar +0x868+12i
+respectievelijk naar de registry-records; de namen ("ENGINE", "SUSP", "BRAKE", "WHL FR"…"WHL BL",
+de hardpoint-labels "PP1_GDB1"… en de uitgeruste-delen-namen) komen uit constanten/def-velden.
+De damage-panel-coördinaten x/y van de registry-records komen dus uit het VCF.
+
+**Wat NIET in de saves zit**: de schade-part-structs van de rijdende auto (hp/max/nominale waarden,
+SuspensionPart.Unk_0x0c/0x10 etc.) zijn **pure runtimestaat** — de shell-saves bevatten alleen de
+GarageRec + inventory + reparatiequeue. In onze 1997-exe worden de suspension-schadeschaal-floats
+nergens blijvend weggeschreven en nergens gelezen (zie `P6_GARAGEREC_MOUNTS_SUSPENSION.md` §2).

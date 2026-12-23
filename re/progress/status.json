@@ -1,8 +1,17 @@
 {
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
- "current": null,
- "queue": [],
+ "current": {
+  "text": "P6: GarageRec +0x864 sluiten + I26 SuspensionPart Unk_0x0c/0x10 (batch #2)",
+  "started_at": 1798056186.881664,
+  "eta": 420
+ },
+ "queue": [
+  {
+   "text": "P2-issue posten op vahokif/i26 zodra GitHub herkoppeld is",
+   "eta": 5
+  }
+ ],
  "done": [
   {
    "text": "Dashboard test \u2014 live verbinding verifi\u00ebren",
@@ -93,6 +102,56 @@
    "text": "Savegame-formaat tegen voorbeeld verifi\u00ebren",
    "duration": 169.4,
    "eta": 180
+  },
+  {
+   "text": "I26 clonen + structuur/CHANGELOG in kaart",
+   "duration": 248.2,
+   "eta": 240
+  },
+  {
+   "text": "Analyse A: inventaris decompiled output + databestanden + parser-dekking",
+   "duration": 121.5,
+   "eta": 300
+  },
+  {
+   "text": "Analyse B: gap-analyse I26-codebase per systeem + koppel aan decompilatiefuncties",
+   "duration": 0.1,
+   "eta": 420
+  },
+  {
+   "text": "Rapport uitbrengen: tabellen A+B, top-5 prioriteiten, verticale slices",
+   "duration": 0.0,
+   "eta": 180
+  },
+  {
+   "text": "P1: I26-installatiemap bouwen + verifi\u00ebren (en bouw/test indien mogelijk)",
+   "duration": 296.0,
+   "eta": 300
+  },
+  {
+   "text": "P2: Unk_-bijdrage aan I26 klaarzetten (patch + PR-tekst)",
+   "duration": 371.0,
+   "eta": 240
+  },
+  {
+   "text": "P3: PartRec +0x42/+0x68 + GarageRec +0x864 oplossen via shell-RE",
+   "duration": 838.1,
+   "eta": 420
+  },
+  {
+   "text": "P4: I26 schade/wapens-formules kruisvergelijken met onze RE-docs",
+   "duration": 108.5,
+   "eta": 300
+  },
+  {
+   "text": "P5: Nitro-gat documenteren + eindrapport",
+   "duration": 65.6,
+   "eta": 300
+  },
+  {
+   "text": "P2-bijdrage posten op GitHub (vahokif/i26) + Nitro-besluit vastleggen",
+   "duration": 29.6,
+   "eta": 120
   }
  ],
  "log": [
@@ -380,6 +439,191 @@
    "t": "17:52:19",
    "kind": "note",
    "text": "ALLE 6 ronde-2-items KLAAR \u2014 geen open queue meer; RE volledig gedocumenteerd, alle vragen beantwoord"
+  },
+  {
+   "t": "18:18:54",
+   "kind": "info",
+   "text": "wachtrij geleegd"
+  },
+  {
+   "t": "18:18:54",
+   "kind": "start",
+   "text": "I26 clonen + structuur/CHANGELOG in kaart (schatting 4m 00s)"
+  },
+  {
+   "t": "18:23:02",
+   "kind": "done",
+   "text": "I26 clonen + structuur/CHANGELOG in kaart (4m 08s)"
+  },
+  {
+   "t": "18:23:02",
+   "kind": "start",
+   "text": "Analyse A: inventaris decompiled output + databestanden + parser-dekking (schatting 5m 00s)"
+  },
+  {
+   "t": "18:23:02",
+   "kind": "note",
+   "text": "I26 gekloend (refs/i26): 1281 C#-bestanden, src/I76.Formats+Sim+Net+Server+Editor + game/; 0.13.0 nov-2026"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "done",
+   "text": "Analyse A: inventaris decompiled output + databestanden + parser-dekking (2m 01s)"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "note",
+   "text": "Analyse A compleet: 218 angr-functies + volledige Gold 1997-data (40 missies, 29 SMK, ZFS 3847) \u2014 niets ontbreekt behalve Nitro/.frc"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "start",
+   "text": "Analyse B: gap-analyse I26-codebase per systeem + koppel aan decompilatiefuncties (schatting 7m 00s)"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "note",
+   "text": "Analyse B: alle 9 systemen WORKS in I26 (VehicleStep/DamageModel/Combat/AiDriver/FsmVm/Trip/OriginalSave/Net); gaten = Unk_-velden (36) + deviations.md"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "done",
+   "text": "Analyse B: gap-analyse I26-codebase per systeem + koppel aan decompilatiefuncties (0s)"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "start",
+   "text": "Rapport uitbrengen: tabellen A+B, top-5 prioriteiten, verticale slices (schatting 3m 00s)"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "done",
+   "text": "Rapport uitbrengen: tabellen A+B, top-5 prioriteiten, verticale slices (0s)"
+  },
+  {
+   "t": "18:25:04",
+   "kind": "note",
+   "text": "Rapport opgeleverd: re/out/PORT_INVENTARISATIE_EN_GAPS_I26.md + top-5 prioriteiten met verticale slices"
+  },
+  {
+   "t": "18:28:11",
+   "kind": "info",
+   "text": "wachtrij geleegd"
+  },
+  {
+   "t": "18:28:11",
+   "kind": "start",
+   "text": "P1: I26-installatiemap bouwen + verifi\u00ebren (en bouw/test indien mogelijk) (schatting 5m 00s)"
+  },
+  {
+   "t": "18:33:07",
+   "kind": "done",
+   "text": "P1: I26-installatiemap bouwen + verifi\u00ebren (en bouw/test indien mogelijk) (4m 55s)"
+  },
+  {
+   "t": "18:33:07",
+   "kind": "note",
+   "text": "P1 klaar: i76install/ gebouwd (396MB incl. 15 MP3 in I26-conventie); dry-run I26-detectie 29/29 OK; 1997-layout matcht TypeChunkSize1997 exact; uitvoeren kan niet in sandbox (release-CDN geblokkeerd)"
+  },
+  {
+   "t": "18:33:07",
+   "kind": "start",
+   "text": "P2: Unk_-bijdrage aan I26 klaarzetten (patch + PR-tekst) (schatting 4m 00s)"
+  },
+  {
+   "t": "18:39:18",
+   "kind": "done",
+   "text": "P2: Unk_-bijdrage aan I26 klaarzetten (patch + PR-tekst) (6m 11s, langer dan schatting 4m 00s)"
+  },
+  {
+   "t": "18:39:18",
+   "kind": "note",
+   "text": "P2 klaar: 3 Unk_-velden eerstehands bewezen in onze 1997-exe (far_clip 0x4931c8/0x4033bc/0x43c8f3; surface-pad 0 accessors; OBJ-bounds snap==0-only 0x494877); patch 8 bestanden + Engelse issue-tekst klaar \u2014 NIET gepost"
+  },
+  {
+   "t": "18:39:19",
+   "kind": "start",
+   "text": "P3: PartRec +0x42/+0x68 + GarageRec +0x864 oplossen via shell-RE (schatting 7m 00s)"
+  },
+  {
+   "t": "18:53:17",
+   "kind": "done",
+   "text": "P3: PartRec +0x42/+0x68 + GarageRec +0x864 oplossen via shell-RE (13m 58s, langer dan schatting 7m 00s)"
+  },
+  {
+   "t": "18:53:17",
+   "kind": "note",
+   "text": "P3 klaar: PartRec +0x42 = wapen-mountklasse (0x489930; 11=turret!), +0x68 = def-index (0x489516); GarageRec +0x864 = 1 write (altijd 0), geen lezers \u2014 rest eerlijk open; bonus: Skeet.TRS-formaat, conditie-degradatie, startinventaris"
+  },
+  {
+   "t": "18:53:17",
+   "kind": "start",
+   "text": "P4: I26 schade/wapens-formules kruisvergelijken met onze RE-docs (schatting 5m 00s)"
+  },
+  {
+   "t": "18:55:05",
+   "kind": "done",
+   "text": "P4: I26 schade/wapens-formules kruisvergelijken met onze RE-docs (1m 48s)"
+  },
+  {
+   "t": "18:55:05",
+   "kind": "note",
+   "text": "P4 klaar: I26 schade/wapens op 9 punten exact gelijk aan onze RE-kennis (GDFC/ORDF/XDFC-offsets, 2/1/0,75, 7,65, tier\u226510-driedubbel bevestigd); geen tegenstrijdigheden"
+  },
+  {
+   "t": "18:55:05",
+   "kind": "start",
+   "text": "P5: Nitro-gat documenteren + eindrapport (schatting 5m 00s)"
+  },
+  {
+   "t": "18:56:11",
+   "kind": "done",
+   "text": "P5: Nitro-gat documenteren + eindrapport (1m 05s)"
+  },
+  {
+   "t": "18:56:11",
+   "kind": "note",
+   "text": "P5 klaar: Nitro-gat gedocumenteerd + eindverslag P1-P5 in re/out/EINDVERSLAG_PRIORITEITEN.md \u2014 alle vijf prioriteiten afgerond"
+  },
+  {
+   "t": "18:56:17",
+   "kind": "note",
+   "text": "Eindverslag klaar en gepusht \u2014 wacht op gebruiker (posten P2-bijdrage? Nitro aanschaffen?)"
+  },
+  {
+   "t": "19:58:30",
+   "kind": "start",
+   "text": "P2-bijdrage posten op GitHub (vahokif/i26) + Nitro-besluit vastleggen (schatting 2m 00s)"
+  },
+  {
+   "t": "19:59:00",
+   "kind": "done",
+   "text": "P2-bijdrage posten op GitHub (vahokif/i26) + Nitro-besluit vastleggen (29s)"
+  },
+  {
+   "t": "19:59:00",
+   "kind": "note",
+   "text": "Nitro vervalt (besluit gebruiker, scope 1997-Gold); P2-post geblokkeerd: Arena-GitHub-token mag niet op andermans repo (403) \u2014 gebruiker moet GitHub opnieuw koppelen in Arena"
+  },
+  {
+   "t": "20:03:06",
+   "kind": "start",
+   "text": "P6: GarageRec +0x864 sluiten + I26 SuspensionPart Unk_0x0c/0x10 (batch #2) (schatting 7m 00s)"
+  },
+  {
+   "t": "20:09:45",
+   "kind": "note",
+   "text": "P6-mijlpaal: GarageRec +0x864 OPGELOST \u2014 het is de teller van wapen-mounts (0x489cf0 schrijft N; entries +0x868+12i = {waarde, soort, wapenklasse}); Mr. Damage-registry = schadelocaties ENGINE/SUSP/BRAKE/WHL FR..BL (types 2/3/4); armour-layout gecorrigeerd (+0x81C = budget); def-lader 0x484300 met chunk-parsers VCFC/SPEC/WEPN/EXIT en VCST/WLST/WPST/SALV gevonden. Nu I26 SuspensionPart.Unk_0x0c/0x10."
+  },
+  {
+   "t": "20:16:38",
+   "kind": "note",
+   "text": "P6-mijlpaal 2: SuspensionPart.Unk_0x0c/0x10 OPGELOST \u2014 +0x0c = huidige verings-schadeschaal (1\u21925), +0x10 = as-built-nominale (altijd 1,0); formule 5\u2212(5\u2212+0x10)\u00b7r bevestigd in 0x430580; GEEN lezers in 1997-exe of shell (I26's 'Nothing reads it' klopt); 7/7 I26-part-kinds (0x14 chassis, 0x15 engine, 0x16 brake, 0x17 suspension, 0x18 special, 0x1e wheel, 0x32 weapon) exact bevestigd tegen onze exe."
+  },
+  {
+   "t": "20:25:01",
+   "kind": "note",
+   "text": "P6 KLAAR: GarageRec +0x864 volledig opgelost (count + 4\u00d7{index,kind,class}; bewezen tegen 44 echte game-geschreven saveNNN.cmp's uit i76-everywhere-lab) \u00e9n SuspensionPart.Unk_0x0c/0x10 opgelost (DamageScale 1\u21925 / DamageScaleNominal=1, geen lezers in 1997-exe; 7/7 part-kinds bevestigd). Rapport re/out/P6_GARAGEREC_MOUNTS_SUSPENSION.md + SAVEGAME_FORMAT.md/P3 gecorrigeerd + I26-bijdrage batch #2 klaar (re/out/i26-bijdrage-2/)."
   }
  ],
  "counters": {
@@ -410,10 +654,42 @@
   "Ronde-2 items klaar": {
    "v": 6,
    "max": 6
+  },
+  "I26 C#-bestanden": {
+   "v": 1281,
+   "max": 1281
+  },
+  "Gedecompileerde functies (angr)": {
+   "v": 218,
+   "max": 218
+  },
+  "Installatie-verificatie checks": {
+   "v": 29,
+   "max": 29
+  },
+  "Unk-velden opgelost": {
+   "v": 3,
+   "max": 3
+  },
+  "P3-doelen opgelost": {
+   "v": 3,
+   "max": 3
+  },
+  "P4-punten vergeleken": {
+   "v": 9,
+   "max": 9
+  },
+  "Prioriteiten afgerond": {
+   "v": 5,
+   "max": 5
+  },
+  "P6 GarageRec-velden opgelost": {
+   "v": 3,
+   "max": 3
   }
  },
- "updated": "17:52:19",
- "updated_ts": 1798048339.3332605,
+ "updated": "20:25:01",
+ "updated_ts": 1798057501.395925,
  "categories": [
   {
    "name": "Drive-inventaris",

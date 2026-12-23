@@ -50,20 +50,39 @@ de index van de part-definitie in zijn def-lijst. Motoren hebben 4 defs → 0..3
 i76-everywhere waargenomen waarden in 46 echte bestanden. De andere klassenbouwers (0x489560
 remmen, 0x4896b0 vering, 0x489930 wapens) schrijven +0x48 niet (blijft 0).
 
-### 3. GarageRec +0x864 ("13×u32 slot classes") → **gedeeltelijk opgelost, rest open**
-Eerstehands in beide binaries:
+### 3. GarageRec +0x864 ("13×u32 slot classes") → **OPGELOST (2026-12-23, P6 — corrigeert deze sectie)**
+
+> **CORRECTIE (P6, zelfde dag).** De onderstaande oorspronkelijke conclusie is op alle punten
+> weerlegd. De volledige oplossing staat in `P6_GARAGEREC_MOUNTS_SUSPENSION.md` §1; kort:
+>
+> - **Geschreven**: niet één keer met 0 in dode code, maar tweemaal levend — de game-bouwer 0x489cf0
+>   schrijft `[+0x864] = def+0xA5C` (de mount-teller uit de geladen def; de "tweede lus" is levende
+>   code — [esp+0xa88] = def+0xA5C binnen het def-buffer) en de shell-herberekening 0x1001c710(idx)
+>   telt de Mr. Damage-records met type ∈ {6,7,8,11} over alle 30 records. (Quirk: de bouwer schrijft
+>   de telling op garage[0]+0x864 i.p.v. garage[idx]; de herberekening — aangeroepen vanaf drie
+>   plekken voor het huidige record — corrigeert dat.)
+> - **Gelezen**: wél — via **absolute adressen** (0x1009c7c4 e.a.) die disp32-scans niet zien:
+>   loadoutscherm 0x10006c20 (jumptabel 0x10006e88 op de klasse), plus de schrijvers/lezers van de
+>   mount-entries +0x868+12i.
+> - **Betekenis (bewezen tegen 44 échte game-geschreven saveNNN.cmp's)**: +0x864 = u32 **aantal
+>   wapen-mounts**, +0x868+12i = {u32 index, u32 kind, u32 class} per mount (max 4). In alle 44
+>   Piranha-bestanden: `[4, 0,2,4, 1,2,5, 2,1,1, 3,1,1]` met registry-types `[2,3,4,5,5,5,5,8,7,7,7,12…]`.
+>   De eerdere aanname "+0x868+12j = {v1, subtype, parttype} per gemonteerd onderdeel" was de goede
+>   richting maar de veldnamen kloppen nu: **index / kind / class** (class = VCF-mountklasse 1..6:
+>   4→type 8 dropper, 6→9/10 handgun L/R, 3→11, overige→7).
+> - **Bonus**: Mr. Damage-types volledig: 2 ENGINE, 3 SUSP, 4 BRAKE, 5 WHEEL, 7 geweer-mount,
+>   8 dropper, 9/10 handgun R/L, 11 open, **12 SPECIAL** (uit de echte bestanden), 6 open.
+> - **Pantser**: +0x81C = spare-budget (0 in alle 44 bestanden) — bevestigd; +0x7FC..+0x81B = 8
+>   zonewaarden in tienden.
+
+Oorspronkelijke (weerlegde) notitie van dezelfde sessie, bewaard voor de geschiedenis:
+
 - **Geschreven**: exact één keer — door de stock-auto-bouwer **0x489cf0** (0x48a403: `mov [ecx+0x864], eax`)
   met een telwaarde die in dat codepad altijd 0 is (de teller [esp+0xa88] wordt in de functie nooit
-  geschreven — de j-lus is dode code).
+  geschreven — de j-lus is dode code). *(WEERLEGD: [esp+0xa88] = def+0xA5C, levende code.)*
 - **Gelezen**: nergens in I76.EXE of I76SHELL.DLL (nul xrefs naar disp32/imm32 0x864 buiten die ene write).
-- Dus: de "13×u32"-inhoud die i76-everywhere in échte savegames zag (+0x864..+0x897) wordt in ons
-  corpus door **geen enkele bekende instructie** geschreven voor spelersauto's. De schrijver moet
-  zitten in (a) een codepad dat +0x864 via berekende pointers/whole-record-copies vult, of (b) code
-  die wij nog niet geïdentificeerd hebben. **Eerlijk gat**: zonder echte .cmp-bestanden in het corpus
-  is de betekenis van de 13 u32's niet definitief vast te stellen. Wat wél vaststaat: +0x868+12j is
-  een {u32 v1, u32 subtype, u32 parttype}-array per gemonteerd onderdeel (gebouwd door 0x489cf0,
-  j = 0..aantal-1) en +0x784+4j herbergt dezelfde v1-waarde — het "13×u32 slot classes"-model uit
-  onze SAVEGAME_FORMAT.md is dus te grof en moet herzien worden.
+  *(WEERLEGD: absolute-adreslezers 0x1009c7c4+ gemist door disp32-scan.)*
+- ~~Dus: de "13×u32"-inhoud … is niet definitief vast te stellen.~~ *(OPGELOST: zie boven.)*
 
 ## Bonusvondsten (zelfde RE-sessie)
 
@@ -88,8 +107,9 @@ Eerstehands in beide binaries:
    type wordt afgeleid uit het part-type (4→8, 6+sub3→10, 6+sub4→9, 3→11, rest→7, special→12).
 
 ## Wat NIET vast te stellen is (ontbrekende bestanden)
-- **GarageRec +0x864..+0x897 in échte spelersauto's**: geen .cmp/.spc-bestanden in ons corpus; de enige
-  0x864-write in code zet 0 in een dood codepad. Met echte savegames (of de AiO-shell/de verdere
-  game-functietabel 0x48aa60/0x48b620/0x48b420/0x48b540) is dit te sluiten.
+- ~~**GarageRec +0x864..+0x897 in échte spelersauto's**~~ — **GESLOTEN 2026-12-23 (P6)**: 44 echte
+  game-geschreven saveNNN.cmp's (i76-everywhere-lab, `shared/saves/`) geanalyseerd; zie
+  `P6_GARAGEREC_MOUNTS_SUSPENSION.md` §1. De verdere game-functietabel-leden 0x48aa60/0x48b620/
+  0x48b420/0x48b540 zijn nog niet uitgezocht (geen blocker meer).
 - De exacte betekenis van wapen-defklasse 1..6 (welke namen daarbij horen) vergt de GDFC-defs zelf —
   die staan deels in DATABASE.MW2/ZFS maar de def-loader 0x484300/tag 0x4e9f98 is nog niet uitgezocht.
