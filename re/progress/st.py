@@ -561,9 +561,20 @@ def cmd_panel(a, now):
 
 
 def cmd_panel_html(a, now):
+    # Lees het HTML uit --html, of uit stdin als --html niet gegeven is. Zonder dit werd
+    # 'st.py panel-html "titel" < bestand.html' stilzwijgend een LEEG paneel (24-12-2026).
+    html = a.html
+    if not html:
+        try:
+            if not sys.stdin.isatty():
+                html = sys.stdin.read()
+        except Exception:
+            html = ""
+    if not html:
+        print("let op: geen HTML gekregen (--html leeg en stdin leeg) -> paneel wordt leeg", file=sys.stderr)
     s = must_load()
     pid = a.id or ("p-" + "".join(c if c.isalnum() else "-" for c in a.title.lower())[:40])
-    rec = _upsert_panel(s, pid, a.title, "custom", None, a.span, a.order, html=a.html)
+    rec = _upsert_panel(s, pid, a.title, "custom", None, a.span, a.order, html=html)
     log(s, "panel", f"NIEUWE weergavevorm live toegevoegd: {a.title}", now)
     feed(s, "panel", f"nieuwe weergavevorm: {a.title}", "live toegevoegd, direct zichtbaar", now)
     save(s)

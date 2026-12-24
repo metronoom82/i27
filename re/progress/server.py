@@ -22,6 +22,14 @@ INDEX = os.path.join(HERE, "index.html")
 DEFRAG = os.path.join(HERE, "defrag.html")
 
 TICK = 1.0            # elke seconde een tik naar alle luisteraars
+# Map met gerenderde beelden. De cockpit verwijst hier met <img src="/beeld/bestandsnaam.png">
+# naar, zodat de browser ze normaal laadt en cachet. Vroeger gingen ze als base64 MEE in
+# status.json — en dat bestand wordt 4x per seconde volledig verstuurd -> traag en groot.
+BEELDEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "beelden")
+BEELD_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+               ".gif": "image/gif", ".webp": "image/webp", ".ppm": "image/x-portable-pixmap"}
+os.makedirs(BEELDEN, exist_ok=True)
+
 TAIL_LINES = 40       # zoveel laatste regels per gevolgd logbestand
 LOCK = threading.Lock()
 PROCHIST = {}        # {pid: [(ts, bytes), ...]} — echte groei over het laatste seconde-venster
@@ -122,6 +130,25 @@ class H(BaseHTTPRequestHandler):
                 self._send(404, "text/plain", b"defrag.html ontbreekt")
         elif path in ("/status.json", "/api/status"):
             self._send(200, "application/json", json.dumps(live_status()).encode())
+        elif path.startswith("/beeld/"):
+            # Alleen een gewone bestandsnaam, geen mappen en geen '..' (pad-traversal).
+            naam = os.path.basename(path[len("/beeld/"):])
+            ext = os.path.splitext(naam)[1].lower()
+            volledig = os.path.join(BEELDEN, naam)
+            if (not naam or "/" in naam or "\\" in naam or ".." in naam
+                    or ext not in BEELD_TYPES or not os.path.isfile(volledig)):
+                self._send(404, "text/plain", b"beeld niet gevonden")
+            else:
+                with open(volledig, "rb") as f:
+                    self._send(200, BEELD_TYPES[ext], f.read())
+        elif path == "/beelden":
+            # Overzicht van wat er staat, handig om te zien welke namen je kunt gebruiken.
+            namen = sorted(n for n in os.listdir(BEELDEN)
+                           if os.path.splitext(n)[1].lower() in BEELD_TYPES)
+            body = "<h1>Beelden in de cockpit</h1>" + "".join(
+                f'<div style="margin:12px 0"><b>{n}</b><br><img src="/beeld/{n}" style="max-width:640px;border:1px solid #888"></div>'
+                for n in namen) if namen else "<h1>Nog geen beelden</h1>"
+            self._send(200, "text/html; charset=utf-8", body.encode())
         elif path == "/api/ping":
             self._send(200, "application/json", json.dumps({"ok": True, "t": time.time()}).encode())
         elif path == "/api/stream":

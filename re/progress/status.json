@@ -3321,6 +3321,62 @@
    "text": "NIEUWE weergavevorm live toegevoegd: Volgende stappen",
    "detail": "",
    "dt": 13.9
+  },
+  {
+   "t": "02:41:01",
+   "ts": 1798080061.0419798,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: Test stdin",
+   "detail": "",
+   "dt": 109.54
+  },
+  {
+   "t": "02:41:01",
+   "ts": 1798080061.114431,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-test-stdin",
+   "detail": "",
+   "dt": 0.07
+  },
+  {
+   "t": "02:41:59",
+   "ts": 1798080119.757757,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-p0-2---p0-4-bewezen---godot-rendert--en-",
+   "detail": "",
+   "dt": 58.64
+  },
+  {
+   "t": "02:41:59",
+   "ts": 1798080119.8156452,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-volgende-stappen",
+   "detail": "",
+   "dt": 0.06
+  },
+  {
+   "t": "02:41:59",
+   "ts": 1798080119.8711777,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: Gerenderde screenshots",
+   "detail": "",
+   "dt": 0.06
+  },
+  {
+   "t": "02:42:35",
+   "ts": 1798080155.7668939,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: Volgende stappen",
+   "detail": "",
+   "dt": 35.9
+  },
+  {
+   "t": "02:42:35",
+   "ts": 1798080155.930679,
+   "kind": "note",
+   "text": "SCREENSHOTS NU ECHT ZICHTBAAR IN DE COCKPIT. Twee fouten gevonden en structureel opgelost. (1) st.py panel-html las het HTML alleen uit --html en NOOIT uit stdin, terwijl ik het steeds met '< bestand.html' aanleverde -> elk paneel bleef LEEG (html-veld 0 tekens, gemeten). Gerepareerd: leest nu ook uit stdin en waarschuwt als beide leeg zijn. (2) De afbeeldingen gingen als base64 BINNENIN status.json, en dat bestand wordt 4x per seconde volledig naar de browser gestuurd (212 KB). Nu een eigen route in server.py: /beeld/<bestandsnaam> levert de PNG rechtstreeks van schijf, met content-type image/png, zodat de browser ze normaal laadt en cachet. Ook /beelden als overzichtspagina toegevoegd. Beveiliging gecontroleerd: pad-traversal met %-codering geeft netjes 404. Eind-to-end getest alsof ik de browser ben: pagina 200, status 200, en alle vier de afbeeldingen komen terug als ECHTE PNG (a01_in_beeld 130533 B, godot_render_bewijs 16776 B, iso_a01 353831 B, kaart_a01 46849 B) met de juiste header. NIEUW PANEEL 'Gerenderde screenshots' (order 1, span 2) met alle vier de beelden, klikbaar naar volle grootte, plus uitleg erbij.",
+   "detail": "",
+   "dt": 0.16
   }
  ],
  "counters": {
@@ -3581,10 +3637,20 @@
    "v": 2,
    "max": 2,
    "ts": 1798079937.5507376
+  },
+  "Screenshots zichtbaar in de cockpit": {
+   "v": 4,
+   "max": 4,
+   "ts": 1798080155.8237178
+  },
+  "Cockpitfouten vandaag gevonden en gerepareerd": {
+   "v": 5,
+   "max": 5,
+   "ts": 1798080155.8758988
   }
  },
- "updated": "02:39:11",
- "updated_ts": 1798079951.5066023,
+ "updated": "02:42:35",
+ "updated_ts": 1798080155.9324248,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -5621,19 +5687,47 @@
    "kind": "panel",
    "text": "nieuwe weergavevorm: Volgende stappen",
    "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798080061.0419798,
+   "t": "02:41:01",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: Test stdin",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798080119.8711777,
+   "t": "02:41:59",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: Gerenderde screenshots",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798080155.7668939,
+   "t": "02:42:35",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: Volgende stappen",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798080155.930679,
+   "t": "02:42:35",
+   "kind": "note",
+   "text": "SCREENSHOTS NU ECHT ZICHTBAAR IN DE COCKPIT. Twee fouten gevonden en structureel opgelost. (1) st.py panel-html las het HTML alleen uit --html en NOOIT uit stdin, terwijl ik het steeds met '< bestand.html' aanleverde -> elk paneel bleef LEEG (html-veld 0 tekens, gemeten). Gerepareerd: leest nu ook uit stdin en waarschuwt als beide leeg zijn. (2) De afbeeldingen gingen als base64 BINNENIN status.json, en dat bestand wordt 4x per seconde volledig naar de browser gestuurd (212 KB). Nu een eigen route in server.py: /beeld/<bestandsnaam> levert de PNG rechtstreeks van schijf, met content-type image/png, zodat de browser ze normaal laadt en cachet. Ook /beelden als overzichtspagina toegevoegd. Beveiliging gecontroleerd: pad-traversal met %-codering geeft netjes 404. Eind-to-end getest alsof ik de browser ben: pagina 200, status 200, en alle vier de afbeeldingen komen terug als ECHTE PNG (a01_in_beeld 130533 B, godot_render_bewijs 16776 B, iso_a01 353831 B, kaart_a01 46849 B) met de juiste header. NIEUW PANEEL 'Gerenderde screenshots' (order 1, span 2) met alle vier de beelden, klikbaar naar volle grootte, plus uitleg erbij.",
+   "detail": ""
   }
  ],
  "panels": [
   {
-   "id": "p-p0-2---p0-4-bewezen---godot-rendert--en-",
-   "title": "P0.2 + P0.4 BEWEZEN \u2014 Godot rendert, en missie A01 staat in beeld",
+   "id": "p-screenshots",
+   "title": "Gerenderde screenshots",
    "type": "custom",
    "data": null,
    "span": 2,
    "order": 1,
-   "ts": 1798079937.0291307,
-   "t": "02:38:57",
-   "html": ""
+   "ts": 1798080119.872719,
+   "t": "02:41:59",
+   "html": "<div style=\"font:12.5px/1.5 system-ui;color:#dbe6f5\">\n<div style=\"font-weight:700;color:#4ade80;font-size:14.5px;margin-bottom:8px\">\ud83d\uddbc\ufe0f GERENDERDE SCREENSHOTS \u2014 klik voor volle grootte</div>\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px\">\n\n<div>\n<a href=\"/beeld/a01_in_beeld.png\" target=\"_blank\"><img src=\"/beeld/a01_in_beeld.png\" style=\"width:100%;border:2px solid #fbbf24;border-radius:6px;display:block\"></a>\n<div style=\"font-size:11.5px;color:#fcd9a0;margin-top:3px\"><b>MISSIE A01 \u2014 het echte 1997-terrein</b><br>1920\u00d71920 m \u00b7 hoogte 2,7..320 m \u00b7 72.962 driehoeken<br><span style=\"color:#f87171\">rood = impassable-vlag</span> \u00b7 groen = gras \u00b7 wit = weg</div>\n</div>\n\n<div>\n<a href=\"/beeld/godot_render_bewijs.png\" target=\"_blank\"><img src=\"/beeld/godot_render_bewijs.png\" style=\"width:100%;border:2px solid #4ade80;border-radius:6px;display:block\"></a>\n<div style=\"font-size:11.5px;color:#9fe0b0;margin-top:3px\"><b>Godot 4.4.1 rendert zelf</b><br>rode doos, groene bol, grijze vloer met licht en schaduw<br>llvmpipe OpenGL 4.5 \u00b7 1166 rood / 593 groen / 26843 grijs</div>\n</div>\n\n<div>\n<a href=\"/beeld/kaart_a01.png\" target=\"_blank\"><img src=\"/beeld/kaart_a01.png\" style=\"width:100%;border:2px solid #7dd3fc;border-radius:6px;display:block\"></a>\n<div style=\"font-size:11.5px;color:#a8d8f0;margin-top:3px\"><b>A01 als platte kaart</b> \u2014 uit onze eigen C++-renderer<br>de directe tegenhanger van wat jij op Windows draaide<br>controlesom 61EC319911244EB7 \u2014 2\u00d7 identiek aan Linux</div>\n</div>\n\n<div>\n<a href=\"/beeld/iso_a01.png\" target=\"_blank\"><img src=\"/beeld/iso_a01.png\" style=\"width:100%;border:2px solid #c4b5fd;border-radius:6px;display:block\"></a>\n<div style=\"font-size:11.5px;color:#c9bdf5;margin-top:3px\"><b>A01 isometrisch</b> \u2014 1400\u00d7900<br>ook door jou op Windows gedraaid<br>controlesom BF2FEDDCC3A3458F \u2014 2\u00d7 identiek aan Linux</div>\n</div>\n\n</div>\n<div style=\"margin-top:9px;padding:7px;background:#0d1b2e;border-left:3px solid #7dd3fc;border-radius:4px;font-size:11.5px;color:#a8d8f0\">\n<b>Zo werkt het nu:</b> de afbeeldingen staan als bestand op de server en worden via <code>/beeld/\u2026</code> geleverd. Vroeger gingen ze als base64 <i>binnenin</i> status.json \u2014 en dat bestand wordt 4\u00d7 per seconde compleet naar je browser gestuurd, dus dat maakte alles traag \u00e9n de panelen bleven leeg omdat <code>st.py panel-html</code> het HTML nooit uit stdin las. Beide fouten zijn nu gerepareerd.\n<br><span style=\"color:#8fb3d9\">Ook beschikbaar: <a href=\"/beelden\" target=\"_blank\" style=\"color:#7dd3fc\">/beelden</a> \u2014 een pagina met alle screenshots op een rij.</span>\n</div>\n</div>\n"
   },
   {
    "id": "p-volgende-stappen",
@@ -5642,9 +5736,9 @@
    "data": null,
    "span": 1,
    "order": 2,
-   "ts": 1798079951.5065777,
-   "t": "02:39:11",
-   "html": ""
+   "ts": 1798080155.7685122,
+   "t": "02:42:35",
+   "html": "<div style=\"font:12.5px/1.6 system-ui;color:#dbe6f5\">\n<div style=\"font-weight:700;color:#7dd3fc;font-size:13.5px;margin-bottom:6px\">\u25b6 VOLGENDE STAPPEN</div>\n<table style=\"width:100%;border-collapse:collapse;font-size:12px\">\n<tr><td style=\"padding:2px 6px 2px 0;color:#4ade80;white-space:nowrap\">\u2705 af</td><td>Godot bouwen + hier laten renderen <span style=\"color:#8fb3d9\">(P0.1, P0.2)</span></td></tr>\n<tr><td style=\"padding:2px 6px 2px 0;color:#4ade80;white-space:nowrap\">\u2705 af</td><td>Windows-.exe's die het op jouw pc doen <span style=\"color:#8fb3d9\">(P0.3, v1.5)</span></td></tr>\n<tr><td style=\"padding:2px 6px 2px 0;color:#4ade80;white-space:nowrap\">\u2705 af</td><td>Missie A01 in beeld <span style=\"color:#8fb3d9\">(P0.4)</span></td></tr>\n<tr><td style=\"padding:2px 6px 2px 0;color:#fbbf24;white-space:nowrap\">\u25b6 nu</td><td><b>Echte 1997-texturen</b> op dit terrein i.p.v. mijn eigen kleuren</td></tr>\n<tr><td style=\"padding:2px 6px 2px 0;color:#fbbf24;white-space:nowrap\">\u25b6 daarna</td><td><b>Rijden</b> \u2014 wagen over dit terrein</td></tr>\n<tr><td style=\"padding:2px 6px 2px 0;color:#8fb3d9;white-space:nowrap\">\u25cb</td><td>Tegenstanders en wapens <span style=\"color:#8fb3d9\">(P2)</span></td></tr>\n<tr><td style=\"padding:2px 6px 2px 0;color:#8fb3d9;white-space:nowrap\">\u25cb</td><td>Missie A01 van begin tot eind speelbaar <span style=\"color:#8fb3d9\">(P3)</span></td></tr>\n</table>\n</div>\n"
   }
  ],
  "processes": [
@@ -5658,7 +5752,7 @@
    "ended_ts": 1798079320.7846704,
    "exit": null,
    "metrics": {
-    "objecten": 958,
+    "objecten": 890,
     "van": 2088,
     "totaal_op_schijf": 2463,
     "compilers": 0,
@@ -5668,12 +5762,12 @@
    },
    "out_tail": [],
    "log_bytes": 0,
-   "ts": 1798079950.312806
+   "ts": 1798080154.8675969
   }
  ],
  "beat": {
-  "seq": 385,
-  "ts": 1798079951.5124261
+  "seq": 434,
+  "ts": 1798080155.938307
  },
  "action_seq": 32
 }
