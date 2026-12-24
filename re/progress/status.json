@@ -2,37 +2,85 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "Poort P0: Godot-build afmaken + data-laag bouwen en testen tegen 1997-bestanden",
-  "started_at": 1798068470.058023,
-  "eta": 1200,
-  "gap_before": 2496.42,
-  "steps": [],
+  "text": "Poort P0.3: bewijzen dat ik hier een Windows-.exe kan maken",
+  "started_at": 1798071448.3330443,
+  "eta": 1800,
+  "gap_before": 5474.7,
+  "steps": [
+   {
+    "text": "route 1: Zig-compiler via PyPI (kruiscompileert naar Windows)",
+    "started_at": 1798071448.3840048,
+    "ended_at": 1798071591.030765,
+    "duration": 142.65,
+    "gap_before": null
+   },
+   {
+    "text": "onze eigen C++-data-laag compileren naar Windows-.exe",
+    "started_at": 1798071591.030765,
+    "ended_at": 1798071730.8094647,
+    "duration": 139.78,
+    "gap_before": 142.7
+   }
+  ],
   "step": {
-   "text": "Onze eigen zfs.py + bwd2.py lezen als specificatie voor de C++-data-laag",
-   "started_at": 1798068479.9151103,
-   "gap_before": null
+   "text": "autotools zelf bouwen \u2014 de blokkade weghalen",
+   "started_at": 1798071730.8094647,
+   "gap_before": 139.78
   },
   "reading": null,
-  "prog": {
-   "done": 19,
-   "total": 20,
-   "label": "",
-   "ts": 1798068906.7923548
-  },
+  "prog": null,
   "reads": [],
   "actions": [
-   "a-1",
-   "a-2",
-   "a-3",
-   "a-4",
-   "a-5",
-   "a-6",
-   "a-7",
-   "a-8",
-   "a-9"
+   "a-22",
+   "a-23",
+   "a-24",
+   "a-25",
+   "a-26",
+   "a-27",
+   "a-28",
+   "a-29",
+   "a-30",
+   "a-31"
   ]
  },
- "queue": [],
+ "queue": [
+  {
+   "text": "P0.1 \u2014 Godot-build afmaken tot binary",
+   "eta": 900
+  },
+  {
+   "text": "P0.2 \u2014 BEWIJSPUNT 1: kan Godot hier pixels renderen?",
+   "eta": 1800
+  },
+  {
+   "text": "P0.3 \u2014 BEWIJSPUNT 2: Windows-.exe kunnen maken (mingw uit bron)",
+   "eta": 3600
+  },
+  {
+   "text": "P0.4 \u2014 A01 in beeld brengen in de engine",
+   "eta": 1800
+  },
+  {
+   "text": "P1 \u2014 rijden: voertuig, terrein, camera, besturing, botsingen, impassable",
+   "eta": 7200
+  },
+  {
+   "text": "P2 \u2014 vechten: wapens, schade, projectielen",
+   "eta": 7200
+  },
+  {
+   "text": "P3 \u2014 missie A01 compleet: doelen, tegenstanders, einde",
+   "eta": 10800
+  },
+  {
+   "text": "P4 \u2014 modern gemak + 4K",
+   "eta": 7200
+  },
+  {
+   "text": "P5 \u2014 oplevering: losse .exe, jij test voor het eerst",
+   "eta": 3600
+  }
+ ],
  "done": [
   {
    "text": "Dashboard test \u2014 live verbinding verifi\u00ebren",
@@ -277,6 +325,26 @@
    "step_time": 1192.0,
    "gap_time": 940.7,
    "nlines": 0
+  },
+  {
+   "text": "Poort P0: Godot-build afmaken + data-laag bouwen en testen tegen 1997-bestanden",
+   "duration": 2200.9,
+   "eta": 1200,
+   "steps": 1,
+   "step_time": 2191.1,
+   "gap_time": 0,
+   "nlines": 0,
+   "nactions": 11
+  },
+  {
+   "text": "Poort P0.1 + P0.2: Godot-build afmaken en bewijzen dat hij hier pixels kan renderen",
+   "duration": 777.3,
+   "eta": 3600,
+   "steps": 5,
+   "step_time": 777.0,
+   "gap_time": 472.2,
+   "nlines": 0,
+   "nactions": 10
   }
  ],
  "log": [
@@ -2319,6 +2387,494 @@
    "text": "ontbreekt: Live cockpit moet nauwkeuriger, live uitbreidbaar en altijd in beweging zijn [opgelost]",
    "detail": "",
    "dt": 30.19
+  },
+  {
+   "t": "00:02:44",
+   "ts": 1798070564.8104265,
+   "kind": "run",
+   "text": "\u25b6 stand Godot-build opnemen \u2014 bash -c 'echo objecten $(find /tmp/godot-src -name '\"'\"'*.o'\"'\"' | wc -l)/2088 | compilers $(ps aux | grep -c '\"'\"'[c]c1plus'\"'\"') | bin: $(ls /tmp/godot-src/bin 2>/dev/null | tr '\"'\"'\\n'\"'\"' '\"'\"' '\"'\"'); tail -2 /tmp/godot-build.log'",
+   "detail": "",
+   "dt": 273.61
+  },
+  {
+   "t": "00:02:44",
+   "ts": 1798070564.8997965,
+   "kind": "run",
+   "text": "\u2714 stand Godot-build opnemen \u2014 exit 0 in 0.1s \u00b7 5 uitvoerregels",
+   "detail": "",
+   "dt": 0.09
+  },
+  {
+   "t": "00:03:09",
+   "ts": 1798070589.8996737,
+   "kind": "panel",
+   "text": "paneel toegevoegd: Volgende poortstappen (echte volgorde) [timeline]",
+   "detail": "",
+   "dt": 25.0
+  },
+  {
+   "t": "00:03:09",
+   "ts": 1798070589.9949987,
+   "kind": "run",
+   "text": "\u25b6 wachtrij en paneel bijgewerkt \u2014 echo 9 stappen in de wachtrij, tijdlijn-paneel staat live",
+   "detail": "",
+   "dt": 0.1
+  },
+  {
+   "t": "00:03:10",
+   "ts": 1798070590.0081224,
+   "kind": "run",
+   "text": "\u2714 wachtrij en paneel bijgewerkt \u2014 exit 0 in 0.0s \u00b7 1 uitvoerregels",
+   "detail": "",
+   "dt": 0.01
+  },
+  {
+   "t": "00:04:31",
+   "ts": 1798070671.0002959,
+   "kind": "done",
+   "text": "Poort P0: Godot-build afmaken + data-laag bouwen en testen tegen 1997-bestanden (36m 41s) \u2014 [afgesloten door nieuwe actie]",
+   "detail": "",
+   "dt": 80.99
+  },
+  {
+   "t": "00:04:31",
+   "ts": 1798070671.0002959,
+   "kind": "start",
+   "text": "Poort P0.1 + P0.2: Godot-build afmaken en bewijzen dat hij hier pixels kan renderen \u2014 pauze sinds vorige actie: 1u 18m",
+   "detail": "",
+   "dt": 0.0
+  },
+  {
+   "t": "00:04:31",
+   "ts": 1798070671.1017191,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: P0 afmaken \u2014 vier dingen, en twee zijn echte bewijspunten",
+   "detail": "",
+   "dt": 0.1
+  },
+  {
+   "t": "00:04:31",
+   "ts": 1798070671.1962295,
+   "kind": "act",
+   "text": "P0-tekst live op het dashboard gezet \u2014 vier stappen als paneel, direct zichtbaar zonder herladen",
+   "detail": "",
+   "dt": 0.09
+  },
+  {
+   "t": "00:04:31",
+   "ts": 1798070671.2861788,
+   "kind": "step",
+   "text": "stap: P0.1 \u2014 stand van de Godot-build opnemen",
+   "detail": "",
+   "dt": 0.09
+  },
+  {
+   "t": "00:04:31",
+   "ts": 1798070671.378544,
+   "kind": "run",
+   "text": "\u25b6 Godot-build: objecten, compilers, binary \u2014 find /tmp/godot-src -name '*.o' '|' wc '-l;' ps aux '|' grep -c '[c]c1plus;' ls -la /tmp/godot-src/bin '2>&1' '|' tail '-3;' tail -2 /tmp/godot-build.log",
+   "detail": "",
+   "dt": 0.09
+  },
+  {
+   "t": "00:04:31",
+   "ts": 1798070671.3970916,
+   "kind": "run",
+   "text": "\u2716 Godot-build: objecten, compilers, binary \u2014 exit 1 in 0.0s \u00b7 2 uitvoerregels",
+   "detail": "",
+   "dt": 0.02
+  },
+  {
+   "t": "00:04:35",
+   "ts": 1798070675.7089667,
+   "kind": "run",
+   "text": "\u25b6 Godot-build: objecten, compilers, binary \u2014 bash -c 'echo objecten: $(find /tmp/godot-src -name '\"'\"'*.o'\"'\"' | wc -l); echo compilers: $(ps aux | grep -c '\"'\"'[c]c1plus'\"'\"'); ls -la /tmp/godot-src/bin 2>&1 | tail -3; tail -2 /tmp/godot-build.log'",
+   "detail": "",
+   "dt": 4.31
+  },
+  {
+   "t": "00:04:35",
+   "ts": 1798070675.8166623,
+   "kind": "run",
+   "text": "\u2714 Godot-build: objecten, compilers, binary \u2014 exit 0 in 0.1s \u00b7 5 uitvoerregels",
+   "detail": "",
+   "dt": 0.11
+  },
+  {
+   "t": "00:04:55",
+   "ts": 1798070695.6578028,
+   "kind": "step",
+   "text": "stap: P0.2 \u2014 aftasten: welke render-mogelijkheden zijn hier aanwezig? (vorige stap duurde 24s) \u00b7 pauze 25s",
+   "detail": "",
+   "dt": 19.84
+  },
+  {
+   "t": "00:04:55",
+   "ts": 1798070695.7423654,
+   "kind": "run",
+   "text": "\u25b6 GL/EGL-runtime en headers in deze omgeving \u2014 bash -c '\necho \"--- runtime bibliotheken ---\"\nfor l in libGL.so.1 libEGL.so.1 libGLESv2.so.2 libOSMesa.so.8 libgbm.so.1 libvulkan.so.1; do\n  p=$(ldconfig -p 2>/dev/null | grep -m1 \"$l \" | awk \"{print \\$NF}\")\n  if [ -z \"$p\" ]; then p=$(ls /usr/lib/x86_64-linux-gnu/$l /lib/x86_64-linux-gnu/$l 2>/dev/null | head -1); fi\n  echo \"  $l -> ${p:-AFWEZIG}\"\ndone\necho \"--- dev-headers ---\"\nfor h in GL/gl.h GLES3/gl3.h EGL/egl.h X11/Xlib.h vulkan/vulkan.h; do\n  found=$(find /usr/include -name \"$(basename $h)\" -path \"*$(dirname $h)*\" 2>/dev/null | head -1)\n  echo \"  $h -> ${found:-AFWEZIG}\"\ndone\necho \"--- rendering-devices ---\"; ls /dev/dri 2>&1 | head -2; echo \"  DISPLAY=${DISPLAY:-leeg}\"\necho \"--- software-renderers die al aanwezig zijn ---\"\nls /usr/lib/x86_64-linux-gnu/dri/ 2>/dev/null | head -5 || echo \"  geen dri-stuurprogrammamap\"\n'",
+   "detail": "",
+   "dt": 0.08
+  },
+  {
+   "t": "00:04:56",
+   "ts": 1798070696.2907073,
+   "kind": "run",
+   "text": "\u2714 GL/EGL-runtime en headers in deze omgeving \u2014 exit 0 in 0.5s \u00b7 17 uitvoerregels",
+   "detail": "",
+   "dt": 0.55
+  },
+  {
+   "t": "00:05:23",
+   "ts": 1798070723.3887684,
+   "kind": "run",
+   "text": "\u25b6 bron bereikbaar voor Mesa + Khronos-headers + Xvfb \u2014 bash -c '\nfor u in \"https://codeload.github.com/mesa3d/mesa/tar.gz/refs/heads/main\" \"https://codeload.github.com/KhronosGroup/OpenGL-Registry/tar.gz/refs/heads/main\" \"https://codeload.github.com/KhronosGroup/EGL-Registry/tar.gz/refs/heads/main\" \"https://codeload.github.com/mirror/xvfb/tar.gz/refs/heads/master\"; do\n  code=$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 25 \"$u\")\n  size=$(curl -s -o /dev/null -w \"%{size_download}\" --max-time 25 \"$u\" 2>/dev/null)\n  echo \"  HTTP $code  $u\"\ndone\necho \"--- meson/ninja klaar? ---\"; /tmp/venv/bin/meson --version; /tmp/venv/bin/ninja --version\necho \"--- pip-pakketten die kunnen helpen ---\"; /tmp/venv/bin/pip download --no-deps -d /tmp/pipdl moderngl 2>&1 | tail -2\n'",
+   "detail": "",
+   "dt": 27.1
+  },
+  {
+   "t": "00:05:43",
+   "ts": 1798070743.8433444,
+   "kind": "run",
+   "text": "\u2714 bron bereikbaar voor Mesa + Khronos-headers + Xvfb \u2014 exit 0 in 20s \u00b7 10 uitvoerregels",
+   "detail": "",
+   "dt": 20.45
+  },
+  {
+   "t": "00:06:03",
+   "ts": 1798070763.1139805,
+   "kind": "run",
+   "text": "\u25b6 twee routes naar een GL-stack: Mesa-bron en npm headless-gl \u2014 bash -c '\necho \"=== A. juiste Mesa-ref op GitHub ===\"\nfor ref in \"mesa-24.2.0\" \"mesa-24.3.0\" \"24.2\" \"main\" \"master\"; do\n  code=$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 20 \"https://codeload.github.com/mesa3d/mesa/tar.gz/refs/tags/$ref\")\n  echo \"  tag $ref -> HTTP $code\"\ndone\ncode=$(curl -s --max-time 20 \"https://api.github.com/repos/mesa3d/mesa/tags?per_page=3\" | python3 -c \"import sys,json;print([t[\\\"name\\\"] for t in json.load(sys.stdin)])\" 2>/dev/null)\necho \"  nieuwste tags via API: $code\"\necho\necho \"=== B. npm headless-gl (bundelt GL/EGL) ===\"\ncd /tmp && mkdir -p glproef && cd glproef && npm view gl version 2>&1 | head -2\nnpm pack gl --silent 2>&1 | tail -1\nls -la *.tgz 2>/dev/null | head -2\n'",
+   "detail": "",
+   "dt": 19.27
+  },
+  {
+   "t": "00:06:09",
+   "ts": 1798070769.1232123,
+   "kind": "run",
+   "text": "\u2714 twee routes naar een GL-stack: Mesa-bron en npm headless-gl \u2014 exit 0 in 6.0s \u00b7 12 uitvoerregels",
+   "detail": "",
+   "dt": 6.01
+  },
+  {
+   "t": "00:07:50",
+   "ts": 1798070870.3003104,
+   "kind": "step",
+   "text": "stap: P0.2 \u2014 Mesa-bron ophalen (spiegel die w\u00e9l bereikbaar is) (vorige stap duurde 2m 55s) \u00b7 pauze 2m 55s",
+   "detail": "",
+   "dt": 101.18
+  },
+  {
+   "t": "00:11:38",
+   "ts": 1798071098.5694594,
+   "kind": "step",
+   "text": "stap: P0.1 \u2014 Godot-build afronden en binary testen (vorige stap duurde 3m 48s) \u00b7 pauze 3m 48s",
+   "detail": "",
+   "dt": 228.27
+  },
+  {
+   "t": "00:12:18",
+   "ts": 1798071138.5868688,
+   "kind": "run",
+   "text": "\u25b6 Godot-binary: draaien en versie opvragen \u2014 bash -c '\nB=/tmp/godot-src/bin/godot.linuxbsd.editor.x86_64\nls -la $B\necho \"--- versie ---\"; $B --version 2>&1 | head -3\necho \"--- waar linkt hij tegen? ---\"; ldd $B 2>&1 | head -8\necho \"--- grootte en type ---\"; file $B 2>/dev/null | cut -c1-120\n'",
+   "detail": "",
+   "dt": 40.02
+  },
+  {
+   "t": "00:12:18",
+   "ts": 1798071138.7460303,
+   "kind": "run",
+   "text": "\u2714 Godot-binary: draaien en versie opvragen \u2014 exit 0 in 0.1s \u00b7 9 uitvoerregels",
+   "detail": "",
+   "dt": 0.16
+  },
+  {
+   "t": "00:12:23",
+   "ts": 1798071143.1568742,
+   "kind": "step",
+   "text": "stap: P0.2 \u2014 het beslissende experiment: probe.gd laten renderen (vorige stap duurde 45s) \u00b7 pauze 45s",
+   "detail": "",
+   "dt": 4.41
+  },
+  {
+   "t": "00:12:23",
+   "ts": 1798071143.2143822,
+   "kind": "run",
+   "text": "\u25b6 RENDERPROEF 1: headless + gl_compatibility \u2014 bash -c '\ncd /tmp/godotrender && rm -f frame.png\ntimeout 60 /tmp/godot-src/bin/godot.linuxbsd.editor.x86_64 --headless --script probe.gd 2>&1 | head -30\necho \"--- frame.png? ---\"; ls -la /tmp/godotrender/frame.png 2>&1 | tail -1\n'",
+   "detail": "",
+   "dt": 0.06
+  },
+  {
+   "t": "00:12:24",
+   "ts": 1798071144.4109905,
+   "kind": "run",
+   "text": "\u2714 RENDERPROEF 1: headless + gl_compatibility \u2014 exit 0 in 1.2s \u00b7 10 uitvoerregels",
+   "detail": "",
+   "dt": 1.2
+  },
+  {
+   "t": "00:12:32",
+   "ts": 1798071152.968569,
+   "kind": "run",
+   "text": "\u25b6 RENDERPROEF 2: headless, dummy-driver, volledige diagnose \u2014 bash -c '\ncd /tmp/godotrender && rm -f frame.png\ntimeout 60 /tmp/godot-src/bin/godot.linuxbsd.editor.x86_64 --headless --display-driver headless --script probe.gd 2>&1 | head -35\necho \"--- frame.png? ---\"; ls -la /tmp/godotrender/frame.png 2>&1 | tail -1\n'",
+   "detail": "",
+   "dt": 8.56
+  },
+  {
+   "t": "00:12:34",
+   "ts": 1798071154.1666172,
+   "kind": "run",
+   "text": "\u2714 RENDERPROEF 2: headless, dummy-driver, volledige diagnose \u2014 exit 0 in 1.2s \u00b7 22 uitvoerregels",
+   "detail": "",
+   "dt": 1.2
+  },
+  {
+   "t": "00:13:33",
+   "ts": 1798071213.8575916,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: BEWIJSPUNT 1 uitkomst \u2014 Godot renderen",
+   "detail": "",
+   "dt": 59.69
+  },
+  {
+   "t": "00:13:33",
+   "ts": 1798071214.0021012,
+   "kind": "run",
+   "text": "\u25b6 keten-bouw: eerste tussenstand \u2014 bash -c 'tail -6 /tmp/chain.log 2>/dev/null; echo; ls /tmp/xroot/include 2>/dev/null | tr '\"'\"'\\n'\"'\"' '\"'\"' '\"'\"''",
+   "detail": "",
+   "dt": 0.14
+  },
+  {
+   "t": "00:13:34",
+   "ts": 1798071214.0165436,
+   "kind": "run",
+   "text": "\u2714 keten-bouw: eerste tussenstand \u2014 exit 0 in 0.0s \u00b7 8 uitvoerregels",
+   "detail": "",
+   "dt": 0.01
+  },
+  {
+   "t": "00:17:28",
+   "ts": 1798071448.3330443,
+   "kind": "done",
+   "text": "Poort P0.1 + P0.2: Godot-build afmaken en bewijzen dat hij hier pixels kan renderen (12m 57s) \u2014 [afgesloten door nieuwe actie]",
+   "detail": "",
+   "dt": 234.32
+  },
+  {
+   "t": "00:17:28",
+   "ts": 1798071448.3330443,
+   "kind": "start",
+   "text": "Poort P0.3: bewijzen dat ik hier een Windows-.exe kan maken \u2014 pauze sinds vorige actie: 1u 31m",
+   "detail": "",
+   "dt": 0.0
+  },
+  {
+   "t": "00:17:28",
+   "ts": 1798071448.3840048,
+   "kind": "step",
+   "text": "stap: route 1: Zig-compiler via PyPI (kruiscompileert naar Windows)",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "00:17:28",
+   "ts": 1798071448.4473698,
+   "kind": "run",
+   "text": "\u25b6 PyPI: is er een Zig-compiler als pakket? \u2014 bash -c '\nfor p in ziglang ziglang-bin zig cc; do\n  echo \"--- $p ---\"\n  curl -s --max-time 25 \"https://pypi.org/pypi/$p/json\" | python3 -c \"\nimport sys,json\ntry:\n    d=json.load(sys.stdin); i=d[\\\"info\\\"]\n    print(\\\"   versie:\\\", i[\\\"version\\\"], \\\"| samenvatting:\\\", (i.get(\\\"summary\\\") or \\\"\\\")[:60])\n    for u in d[\\\"urls\\\"][:6]:\n        print(\\\"   \\\", u[\\\"filename\\\"], round(u[\\\"size\\\"]/1e6,1), \\\"MB\\\")\nexcept Exception as e: print(\\\"    niet gevonden\\\")\n\"\ndone\n'",
+   "detail": "",
+   "dt": 0.06
+  },
+  {
+   "t": "00:17:28",
+   "ts": 1798071448.9601507,
+   "kind": "run",
+   "text": "\u2714 PyPI: is er een Zig-compiler als pakket? \u2014 exit 0 in 0.5s \u00b7 18 uitvoerregels",
+   "detail": "",
+   "dt": 0.51
+  },
+  {
+   "t": "00:17:33",
+   "ts": 1798071453.7545147,
+   "kind": "run",
+   "text": "\u25b6 ziglang installeren in de venv \u2014 bash -c '/tmp/venv/bin/pip install --quiet ziglang 2>&1 | tail -3; echo \"---\"; /tmp/venv/bin/python -c \"import ziglang, os; p=os.path.dirname(ziglang.__file__); print(\\\"  zig-map:\\\", p); print(\\\"  inhoud:\\\", sorted(os.listdir(p))[:8])\"; ls -la /tmp/venv/lib/python3.11/site-packages/ziglang/ 2>/dev/null | head -5'",
+   "detail": "",
+   "dt": 4.79
+  },
+  {
+   "t": "00:17:40",
+   "ts": 1798071460.1710021,
+   "kind": "run",
+   "text": "\u2714 ziglang installeren in de venv \u2014 exit 0 in 6.4s \u00b7 8 uitvoerregels",
+   "detail": "",
+   "dt": 6.42
+  },
+  {
+   "t": "00:17:45",
+   "ts": 1798071465.8609526,
+   "kind": "run",
+   "text": "\u25b6 Zig werkt? en kan hij naar Windows kruiscompileren? \u2014 bash -c '\nZ=/tmp/venv/lib/python3.11/site-packages/ziglang/zig\nls -la $Z && echo \"--- versie ---\" && $Z version && echo \"--- targets ---\" && $Z targets 2>/dev/null | head -3\nmkdir -p /tmp/winproef && cd /tmp/winproef\ncat > hallo.c <<EOF\n#include <stdio.h>\nint main(void) { printf(\"Interstate 76 poort \u2014 dit draait op Windows!\\\\n\"); return 0; }\nEOF\necho \"=== Linux-binary ===\"; $Z cc -target x86_64-linux-gnu hallo.c -o hallo_linux 2>&1 | tail -2 && file hallo_linux | cut -c1-90 && ./hallo_linux\necho \"=== WINDOWS-.exe ===\"; $Z cc -target x86_64-windows-gnu hallo.c -o hallo.exe 2>&1 | tail -3 && file hallo.exe | cut -c1-110 && ls -la hallo.exe\n'",
+   "detail": "",
+   "dt": 5.69
+  },
+  {
+   "t": "00:19:28",
+   "ts": 1798071568.5592668,
+   "kind": "run",
+   "text": "\u2714 Zig werkt? en kan hij naar Windows kruiscompileren? \u2014 exit 0 in 1m 43s \u00b7 14 uitvoerregels",
+   "detail": "",
+   "dt": 102.7
+  },
+  {
+   "t": "00:19:41",
+   "ts": 1798071581.4325578,
+   "kind": "run",
+   "text": "\u25b6 hallo.exe is een echte Windows-PE? header uitgelezen \u2014 python3 -",
+   "detail": "",
+   "dt": 12.87
+  },
+  {
+   "t": "00:19:41",
+   "ts": 1798071581.4643242,
+   "kind": "run",
+   "text": "\u2714 hallo.exe is een echte Windows-PE? header uitgelezen \u2014 exit 0 in 0.0s \u00b7 9 uitvoerregels",
+   "detail": "",
+   "dt": 0.03
+  },
+  {
+   "t": "00:19:51",
+   "ts": 1798071591.030765,
+   "kind": "step",
+   "text": "stap: onze eigen C++-data-laag compileren naar Windows-.exe (vorige stap duurde 2m 23s) \u00b7 pauze 2m 23s",
+   "detail": "",
+   "dt": 9.57
+  },
+  {
+   "t": "00:19:51",
+   "ts": 1798071591.10103,
+   "kind": "run",
+   "text": "\u25b6 eigen C++-data-laag + terrein-renderer naar Windows \u2014 bash -c '\nZ=/tmp/venv/lib/python3.11/site-packages/ziglang/zig\nmkdir -p /tmp/winpoort && cd /tmp/winpoort\ncp -r /home/user/i27/poort ./poort\necho \"--- probeer C++23 naar Windows ---\"\n$Z c++ -target x86_64-windows-gnu -std=c++23 -O2 -static \\\n   poort/data/data.cpp poort/render/terrein_render.cpp -I poort/render -o i76_terrain.exe 2>&1 | head -12\necho \"--- resultaat ---\"; ls -la i76_terrain.exe 2>&1 | tail -1\n'",
+   "detail": "",
+   "dt": 0.07
+  },
+  {
+   "t": "00:21:04",
+   "ts": 1798071664.9382308,
+   "kind": "run",
+   "text": "\u2714 eigen C++-data-laag + terrein-renderer naar Windows \u2014 exit 0 in 1m 14s \u00b7 3 uitvoerregels",
+   "detail": "",
+   "dt": 73.84
+  },
+  {
+   "t": "00:21:14",
+   "ts": 1798071674.5944502,
+   "kind": "run",
+   "text": "\u25b6 i76_terrain.exe: PE-controle + welke DLL's heeft hij nodig? \u2014 python3 -",
+   "detail": "",
+   "dt": 9.66
+  },
+  {
+   "t": "00:21:14",
+   "ts": 1798071674.617852,
+   "kind": "run",
+   "text": "\u2714 i76_terrain.exe: PE-controle + welke DLL's heeft hij nodig? \u2014 exit 0 in 0.0s \u00b7 6 uitvoerregels",
+   "detail": "",
+   "dt": 0.02
+  },
+  {
+   "t": "00:21:29",
+   "ts": 1798071689.327915,
+   "kind": "run",
+   "text": "\u25b6 testprogramma + terrein-renderer als Windows-.exe bouwen \u2014 bash -c '\nZ=/tmp/venv/lib/python3.11/site-packages/ziglang/zig\ncd /tmp/winpoort\n$Z c++ -target x86_64-windows-gnu -std=c++23 -O2 -static \\\n   poort/data/data.cpp poort/tests/test_data.cpp -o i76_datatest.exe 2>&1 | head -6\nls -la *.exe\necho \"--- zelfde bron als Linux-binary, ter vergelijking ---\"\ng++ -std=c++23 -O2 -o datatest_linux poort/data/data.cpp poort/tests/test_data.cpp 2>&1 | head -3\n./datatest_linux /home/user/i27/i76install/missions 2>&1 | tail -2\necho \"--- exe-copy naar de repo ---\"\nmkdir -p /home/user/i27/poort/windows\ncp i76_terrain.exe i76_datatest.exe /home/user/i27/poort/windows/\nls -la /home/user/i27/poort/windows/\n'",
+   "detail": "",
+   "dt": 14.71
+  },
+  {
+   "t": "00:21:34",
+   "ts": 1798071694.153444,
+   "kind": "run",
+   "text": "\u2714 testprogramma + terrein-renderer als Windows-.exe bouwen \u2014 exit 0 in 4.8s \u00b7 11 uitvoerregels",
+   "detail": "",
+   "dt": 4.83
+  },
+  {
+   "t": "00:21:47",
+   "ts": 1798071707.1382773,
+   "kind": "run",
+   "text": "\u25b6 beide Windows-.exe's verifi\u00ebren \u2014 python3 -",
+   "detail": "",
+   "dt": 12.98
+  },
+  {
+   "t": "00:21:47",
+   "ts": 1798071707.1612647,
+   "kind": "run",
+   "text": "\u2714 beide Windows-.exe's verifi\u00ebren \u2014 exit 0 in 0.0s \u00b7 2 uitvoerregels",
+   "detail": "",
+   "dt": 0.02
+  },
+  {
+   "t": "00:21:47",
+   "ts": 1798071707.2192411,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: BEWIJSPUNT 2 uitkomst \u2014 Windows-.exe",
+   "detail": "",
+   "dt": 0.06
+  },
+  {
+   "t": "00:21:47",
+   "ts": 1798071707.3723822,
+   "kind": "gap",
+   "text": "ontbreekt: Bewijspunt: kan ik hier een Windows-.exe maken? [opgelost]",
+   "detail": "",
+   "dt": 0.15
+  },
+  {
+   "t": "00:22:10",
+   "ts": 1798071730.8094647,
+   "kind": "step",
+   "text": "stap: autotools zelf bouwen \u2014 de blokkade weghalen (vorige stap duurde 2m 20s) \u00b7 pauze 2m 20s",
+   "detail": "",
+   "dt": 23.44
+  },
+  {
+   "t": "00:22:10",
+   "ts": 1798071730.871323,
+   "kind": "run",
+   "text": "\u25b6 zijn perl en m4 aanwezig? \u2014 bash -c '\nfor b in perl m4 autoconf automake libtool make; do\n  p=$(command -v $b 2>/dev/null); echo \"  $b -> ${p:-AFWEZIG} $($b --version 2>/dev/null | head -1 | cut -c1-40)\"\ndone\necho \"--- autotools-spiegels op GitHub ---\"\nfor r in \"autotools-mirror/autoconf\" \"autotools-mirror/automake\" \"autotools-mirror/m4\" \"autotools-mirror/autoconf-archive\"; do\n  printf \"  %-32s master->HTTP %s | main->HTTP %s\\n\" \"$r\" \"$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 15 \"https://codeload.github.com/$r/tar.gz/refs/heads/master\")\" \"$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 15 \"https://codeload.github.com/$r/tar.gz/refs/heads/main\")\"\ndone\n'",
+   "detail": "",
+   "dt": 0.06
+  },
+  {
+   "t": "00:22:16",
+   "ts": 1798071736.6964288,
+   "kind": "run",
+   "text": "\u2714 zijn perl en m4 aanwezig? \u2014 exit 0 in 5.8s \u00b7 11 uitvoerregels",
+   "detail": "",
+   "dt": 5.83
+  },
+  {
+   "t": "00:22:48",
+   "ts": 1798071768.84723,
+   "kind": "run",
+   "text": "\u25b6 X11Libre-organisatie: welke repo's zijn er? \u2014 bash -c '\ncurl -s --max-time 25 \"https://api.github.com/orgs/X11Libre/repos?per_page=100\" | python3 -c \"\nimport sys,json\nd=json.load(sys.stdin)\nif isinstance(d,dict): print(\\\"   \\\", str(d)[:150]); raise SystemExit\nfor r in sorted(d, key=lambda x:-x[\\\"stargazers_count\\\"]):\n    print(\\\"   %-34s stars %-5s branch %-8s\\\" % (r[\\\"name\\\"], r[\\\"stargazers_count\\\"], r[\\\"default_branch\\\"]))\n\"\n'",
+   "detail": "",
+   "dt": 32.15
+  },
+  {
+   "t": "00:22:51",
+   "ts": 1798071771.7986875,
+   "kind": "run",
+   "text": "\u2714 X11Libre-organisatie: welke repo's zijn er? \u2014 exit 0 in 2.9s \u00b7 100 uitvoerregels",
+   "detail": "",
+   "dt": 2.95
+  },
+  {
+   "t": "00:23:33",
+   "ts": 1798071813.6292913,
+   "kind": "note",
+   "text": "P0.3 BEWEZEN: twee echte 64-bit Windows-.exe's gemaakt met Zig 0.17.1 via PyPI. Onze eigen C++-data-laag en terrein-renderer. Imports alleen KERNEL32 + Windows-CRT, dus niets te installeren. Eerlijk voorbehoud: hier niet uitvoerbaar (geen wine).",
+   "detail": "",
+   "dt": 41.83
   }
  ],
  "counters": {
@@ -2431,13 +2987,28 @@
    "ts": 1798070260.5409606
   },
   "Godot-objectbestanden": {
-   "v": 1993,
-   "max": 2088,
-   "ts": 1798070260.6006637
+   "v": 2445,
+   "max": 2445,
+   "ts": 1798071213.906129
+  },
+  "Renderproeven uitgevoerd": {
+   "v": 2,
+   "max": 2,
+   "ts": 1798071213.9554229
+  },
+  "Windows-.exe's gemaakt": {
+   "v": 2,
+   "max": 2,
+   "ts": 1798071707.270508
+  },
+  "PE-controles goed": {
+   "v": 2,
+   "max": 2,
+   "ts": 1798071707.3208578
   }
  },
- "updated": "23:58:11",
- "updated_ts": 1798070291.2007334,
+ "updated": "00:23:33",
+ "updated_ts": 1798071813.6311045,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -2950,6 +3521,14 @@
    "detail": "cockpit v2: st.py run/act/file meten zelf; SSE-push met terugval op pollen; panelen + panel-html voor nieuwe vormen; eigen logs worden live gelezen; 13/13 beeldcontroles groen, 0 runtime-fouten. Zie re/progress/COCKPIT_V2.md",
    "ts": 1798070291.1998243,
    "closed_ts": null
+  },
+  {
+   "id": 27,
+   "text": "Bewijspunt: kan ik hier een Windows-.exe maken?",
+   "status": "opgelost",
+   "detail": "JA. Zig 0.17.1 via PyPI; onze eigen C++-data-laag en terrein-renderer gecompileerd tot geldige 64-bit PE's (x86-64, console, imports alleen KERNEL32 + Windows-CRT). Staan in poort/windows/. Kan ze hier niet uitvoeren (geen wine).",
+   "ts": 1798071707.3723822,
+   "closed_ts": 1798071813.5683637
   }
  ],
  "schema": 2,
@@ -3143,6 +3722,555 @@
     "=== 13/13 beeldcontroles goed, 0 runtime-fouten ==="
    ],
    "out_lines": 27
+  },
+  {
+   "id": "a-10",
+   "kind": "read",
+   "label": "stand Godot-build opnemen",
+   "ts_start": 1798070564.8104265,
+   "ts_end": 1798070564.8997965,
+   "duration": 0.083,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c 'echo objecten $(find /tmp/godot-src -name '\"'\"'*.o'\"'\"' | wc -l)/2088 | compilers $(ps aux | grep -c '\"'\"'[c]c1plus'\"'\"') | bin: $(ls /tmp/godot-src/bin 2>/dev/null | tr '\"'\"'\\n'\"'\"' '\"'\"' '\"'\"'); tail -2 /tmp/godot-build.log'",
+   "exit": 0,
+   "out_tail": [
+    "00:02:39  objecten 2094/2088 (+0 in 3s) | compilers actief 2 | vrij 2672 MB | laatst: ./servers/navigation_server_3d.linuxbsd.editor.x86_64.o",
+    "00:02:43  objecten 2095/2088 (+1 in 3s) | compilers actief 2 | vrij 2774 MB | laatst: ./servers/physics_server_2d.linuxbsd.editor.x86_64.o",
+    "",
+    "bash: line 1: bin:: command not found",
+    "bash: line 1: compilers: command not found"
+   ],
+   "out_lines": 5
+  },
+  {
+   "id": "a-11",
+   "kind": "write",
+   "label": "wachtrij en paneel bijgewerkt",
+   "ts_start": 1798070589.9949987,
+   "ts_end": 1798070590.0081224,
+   "duration": 0.006,
+   "ok": true,
+   "detail": "",
+   "cmd": "echo 9 stappen in de wachtrij, tijdlijn-paneel staat live",
+   "exit": 0,
+   "out_tail": [
+    "9 stappen in de wachtrij, tijdlijn-paneel staat live"
+   ],
+   "out_lines": 1
+  },
+  {
+   "id": "a-12",
+   "kind": "write",
+   "label": "P0-tekst live op het dashboard gezet",
+   "ts_start": 1798070671.1962295,
+   "ts_end": 1798070671.1962295,
+   "duration": 0.0,
+   "ok": true,
+   "detail": "vier stappen als paneel, direct zichtbaar zonder herladen",
+   "manual": true
+  },
+  {
+   "id": "a-13",
+   "kind": "read",
+   "label": "Godot-build: objecten, compilers, binary",
+   "ts_start": 1798070671.378544,
+   "ts_end": 1798070671.3970916,
+   "duration": 0.011,
+   "ok": false,
+   "detail": "",
+   "cmd": "find /tmp/godot-src -name '*.o' '|' wc '-l;' ps aux '|' grep -c '[c]c1plus;' ls -la /tmp/godot-src/bin '2>&1' '|' tail '-3;' tail -2 /tmp/godot-build.log",
+   "exit": 1,
+   "out_tail": [
+    "",
+    "find: paths must precede expression: `|'"
+   ],
+   "out_lines": 2
+  },
+  {
+   "id": "a-14",
+   "kind": "read",
+   "label": "Godot-build: objecten, compilers, binary",
+   "ts_start": 1798070675.7089667,
+   "ts_end": 1798070675.8166623,
+   "duration": 0.1,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c 'echo objecten: $(find /tmp/godot-src -name '\"'\"'*.o'\"'\"' | wc -l); echo compilers: $(ps aux | grep -c '\"'\"'[c]c1plus'\"'\"'); ls -la /tmp/godot-src/bin 2>&1 | tail -3; tail -2 /tmp/godot-build.log'",
+   "exit": 0,
+   "out_tail": [
+    "objecten: 2146",
+    "compilers: 2",
+    "ls: cannot access '/tmp/godot-src/bin': No such file or directory",
+    "00:04:30  objecten 2144/2088 (+2 in 3s) | compilers actief 2 | vrij 2877 MB | laatst: ./servers/rendering/renderer_scene_render.linuxbsd.editor.x86_64.o",
+    "00:04:33  objecten 2145/2088 (+1 in 3s) | compilers actief 2 | vrij 2728 MB | laatst: ./servers/rendering/renderer_viewport.linuxbsd.editor.x86_64.o"
+   ],
+   "out_lines": 5
+  },
+  {
+   "id": "a-15",
+   "kind": "read",
+   "label": "GL/EGL-runtime en headers in deze omgeving",
+   "ts_start": 1798070695.7423654,
+   "ts_end": 1798070696.2907073,
+   "duration": 0.532,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '\necho \"--- runtime bibliotheken ---\"\nfor l in libGL.so.1 libEGL.so.1 libGLESv2.so.2 libOSMesa.so.8 libgbm.so.1 libvulkan.so.1; do\n  p=$(ldconfig -p 2>/dev/null | grep -m1 \"$l \" | awk \"{print \\$NF}\")\n  if [ -z \"$p\" ]; then p=$(ls /usr/lib/x86_64-linux-gnu/$l /lib/x86_64-linux-gnu/$l 2>/dev/null | head -1); fi\n  echo \"  $l -> ${p:-AFWEZIG}\"\ndone\necho \"--- dev-headers ---\"\nfor h in GL/gl.h GLES3/gl3.h EGL/egl.h X11/Xlib.h vulkan/vulkan.h; do\n  found=$(find /usr/include -name \"$(basename $h)\" -path \"*$(dirname $h)*\" 2>/dev/null | head -1)\n  echo \"  $h -> ${found:-AFWEZIG}\"\ndone\necho \"--- rendering-devices ---\"; ls /dev/dri 2>&1 | head -2; echo \"  DISPLAY=${DISPLAY:-leeg}\"\necho \"--- software-renderers die al aanwezig zijn ---\"\nls /usr/lib/x86_64-linux-gnu/dri/ 2>/dev/null | head -5 || echo \"  geen dri-stuurprogrammamap\"\n'",
+   "exit": 0,
+   "out_tail": [
+    "--- runtime bibliotheken ---",
+    "  libGL.so.1 -> AFWEZIG",
+    "  libEGL.so.1 -> AFWEZIG",
+    "  libGLESv2.so.2 -> AFWEZIG",
+    "  libOSMesa.so.8 -> AFWEZIG",
+    "  libgbm.so.1 -> AFWEZIG",
+    "  libvulkan.so.1 -> AFWEZIG",
+    "--- dev-headers ---",
+    "  GL/gl.h -> AFWEZIG",
+    "  GLES3/gl3.h -> AFWEZIG",
+    "  EGL/egl.h -> AFWEZIG",
+    "  X11/Xlib.h -> AFWEZIG",
+    "  vulkan/vulkan.h -> AFWEZIG",
+    "--- rendering-devices ---",
+    "ls: cannot access '/dev/dri': No such file or directory",
+    "  DISPLAY=leeg",
+    "--- software-renderers die al aanwezig zijn ---"
+   ],
+   "out_lines": 17
+  },
+  {
+   "id": "a-16",
+   "kind": "search",
+   "label": "bron bereikbaar voor Mesa + Khronos-headers + Xvfb",
+   "ts_start": 1798070723.3887684,
+   "ts_end": 1798070743.8433444,
+   "duration": 20.426,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '\nfor u in \"https://codeload.github.com/mesa3d/mesa/tar.gz/refs/heads/main\" \"https://codeload.github.com/KhronosGroup/OpenGL-Registry/tar.gz/refs/heads/main\" \"https://codeload.github.com/KhronosGroup/EGL-Registry/tar.gz/refs/heads/main\" \"https://codeload.github.com/mirror/xvfb/tar.gz/refs/heads/master\"; do\n  code=$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 25 \"$u\")\n  size=$(curl -s -o /dev/null -w \"%{size_download}\" --max-time 25 \"$u\" 2>/dev/null)\n  echo \"  HTTP $code  $u\"\ndone\necho \"--- meson/ninja klaar? ---\"; /tmp/venv/bin/meson --version; /tmp/venv/bin/ninja --version\necho \"--- pip-pakketten die kunnen helpen ---\"; /tmp/venv/bin/pip download --no-deps -d /tmp/pipdl moderngl 2>&1 | tail -2\n'",
+   "exit": 0,
+   "out_tail": [
+    "  HTTP 404  https://codeload.github.com/mesa3d/mesa/tar.gz/refs/heads/main",
+    "  HTTP 200  https://codeload.github.com/KhronosGroup/OpenGL-Registry/tar.gz/refs/heads/main",
+    "  HTTP 200  https://codeload.github.com/KhronosGroup/EGL-Registry/tar.gz/refs/heads/main",
+    "  HTTP 404  https://codeload.github.com/mirror/xvfb/tar.gz/refs/heads/master",
+    "--- meson/ninja klaar? ---",
+    "1.13.1",
+    "1.13.2.git.kitware.jobserver-pipe-1",
+    "--- pip-pakketten die kunnen helpen ---",
+    "Saved /tmp/pipdl/moderngl-5.13.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "Successfully downloaded moderngl"
+   ],
+   "out_lines": 10
+  },
+  {
+   "id": "a-17",
+   "kind": "search",
+   "label": "twee routes naar een GL-stack: Mesa-bron en npm headless-gl",
+   "ts_start": 1798070763.1139805,
+   "ts_end": 1798070769.1232123,
+   "duration": 5.995,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '\necho \"=== A. juiste Mesa-ref op GitHub ===\"\nfor ref in \"mesa-24.2.0\" \"mesa-24.3.0\" \"24.2\" \"main\" \"master\"; do\n  code=$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 20 \"https://codeload.github.com/mesa3d/mesa/tar.gz/refs/tags/$ref\")\n  echo \"  tag $ref -> HTTP $code\"\ndone\ncode=$(curl -s --max-time 20 \"https://api.github.com/repos/mesa3d/mesa/tags?per_page=3\" | python3 -c \"import sys,json;print([t[\\\"name\\\"] for t in json.load(sys.stdin)])\" 2>/dev/null)\necho \"  nieuwste tags via API: $code\"\necho\necho \"=== B. npm headless-gl (bundelt GL/EGL) ===\"\ncd /tmp && mkdir -p glproef && cd glproef && npm view gl version 2>&1 | head -2\nnpm pack gl --silent 2>&1 | tail -1\nls -la *.tgz 2>/dev/null | head -2\n'",
+   "exit": 0,
+   "out_tail": [
+    "=== A. juiste Mesa-ref op GitHub ===",
+    "  tag mesa-24.2.0 -> HTTP 404",
+    "  tag mesa-24.3.0 -> HTTP 404",
+    "  tag 24.2 -> HTTP 404",
+    "  tag main -> HTTP 404",
+    "  tag master -> HTTP 404",
+    "  nieuwste tags via API: ",
+    "",
+    "=== B. npm headless-gl (bundelt GL/EGL) ===",
+    "8.1.6",
+    "gl-8.1.6.tgz",
+    "-rw-r--r-- 1 user user 5913101 Dec 24 00:06 gl-8.1.6.tgz"
+   ],
+   "out_lines": 12
+  },
+  {
+   "id": "a-18",
+   "kind": "test",
+   "label": "Godot-binary: draaien en versie opvragen",
+   "ts_start": 1798071138.5868688,
+   "ts_end": 1798071138.7460303,
+   "duration": 0.147,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '\nB=/tmp/godot-src/bin/godot.linuxbsd.editor.x86_64\nls -la $B\necho \"--- versie ---\"; $B --version 2>&1 | head -3\necho \"--- waar linkt hij tegen? ---\"; ldd $B 2>&1 | head -8\necho \"--- grootte en type ---\"; file $B 2>/dev/null | cut -c1-120\n'",
+   "exit": 0,
+   "out_tail": [
+    "-rwxr-xr-x 1 user user 136815488 Dec 24 00:12 /tmp/godot-src/bin/godot.linuxbsd.editor.x86_64",
+    "--- versie ---",
+    "4.4.1.stable.custom_build",
+    "--- waar linkt hij tegen? ---",
+    "\tlinux-vdso.so.1 (0x00007fff757d2000)",
+    "\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f40f0d20000)",
+    "\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f40f0b3e000)",
+    "\t/lib64/ld-linux-x86-64.so.2 (0x00007f40f932d000)",
+    "--- grootte en type ---"
+   ],
+   "out_lines": 9
+  },
+  {
+   "id": "a-19",
+   "kind": "test",
+   "label": "RENDERPROEF 1: headless + gl_compatibility",
+   "ts_start": 1798071143.2143822,
+   "ts_end": 1798071144.4109905,
+   "duration": 1.187,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '\ncd /tmp/godotrender && rm -f frame.png\ntimeout 60 /tmp/godot-src/bin/godot.linuxbsd.editor.x86_64 --headless --script probe.gd 2>&1 | head -30\necho \"--- frame.png? ---\"; ls -la /tmp/godotrender/frame.png 2>&1 | tail -1\n'",
+   "exit": 0,
+   "out_tail": [
+    "ERROR: No renderers available.",
+    "   at: setup (main/main.cpp:2319)",
+    "Godot Engine v4.4.1.stable.custom_build - https://godotengine.org",
+    "",
+    "SCRIPT ERROR: Parse Error: Expected statement, found \"/\" instead.",
+    "          at: GDScript::reload (res://probe.gd:11)",
+    "ERROR: Failed to load script \"res://probe.gd\" with error \"Parse error\".",
+    "   at: load (modules/gdscript/gdscript.cpp:3022)",
+    "--- frame.png? ---",
+    "ls: cannot access '/tmp/godotrender/frame.png': No such file or directory"
+   ],
+   "out_lines": 10
+  },
+  {
+   "id": "a-20",
+   "kind": "test",
+   "label": "RENDERPROEF 2: headless, dummy-driver, volledige diagnose",
+   "ts_start": 1798071152.968569,
+   "ts_end": 1798071154.1666172,
+   "duration": 1.185,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '\ncd /tmp/godotrender && rm -f frame.png\ntimeout 60 /tmp/godot-src/bin/godot.linuxbsd.editor.x86_64 --headless --display-driver headless --script probe.gd 2>&1 | head -35\necho \"--- frame.png? ---\"; ls -la /tmp/godotrender/frame.png 2>&1 | tail -1\n'",
+   "exit": 0,
+   "out_tail": [
+    "ERROR: No renderers available.",
+    "   at: setup (main/main.cpp:2319)",
+    "Godot Engine v4.4.1.stable.custom_build - https://godotengine.org",
+    "",
+    "=== RENDERPROEF START ===",
+    "DisplayServer naam      : headless",
+    "OS naam                 : Linux",
+    "Video adapter           : ",
+    "Renderer (instelling)   : gl_compatibility",
+    "--- na 3 frames ---",
+    "viewport texture        : <ViewportTexture#-9223372010296441464>",
+    "ERROR: Parameter \"t\" is null.",
+    "   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)",
+    "image                   : <Object#null>",
+    "image is NULL \u2014 geen pixels uit deze viewport",
+    "root texture            : <ViewportTexture#-9223372010480990851>",
+    "ERROR: Parameter \"t\" is null.",
+    "   at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)",
+    "root image              : <Object#null>",
+    "=== RENDERPROEF EINDE ===",
+    "--- frame.png? ---",
+    "ls: cannot access '/tmp/godotrender/frame.png': No such file or directory"
+   ],
+   "out_lines": 22
+  },
+  {
+   "id": "a-21",
+   "kind": "read",
+   "label": "keten-bouw: eerste tussenstand",
+   "ts_start": 1798071214.0021012,
+   "ts_end": 1798071214.0165436,
+   "duration": 0.006,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c 'tail -6 /tmp/chain.log 2>/dev/null; echo; ls /tmp/xroot/include 2>/dev/null | tr '\"'\"'\\n'\"'\"' '\"'\"' '\"'\"''",
+   "exit": 0,
+   "out_tail": [
+    "Found ninja-1.13.2.git.kitware.jobserver-pipe-1 at /tmp/venv/bin/ninja",
+    "  setup OK \u2014 compileren 00:13:33",
+    "ninja: Entering directory `/tmp/chainbuild/xorgproto-b'",
+    "[1/1] Generating include/X11/Xpoll.h with a custom command (wrapped by meson to capture output)",
+    "ninja: Entering directory `/tmp/chainbuild/xorgproto-b'",
+    "[0/1] Installing files",
+    "",
+    "EGL GL GLES2 GLES3 KHR "
+   ],
+   "out_lines": 8
+  },
+  {
+   "id": "a-22",
+   "kind": "search",
+   "label": "PyPI: is er een Zig-compiler als pakket?",
+   "ts_start": 1798071448.4473698,
+   "ts_end": 1798071448.9601507,
+   "duration": 0.504,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '\nfor p in ziglang ziglang-bin zig cc; do\n  echo \"--- $p ---\"\n  curl -s --max-time 25 \"https://pypi.org/pypi/$p/json\" | python3 -c \"\nimport sys,json\ntry:\n    d=json.load(sys.stdin); i=d[\\\"info\\\"]\n    print(\\\"   versie:\\\", i[\\\"version\\\"], \\\"| samenvatting:\\\", (i.get(\\\"summary\\\") or \\\"\\\")[:60])\n    for u in d[\\\"urls\\\"][:6]:\n        print(\\\"   \\\", u[\\\"filename\\\"], round(u[\\\"size\\\"]/1e6,1), \\\"MB\\\")\nexcept Exception as e: print(\\\"    niet gevonden\\\")\n\"\ndone\n'",
+   "exit": 0,
+   "out_tail": [
+    "--- ziglang ---",
+    "   versie: 0.17.1 | samenvatting: Zig is a general-purpose programming language and toolchain ",
+    "    ziglang-0.17.1-py3-none-macosx_13_0_arm64.whl 100.4 MB",
+    "    ziglang-0.17.1-py3-none-macosx_13_0_x86_64.whl 104.5 MB",
+    "    ziglang-0.17.1-py3-none-manylinux_2_12_i686.manylinux2010_i686.musllinux_1_1_i686.whl 104.6 MB",
+    "    ziglang-0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl 101.1 MB",
+    "    ziglang-0.17.1-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.musllinux_1_1_aarch64.whl 98.1 MB",
+    "    ziglang-0.17.1-py3-none-manylinux_2_17_armv7l.manylinux2014_armv7l.musllinux_1_1_armv7l.whl 99.1 MB",
+    "--- ziglang-bin ---",
+    "    niet gevonden",
+    "--- zig ---",
+    "   versie: 1.0.dev0 | samenvatting: Web Framework for MI and AI applications",
+    "    zig-1.0.dev0-py3-none-any.whl 0.0 MB",
+    "    zig-1.0.dev0.tar.gz 0.0 MB",
+    "--- cc ---",
+    "   versie: 0.1 | samenvatting: UNKNOWN",
+    "    cc-0.1-py2-none-any.whl 0.0 MB",
+    "    cc-0.1.tar.gz 0.0 MB"
+   ],
+   "out_lines": 18
+  },
+  {
+   "id": "a-23",
+   "kind": "build",
+   "label": "ziglang installeren in de venv",
+   "ts_start": 1798071453.7545147,
+   "ts_end": 1798071460.1710021,
+   "duration": 6.406,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '/tmp/venv/bin/pip install --quiet ziglang 2>&1 | tail -3; echo \"---\"; /tmp/venv/bin/python -c \"import ziglang, os; p=os.path.dirname(ziglang.__file__); print(\\\"  zig-map:\\\", p); print(\\\"  inhoud:\\\", sorted(os.listdir(p))[:8])\"; ls -la /tmp/venv/lib/python3.11/site-packages/ziglang/ 2>/dev/null | head -5'",
+   "exit": 0,
+   "out_tail": [
+    "---",
+    "  zig-map: /tmp/venv/lib/python3.11/site-packages/ziglang",
+    "  inhoud: ['LICENSE', 'README.md', '__init__.py', '__main__.py', '__pycache__', 'lib', 'zig']",
+    "total 181232",
+    "drwxr-xr-x  4 user user       128 Dec 24 00:17 .",
+    "drwxr-xr-x 16 user user      4096 Dec 24 00:17 ..",
+    "-rw-r--r--  1 user user      1080 Dec 24 00:17 LICENSE",
+    "-rw-r--r--  1 user user     31295 Dec 24 00:17 README.md"
+   ],
+   "out_lines": 8
+  },
+  {
+   "id": "a-24",
+   "kind": "test",
+   "label": "Zig werkt? en kan hij naar Windows kruiscompileren?",
+   "ts_start": 1798071465.8609526,
+   "ts_end": 1798071568.5592668,
+   "duration": 102.689,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '\nZ=/tmp/venv/lib/python3.11/site-packages/ziglang/zig\nls -la $Z && echo \"--- versie ---\" && $Z version && echo \"--- targets ---\" && $Z targets 2>/dev/null | head -3\nmkdir -p /tmp/winproef && cd /tmp/winproef\ncat > hallo.c <<EOF\n#include <stdio.h>\nint main(void) { printf(\"Interstate 76 poort \u2014 dit draait op Windows!\\\\n\"); return 0; }\nEOF\necho \"=== Linux-binary ===\"; $Z cc -target x86_64-linux-gnu hallo.c -o hallo_linux 2>&1 | tail -2 && file hallo_linux | cut -c1-90 && ./hallo_linux\necho \"=== WINDOWS-.exe ===\"; $Z cc -target x86_64-windows-gnu hallo.c -o hallo.exe 2>&1 | tail -3 && file hallo.exe | cut -c1-110 && ls -la hallo.exe\n'",
+   "exit": 0,
+   "out_tail": [
+    "-rwxr-xr-x 1 user user 185530576 Dec 24 00:17 /tmp/venv/lib/python3.11/site-packages/ziglang/zig",
+    "--- versie ---",
+    "0.17.1",
+    "--- targets ---",
+    ".{",
+    "    .arch = .{",
+    "        \"aarch64\",",
+    "=== Linux-binary ===",
+    "Interstate 76 poort \u2014 dit draait op Windows!",
+    "=== WINDOWS-.exe ===",
+    "-rwxr-xr-x 1 user user 826880 Dec 24 00:19 hallo.exe",
+    "",
+    "bash: line 9: file: command not found",
+    "bash: line 10: file: command not found"
+   ],
+   "out_lines": 14
+  },
+  {
+   "id": "a-25",
+   "kind": "test",
+   "label": "hallo.exe is een echte Windows-PE? header uitgelezen",
+   "ts_start": 1798071581.4325578,
+   "ts_end": 1798071581.4643242,
+   "duration": 0.02,
+   "ok": true,
+   "detail": "",
+   "cmd": "python3 -",
+   "exit": 0,
+   "out_tail": [
+    "  omvang            : 826880 bytes",
+    "  magic             : b'MZ' -> MZ",
+    "  PE-header offset  : 0x78",
+    "  PE-handtekening   : b'PE\\x00\\x00' -> geldig",
+    "  architectuur      : x86-64 (AMD64)",
+    "  aantal secties    : 7",
+    "  optische header   : PE32+ (64-bit)",
+    "  subsystem         : Windows console",
+    "  herkenbare strings: ['!This program cannot be run in DOS mode.$', '`.rdata', '@.buildid>', '@.data', '.pdata', '.reloc']"
+   ],
+   "out_lines": 9
+  },
+  {
+   "id": "a-26",
+   "kind": "build",
+   "label": "eigen C++-data-laag + terrein-renderer naar Windows",
+   "ts_start": 1798071591.10103,
+   "ts_end": 1798071664.9382308,
+   "duration": 73.82,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '\nZ=/tmp/venv/lib/python3.11/site-packages/ziglang/zig\nmkdir -p /tmp/winpoort && cd /tmp/winpoort\ncp -r /home/user/i27/poort ./poort\necho \"--- probeer C++23 naar Windows ---\"\n$Z c++ -target x86_64-windows-gnu -std=c++23 -O2 -static \\\n   poort/data/data.cpp poort/render/terrein_render.cpp -I poort/render -o i76_terrain.exe 2>&1 | head -12\necho \"--- resultaat ---\"; ls -la i76_terrain.exe 2>&1 | tail -1\n'",
+   "exit": 0,
+   "out_tail": [
+    "--- probeer C++23 naar Windows ---",
+    "--- resultaat ---",
+    "-rwxr-xr-x 1 user user 526336 Dec 24 00:21 i76_terrain.exe"
+   ],
+   "out_lines": 3
+  },
+  {
+   "id": "a-27",
+   "kind": "test",
+   "label": "i76_terrain.exe: PE-controle + welke DLL's heeft hij nodig?",
+   "ts_start": 1798071674.5944502,
+   "ts_end": 1798071674.617852,
+   "duration": 0.013,
+   "ok": true,
+   "detail": "",
+   "cmd": "python3 -",
+   "exit": 0,
+   "out_tail": [
+    "  omvang        : 526336 bytes",
+    "  geldige PE    : True",
+    "  architectuur  : x86-64 (AMD64) | secties: 7",
+    "  header        : PE32+ 64-bit | subsystem: Windows console",
+    "  import-DLL's  : ['api-ms-win-crt-heap-l1-1-0.dll', 'api-ms-win-crt-locale-l1-1-0.dll', 'api-ms-win-crt-math-l1-1-0.dll', 'api-ms-win-crt-runtime-l1-1-0.dll', 'api-ms-win-crt-stdio-l1-1-0.dll', 'api-ms-win-crt-string-l1-1-0.dll', 'KERNEL32.dll', 'api-ms-win-crt-environment-l1-1-0.dll', 'api-ms-win-crt-filesystem-l1-1-0.dll', 'api-ms-win-crt-private-l1-1-0.dll', 'api-ms-win-crt-convert-l1-1-0.dll']",
+    "  sectienamen   : ['.text', '.rdata', '.buildid', '.data', '.pdata', '.tls', '.reloc']"
+   ],
+   "out_lines": 6
+  },
+  {
+   "id": "a-28",
+   "kind": "build",
+   "label": "testprogramma + terrein-renderer als Windows-.exe bouwen",
+   "ts_start": 1798071689.327915,
+   "ts_end": 1798071694.153444,
+   "duration": 4.815,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '\nZ=/tmp/venv/lib/python3.11/site-packages/ziglang/zig\ncd /tmp/winpoort\n$Z c++ -target x86_64-windows-gnu -std=c++23 -O2 -static \\\n   poort/data/data.cpp poort/tests/test_data.cpp -o i76_datatest.exe 2>&1 | head -6\nls -la *.exe\necho \"--- zelfde bron als Linux-binary, ter vergelijking ---\"\ng++ -std=c++23 -O2 -o datatest_linux poort/data/data.cpp poort/tests/test_data.cpp 2>&1 | head -3\n./datatest_linux /home/user/i27/i76install/missions 2>&1 | tail -2\necho \"--- exe-copy naar de repo ---\"\nmkdir -p /home/user/i27/poort/windows\ncp i76_terrain.exe i76_datatest.exe /home/user/i27/poort/windows/\nls -la /home/user/i27/poort/windows/\n'",
+   "exit": 0,
+   "out_tail": [
+    "-rwxr-xr-x 1 user user 501248 Dec 24 00:21 i76_datatest.exe",
+    "-rwxr-xr-x 1 user user 526336 Dec 24 00:21 i76_terrain.exe",
+    "--- zelfde bron als Linux-binary, ter vergelijking ---",
+    "",
+    "== UITKOMST: 34 OK, 0 FOUT ==",
+    "--- exe-copy naar de repo ---",
+    "total 1008",
+    "drwxr-xr-x 2 user user     60 Dec 24 00:21 .",
+    "drwxr-xr-x 6 user user    128 Dec 24 00:21 ..",
+    "-rwxr-xr-x 1 user user 501248 Dec 24 00:21 i76_datatest.exe",
+    "-rwxr-xr-x 1 user user 526336 Dec 24 00:21 i76_terrain.exe"
+   ],
+   "out_lines": 11
+  },
+  {
+   "id": "a-29",
+   "kind": "test",
+   "label": "beide Windows-.exe's verifi\u00ebren",
+   "ts_start": 1798071707.1382773,
+   "ts_end": 1798071707.1612647,
+   "duration": 0.012,
+   "ok": true,
+   "detail": "",
+   "cmd": "python3 -",
+   "exit": 0,
+   "out_tail": [
+    "  i76_datatest.exe            501248 B | MZ True | PE True | x86-64 | console",
+    "  i76_terrain.exe             526336 B | MZ True | PE True | x86-64 | console"
+   ],
+   "out_lines": 2
+  },
+  {
+   "id": "a-30",
+   "kind": "read",
+   "label": "zijn perl en m4 aanwezig?",
+   "ts_start": 1798071730.871323,
+   "ts_end": 1798071736.6964288,
+   "duration": 5.81,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '\nfor b in perl m4 autoconf automake libtool make; do\n  p=$(command -v $b 2>/dev/null); echo \"  $b -> ${p:-AFWEZIG} $($b --version 2>/dev/null | head -1 | cut -c1-40)\"\ndone\necho \"--- autotools-spiegels op GitHub ---\"\nfor r in \"autotools-mirror/autoconf\" \"autotools-mirror/automake\" \"autotools-mirror/m4\" \"autotools-mirror/autoconf-archive\"; do\n  printf \"  %-32s master->HTTP %s | main->HTTP %s\\n\" \"$r\" \"$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 15 \"https://codeload.github.com/$r/tar.gz/refs/heads/master\")\" \"$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 15 \"https://codeload.github.com/$r/tar.gz/refs/heads/main\")\"\ndone\n'",
+   "exit": 0,
+   "out_tail": [
+    "  perl -> /usr/bin/perl ",
+    "  m4 -> AFWEZIG ",
+    "  autoconf -> AFWEZIG ",
+    "  automake -> AFWEZIG ",
+    "  libtool -> AFWEZIG ",
+    "  make -> /usr/bin/make GNU Make 4.3",
+    "--- autotools-spiegels op GitHub ---",
+    "  autotools-mirror/autoconf        master->HTTP 200 | main->HTTP 404",
+    "  autotools-mirror/automake        master->HTTP 200 | main->HTTP 404",
+    "  autotools-mirror/m4              master->HTTP 200 | main->HTTP 404",
+    "  autotools-mirror/autoconf-archive master->HTTP 404 | main->HTTP 404"
+   ],
+   "out_lines": 11
+  },
+  {
+   "id": "a-31",
+   "kind": "search",
+   "label": "X11Libre-organisatie: welke repo's zijn er?",
+   "ts_start": 1798071768.84723,
+   "ts_end": 1798071771.7986875,
+   "duration": 2.937,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c '\ncurl -s --max-time 25 \"https://api.github.com/orgs/X11Libre/repos?per_page=100\" | python3 -c \"\nimport sys,json\nd=json.load(sys.stdin)\nif isinstance(d,dict): print(\\\"   \\\", str(d)[:150]); raise SystemExit\nfor r in sorted(d, key=lambda x:-x[\\\"stargazers_count\\\"]):\n    print(\\\"   %-34s stars %-5s branch %-8s\\\" % (r[\\\"name\\\"], r[\\\"stargazers_count\\\"], r[\\\"default_branch\\\"]))\n\"\n'",
+   "exit": 0,
+   "out_tail": [
+    "   xf86-video-tdfx                    stars 3     branch master  ",
+    "   xf86-input-void                    stars 2     branch master  ",
+    "   ports-alpine                       stars 2     branch master  ",
+    "   xf86-input-wacom                   stars 1     branch master  ",
+    "   .github                            stars 1     branch master  ",
+    "   devtools                           stars 1     branch master  ",
+    "   xf86-video-armsoc                  stars 1     branch master  ",
+    "   mirror.fdo.libX11                  stars 1     branch master  ",
+    "   mirror.fdo.font-util               stars 1     branch master  ",
+    "   mirror.fdo.drm                     stars 1     branch master  ",
+    "   mirror.fdo.xorgproto               stars 1     branch master  ",
+    "   mirror.fdo.piglit                  stars 1     branch dither  ",
+    "   mirror.fdo.freetype                stars 1     branch master  ",
+    "   mirror.fdo.xset                    stars 1     branch master  ",
+    "   action-build-driver                stars 1     branch master  ",
+    "   xf86-input-egalax                  stars 1     branch master  ",
+    "   mpbt-workspace                     stars 1     branch master  ",
+    "   x11spec                            stars 0     branch master  ",
+    "   website                            stars 0     branch master  ",
+    "   mirror.fdo.pixman                  stars 0     branch master  ",
+    "   mirror.fdo.xcbproto                stars 0     branch master  ",
+    "   mirror.fdo.libXau                  stars 0     branch master  ",
+    "   mirror.fdo.libxkbfile              stars 0     branch CYGWIN  ",
+    "   mirror.fdo.libfontenc              stars 0     branch master  ",
+    "   mirror.fdo.libXfont                stars 0     branch master  ",
+    "   mirror.fdo.libXdmcp                stars 0     branch master  ",
+    "   mirror.fdo.libXfixes               stars 0     branch master  ",
+    "   mirror.fdo.libxcb                  stars 0     branch master  ",
+    "   mirror.fdo.libxcb-util             stars 0     branch master  ",
+    "   mirror.fdo.libxcb-image            stars 0     branch master  ",
+    "   mirror.fdo.libxcb-wm               stars 0     branch master  ",
+    "   mirror.fdo.libxcvt                 stars 0     branch master  ",
+    "   mirror.fdo.xts                     stars 0     branch master  ",
+    "   mirror.fdo.rendercheck             stars 0     branch master  ",
+    "   mirror.fdo.pthread-stubs           stars 0     branch master  ",
+    "   mirror.fdo.libxtrans               stars 0     branch master  ",
+    "   mirror.fdo.libxcb-render-util      stars 0     branch master  ",
+    "   mirror.fdo.libxcb-keysyms          stars 0     branch master  ",
+    "   mirror.fdo.xorg-macros             stars 0     branch master  ",
+    "   xf86-video-scfb                    stars 0     branch master  "
+   ],
+   "out_lines": 100
   }
  ],
  "feed": [
@@ -3306,6 +4434,419 @@
    "kind": "gap",
    "text": "gap #26 [opgelost]: Live cockpit moet nauwkeuriger, live uitbreidbaar en altijd in beweging zijn",
    "detail": "cockpit v2: st.py run/act/file meten zelf; SSE-push met terugval op pollen; panelen + panel-html voor nieuwe vormen; eigen logs worden live gelezen; 13/13 beeldcontroles groen, 0 runtime-fouten. Zie re/progress/COCKPIT_V2.md"
+  },
+  {
+   "ts": 1798070564.8104265,
+   "t": "00:02:44",
+   "kind": "read",
+   "text": "\u25b6 stand Godot-build opnemen",
+   "detail": "bash -c 'echo objecten $(find /tmp/godot-src -name '\"'\"'*.o'\"'\"' | wc -l)/2088 | compilers $(ps aux | grep -c '\"'\"'[c]c1plus'\"'\"') | bin: $(ls /tmp/godot-src/bin 2>/dev/null | tr '\"'\"'\\n'\"'\"' '\"'\"' '\"'\"'); tail -2 /tmp/godot-build.log'"
+  },
+  {
+   "ts": 1798070564.8997965,
+   "t": "00:02:44",
+   "kind": "read",
+   "text": "\u2714 stand Godot-build opnemen",
+   "detail": "exit 0 \u00b7 0.1s \u00b7 5 regels"
+  },
+  {
+   "ts": 1798070589.8996737,
+   "t": "00:03:09",
+   "kind": "panel",
+   "text": "paneel: Volgende poortstappen (echte volgorde)",
+   "detail": "vorm timeline"
+  },
+  {
+   "ts": 1798070589.9949987,
+   "t": "00:03:09",
+   "kind": "write",
+   "text": "\u25b6 wachtrij en paneel bijgewerkt",
+   "detail": "echo 9 stappen in de wachtrij, tijdlijn-paneel staat live"
+  },
+  {
+   "ts": 1798070590.0081224,
+   "t": "00:03:10",
+   "kind": "write",
+   "text": "\u2714 wachtrij en paneel bijgewerkt",
+   "detail": "exit 0 \u00b7 0.0s \u00b7 1 regels"
+  },
+  {
+   "ts": 1798070671.0002959,
+   "t": "00:04:31",
+   "kind": "start",
+   "text": "Poort P0.1 + P0.2: Godot-build afmaken en bewijzen dat hij hier pixels kan renderen",
+   "detail": "pauze vooraf 1u 18m"
+  },
+  {
+   "ts": 1798070671.1017191,
+   "t": "00:04:31",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: P0 afmaken \u2014 vier dingen, en twee zijn echte bewijspunten",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798070671.1962295,
+   "t": "00:04:31",
+   "kind": "write",
+   "text": "P0-tekst live op het dashboard gezet",
+   "detail": "vier stappen als paneel, direct zichtbaar zonder herladen"
+  },
+  {
+   "ts": 1798070671.2861788,
+   "t": "00:04:31",
+   "kind": "step",
+   "text": "P0.1 \u2014 stand van de Godot-build opnemen",
+   "detail": ""
+  },
+  {
+   "ts": 1798070671.378544,
+   "t": "00:04:31",
+   "kind": "read",
+   "text": "\u25b6 Godot-build: objecten, compilers, binary",
+   "detail": "find /tmp/godot-src -name '*.o' '|' wc '-l;' ps aux '|' grep -c '[c]c1plus;' ls -la /tmp/godot-src/bin '2>&1' '|' tail '-3;' tail -2 /tmp/godot-build.log"
+  },
+  {
+   "ts": 1798070671.3970916,
+   "t": "00:04:31",
+   "kind": "read",
+   "text": "\u2716 Godot-build: objecten, compilers, binary",
+   "detail": "exit 1 \u00b7 0.0s \u00b7 2 regels"
+  },
+  {
+   "ts": 1798070675.7089667,
+   "t": "00:04:35",
+   "kind": "read",
+   "text": "\u25b6 Godot-build: objecten, compilers, binary",
+   "detail": "bash -c 'echo objecten: $(find /tmp/godot-src -name '\"'\"'*.o'\"'\"' | wc -l); echo compilers: $(ps aux | grep -c '\"'\"'[c]c1plus'\"'\"'); ls -la /tmp/godot-src/bin 2>&1 | tail -3; tail -2 /tmp/godot-build.log'"
+  },
+  {
+   "ts": 1798070675.8166623,
+   "t": "00:04:35",
+   "kind": "read",
+   "text": "\u2714 Godot-build: objecten, compilers, binary",
+   "detail": "exit 0 \u00b7 0.1s \u00b7 5 regels"
+  },
+  {
+   "ts": 1798070695.6578028,
+   "t": "00:04:55",
+   "kind": "step",
+   "text": "P0.2 \u2014 aftasten: welke render-mogelijkheden zijn hier aanwezig?",
+   "detail": "vorige stap 24s"
+  },
+  {
+   "ts": 1798070695.7423654,
+   "t": "00:04:55",
+   "kind": "read",
+   "text": "\u25b6 GL/EGL-runtime en headers in deze omgeving",
+   "detail": "bash -c '\necho \"--- runtime bibliotheken ---\"\nfor l in libGL.so.1 libEGL.so.1 libGLESv2.so.2 libOSMesa.so.8 libgbm.so.1 libvulkan.so.1; do\n  p=$(ldconfig -p 2>/dev/null | grep -m1 \"$l \" | awk \"{print \\$NF}\")\n  if [ -z \"$p\" ]; then p=$(ls /usr/lib/x86_64-linux-gnu/$l /lib/x86_64-linux-gnu/$l 2>/dev/null | head -1); fi\n  echo \"  $l -> ${p:-AFWEZIG}\"\ndone\necho \"--- dev-headers ---\"\nfor h in GL/gl.h GLES3/gl3.h EGL/egl.h X11/Xlib.h vulkan/vulkan.h; do\n  found=$(find /usr/include -name \"$(basename $h)\" -path \"*$(dirname $h)*\" 2>/dev/null | head -1)\n  echo \"  $h -> ${found:-AFWEZIG}\"\ndone\necho \"--- rendering-devices ---\"; ls /dev/dri 2>&1 | head -2; echo \"  DISPLAY=${DISPLAY:-leeg}\"\necho \"--- software-renderers die al aanwezig zijn ---\"\nls /usr/lib/x86_64-linux-gnu/dri/ 2>/dev/null | head -5 || echo \"  geen dri-stuurprogrammamap\"\n'"
+  },
+  {
+   "ts": 1798070696.2907073,
+   "t": "00:04:56",
+   "kind": "read",
+   "text": "\u2714 GL/EGL-runtime en headers in deze omgeving",
+   "detail": "exit 0 \u00b7 0.5s \u00b7 17 regels"
+  },
+  {
+   "ts": 1798070723.3887684,
+   "t": "00:05:23",
+   "kind": "search",
+   "text": "\u25b6 bron bereikbaar voor Mesa + Khronos-headers + Xvfb",
+   "detail": "bash -c '\nfor u in \"https://codeload.github.com/mesa3d/mesa/tar.gz/refs/heads/main\" \"https://codeload.github.com/KhronosGroup/OpenGL-Registry/tar.gz/refs/heads/main\" \"https://codeload.github.com/KhronosGroup/EGL-Registry/tar.gz/refs/heads/main\" \"https://codeload.github.com/mirror/xvfb/tar.gz/refs/heads/master\"; do\n  code=$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 25 \"$u\")\n  size=$(curl -s -o /dev/null -w \"%{size_download}\" --max-time 25 \"$u\" 2>/dev/null)\n  echo \"  HTTP $code  $u\"\ndone\necho \"--- meson/ninja klaar? ---\"; /tmp/venv/bin/meson --version; /tmp/venv/bin/ninja --version\necho \"--- pip-pakketten die kunnen helpen ---\"; /tmp/venv/bin/pip download --no-deps -d /tmp/pipdl moderngl 2>&1 | tail -2\n'"
+  },
+  {
+   "ts": 1798070743.8433444,
+   "t": "00:05:43",
+   "kind": "search",
+   "text": "\u2714 bron bereikbaar voor Mesa + Khronos-headers + Xvfb",
+   "detail": "exit 0 \u00b7 20s \u00b7 10 regels"
+  },
+  {
+   "ts": 1798070763.1139805,
+   "t": "00:06:03",
+   "kind": "search",
+   "text": "\u25b6 twee routes naar een GL-stack: Mesa-bron en npm headless-gl",
+   "detail": "bash -c '\necho \"=== A. juiste Mesa-ref op GitHub ===\"\nfor ref in \"mesa-24.2.0\" \"mesa-24.3.0\" \"24.2\" \"main\" \"master\"; do\n  code=$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 20 \"https://codeload.github.com/mesa3d/mesa/tar.gz/refs/tags/$ref\")\n  echo \"  tag $ref -> HTTP $code\"\ndone\ncode=$(curl -s --max-time 20 \"https://api.github.com/repos/mesa3d/mesa/tags?per_page=3\" | python3 -c \"import sys,json;print([t[\\\"name\\\"] for t in json.load(sys.stdin)])\" 2>/dev/null)\necho \"  nieuwste tags via API: $code\"\necho\necho \"=== B. npm headless-gl (bundelt GL/EGL) ===\"\ncd /tmp && mkdir -p glproef && cd glproef && npm view gl version 2>&1 | head -2\nnpm pack gl --silent 2>&1 | tail -1\nls -la *.tgz 2>/dev/null | head -2\n'"
+  },
+  {
+   "ts": 1798070769.1232123,
+   "t": "00:06:09",
+   "kind": "search",
+   "text": "\u2714 twee routes naar een GL-stack: Mesa-bron en npm headless-gl",
+   "detail": "exit 0 \u00b7 6.0s \u00b7 12 regels"
+  },
+  {
+   "ts": 1798070870.3003104,
+   "t": "00:07:50",
+   "kind": "step",
+   "text": "P0.2 \u2014 Mesa-bron ophalen (spiegel die w\u00e9l bereikbaar is)",
+   "detail": "vorige stap 2m 55s"
+  },
+  {
+   "ts": 1798071098.5694594,
+   "t": "00:11:38",
+   "kind": "step",
+   "text": "P0.1 \u2014 Godot-build afronden en binary testen",
+   "detail": "vorige stap 3m 48s"
+  },
+  {
+   "ts": 1798071138.5868688,
+   "t": "00:12:18",
+   "kind": "test",
+   "text": "\u25b6 Godot-binary: draaien en versie opvragen",
+   "detail": "bash -c '\nB=/tmp/godot-src/bin/godot.linuxbsd.editor.x86_64\nls -la $B\necho \"--- versie ---\"; $B --version 2>&1 | head -3\necho \"--- waar linkt hij tegen? ---\"; ldd $B 2>&1 | head -8\necho \"--- grootte en type ---\"; file $B 2>/dev/null | cut -c1-120\n'"
+  },
+  {
+   "ts": 1798071138.7460303,
+   "t": "00:12:18",
+   "kind": "test",
+   "text": "\u2714 Godot-binary: draaien en versie opvragen",
+   "detail": "exit 0 \u00b7 0.1s \u00b7 9 regels"
+  },
+  {
+   "ts": 1798071143.1568742,
+   "t": "00:12:23",
+   "kind": "step",
+   "text": "P0.2 \u2014 het beslissende experiment: probe.gd laten renderen",
+   "detail": "vorige stap 45s"
+  },
+  {
+   "ts": 1798071143.2143822,
+   "t": "00:12:23",
+   "kind": "test",
+   "text": "\u25b6 RENDERPROEF 1: headless + gl_compatibility",
+   "detail": "bash -c '\ncd /tmp/godotrender && rm -f frame.png\ntimeout 60 /tmp/godot-src/bin/godot.linuxbsd.editor.x86_64 --headless --script probe.gd 2>&1 | head -30\necho \"--- frame.png? ---\"; ls -la /tmp/godotrender/frame.png 2>&1 | tail -1\n'"
+  },
+  {
+   "ts": 1798071144.4109905,
+   "t": "00:12:24",
+   "kind": "test",
+   "text": "\u2714 RENDERPROEF 1: headless + gl_compatibility",
+   "detail": "exit 0 \u00b7 1.2s \u00b7 10 regels"
+  },
+  {
+   "ts": 1798071152.968569,
+   "t": "00:12:32",
+   "kind": "test",
+   "text": "\u25b6 RENDERPROEF 2: headless, dummy-driver, volledige diagnose",
+   "detail": "bash -c '\ncd /tmp/godotrender && rm -f frame.png\ntimeout 60 /tmp/godot-src/bin/godot.linuxbsd.editor.x86_64 --headless --display-driver headless --script probe.gd 2>&1 | head -35\necho \"--- frame.png? ---\"; ls -la /tmp/godotrender/frame.png 2>&1 | tail -1\n'"
+  },
+  {
+   "ts": 1798071154.1666172,
+   "t": "00:12:34",
+   "kind": "test",
+   "text": "\u2714 RENDERPROEF 2: headless, dummy-driver, volledige diagnose",
+   "detail": "exit 0 \u00b7 1.2s \u00b7 22 regels"
+  },
+  {
+   "ts": 1798071213.8575916,
+   "t": "00:13:33",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: BEWIJSPUNT 1 uitkomst \u2014 Godot renderen",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798071214.0021012,
+   "t": "00:13:33",
+   "kind": "read",
+   "text": "\u25b6 keten-bouw: eerste tussenstand",
+   "detail": "bash -c 'tail -6 /tmp/chain.log 2>/dev/null; echo; ls /tmp/xroot/include 2>/dev/null | tr '\"'\"'\\n'\"'\"' '\"'\"' '\"'\"''"
+  },
+  {
+   "ts": 1798071214.0165436,
+   "t": "00:13:34",
+   "kind": "read",
+   "text": "\u2714 keten-bouw: eerste tussenstand",
+   "detail": "exit 0 \u00b7 0.0s \u00b7 8 regels"
+  },
+  {
+   "ts": 1798071448.3330443,
+   "t": "00:17:28",
+   "kind": "start",
+   "text": "Poort P0.3: bewijzen dat ik hier een Windows-.exe kan maken",
+   "detail": "pauze vooraf 1u 31m"
+  },
+  {
+   "ts": 1798071448.3840048,
+   "t": "00:17:28",
+   "kind": "step",
+   "text": "route 1: Zig-compiler via PyPI (kruiscompileert naar Windows)",
+   "detail": ""
+  },
+  {
+   "ts": 1798071448.4473698,
+   "t": "00:17:28",
+   "kind": "search",
+   "text": "\u25b6 PyPI: is er een Zig-compiler als pakket?",
+   "detail": "bash -c '\nfor p in ziglang ziglang-bin zig cc; do\n  echo \"--- $p ---\"\n  curl -s --max-time 25 \"https://pypi.org/pypi/$p/json\" | python3 -c \"\nimport sys,json\ntry:\n    d=json.load(sys.stdin); i=d[\\\"info\\\"]\n    print(\\\"   versie:\\\", i[\\\"version\\\"], \\\"| samenvatting:\\\", (i.get(\\\"summary\\\") or \\\"\\\")[:60])\n    for u in d[\\\"urls\\\"][:6]:\n        print(\\\"   \\\", u[\\\"filename\\\"], round(u[\\\"size\\\"]/1e6,1), \\\"MB\\\")\nexcept Exception as e: print(\\\"    niet gevonden\\\")\n\"\ndone\n'"
+  },
+  {
+   "ts": 1798071448.9601507,
+   "t": "00:17:28",
+   "kind": "search",
+   "text": "\u2714 PyPI: is er een Zig-compiler als pakket?",
+   "detail": "exit 0 \u00b7 0.5s \u00b7 18 regels"
+  },
+  {
+   "ts": 1798071453.7545147,
+   "t": "00:17:33",
+   "kind": "build",
+   "text": "\u25b6 ziglang installeren in de venv",
+   "detail": "bash -c '/tmp/venv/bin/pip install --quiet ziglang 2>&1 | tail -3; echo \"---\"; /tmp/venv/bin/python -c \"import ziglang, os; p=os.path.dirname(ziglang.__file__); print(\\\"  zig-map:\\\", p); print(\\\"  inhoud:\\\", sorted(os.listdir(p))[:8])\"; ls -la /tmp/venv/lib/python3.11/site-packages/ziglang/ 2>/dev/null | head -5'"
+  },
+  {
+   "ts": 1798071460.1710021,
+   "t": "00:17:40",
+   "kind": "build",
+   "text": "\u2714 ziglang installeren in de venv",
+   "detail": "exit 0 \u00b7 6.4s \u00b7 8 regels"
+  },
+  {
+   "ts": 1798071465.8609526,
+   "t": "00:17:45",
+   "kind": "test",
+   "text": "\u25b6 Zig werkt? en kan hij naar Windows kruiscompileren?",
+   "detail": "bash -c '\nZ=/tmp/venv/lib/python3.11/site-packages/ziglang/zig\nls -la $Z && echo \"--- versie ---\" && $Z version && echo \"--- targets ---\" && $Z targets 2>/dev/null | head -3\nmkdir -p /tmp/winproef && cd /tmp/winproef\ncat > hallo.c <<EOF\n#include <stdio.h>\nint main(void) { printf(\"Interstate 76 poort \u2014 dit draait op Windows!\\\\n\"); return 0; }\nEOF\necho \"=== Linux-binary ===\"; $Z cc -target x86_64-linux-gnu hallo.c -o hallo_linux 2>&1 | tail -2 && file hallo_linux | cut -c1-90 && ./hallo_linux\necho \"=== WINDOWS-.exe ===\"; $Z cc -target x86_64-windows-gnu hallo.c -o hallo.exe 2>&1 | tail -3 && file hallo.exe | cut -c1-110 && ls -la hallo.exe\n'"
+  },
+  {
+   "ts": 1798071568.5592668,
+   "t": "00:19:28",
+   "kind": "test",
+   "text": "\u2714 Zig werkt? en kan hij naar Windows kruiscompileren?",
+   "detail": "exit 0 \u00b7 1m 43s \u00b7 14 regels"
+  },
+  {
+   "ts": 1798071581.4325578,
+   "t": "00:19:41",
+   "kind": "test",
+   "text": "\u25b6 hallo.exe is een echte Windows-PE? header uitgelezen",
+   "detail": "python3 -"
+  },
+  {
+   "ts": 1798071581.4643242,
+   "t": "00:19:41",
+   "kind": "test",
+   "text": "\u2714 hallo.exe is een echte Windows-PE? header uitgelezen",
+   "detail": "exit 0 \u00b7 0.0s \u00b7 9 regels"
+  },
+  {
+   "ts": 1798071591.030765,
+   "t": "00:19:51",
+   "kind": "step",
+   "text": "onze eigen C++-data-laag compileren naar Windows-.exe",
+   "detail": "vorige stap 2m 23s"
+  },
+  {
+   "ts": 1798071591.10103,
+   "t": "00:19:51",
+   "kind": "build",
+   "text": "\u25b6 eigen C++-data-laag + terrein-renderer naar Windows",
+   "detail": "bash -c '\nZ=/tmp/venv/lib/python3.11/site-packages/ziglang/zig\nmkdir -p /tmp/winpoort && cd /tmp/winpoort\ncp -r /home/user/i27/poort ./poort\necho \"--- probeer C++23 naar Windows ---\"\n$Z c++ -target x86_64-windows-gnu -std=c++23 -O2 -static \\\n   poort/data/data.cpp poort/render/terrein_render.cpp -I poort/render -o i76_terrain.exe 2>&1 | head -12\necho \"--- resultaat ---\"; ls -la i76_terrain.exe 2>&1 | tail -1\n'"
+  },
+  {
+   "ts": 1798071664.9382308,
+   "t": "00:21:04",
+   "kind": "build",
+   "text": "\u2714 eigen C++-data-laag + terrein-renderer naar Windows",
+   "detail": "exit 0 \u00b7 1m 14s \u00b7 3 regels"
+  },
+  {
+   "ts": 1798071674.5944502,
+   "t": "00:21:14",
+   "kind": "test",
+   "text": "\u25b6 i76_terrain.exe: PE-controle + welke DLL's heeft hij nodig?",
+   "detail": "python3 -"
+  },
+  {
+   "ts": 1798071674.617852,
+   "t": "00:21:14",
+   "kind": "test",
+   "text": "\u2714 i76_terrain.exe: PE-controle + welke DLL's heeft hij nodig?",
+   "detail": "exit 0 \u00b7 0.0s \u00b7 6 regels"
+  },
+  {
+   "ts": 1798071689.327915,
+   "t": "00:21:29",
+   "kind": "build",
+   "text": "\u25b6 testprogramma + terrein-renderer als Windows-.exe bouwen",
+   "detail": "bash -c '\nZ=/tmp/venv/lib/python3.11/site-packages/ziglang/zig\ncd /tmp/winpoort\n$Z c++ -target x86_64-windows-gnu -std=c++23 -O2 -static \\\n   poort/data/data.cpp poort/tests/test_data.cpp -o i76_datatest.exe 2>&1 | head -6\nls -la *.exe\necho \"--- zelfde bron als Linux-binary, ter vergelijking ---\"\ng++ -std=c++23 -O2 -o datatest_linux poort/data/data.cpp poort/tests/test_data.cpp 2>&1 | head -3\n./datatest_linux /home/user/i27/i76install/missions 2>&1 | tail -2\necho \"--- exe-copy naar de repo ---\"\nmkdir -p /home/user/i27/poort/windows\ncp i76_terrain.exe i76_datatest.exe /home/user/i27/poort/windows/\nls -la /home/user/i27/poort/windows/\n'"
+  },
+  {
+   "ts": 1798071694.153444,
+   "t": "00:21:34",
+   "kind": "build",
+   "text": "\u2714 testprogramma + terrein-renderer als Windows-.exe bouwen",
+   "detail": "exit 0 \u00b7 4.8s \u00b7 11 regels"
+  },
+  {
+   "ts": 1798071707.1382773,
+   "t": "00:21:47",
+   "kind": "test",
+   "text": "\u25b6 beide Windows-.exe's verifi\u00ebren",
+   "detail": "python3 -"
+  },
+  {
+   "ts": 1798071707.1612647,
+   "t": "00:21:47",
+   "kind": "test",
+   "text": "\u2714 beide Windows-.exe's verifi\u00ebren",
+   "detail": "exit 0 \u00b7 0.0s \u00b7 2 regels"
+  },
+  {
+   "ts": 1798071707.2192411,
+   "t": "00:21:47",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: BEWIJSPUNT 2 uitkomst \u2014 Windows-.exe",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798071707.3723822,
+   "t": "00:21:47",
+   "kind": "gap",
+   "text": "gap #27 [opgelost]: Bewijspunt: kan ik hier een Windows-.exe maken?",
+   "detail": "JA. Zig 0.17.1 via PyPI; onze eigen C++-data-laag en terrein-renderer gecompileerd tot geldige 64-bit PE's (x86-64, console, imports alleen KERNEL32 + Windows-CRT). Staan in poort/windows/. Kan ze hier niet uitvoeren (geen wine)."
+  },
+  {
+   "ts": 1798071730.8094647,
+   "t": "00:22:10",
+   "kind": "step",
+   "text": "autotools zelf bouwen \u2014 de blokkade weghalen",
+   "detail": "vorige stap 2m 20s"
+  },
+  {
+   "ts": 1798071730.871323,
+   "t": "00:22:10",
+   "kind": "read",
+   "text": "\u25b6 zijn perl en m4 aanwezig?",
+   "detail": "bash -c '\nfor b in perl m4 autoconf automake libtool make; do\n  p=$(command -v $b 2>/dev/null); echo \"  $b -> ${p:-AFWEZIG} $($b --version 2>/dev/null | head -1 | cut -c1-40)\"\ndone\necho \"--- autotools-spiegels op GitHub ---\"\nfor r in \"autotools-mirror/autoconf\" \"autotools-mirror/automake\" \"autotools-mirror/m4\" \"autotools-mirror/autoconf-archive\"; do\n  printf \"  %-32s master->HTTP %s | main->HTTP %s\\n\" \"$r\" \"$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 15 \"https://codeload.github.com/$r/tar.gz/refs/heads/master\")\" \"$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 15 \"https://codeload.github.com/$r/tar.gz/refs/heads/main\")\"\ndone\n'"
+  },
+  {
+   "ts": 1798071736.6964288,
+   "t": "00:22:16",
+   "kind": "read",
+   "text": "\u2714 zijn perl en m4 aanwezig?",
+   "detail": "exit 0 \u00b7 5.8s \u00b7 11 regels"
+  },
+  {
+   "ts": 1798071768.84723,
+   "t": "00:22:48",
+   "kind": "search",
+   "text": "\u25b6 X11Libre-organisatie: welke repo's zijn er?",
+   "detail": "bash -c '\ncurl -s --max-time 25 \"https://api.github.com/orgs/X11Libre/repos?per_page=100\" | python3 -c \"\nimport sys,json\nd=json.load(sys.stdin)\nif isinstance(d,dict): print(\\\"   \\\", str(d)[:150]); raise SystemExit\nfor r in sorted(d, key=lambda x:-x[\\\"stargazers_count\\\"]):\n    print(\\\"   %-34s stars %-5s branch %-8s\\\" % (r[\\\"name\\\"], r[\\\"stargazers_count\\\"], r[\\\"default_branch\\\"]))\n\"\n'"
+  },
+  {
+   "ts": 1798071771.7986875,
+   "t": "00:22:51",
+   "kind": "search",
+   "text": "\u2714 X11Libre-organisatie: welke repo's zijn er?",
+   "detail": "exit 0 \u00b7 2.9s \u00b7 100 regels"
+  },
+  {
+   "ts": 1798071813.6292913,
+   "t": "00:23:33",
+   "kind": "note",
+   "text": "P0.3 BEWEZEN: twee echte 64-bit Windows-.exe's gemaakt met Zig 0.17.1 via PyPI. Onze eigen C++-data-laag en terrein-renderer. Imports alleen KERNEL32 + Windows-CRT, dus niets te installeren. Eerlijk voorbehoud: hier niet uitvoerbaar (geen wine).",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3440,6 +4981,74 @@
    "ts": 1798070260.787405,
    "t": "23:57:40",
    "html": "\n<div style=\"display:flex;gap:.6em;align-items:stretch\">\n  <div style=\"flex:1;background:#0a1120;border:1px solid #23406e;border-radius:.4em;padding:.35em .5em\">\n    <div class=\"lbl\">wat het renderen opleverde</div>\n    <div style=\"font-size:1.05em;line-height:1.35\">De impassable-vlag zit <b class=\"amb\">ook midden in de kaart</b>, niet alleen op de rand.\n      Onze eigen meting over 40 missies: <b class=\"cyn\">7,85%</b> van alle grond binnenin draagt hem \u2014 in A01 zelfs <b class=\"cyn\">13,84%</b>.</div>\n    <div class=\"tick\" style=\"margin-top:.3em\">Twee losse implementaties (Python + C++) komen op dezelfde getallen uit.</div>\n  </div>\n  <div style=\"width:8.5em;background:#1c1108;border:1px solid #7c2d12;border-radius:.4em;padding:.35em .5em;text-align:center\">\n    <div class=\"lbl\">A01</div>\n    <div class=\"mono\" style=\"font-size:1.9em;font-weight:700;color:#fbbf24\" id=\"i76pct\">13,84%</div>\n    <div class=\"tick\">grond binnenin impassable</div>\n  </div>\n</div>\n<script>\n  // dit script wordt uitgevoerd zodra het paneel verschijnt \u2014 live, zonder herladen\n  var el = document.getElementById(\"i76pct\");\n  if (el) { var n = 20199, d = 145924; el.title = n + \" van \" + d + \" samples\"; }\n</script>"
+  },
+  {
+   "id": "p-volgende-poortstappen--echte-volgorde-",
+   "title": "Volgende poortstappen (echte volgorde)",
+   "type": "timeline",
+   "data": [
+    {
+     "t": "nu",
+     "text": "P0.1 Godot-build afmaken \u2014 loopt, 2097 objecten"
+    },
+    {
+     "t": "daarna",
+     "text": "P0.2 bewijzen dat Godot hier pixels kan renderen"
+    },
+    {
+     "t": "daarna",
+     "text": "P0.3 bewijzen dat ik hier een Windows-.exe kan maken"
+    },
+    {
+     "t": "daarna",
+     "text": "P0.4 A01 in beeld in de engine"
+    },
+    {
+     "t": "dan",
+     "text": "P1 rijden \u2192 P2 vechten \u2192 P3 missie A01 af"
+    },
+    {
+     "t": "dan",
+     "text": "P4 modern gemak + 4K \u2192 P5 oplevering"
+    }
+   ],
+   "span": 1,
+   "order": 3,
+   "ts": 1798070589.9005675,
+   "t": "00:03:09"
+  },
+  {
+   "id": "p-p0-afmaken---vier-dingen--en-twee-zijn-e",
+   "title": "P0 afmaken \u2014 vier dingen, en twee zijn echte bewijspunten",
+   "type": "custom",
+   "data": null,
+   "span": 2,
+   "order": 2,
+   "ts": 1798070671.1026435,
+   "t": "00:04:31",
+   "html": "\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:.4em\">\n  <div style=\"background:#0a1120;border:1px solid #23406e;border-radius:.4em;padding:.4em .55em\">\n    <div class=\"mono cyn\" style=\"font-weight:700\">P0.1 \u00b7 Godot-build afmaken</div>\n    <div style=\"font-size:.95em;line-height:1.35;margin-top:.2em\">Loopt op dit moment: 2097 objectbestanden, nog 2 compilers actief, zit in de laatste map. Hieruit komt een draaiende Godot-binary in deze omgeving.</div>\n  </div>\n  <div style=\"background:#1c1108;border:1px solid #7c2d12;border-radius:.4em;padding:.4em .55em\">\n    <div class=\"mono amb\" style=\"font-weight:700\">P0.2 \u00b7 BEWIJSPUNT 1 \u2014 kan Godot hier pixels renderen?</div>\n    <div style=\"font-size:.95em;line-height:1.35;margin-top:.2em\">Het beslissende experiment; ik ga het niet beweren maar bewijzen. De bronnen zijn het oneens. Ik test het empirisch, en zo nodig bouw ik Xvfb + Mesa (llvmpipe) uit bron \u2014 meson en ninja staan klaar. Lukt het niet, dan val ik terug op onze eigen software-renderer die al bewezen werkt.</div>\n  </div>\n  <div style=\"background:#1c1108;border:1px solid #7c2d12;border-radius:.4em;padding:.4em .55em\">\n    <div class=\"mono amb\" style=\"font-weight:700\">P0.3 \u00b7 BEWIJSPUNT 2 \u2014 kan ik hier een Windows-.exe maken?</div>\n    <div style=\"font-size:.95em;line-height:1.35;margin-top:.2em\">Zonder dit kan ik je aan het eind niets geven dat jij kunt dubbelklikken, dus dit moet bewezen zijn v\u00f3\u00f3r we verder investeren. Route: mingw-w64-cross-compiler uit bron bouwen. Het lastigste stuk van P0; ik begin er apart aan.</div>\n  </div>\n  <div style=\"background:#0a1120;border:1px solid #23406e;border-radius:.4em;padding:.4em .55em\">\n    <div class=\"mono cyn\" style=\"font-weight:700\">P0.4 \u00b7 A01 in beeld brengen in de engine</div>\n    <div style=\"font-size:.95em;line-height:1.35;margin-top:.2em\">Het terrein dat ik al gerenderd heb, maar dan in een echt draaiend venster van de engine \u2014 met de gegevens die we al kunnen lezen. Dit is het moment waarop het spel echt \"aan\" staat.</div>\n  </div>\n</div>"
+  },
+  {
+   "id": "p-bewijspunt-1-uitkomst---godot-renderen",
+   "title": "BEWIJSPUNT 1 uitkomst \u2014 Godot renderen",
+   "type": "custom",
+   "data": null,
+   "span": 2,
+   "order": 1,
+   "ts": 1798071213.8588405,
+   "t": "00:13:33",
+   "html": "\n<div style=\"display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4em\">\n  <div style=\"background:#052e1f;border:1px solid #14532d;border-radius:.4em;padding:.4em .5em\">\n    <div class=\"lbl ok\">\u2713 BEWEZEN</div>\n    <div style=\"font-size:.95em;line-height:1.3;margin-top:.15em\">Godot 4.4.1 <b>bouwt \u00e9n draait hier</b>. Binary van 136,8 MB, linkt alleen tegen libm en libc. Voert GDScript uit.</div>\n  </div>\n  <div style=\"background:#1c0a0a;border:1px solid #7f1d1d;border-radius:.4em;padding:.4em .5em\">\n    <div class=\"lbl no\">\u2715 WEERLEGD (met bewijs)</div>\n    <div style=\"font-size:.95em;line-height:1.3;margin-top:.15em\">Deze build kan <b>geen pixels renderen</b>. Godot zelf: <span class=\"mono\">No renderers available</span>, en <span class=\"mono\">get_image()</span> geeft null via de dummy-rasterizer.</div>\n  </div>\n  <div style=\"background:#1c1108;border:1px solid #7c2d12;border-radius:.4em;padding:.4em .5em\">\n    <div class=\"lbl amb\">\u2192 WORDT GEBOUWD</div>\n    <div style=\"font-size:.95em;line-height:1.3;margin-top:.15em\">De keten die het w\u00e9l mogelijk maakt: Khronos-headers, xorgproto, xtrans, libX11, libdrm, Mesa-softpipe, Xvfb. Alle bronnen zijn bereikbaar; de bouw loopt.</div>\n  </div>\n</div>\n<div class=\"tick\" style=\"margin-top:.35em\">Uit Godots eigen broncode: <span class=\"mono\">DisplayServerHeadless</span> registreert alleen de driver <span class=\"mono\">\"dummy\"</span> \u2014 daarom kan headless nooit renderen.</div>"
+  },
+  {
+   "id": "p-bewijspunt-2-uitkomst---windows--exe",
+   "title": "BEWIJSPUNT 2 uitkomst \u2014 Windows-.exe",
+   "type": "custom",
+   "data": null,
+   "span": 2,
+   "order": 2,
+   "ts": 1798071707.2205176,
+   "t": "00:21:47",
+   "html": "\n<div style=\"display:grid;grid-template-columns:1.2fr 1fr;gap:.4em\">\n  <div style=\"background:#052e1f;border:1px solid #14532d;border-radius:.4em;padding:.45em .55em\">\n    <div class=\"lbl ok\">\u2713 BEWEZEN \u2014 ik kan hier een Windows-.exe maken</div>\n    <div style=\"font-size:.97em;line-height:1.35;margin-top:.2em\">\n      Onze <b>eigen C++-code</b> \u2014 de data-laag die de 1997-bestanden leest \u00e9n de terrein-renderer \u2014 is\n      gecompileerd tot twee echte Windows-programma's. Geldige PE, x86-64, 64-bit, console.\n      <b>Imports: alleen KERNEL32 + de Windows-CRT</b> \u2014 die zitten in Windows 10/11 zelf, dus er hoeft\n      <b>niets ge\u00efnstalleerd</b> te worden.</div>\n    <div class=\"tick\" style=\"margin-top:.3em\">Route: Zig 0.17.1 via PyPI (101 MB) \u2014 kruiscompileert vanuit Linux naar Windows. Kosten: 2 minuten, geen compiler bouwen.</div>\n  </div>\n  <div style=\"background:#1c1108;border:1px solid #7c2d12;border-radius:.4em;padding:.45em .55em\">\n    <div class=\"lbl amb\">Eerlijk voorbehoud</div>\n    <div style=\"font-size:.95em;line-height:1.35;margin-top:.2em\">Ik kan ze <b>maken</b> maar hier niet <b>uitvoeren</b> \u2014 er is geen wine in deze omgeving. De bron is w\u00e9l bewezen: exact dezelfde code geeft op Linux 34/34 groen.</div>\n  </div>\n</div>"
   }
  ],
  "processes": [
@@ -3463,8 +5072,8 @@
   }
  ],
  "beat": {
-  "seq": 37,
-  "ts": 1798070291.203757
+  "seq": 113,
+  "ts": 1798071813.637294
  },
- "action_seq": 9
+ "action_seq": 31
 }
