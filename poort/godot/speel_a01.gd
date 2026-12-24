@@ -188,21 +188,23 @@ func object_kleur(r, g, b):
 	return c
 
 func object_textuur(matnaam, matinfo):
-	# .vqm -> ImageTexture: elk 16-bit woord = 1 kleur voor een 4x4-blok. De kleuren komen uit
-	# het palet dat de .vqm zelf noemt (AMBIENT.CBK); de lichttabel daarop toegepast heb ik
-	# nog niet bewezen, dus die kleuren gaan zo door. UV 0..1 dekt de OPGEVULDE maat (pw x ph);
-	# voor textures waar pw > w zit er dus een rand van max 3 blokken bij die je aan de rand
-	# kunt zien. Eerlijk gemeld, nog niet opgelost.
+	# GEKRAAKT en met beeld bewezen (24-12): elk .vqm-woord wijst een 4x4-blok aan in het
+	# eigen .CBK van het bestand; elk CBK-item van 16 bytes is een 4x4-DITHERPATROON van
+	# paletindices in t08.ACT. Bewijs: SW1MTR_1 leest "RESTRICTED AREA / DO NOT ENTER /
+	# SUBWAY CROSSING", de silo zijn panelen en de oprit zijn trap-patroon zijn herkenbaar.
+	# De extractor (object_modellen.cpp) zet dat om naar "indices": pw*ph paletindices,
+	# hier naar pixels via het echte level-palet.
 	if object_textuur_cache.has(matnaam): return object_textuur_cache[matnaam]
 	var w = int(matinfo["w"]); var h = int(matinfo["h"])
 	var pw = int(ceil(w / 4.0)) * 4
 	var ph = int(ceil(h / 4.0)) * 4
+	var idxs = matinfo["indices"]
 	var img = Image.create(pw, ph, false, Image.FORMAT_RGB8)
-	var bx = 0; var by = 0
-	for c2 in matinfo["kleuren"]:
-		img.fill_rect(Rect2i(bx * 4, by * 4, 4, 4), Color(c2[0] / 255.0, c2[1] / 255.0, c2[2] / 255.0))
-		bx += 1
-		if bx >= int(pw / 4): bx = 0; by += 1
+	var i = 0
+	for y in range(ph):
+		for x in range(pw):
+			img.set_pixel(x, y, kleur(int(idxs[i])))
+			i += 1
 	var tex = ImageTexture.create_from_image(img)
 	object_textuur_cache[matnaam] = tex
 	return tex
@@ -254,13 +256,8 @@ func bouw_object_deel(d, mod):
 		var smat = StandardMaterial3D.new()
 		smat.roughness = 0.9; smat.metallic = 0.0
 		smat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		# TEXTUREN NOG NIET AAN. De .vqm-structuur is gekraakt (4x4-blokken, kop 24 bytes,
-		# padding naar veelvouden van 4, per bestand zijn eigen .CBK-palet; de overzichtskaart
-		# zmap6a01 640x480 is als grijswaardenbeeld BEWEZEN leesbaar) maar de kleurinterpretatie
-		# van de CBK-items produceerde op de objecttexturen nog kleurenruis in zeven geteste
-		# theorieen. Eerlijk: dit is nog open onderzoek. De per-vlak RGB uit de .geo werkt wel
-		# en geeft de echte kleuren, dus die gebruiken we nu.
-		if tex != null and false:
+		# TEXTUREN AAN (24-12, met beeld bewezen: zie object_textuur).
+		if tex != null:
 			smat.albedo_texture = tex
 			smat.vertex_color_use_as_albedo = false
 		else:
