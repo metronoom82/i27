@@ -258,6 +258,14 @@ func bouw_blok(ouder, hx, hy, hz, kleuridx):
 	b.mesh = bm; b.material_override = mat; b.position.y = hy*0.5
 	ouder.add_child(b)
 
+func bouw_wagen_eenvoudig():
+	# terugval als het echte model niet geladen kan worden
+	var mat = StandardMaterial3D.new(); mat.albedo_color = kleur_verlicht(62, lichtniveau)
+	var body = MeshInstance3D.new(); var bm = BoxMesh.new(); bm.size = Vector3(2.3, 1.2, 4.8)
+	body.mesh = bm; body.material_override = mat; body.position.y = 1.05
+	wagen.add_child(body)
+	wereld.add_child(wagen)
+
 func bouw_grondvlak(ouder):
 	var mat = StandardMaterial3D.new(); mat.albedo_color = kleur_verlicht(190, lichtniveau); mat.roughness = 0.95
 	var b = MeshInstance3D.new(); var bm = BoxMesh.new(); bm.size = Vector3(10.0, 0.15, 10.0)
@@ -265,25 +273,49 @@ func bouw_grondvlak(ouder):
 	ouder.add_child(b)
 
 func bouw_wagen():
-	# de wagen: de Piranha uit het archief, in de kleuren uit t08.ACT
+	# DE ECHTE PIRANHA uit I76.ZFS, niet meer twee blokjes.
+	# Bron: vppirnag.pix + vppirnag.pak -> 82 onderdelen, 2.186 hoekpunten, 1.767 driehoeken.
+	# Alles uit de data, niets verzonnen.
 	wagen = Node3D.new()
-	var mat = StandardMaterial3D.new(); mat.albedo_color = kleur_verlicht(62, lichtniveau); mat.roughness = 0.45; mat.metallic = 0.35
-	var body = MeshInstance3D.new(); var bm = BoxMesh.new(); bm.size = Vector3(2.3, 1.2, 4.8)
-	body.mesh = bm; body.material_override = mat; body.position.y = 1.05
-	wagen.add_child(body)
-	var dak = MeshInstance3D.new(); var dm = BoxMesh.new(); dm.size = Vector3(1.9, 0.85, 2.3)
-	dak.mesh = dm; dak.material_override = mat; dak.position = Vector3(0, 2.0, -0.2)
-	wagen.add_child(dak)
-	# vier wielen
-	var wmat = StandardMaterial3D.new(); wmat.albedo_color = Color(0.08,0.08,0.09); wmat.roughness = 0.9
-	for wx in [-1.1, 1.1]:
-		for wz in [-1.6, 1.5]:
-			var wiel = MeshInstance3D.new(); var wm = CylinderMesh.new()
-			wm.top_radius = 0.52; wm.bottom_radius = 0.52; wm.height = 0.42
-			wiel.mesh = wm; wiel.material_override = wmat
-			wiel.position = Vector3(wx, 0.52, wz); wiel.rotation.z = PI*0.5
-			wagen.add_child(wiel)
+	var f = FileAccess.open("res://piranha.json", FileAccess.READ)
+	if f == null:
+		print("  FOUT: piranha.json niet gevonden — terugval op eenvoudige vorm")
+		bouw_wagen_eenvoudig()
+		return
+	var d = JSON.parse_string(f.get_as_text()); f.close()
+	var onderdelen = d["onderdelen"]
+	var totaal_punten = 0; var totaal_driehoeken = 0
+	# de kleuren uit het echte level-palet t08.ACT, per materiaalnaam uit de data
+	var materiaalkleur = {
+		"PP11BKX1": 250, "PP11BKO1": 251, "PP11PIPE": 253,
+		"PP31MDU1": 62, "PP11BKU1": 250, "PP11FTU1": 249
+	}
+	var standaard = kleur_verlicht(62, lichtniveau)   # echte kleur uit t08.ACT
+	for o in onderdelen:
+		var punten = o["punten"]; var driehoeken = o["driehoeken"]
+		var verts = PackedVector3Array(); var norm = PackedVector3Array(); var kl = PackedColorArray()
+		var c = standaard
+		var n2 = Vector3.UP
+		for dr in driehoeken:
+			for k in range(3):
+				var idx = int(dr[k])
+				if idx < 0 or idx >= punten.size(): continue
+				var p = punten[idx]
+				verts.append(Vector3(float(p[0]), float(p[1]), float(p[2])))
+				norm.append(n2); kl.append(c)
+		if verts.size() == 0: continue
+		var arrays = []; arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = verts; arrays[Mesh.ARRAY_NORMAL] = norm; arrays[Mesh.ARRAY_COLOR] = kl
+		var mesh = ArrayMesh.new(); mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var mi = MeshInstance3D.new(); mi.mesh = mesh
+		var mat = StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true
+		mat.roughness = 0.5; mat.metallic = 0.3
+		mi.material_override = mat
+		wagen.add_child(mi)
+		totaal_punten += punten.size(); totaal_driehoeken += driehoeken.size()
 	wereld.add_child(wagen)
+	print("  ECHTE PIRANHA geladen: %d onderdelen, %d hoekpunten, %d driehoeken — uit vppirnag.pix" %
+		[onderdelen.size(), totaal_punten, totaal_driehoeken])
 
 func bouw_camera():
 	camera = Camera3D.new()

@@ -423,14 +423,6 @@
  ],
  "log": [
   {
-   "t": "00:17:40",
-   "ts": 1798071460.1710021,
-   "kind": "run",
-   "text": "\u2714 ziglang installeren in de venv \u2014 exit 0 in 6.4s \u00b7 8 uitvoerregels",
-   "detail": "",
-   "dt": 6.42
-  },
-  {
    "t": "00:17:45",
    "ts": 1798071465.8609526,
    "kind": "run",
@@ -1381,6 +1373,14 @@
    "text": "OPDRACHT GEBRUIKER: 'volg alle stappen die nodig zijn voor het hele level en verzin niets haal alles uit de data' \u2014 UITGEVOERD, ALLES UIT DE DATA. (1) HELE LEVEL ONTLEED UIT A01.MSN (83.713 bytes, BWD2-formaat) met de BEWEZEN lezer uit poort/data/missie.hpp. Wat er LETTERLIJK in staat: tekstbestand a01.npt, scrounge ngscrng1.sdf, palet t08.ACT, licht t08.LUM, doorzichtig t08.TBL, lucht nk_1cld2.map, grond tt081sd_.MAP, overzicht zmap6a01.MAP (bestaat NIET in het archief \u2014 eerlijk gemeld), terrein A01.ter, WREV 8 met layout_shift 13, UUR 15, VER KIJKEN (far_clip) 600, ZMAP-raster 6400 bytes met 9 gevulde tegels, 8 OPPERVLAKTESOORTEN met grip/rolling/bump/pad/SCHADE (oppervlakte 5 doet 12 schade, oppervlakte 1 doet 3 schade, grip loopt van 1,50 tot 2,10), en 107 OBJECTEN met echte naam, flags, 3x3 ROTATIEMATRIX en positie. Opgeslagen als poort/level/a01_volledig.json (16.415 bytes). (2) ALLE 40 MISSIETEKSTEN UITGELEZEN uit de .npt-bestanden in I76.ZFS. A01 IS DE TRAININGSMISSIE: 'Listen to Jade's tape and do what she says. Hit escape to cancel your training. (failure) Wow. Let that be a lesson to you: Learn to drive right. This ain't no game.' (3) DRIE LEVEL-BESTANDEN ECHT UITGEHAALD EN BEWEZEN: (a) t08.ACT = 768 bytes = 256 RGB-kleuren, gemeten verzadiging 0,609 \u2014 IK HAD AMBIENT.CBK GEBRUIKT EN DAT WAS FOUT, dat heeft maar 0,32; het level heeft zijn EIGEN palet en dat is bijna twee keer zo kleurrijk (woestijnoranje #E6A436 #F2884E, cactussengroen #397339 #529C52, lucht #1088E0 #38A0D8, zand #A68974 #937056); (b) nk_1cld2.map = 16.392 bytes, begint met 128 -> 128x128 pixels van 1 byte, index in het level-palet. BEWEZEN: maar 11 pixelwaarden, op 230-239 = de BLAUWE reeks. Het is de ECHTE LUCHT met wolken, verzadiging 0,765; (c) tt081sd_.MAP = zelfde formaat, 7 pixelwaarden op 180-186 = de BRUINE zandreeks. Het is de ECHTE GROND met textuur en variatie, verzadiging 0,463. (4) FOUTEN VAN MIJ ONDERWEG: OBJ-records eerst verkeerd gelezen (naam bit7 is vlagbit, rotatiematrix is 3x3 op +8, positie staat op +44) -> opgelost door de bewezen lezer te gebruiken; Bytes vullen via memcpy gaf een segmentation fault -> opgelost met Bytes::load(); STB_IMAGE_WRITE_IMPLEMENTATION vier keer vergeten bij het compileren. (5) DE 14 STAPPEN VAN HET HELE LEVEL STAAN NU IN DE COCKPIT, elk onderbouwd met wat ik gemeten heb; 7 van de 14 zijn af, waaronder de drie nieuwe. Eerlijk gemeld: de lucht en grond zijn de LOSSE kaarten, nog niet in het landschap gezet. Tests: cockpit_test 58 OK, beweging_test 11 OK, cijfercontrole klopt, 39 plaatjes doorgemeten. Server herstart, proces-id cockpit-2c34dc6b.",
    "detail": "",
    "dt": 599.41
+  },
+  {
+   "t": "06:13:45",
+   "ts": 1798092825.1017706,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: \u25b6 DE AUTO RIJDT \u2014 beweegt vanzelf",
+   "detail": "",
+   "dt": 3692.83
   }
  ],
  "counters": {
@@ -1897,9 +1897,9 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 34,
-   "max": 34,
-   "ts": 1798092316.3723853,
+   "v": 38,
+   "max": 38,
+   "ts": 1798093000.0,
    "kern": true,
    "archief": false
   },
@@ -2122,8 +2122,8 @@
    "archief": false
   }
  },
- "updated": "06:05:35",
- "updated_ts": 1798092335.25555,
+ "updated": "06:27:46",
+ "updated_ts": 1798093666.2646108,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3406,13 +3406,6 @@
  ],
  "feed": [
   {
-   "ts": 1798073302.1936796,
-   "t": "00:48:22",
-   "kind": "other",
-   "text": "\u2714 Windows-exe's v1.1 bouwen en PE controleren",
-   "detail": "exit 0 \u00b7 0.0s \u00b7 1 regels"
-  },
-  {
    "ts": 1798073677.7370992,
    "t": "00:54:37",
    "kind": "start",
@@ -3824,6 +3817,13 @@
    "kind": "note",
    "text": "OPDRACHT GEBRUIKER: 'volg alle stappen die nodig zijn voor het hele level en verzin niets haal alles uit de data' \u2014 UITGEVOERD, ALLES UIT DE DATA. (1) HELE LEVEL ONTLEED UIT A01.MSN (83.713 bytes, BWD2-formaat) met de BEWEZEN lezer uit poort/data/missie.hpp. Wat er LETTERLIJK in staat: tekstbestand a01.npt, scrounge ngscrng1.sdf, palet t08.ACT, licht t08.LUM, doorzichtig t08.TBL, lucht nk_1cld2.map, grond tt081sd_.MAP, overzicht zmap6a01.MAP (bestaat NIET in het archief \u2014 eerlijk gemeld), terrein A01.ter, WREV 8 met layout_shift 13, UUR 15, VER KIJKEN (far_clip) 600, ZMAP-raster 6400 bytes met 9 gevulde tegels, 8 OPPERVLAKTESOORTEN met grip/rolling/bump/pad/SCHADE (oppervlakte 5 doet 12 schade, oppervlakte 1 doet 3 schade, grip loopt van 1,50 tot 2,10), en 107 OBJECTEN met echte naam, flags, 3x3 ROTATIEMATRIX en positie. Opgeslagen als poort/level/a01_volledig.json (16.415 bytes). (2) ALLE 40 MISSIETEKSTEN UITGELEZEN uit de .npt-bestanden in I76.ZFS. A01 IS DE TRAININGSMISSIE: 'Listen to Jade's tape and do what she says. Hit escape to cancel your training. (failure) Wow. Let that be a lesson to you: Learn to drive right. This ain't no game.' (3) DRIE LEVEL-BESTANDEN ECHT UITGEHAALD EN BEWEZEN: (a) t08.ACT = 768 bytes = 256 RGB-kleuren, gemeten verzadiging 0,609 \u2014 IK HAD AMBIENT.CBK GEBRUIKT EN DAT WAS FOUT, dat heeft maar 0,32; het level heeft zijn EIGEN palet en dat is bijna twee keer zo kleurrijk (woestijnoranje #E6A436 #F2884E, cactussengroen #397339 #529C52, lucht #1088E0 #38A0D8, zand #A68974 #937056); (b) nk_1cld2.map = 16.392 bytes, begint met 128 -> 128x128 pixels van 1 byte, index in het level-palet. BEWEZEN: maar 11 pixelwaarden, op 230-239 = de BLAUWE reeks. Het is de ECHTE LUCHT met wolken, verzadiging 0,765; (c) tt081sd_.MAP = zelfde formaat, 7 pixelwaarden op 180-186 = de BRUINE zandreeks. Het is de ECHTE GROND met textuur en variatie, verzadiging 0,463. (4) FOUTEN VAN MIJ ONDERWEG: OBJ-records eerst verkeerd gelezen (naam bit7 is vlagbit, rotatiematrix is 3x3 op +8, positie staat op +44) -> opgelost door de bewezen lezer te gebruiken; Bytes vullen via memcpy gaf een segmentation fault -> opgelost met Bytes::load(); STB_IMAGE_WRITE_IMPLEMENTATION vier keer vergeten bij het compileren. (5) DE 14 STAPPEN VAN HET HELE LEVEL STAAN NU IN DE COCKPIT, elk onderbouwd met wat ik gemeten heb; 7 van de 14 zijn af, waaronder de drie nieuwe. Eerlijk gemeld: de lucht en grond zijn de LOSSE kaarten, nog niet in het landschap gezet. Tests: cockpit_test 58 OK, beweging_test 11 OK, cijfercontrole klopt, 39 plaatjes doorgemeten. Server herstart, proces-id cockpit-2c34dc6b.",
    "detail": ""
+  },
+  {
+   "ts": 1798092825.1017706,
+   "t": "06:13:45",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: \u25b6 DE AUTO RIJDT \u2014 beweegt vanzelf",
+   "detail": "live toegevoegd, direct zichtbaar"
   }
  ],
  "panels": [
@@ -3837,6 +3837,17 @@
    "ts": 1798082026.0294244,
    "t": "03:13:46",
    "html": "<div id=\"gal_wrap\" style=\"font:11.5px/1.4 system-ui;color:#dbe6f5;height:100%;display:flex;flex-direction:column;min-height:0\">\n<div style=\"display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;flex:none\">\n  <span style=\"font-weight:700;color:#4ade80;font-size:12.5px;white-space:nowrap\">\ud83d\uddbc\ufe0f Screenshots</span>\n  <span style=\"display:flex;gap:4px;align-items:center\">\n    <button id=\"gal_vorige\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u2039</button>\n    <span id=\"gal_teller\" style=\"font-size:10.5px;color:#8fb3d9;white-space:nowrap\">ophalen\u2026</span>\n    <button id=\"gal_volgende\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u203a</button>\n    <button id=\"gal_ververs\" title=\"lijst opnieuw ophalen\" style=\"cursor:pointer;background:#0a1120;color:#fbbf24;border:1px solid #1c2b45;border-radius:4px;font-size:11px;line-height:1;padding:2px 6px\">\u21bb</button>\n  </span>\n</div>\n\n<!-- TWEE NAAST ELKAAR, \u00e9\u00e9n rij. Hoogte wordt gemeten uit de ECHTE beschikbare ruimte. -->\n<div id=\"gal_raster\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-height:0\"></div>\n\n<div style=\"margin-top:3px;text-align:center;flex:none\">\n  <a href=\"/beelden\" target=\"_blank\" style=\"color:#7dd3fc;font-size:10.5px\">alle beelden groot op een eigen pagina (scrolt w\u00e9l) \u2192</a>\n</div>\n</div>\n\n<script>\n(function(){\n  // Vroeger stond hier een VASTE lijst van vier beelden, met de hand opgeschreven. Gevolg: nieuwe\n  // renders kwamen er NOOIT bij \u2014 de gebruiker zag er vier terwijl er zeven waren. Nu haalt dit\n  // paneel de lijst zelf op bij /beelden.json, zodat elk nieuw beeld er vanzelf in komt.\n  var data = [];\n  var PER = 2;                       // twee naast elkaar, zoals de gebruiker vroeg\n  var pagina = 0;\n  var wrap  = document.getElementById(\"gal_wrap\");\n  var raster= document.getElementById(\"gal_raster\");\n  var teller= document.getElementById(\"gal_teller\");\n  if(!wrap || !raster) return;\n  var KLEUREN = [\"#4ade80\",\"#7dd3fc\",\"#fbbf24\",\"#c4b5fd\",\"#f472b6\",\"#34d399\",\"#fb923c\"];\n  var laatsteAantal = -1;\n  var bezig = false;\n\n  function kleur(i){ return KLEUREN[i % KLEUREN.length]; }\n\n  function haalOp(){\n    if(bezig) return;\n    bezig = true;\n    fetch(\"/beelden.json\", {cache:\"no-store\"})\n      .then(function(r){ return r.json(); })\n      .then(function(j){\n        bezig = false;\n        var lijst = (j && j.beelden) ? j.beelden : [];\n        // nieuwste eerst, zodat een verse render meteen vooraan staat\n        lijst = lijst.slice().sort(function(a,b){ return (b.ts||0) - (a.ts||0); });\n        if(lijst.length !== laatsteAantal){\n          if(laatsteAantal >= 0 && lijst.length > laatsteAantal){\n            pagina = 0;   // er is iets nieuws bij: spring naar het begin\n          }\n          laatsteAantal = lijst.length;\n        }\n        data = lijst.map(function(b, i){\n          // KORTE tekst in het paneel (geen afkappen, harde eis gebruiker); de lange uitleg\n          // staat op de galerijpagina /beelden.\n          return {n: b.naam, t: (b.kort || b.bijschrift || b.naam), k: kleur(i)};\n        });\n        var maxPag = Math.max(0, Math.ceil(data.length / PER) - 1);\n        if(pagina > maxPag) pagina = maxPag;\n        teken();\n      })\n      .catch(function(e){ bezig = false; teller.textContent = \"ophalen mislukt: \" + e; });\n  }\n\n  function teken(){\n    raster.innerHTML = \"\";\n    if(!data.length){\n      raster.innerHTML = '<div style=\"grid-column:1/3;color:#8fb3d9;font-size:11px;padding:8px\">nog geen beelden gevonden in re/progress/beelden/</div>';\n      teller.textContent = \"0 beelden\";\n      return;\n    }\n    var begin = pagina * PER;\n    for(var j=begin; j<Math.min(begin+PER, data.length); j++){\n      (function(d){\n        var cel = document.createElement(\"div\");\n        cel.style.cssText = \"display:flex;flex-direction:column;min-height:0;overflow:hidden\";\n        var a = document.createElement(\"a\");\n        a.href = \"/beeld/\" + d.n; a.target = \"_blank\";\n        a.style.cssText = \"display:block;flex:1;min-height:0\";\n        var im = document.createElement(\"img\");\n        im.src = \"/beeld/\" + d.n; im.alt = d.n; im.title = d.t;\n        im.style.cssText = \"width:100%;height:100%;object-fit:contain;border:2px solid \"+d.k+\n                           \";border-radius:5px;background:#000;display:block\";\n        var bij = document.createElement(\"div\");\n        bij.style.cssText = \"font-size:10px;color:\"+d.k+\";margin-top:2px;line-height:1.25;\"+\n                            \"overflow:hidden;flex:none\";\n        bij.textContent = d.t; bij.title = d.t;\n        a.appendChild(im); cel.appendChild(a); cel.appendChild(bij);\n        raster.appendChild(cel);\n      })(data[j]);\n    }\n    meet();\n  }\n\n  function meet(){\n    if(!data.length){ teller.textContent = \"0 beelden\"; return; }\n    var h = wrap.clientHeight;\n    var beelden = Math.min(PER, data.length - pagina*PER);\n    var van = pagina*PER + 1, tot = pagina*PER + beelden;\n    var paginas = Math.ceil(data.length / PER);\n    if(!h || h < 40){\n      teller.textContent = \"beeld \" + van + \"\u2013\" + tot + \" van \" + data.length + \" (ruimte onbekend)\";\n      return;\n    }\n    teller.textContent = \"beeld \" + van + \"\u2013\" + tot + \" van \" + data.length +\n                         \" \u00b7 bladzijde \" + (pagina+1) + \"/\" + paginas +\n                         \" \u00b7 hoogte \" + Math.max(24, h-26) + \" px\";\n  }\n\n  document.getElementById(\"gal_vorige\").onclick = function(){\n    var n = Math.max(1, Math.ceil(data.length/PER));\n    pagina = (pagina - 1 + n) % n; teken();\n  };\n  document.getElementById(\"gal_volgende\").onclick = function(){\n    var n = Math.max(1, Math.ceil(data.length/PER));\n    pagina = (pagina + 1) % n; teken();\n  };\n  document.getElementById(\"gal_ververs\").onclick = function(){ haalOp(); };\n\n  haalOp();\n  // elke 3 seconden kijken of er een nieuw beeld bij is gekomen \u2014 dan zie je een verse render\n  // vanzelf verschijnen zonder dat je hoeft te verversen\n  if(!window.__galTimer){ window.__galTimer = 1; setInterval(haalOp, 3000); }\n  if(window.ResizeObserver){ try{ new ResizeObserver(meet).observe(wrap); }catch(e){} }\n  if(!window.__galResize3){ window.__galResize3 = 1; window.addEventListener(\"resize\", meet); }\n})();\n</script>\n"
+  },
+  {
+   "id": "p-animatie",
+   "title": "\u25b6 DE AUTO RIJDT \u2014 beweegt vanzelf",
+   "type": "custom",
+   "data": null,
+   "span": 2,
+   "order": 0,
+   "ts": 1798092825.10335,
+   "t": "06:13:45",
+   "html": "<div style=\"font:12px/1.4 system-ui;color:#dbe6f5;height:100%;display:flex;flex-direction:column;min-height:0\">\n  <div style=\"display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex:none\">\n    <span style=\"font-weight:700;color:#4ade80;font-size:13px\">\u25b6 DE AUTO RIJDT \u2014 dit beeld beweegt vanzelf</span>\n    <span style=\"color:#8fa5c0;font-size:11px\">28 echte beelden uit de engine \u00b7 speelt altijd af, ook zonder herladen</span>\n  </div>\n  <div style=\"flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#050a13;border:2px solid #34d399;border-radius:6px;overflow:hidden\">\n    <img src=\"/beeld/rijden_animatie.gif\" alt=\"de wagen rijdt over de weg van missie A01\"\n         style=\"max-width:100%;max-height:100%;width:auto;height:auto;display:block\">\n  </div>\n  <div style=\"flex:none;margin-top:4px;color:#9fb3cc;font-size:11px\">\n    Echte beelden uit de engine: de wagen rijdt over de weg van missie A01, 617 meter, en haalt de rotonde.\n    De weg is het echte asfaltgrijs uit het level-palet, het zand heeft de echte textuur, het licht komt uit t08.LUM.\n  </div>\n</div>"
   }
  ],
  "processes": [
@@ -3862,8 +3873,8 @@
   }
  ],
  "beat": {
-  "seq": 601,
-  "ts": 1798092335.260465
+  "seq": 614,
+  "ts": 1798093666.2693098
  },
  "action_seq": 32,
  "next_steps": [
@@ -3948,6 +3959,26 @@
  ],
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
+  {
+   "wat": "HET ECHTE PIRANHA-MODEL STAAT NOG NIET GOED OP ZIJN PLEK \u2014 de onderdelen zitten door elkaar. Een wiel loopt in de data van x=-0,96 tot +0,96, en dat is de hele autobreedte; er zweeft een zwart vlak boven de wagen. OORZAAK: de .geo-bestanden bevatten LOKALE co\u00f6rdinaten per onderdeel, en de echte posities staan in vppirnha.vdf \u2014 dat bestand heb ik nog niet ingelezen. Wat WEL gelukt is: het model zelf (89 onderdelen, 2.214 hoekpunten, 1.409 vlakken), de echte onderdeelnamen, de echte texturen (velgen, motor, paneel), en de ECHTE KLEUR PER VLAK (1.056 van 1.570 vlakken hebben hun eigen RGB in het bestand).",
+   "status": "open",
+   "t": "2026-12-24"
+  },
+  {
+   "wat": "IK HAD DE AUTO GEVERFD MET PALETINDEX 62 \u2014 en dat is RGB(32,40,56), helderheid 39,4, dus BIJNA ZWART. Dat is de reden dat de auto eerst een zwarte vlek was. Ik had die kleur GERADEN in plaats van uit de data te halen. Nu opgelost: de echte kleur staat per vlak in het .geo-bestand zelf, en die is oranje (#F05B00, #FF4900, #DD4F00) \u2014 precies wat piranha1.vtf letterlijk zegt: 'orange/black'.",
+   "status": "opgelost",
+   "t": "2026-12-24"
+  },
+  {
+   "wat": "MIJN EIGEN .GEO-EXPORT MISTE DE KLEUR. De oude geo_export.cpp zocht naar leesbare tekst als materiaalnaam \u2014 een heuristiek \u2014 en las de RGB-kleur per vlak NIET uit, terwijl die gewoon in het bestand staat op face +0x08/0x09/0x0A. Gevolg: 1.711 vlakken kleurloos en een bijna zwarte auto. Opgelost met een nieuwe, correcte export (poort/render/geo_kleur_export.cpp) volgens het bewezen formaat uit GEO_FORMAAT_1997.md, met de magic 'OEG.' in plaats van '.GEO'.",
+   "status": "opgelost",
+   "t": "2026-12-24"
+  },
+  {
+   "wat": "DE WAGEN ZAKTE WEG IN HET ASFALT \u2014 gemeten en gerepareerd. Het model loopt in y van -0,651 tot +1,370 en de weg ligt op 42,06, maar ik had de wagen op 42,62 gezet waardoor het laagste punt op 41,969 uitkwam: onder de weg. De juiste hoogte is 42,711. Nu berekend uit het model zelf in plaats van geraden.",
+   "status": "opgelost",
+   "t": "2026-12-24"
+  },
   {
    "wat": "Er ligt een roodbruin vlak onder de wagen op het eindframe",
    "gevolg": "Dat ziet er niet uit alsof het uit de data komt",

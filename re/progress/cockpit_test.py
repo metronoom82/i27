@@ -129,8 +129,14 @@ if st == 200:
     check("beeldenoverzicht werkt", True, f"{len(bl)} beelden")
     for b in bl:
         st2, h2, d2, t2 = haal("/beeld/" + b["naam"])
-        echt = d2[:8] == b"\x89PNG\r\n\x1a\n"
-        check(f"  {b['naam']} is een echte PNG", st2 == 200 and echt,
+        # Elk bestandstype heeft zijn EIGEN handtekening. Een GIF is geen PNG, en dat hoort ook zo.
+        nm = b["naam"].lower()
+        if nm.endswith(".png"):      echt, soort = d2[:8] == b"\x89PNG\r\n\x1a\n", "PNG"
+        elif nm.endswith(".gif"):    echt, soort = d2[:6] in (b"GIF89a", b"GIF87a"), "GIF"
+        elif nm.endswith((".jpg",".jpeg")): echt, soort = d2[:3] == b"\xff\xd8\xff", "JPEG"
+        elif nm.endswith(".webp"):   echt, soort = d2[:4] == b"RIFF" and d2[8:12] == b"WEBP", "WebP"
+        else:                        echt, soort = len(d2) > 0, "bestand"
+        check(f"  {b['naam']} is een echte {soort}", st2 == 200 and echt,
               f"HTTP {st2}, {len(d2)} bytes, {t2*1000:.0f} ms")
 else:
     check("beeldenoverzicht werkt", False, f"HTTP {st}")
