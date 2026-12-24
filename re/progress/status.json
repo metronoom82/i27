@@ -3409,6 +3409,22 @@
    "text": "VOORSTEL VAN DE GEBRUIK UITGEVOERD \u2014 en het leverde meer op dan gedacht. Hij stelde voor het 'Volgende stappen'-blok ergens anders te zetten zodat de renderplaatjes groter kunnen. Bleek nog beter: dat blok stond als tweede paneel in hetzelfde vak, en omdat de panelen met grid-auto-rows:minmax(0,1fr) werken, DWONG het een tweede rij af \u2014 waardoor de screenshots precies de HELFT van de hoogte kregen. Nu het weg is, krijgt het screenshot-paneel de VOLLEDIGE hoogte -> tweemaal zo grote plaatjes. Het blok staat nu compact in de kaart 'Nu bezig', onderaan in de ruimte die al vrij was (flex:1), onder de kop 'hierna'. Logische plek: het sluit aan op wat ik nu doe. De stappen komen live uit status.json onder next_steps (6 regels met status af/nu/open), zodat ik ze kan bijwerken zonder dat de gebruiker hoeft te verversen.",
    "detail": "",
    "dt": 15.84
+  },
+  {
+   "t": "02:54:27",
+   "ts": 1798080867.1806233,
+   "kind": "note",
+   "text": "NAVRAAG GEBRUIKER 24-12-2026: 'meet even of de godot render nog loopt en of de cockpit dat weergeeft'. GEMETEN EN EERLIJK ANTWOORD: er draait GEEN Godot-render meer \u2014 de renders waren eenmalig en zijn klaar (2 gedraaid: de probe en A01), de beelden staan als PNG op de server. De cockpit vertelde hierin de waarheid (alive: False, log 1524 s geleden gegroeid, logbestand echt stilgevallen op 02:28). WEL GETROKKEN: het geregistreerde proces ging over de BUILD en niet over een render, en de metrics waren achterhaald (890/2088 objecten terwijl de build allang klaar is met 2463 objecten en een binary van 138.113.312 bytes). Nu rechtgezet: alive 0, met eindcijfers. Conclusie: niets draait op de achtergrond behalve de cockpitserver zelf; de gebruiker ziet dus geen bewegende cijfers tenzij ik iets start.",
+   "detail": "",
+   "dt": 144.07
+  },
+  {
+   "t": "02:56:59",
+   "ts": 1798081019.132984,
+   "kind": "note",
+   "text": "COCKPIT WERKING VOLLEDIG GETEST (verzoek gebruiker: 'test ff de cockpit werking voor we verdergaan'). TWEE TESTS GEDRAAID, BEIDE GROEN. (A) SERVERKANT \u2014 40 OK / 0 FOUT: pagina 200 in 3 ms met alle code erin, status.json 200 en geldig met 67 tellers + 1 paneel + 6 next_steps, SSE levert berichten en het eerste komt na 5 ms, een nieuwe teller is binnen 61 ms zichtbaar, screenshotpaneel heeft vaste beeldhoogte + object-fit:contain + echte ruimtemeting + bladerknoppen + 2 naast elkaar, alle 6 de beelden zijn echte PNG's (1 ms per stuk), ontbrekend beeld 404, pad-traversal 404, galerij 200 met 6 kaarten en 6 bijschriften en mag scrollen, JS geldig, onbekend pad 404 zonder crash, status.json gemiddeld 4 ms. (B) BROWSERKANT \u2014 de ECHTE cockpitcode uitgevoerd in een nagebouwde browser met echte data uit status.json: tellers worden getekend (3958 tekens HTML, 12 eigen tegels + 12 echte tellers uit status.json, met balk en waarde), toelichting '67 tellers \u00b7 12 in beeld \u00b7 +55 oudere', hierna-blok gevuld met de echte stappen, panelen getekend. BELANGRIJK EN EERLIJK: mijn EERSTE test meldde 4 fouten, en die zaten ALLE VIER IN MIJN TEST, niet in de cockpit. Oorzaken: (1) urllib gooit een HTTPError bij 404 waardoor mijn script 'HTTP 0' rapporteerde terwijl de server keurig 404 gaf; (2) ik zocht de beeldroute in index.html terwijl die in de paneel-HTML hoort; (3) new Function()() zette de cockpitfuncties in een afgesloten bereik waardoor 'not defined' \u2014 de echte code zit in een IIFE met use strict en is dus ook in een echte browser niet globaal; (4) de cockpit vult zijn D pas via de live-verbinding, dus die moest de test zelf zetten. Alle vier gevonden, uitgelegd en gecorrigeerd.",
+   "detail": "",
+   "dt": 151.95
   }
  ],
  "counters": {
@@ -3704,10 +3720,45 @@
    "v": 100,
    "max": 100,
    "ts": 1798080722.9604704
+  },
+  "Godot-build afgerond": {
+   "v": 1,
+   "max": 1,
+   "ts": 1798080867.0715072
+  },
+  "Godot-renders gedraaid (eenmalig, klaar)": {
+   "v": 2,
+   "max": 2,
+   "ts": 1798080867.124809
+  },
+  "LIVE TEST 025459": {
+   "v": 42,
+   "max": 42,
+   "ts": 1798080899.3258522
+  },
+  "LIVE TEST 025531": {
+   "v": 42,
+   "max": 42,
+   "ts": 1798080931.2910638
+  },
+  "Cockpit-functietest geslaagd": {
+   "v": 40,
+   "max": 40,
+   "ts": 1798081018.9108057
+  },
+  "Browserkant getest: wat er op je scherm komt": {
+   "v": 12,
+   "max": 12,
+   "ts": 1798081018.986364
+  },
+  "Eigen testfouten gevonden (niet de cockpit)": {
+   "v": 4,
+   "max": 4,
+   "ts": 1798081019.057875
   }
  },
- "updated": "02:52:03",
- "updated_ts": 1798080723.1177278,
+ "updated": "02:56:59",
+ "updated_ts": 1798081019.1347454,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -5793,6 +5844,20 @@
    "kind": "note",
    "text": "VOORSTEL VAN DE GEBRUIK UITGEVOERD \u2014 en het leverde meer op dan gedacht. Hij stelde voor het 'Volgende stappen'-blok ergens anders te zetten zodat de renderplaatjes groter kunnen. Bleek nog beter: dat blok stond als tweede paneel in hetzelfde vak, en omdat de panelen met grid-auto-rows:minmax(0,1fr) werken, DWONG het een tweede rij af \u2014 waardoor de screenshots precies de HELFT van de hoogte kregen. Nu het weg is, krijgt het screenshot-paneel de VOLLEDIGE hoogte -> tweemaal zo grote plaatjes. Het blok staat nu compact in de kaart 'Nu bezig', onderaan in de ruimte die al vrij was (flex:1), onder de kop 'hierna'. Logische plek: het sluit aan op wat ik nu doe. De stappen komen live uit status.json onder next_steps (6 regels met status af/nu/open), zodat ik ze kan bijwerken zonder dat de gebruiker hoeft te verversen.",
    "detail": ""
+  },
+  {
+   "ts": 1798080867.1806233,
+   "t": "02:54:27",
+   "kind": "note",
+   "text": "NAVRAAG GEBRUIKER 24-12-2026: 'meet even of de godot render nog loopt en of de cockpit dat weergeeft'. GEMETEN EN EERLIJK ANTWOORD: er draait GEEN Godot-render meer \u2014 de renders waren eenmalig en zijn klaar (2 gedraaid: de probe en A01), de beelden staan als PNG op de server. De cockpit vertelde hierin de waarheid (alive: False, log 1524 s geleden gegroeid, logbestand echt stilgevallen op 02:28). WEL GETROKKEN: het geregistreerde proces ging over de BUILD en niet over een render, en de metrics waren achterhaald (890/2088 objecten terwijl de build allang klaar is met 2463 objecten en een binary van 138.113.312 bytes). Nu rechtgezet: alive 0, met eindcijfers. Conclusie: niets draait op de achtergrond behalve de cockpitserver zelf; de gebruiker ziet dus geen bewegende cijfers tenzij ik iets start.",
+   "detail": ""
+  },
+  {
+   "ts": 1798081019.132984,
+   "t": "02:56:59",
+   "kind": "note",
+   "text": "COCKPIT WERKING VOLLEDIG GETEST (verzoek gebruiker: 'test ff de cockpit werking voor we verdergaan'). TWEE TESTS GEDRAAID, BEIDE GROEN. (A) SERVERKANT \u2014 40 OK / 0 FOUT: pagina 200 in 3 ms met alle code erin, status.json 200 en geldig met 67 tellers + 1 paneel + 6 next_steps, SSE levert berichten en het eerste komt na 5 ms, een nieuwe teller is binnen 61 ms zichtbaar, screenshotpaneel heeft vaste beeldhoogte + object-fit:contain + echte ruimtemeting + bladerknoppen + 2 naast elkaar, alle 6 de beelden zijn echte PNG's (1 ms per stuk), ontbrekend beeld 404, pad-traversal 404, galerij 200 met 6 kaarten en 6 bijschriften en mag scrollen, JS geldig, onbekend pad 404 zonder crash, status.json gemiddeld 4 ms. (B) BROWSERKANT \u2014 de ECHTE cockpitcode uitgevoerd in een nagebouwde browser met echte data uit status.json: tellers worden getekend (3958 tekens HTML, 12 eigen tegels + 12 echte tellers uit status.json, met balk en waarde), toelichting '67 tellers \u00b7 12 in beeld \u00b7 +55 oudere', hierna-blok gevuld met de echte stappen, panelen getekend. BELANGRIJK EN EERLIJK: mijn EERSTE test meldde 4 fouten, en die zaten ALLE VIER IN MIJN TEST, niet in de cockpit. Oorzaken: (1) urllib gooit een HTTPError bij 404 waardoor mijn script 'HTTP 0' rapporteerde terwijl de server keurig 404 gaf; (2) ik zocht de beeldroute in index.html terwijl die in de paneel-HTML hoort; (3) new Function()() zette de cockpitfuncties in een afgesloten bereik waardoor 'not defined' \u2014 de echte code zit in een IIFE met use strict en is dus ook in een echte browser niet globaal; (4) de cockpit vult zijn D pas via de live-verbinding, dus die moest de test zelf zetten. Alle vier gevonden, uitgelegd en gecorrigeerd.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -5819,22 +5884,20 @@
    "ended_ts": 1798079320.7846704,
    "exit": null,
    "metrics": {
-    "objecten": 890,
-    "van": 2088,
-    "totaal_op_schijf": 2463,
-    "compilers": 0,
-    "logregels": 1045,
-    "per_minuut": 0.0,
-    "resteert_s": 0
+    "klaar": 1,
+    "objecten_totaal": 2463,
+    "binary_bytes": 138113312,
+    "render_gedraaid": 2,
+    "beelden_gemaakt": 4
    },
    "out_tail": [],
    "log_bytes": 0,
-   "ts": 1798080154.8675969
+   "ts": 1798080867.0180209
   }
  ],
  "beat": {
-  "seq": 446,
-  "ts": 1798080723.1277444
+  "seq": 458,
+  "ts": 1798081019.1401174
  },
  "action_seq": 32,
  "next_steps": [
