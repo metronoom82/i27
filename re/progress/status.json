@@ -2,10 +2,10 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "COCKPIT INRICHTEN: beeld voorop, voortgangsbalk, opgeruimde cijfers",
-  "started_at": 1798082749.5176785,
+  "text": "ORIGINELE 1997-KLEUREN OP HET MODEL",
+  "started_at": 1798083031.6841147,
   "eta": 0,
-  "gap_before": 16775.88,
+  "gap_before": 17058.05,
   "steps": [],
   "step": null,
   "reading": null,
@@ -399,33 +399,19 @@
    "gap_time": 0,
    "nlines": 0,
    "nactions": 0
+  },
+  {
+   "text": "COCKPIT INRICHTEN: beeld voorop, voortgangsbalk, opgeruimde cijfers",
+   "duration": 282.2,
+   "eta": 0,
+   "steps": 0,
+   "step_time": 0,
+   "gap_time": 0,
+   "nlines": 0,
+   "nactions": 0
   }
  ],
  "log": [
-  {
-   "t": "00:11:38",
-   "ts": 1798071098.5694594,
-   "kind": "step",
-   "text": "stap: P0.1 \u2014 Godot-build afronden en binary testen (vorige stap duurde 3m 48s) \u00b7 pauze 3m 48s",
-   "detail": "",
-   "dt": 228.27
-  },
-  {
-   "t": "00:12:18",
-   "ts": 1798071138.5868688,
-   "kind": "run",
-   "text": "\u25b6 Godot-binary: draaien en versie opvragen \u2014 bash -c '\nB=/tmp/godot-src/bin/godot.linuxbsd.editor.x86_64\nls -la $B\necho \"--- versie ---\"; $B --version 2>&1 | head -3\necho \"--- waar linkt hij tegen? ---\"; ldd $B 2>&1 | head -8\necho \"--- grootte en type ---\"; file $B 2>/dev/null | cut -c1-120\n'",
-   "detail": "",
-   "dt": 40.02
-  },
-  {
-   "t": "00:12:18",
-   "ts": 1798071138.7460303,
-   "kind": "run",
-   "text": "\u2714 Godot-binary: draaien en versie opvragen \u2014 exit 0 in 0.1s \u00b7 9 uitvoerregels",
-   "detail": "",
-   "dt": 0.16
-  },
   {
    "t": "00:12:23",
    "ts": 1798071143.1568742,
@@ -1361,6 +1347,30 @@
    "text": "COCKPIT OPNIEUW INGERICHT \u2014 zoals afgesproken met de gebruiker ('wat moet er zichtbaar zijn in de cockpit' -> mijn voorstel -> 'ok let go'). VIER DINGEN GEBOUWD EN GETEST. (1) CIJFERS OPGERUIMD: er stonden 88 tellers op het scherm waarvan het merendeel OUDE RE-statistiek was (bestanden_zfs 3847, wavs_totaal 655, I26 C#-bestanden 1281) \u2014 archief, geen voortgang. Nu: 5 KERNCIJFERS groot in beeld over het lopende werk (Modellen uit missie A01 in beeld 1 van 5, Originele 1997-materialen gekoppeld 3 van 3, Onderdelen van A01 uit het archief 5 van 9, Beelden in de cockpit 7, Stappen van deze opdracht af 4 van 5). De 86 oude tellers zijn NIET weggegooid maar staan inklapbaar onder 'eerder uitgezocht' \u2014 klik om ze te zien. (2) VOORTGANGSBALK: de kaart Projectvoortgang heet nu 'Waar we staan in de poort' en toont \u00e9\u00e9n balk plus alle negen hoofdfasen met \u2714 af / \u25b6 bezig / \u25cb open. Eerlijke stand nu: 5 van 9 af = 56%, met 'Originele 1997-kleuren erop' als lopende fase. De fasen staan in status.json onder poort_fasen dus ik werk ze live bij. (3) VAKJE 'GING MIS' in de kaart Wat nog ontbreekt: vijf ECHTE mislukkingen van vandaag met wat ik eraan deed (lege renderpoging, 4 van 7 screenshots, 12 van 87 tellers, 58% verkeer voor niets, 4 eigen testfouten). Niets verzonnen. (4) BEELD KRIJGT DE HOOFDROL: het beeldvak ging van 51% naar 61% van de schermhoogte (+33% meer ruimte), en de bijschriften zijn herschreven in gewone taal ('\u2605 Echt 1997-model \u2014 af' i.p.v. 'aaramp3 20,0 x 2,0 x 15,0 meter'). Belangrijk: de gebruiker was eerder stellig dat er NIETS afgekapt mag worden, dus het paneel toont nu een KORTE regel en de lange uitleg staat op de galerijpagina /beelden. ALLES GETEST GROEN: nieuwe-inrichtingstest 12 OK / 0 FOUT, functietest 41 OK / 0 FOUT, live-test (iets nieuws toevoegen tijdens het werk verschijnt zonder verversen) OK, beeldhoogte gemeten 61%.",
    "detail": "",
    "dt": 201.72
+  },
+  {
+   "t": "03:30:31",
+   "ts": 1798083031.6841147,
+   "kind": "done",
+   "text": "COCKPIT INRICHTEN: beeld voorop, voortgangsbalk, opgeruimde cijfers (4m 42s) \u2014 [afgesloten door nieuwe actie]",
+   "detail": "",
+   "dt": 80.45
+  },
+  {
+   "t": "03:30:31",
+   "ts": 1798083031.6841147,
+   "kind": "start",
+   "text": "ORIGINELE 1997-KLEUREN OP HET MODEL \u2014 pauze sinds vorige actie: 4u 44m",
+   "detail": "",
+   "dt": 0.0
+  },
+  {
+   "t": "03:31:59",
+   "ts": 1798083119.4116035,
+   "kind": "note",
+   "text": "\u2605 DE ORIGINELE 1997-KLEUREN ZIJN GEVONDEN. Hoe het werkte (RE op I76.ZFS): elk materiaal (.vqm) begint met de naam van een palet \u2014 hier AMBIENT.CBK \u2014 gevolgd door een rij 16-bits waarden. Dat bleken GEEN kant-en-klare kleuren te zijn (RGB555 gaf alleen maar blauwtinten, wat niet klopt voor een oprit) maar INDEXEN in dat palet. AMBIENT.CBK begint met het getal 4096 en is 65.540 bytes = 4096 kleuren van 16 bytes, waarbij de eerste drie bytes de kleur zijn. De eerste kleuren in dat palet zijn keurige grijswaarden plus een hemelblauw \u2014 precies wat je van een spelpalet verwacht. DE ECHTE KLEUREN VAN DE OPRIT aaramp3: AA_1RMF3 (onderkant/vloer) gemiddeld #B5B591 zandkleur, 62% grijsachtig; AA_1RML3 (zijkant) gemiddeld #C9C9CA lichtgrijs beton, 84% grijsachtig; AA_1RMT3 (bovenkant) gemiddeld #767977 middengrijs asfalt, 95% grijsachtig. Kleuren die in de materialen voorkomen: #F1F1F0 witgrijs, #343434 donkergrijs, #FEFEFE wit, #35D13D groen (gras). DIT KLOPT: een oprit van asfalt en beton met een zandkleurige onderkant, precies wat je verwacht in het zuidwesten van Amerika waar Interstate '76 speelt. Nu op het model leggen in Godot.",
+   "detail": "",
+   "dt": 87.73
   }
  ],
  "counters": {
@@ -1912,10 +1922,20 @@
    "v": 61,
    "max": 100,
    "ts": 1798082951.1433766
+  },
+  "Originele 1997-kleuren gevonden in AMBIENT.CBK": {
+   "v": 4096,
+   "max": 4096,
+   "ts": 1798083119.2799268
+  },
+  "Kleuren van de 3 materialen van aaramp3 bepaald": {
+   "v": 3,
+   "max": 3,
+   "ts": 1798083119.3319628
   }
  },
- "updated": "03:29:11",
- "updated_ts": 1798082951.2349129,
+ "updated": "03:31:59",
+ "updated_ts": 1798083119.4127963,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3198,20 +3218,6 @@
  ],
  "feed": [
   {
-   "ts": 1798071694.153444,
-   "t": "00:21:34",
-   "kind": "build",
-   "text": "\u2714 testprogramma + terrein-renderer als Windows-.exe bouwen",
-   "detail": "exit 0 \u00b7 4.8s \u00b7 11 regels"
-  },
-  {
-   "ts": 1798071707.1382773,
-   "t": "00:21:47",
-   "kind": "test",
-   "text": "\u25b6 beide Windows-.exe's verifi\u00ebren",
-   "detail": "python3 -"
-  },
-  {
    "ts": 1798071707.1612647,
    "t": "00:21:47",
    "kind": "test",
@@ -3616,6 +3622,20 @@
    "kind": "note",
    "text": "COCKPIT OPNIEUW INGERICHT \u2014 zoals afgesproken met de gebruiker ('wat moet er zichtbaar zijn in de cockpit' -> mijn voorstel -> 'ok let go'). VIER DINGEN GEBOUWD EN GETEST. (1) CIJFERS OPGERUIMD: er stonden 88 tellers op het scherm waarvan het merendeel OUDE RE-statistiek was (bestanden_zfs 3847, wavs_totaal 655, I26 C#-bestanden 1281) \u2014 archief, geen voortgang. Nu: 5 KERNCIJFERS groot in beeld over het lopende werk (Modellen uit missie A01 in beeld 1 van 5, Originele 1997-materialen gekoppeld 3 van 3, Onderdelen van A01 uit het archief 5 van 9, Beelden in de cockpit 7, Stappen van deze opdracht af 4 van 5). De 86 oude tellers zijn NIET weggegooid maar staan inklapbaar onder 'eerder uitgezocht' \u2014 klik om ze te zien. (2) VOORTGANGSBALK: de kaart Projectvoortgang heet nu 'Waar we staan in de poort' en toont \u00e9\u00e9n balk plus alle negen hoofdfasen met \u2714 af / \u25b6 bezig / \u25cb open. Eerlijke stand nu: 5 van 9 af = 56%, met 'Originele 1997-kleuren erop' als lopende fase. De fasen staan in status.json onder poort_fasen dus ik werk ze live bij. (3) VAKJE 'GING MIS' in de kaart Wat nog ontbreekt: vijf ECHTE mislukkingen van vandaag met wat ik eraan deed (lege renderpoging, 4 van 7 screenshots, 12 van 87 tellers, 58% verkeer voor niets, 4 eigen testfouten). Niets verzonnen. (4) BEELD KRIJGT DE HOOFDROL: het beeldvak ging van 51% naar 61% van de schermhoogte (+33% meer ruimte), en de bijschriften zijn herschreven in gewone taal ('\u2605 Echt 1997-model \u2014 af' i.p.v. 'aaramp3 20,0 x 2,0 x 15,0 meter'). Belangrijk: de gebruiker was eerder stellig dat er NIETS afgekapt mag worden, dus het paneel toont nu een KORTE regel en de lange uitleg staat op de galerijpagina /beelden. ALLES GETEST GROEN: nieuwe-inrichtingstest 12 OK / 0 FOUT, functietest 41 OK / 0 FOUT, live-test (iets nieuws toevoegen tijdens het werk verschijnt zonder verversen) OK, beeldhoogte gemeten 61%.",
    "detail": ""
+  },
+  {
+   "ts": 1798083031.6841147,
+   "t": "03:30:31",
+   "kind": "start",
+   "text": "ORIGINELE 1997-KLEUREN OP HET MODEL",
+   "detail": "pauze vooraf 4u 44m"
+  },
+  {
+   "ts": 1798083119.4116035,
+   "t": "03:31:59",
+   "kind": "note",
+   "text": "\u2605 DE ORIGINELE 1997-KLEUREN ZIJN GEVONDEN. Hoe het werkte (RE op I76.ZFS): elk materiaal (.vqm) begint met de naam van een palet \u2014 hier AMBIENT.CBK \u2014 gevolgd door een rij 16-bits waarden. Dat bleken GEEN kant-en-klare kleuren te zijn (RGB555 gaf alleen maar blauwtinten, wat niet klopt voor een oprit) maar INDEXEN in dat palet. AMBIENT.CBK begint met het getal 4096 en is 65.540 bytes = 4096 kleuren van 16 bytes, waarbij de eerste drie bytes de kleur zijn. De eerste kleuren in dat palet zijn keurige grijswaarden plus een hemelblauw \u2014 precies wat je van een spelpalet verwacht. DE ECHTE KLEUREN VAN DE OPRIT aaramp3: AA_1RMF3 (onderkant/vloer) gemiddeld #B5B591 zandkleur, 62% grijsachtig; AA_1RML3 (zijkant) gemiddeld #C9C9CA lichtgrijs beton, 84% grijsachtig; AA_1RMT3 (bovenkant) gemiddeld #767977 middengrijs asfalt, 95% grijsachtig. Kleuren die in de materialen voorkomen: #F1F1F0 witgrijs, #343434 donkergrijs, #FEFEFE wit, #35D13D groen (gras). DIT KLOPT: een oprit van asfalt en beton met een zandkleurige onderkant, precies wat je verwacht in het zuidwesten van Amerika waar Interstate '76 speelt. Nu op het model leggen in Godot.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3654,30 +3674,26 @@
   }
  ],
  "beat": {
-  "seq": 511,
-  "ts": 1798082951.2386231
+  "seq": 515,
+  "ts": 1798083119.416951
  },
  "action_seq": 32,
  "next_steps": [
   {
-   "tekst": "Tellers opgeruimd: 5 kerncijfers, 86 naar archief",
+   "tekst": "Uitzoeken hoe 1997 kleuren opsloeg \u2014 GEKRAAKT",
    "status": "af"
   },
   {
-   "tekst": "Voortgangsbalk: waar we staan in de poort",
+   "tekst": "Echte kleuren gevonden: asfalt, beton, zand",
    "status": "af"
   },
   {
-   "tekst": "Vakje 'ging mis' \u2014 eerlijk wat er fout ging",
-   "status": "af"
+   "tekst": "Op het model leggen in Godot",
+   "status": "nu"
   },
   {
-   "tekst": "Beeldvak groter + gewone taal erbij",
-   "status": "af"
-  },
-  {
-   "tekst": "Alles getest en groen",
-   "status": "af"
+   "tekst": "Nieuw plaatje in de cockpit",
+   "status": "open"
   }
  ],
  "poort_fasen": [
