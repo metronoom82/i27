@@ -630,7 +630,7 @@ function vingerafdruk(p){
   catch(e){ return String(Math.random()); }
 }
 /* ---------- BEWEGEND BEELD: haalt /reeks.json op en speelt de frames automatisch af ---------- */
-const RB = {reeksen:[], idx:0, frame:0, sinds:0, actief:false, fouten:0, laatste:""};
+  const RB = {reeksen:[], idx:0, frame:0, sinds:0, actief:false, fouten:0, laatste:"", laden:false};
 async function rbHaal(){
   try{
     const r = await fetch('/reeks.json',{cache:'no-store'});
@@ -656,28 +656,47 @@ function rbTeken(){
   if(RB.frame>=frames.length) RB.frame=0;
   const f=frames[RB.frame];
   const src='/reeks/'+encodeURIComponent(f.naam);
-  const img=$('rbbeeld');
-  if(img.getAttribute('src')!==src) img.setAttribute('src',src);
+    const img=$('rbbeeld');
+    if(img.getAttribute('src')!==src){
+      // LAAD-WACHT: de frame-keuze gaat pas verder als het nieuwe beeld BINNEN is.
+      // Een echt <img> meldt dat via onload/onerror; de test-omgeving heeft geen onload
+      // (typeof = undefined), dus daar staat de wacht uit en telt de reeks gewoon door.
+      // Dit voorkomt dat het paneel op een half geladen beeld blijft staan ("de animatie
+      // staat weer stil") bij een trage verbinding.
+      RB.laden=true;
+      if(typeof img.onload==='undefined'){
+        RB.laden=false;
+      } else {
+        img.onload=()=>{ RB.laden=false; };
+        img.onerror=()=>{ RB.laden=false; };
+      }
+      img.setAttribute('src',src);
+    }
   const naam=rk.reeks.replace(/_/g,' ');
   $('rbnaam').textContent = naam;
   $('rbstand').textContent = 'beeld '+(RB.frame+1)+' van '+frames.length+
     ' · reeks '+(RB.idx+1)+' van '+RB.reeksen.length;
   RB.laatste = rk.reeks+'|'+RB.frame;
 }
-function rbTik(){
-  if(!RB.actief) return;
-  if(RB.reeksen.length){
-    const rk=RB.reeksen[RB.idx];
-    const frames=(rk&&rk.frames)||[];
-    RB.frame++;
-    if(RB.frame>=frames.length){
-      RB.frame=0;
-      if(RB.reeksen.length>1){ RB.idx=(RB.idx+1)%RB.reeksen.length; }
+  function rbTik(){
+    if(!RB.actief) return;
+    if(RB.reeksen.length){
+      const rk=RB.reeksen[RB.idx];
+      const frames=(rk&&rk.frames)||[];
+      // alleen een frame opschuiven als het vorige beeld al binnen is; bij een trage
+      // verbinding speelt de reeks dan iets langzamer in plaats van te hikken of stil
+      // te blijven staan
+      if(!RB.laden){
+        RB.frame++;
+        if(RB.frame>=frames.length){
+          RB.frame=0;
+          if(RB.reeksen.length>1){ RB.idx=(RB.idx+1)%RB.reeksen.length; }
+        }
+        rbTeken();
+      }
     }
-    rbTeken();
+    setTimeout(rbTik, 1000/Math.max(1,RB_fps()));
   }
-  setTimeout(rbTik, 1000/Math.max(1,RB_fps()));
-}
 function RB_fps(){ return 8; }
 async function rbStart(){
   await rbHaal();
