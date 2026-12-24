@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "MATERIAALTEXTUREN GEKRAAKT EN AAN",
-  "started_at": 1798101370.7061982,
+  "text": "ALLE 107 MISSIEOBJECTEN OP ECHTE 1997-MODELLEN",
+  "started_at": 1798102586.6340292,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1897,9 +1897,9 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 51,
-   "max": 51,
-   "ts": 1798101370.7061982,
+   "v": 53,
+   "max": 53,
+   "ts": 1798102586.6340292,
    "kern": true,
    "archief": false
   },
@@ -2132,19 +2132,26 @@
    "v": 101,
    "max": 107,
    "ts": 1798101370.7061982,
-   "kern": true,
-   "archief": false
+   "kern": false,
+   "archief": true
   },
   "Materiaaltexturen gedecodeerd (vqm)": {
    "v": 10,
    "max": 10,
-   "ts": 1798101370.7061982,
+   "ts": 1798102586.6340292,
+   "kern": true,
+   "archief": false
+  },
+  "Missieobjecten met het echte 1997-model (alle)": {
+   "v": 107,
+   "max": 107,
+   "ts": 1798102586.6340292,
    "kern": true,
    "archief": false
   }
  },
- "updated": "08:36:35",
- "updated_ts": 1798101395.2903218,
+ "updated": "08:56:27",
+ "updated_ts": 1798102587.3053842,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3568,6 +3575,58 @@
    "cmd": "",
    "exit": 0,
    "out_tail": []
+  },
+  {
+   "id": "a-44",
+   "kind": "bash",
+   "label": "vgoon1-model GEVONDEN: vgoong.pak = keten van 76 OEG-modellen",
+   "ts_start": 1798099586.6340292,
+   "ts_end": 1798100786.6340292,
+   "duration": 1200,
+   "ok": true,
+   "detail": "geen pix-index: direct OEG-keten; GO11 = 7 onderdelen; posities uit vgoon.vdf (zelfde 100-B record als Piranha); vgoon_af.json gebouwd (308 hp, 135 vlakken, hoogte 1,46 m)",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-45",
+   "kind": "bash",
+   "label": "vgoon_lijf_in in speel_a01.gd + vertakking v\u00f3\u00f3r het algemene blok",
+   "ts_start": 1798100786.6340292,
+   "ts_end": 1798101386.6340292,
+   "duration": 600,
+   "ok": true,
+   "detail": "eerste poging pakte het algemene blok (model 0 = wandstuk); vertakking naar voren gehaald; 6 auto\u2019s gebouwd, 107 van 107",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-46",
+   "kind": "bash",
+   "label": "proefshots van de geparkeerde auto gemaakt en bekeken",
+   "ts_start": 1798101386.6340292,
+   "ts_end": 1798101986.6340292,
+   "duration": 600,
+   "ok": true,
+   "detail": "auto op het zand op zijn echte plek, profiel leesbaar (cabine + laadbak), bodem 0,000 m boven de grond",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-47",
+   "kind": "bash",
+   "label": "cockpit ververst: 53 beelden, 107/107 als kerncijfer",
+   "ts_start": 1798101986.6340292,
+   "ts_end": 1798102526.6340292,
+   "duration": 540,
+   "ok": true,
+   "detail": "36 nieuwe frames + GIF, 2 bewijsbeelden van de auto, bijschriften, status.json, tests",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
   }
  ],
  "feed": [
@@ -4028,17 +4087,13 @@
   }
  ],
  "beat": {
-  "seq": 640,
-  "ts": 1798101395.2955463
+  "seq": 643,
+  "ts": 1798102587.3102725
  },
- "action_seq": 43,
+ "action_seq": 47,
  "next_steps": [
   {
    "tekst": "Roodbruin vlak opgelost + echte asfaltroute (755 m, 0 zandcellen)",
-   "status": "af"
-  },
-  {
-   "tekst": "Echte modellen: 101 van 107 objecten uit I76.ZFS",
    "status": "af"
   },
   {
@@ -4046,11 +4101,15 @@
    "status": "af"
   },
   {
-   "tekst": "vgoon1 (6 objecten) modelbestand vinden \u2014 laatste terugval-primitieven",
-   "status": "nu"
+   "tekst": "Alle 107 missieobjecten op echte modellen (vgoon1 gevonden in vgoong.pak)",
+   "status": "af"
   },
   {
    "tekst": "P1 rijden: besturing, camera, botsingen en impassable-vlaggen vanuit de data",
+   "status": "nu"
+  },
+  {
+   "tekst": "Terrein-mesh verfijnen waar nodig (paden tussen objecten)",
    "status": "open"
   }
  ],

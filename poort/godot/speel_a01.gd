@@ -416,6 +416,17 @@ func bouw_wereld():
 		if not tel.has(naam): tel[naam] = 0
 		tel[naam] += 1
 		var p = o["pos"]; var r = o["rot"]
+		if naam == "vgoon1":
+			# de 6 geparkeerde auto's uit de missie: echte GO11-modellen uit vgoong.pak,
+			# onderdeelposities uit vgoon.vdf (zelfde VDF-structuur als de Piranha).
+			# Vóór het algemene blok: het algemene blok zou alleen model 0 plaatsen.
+			var gn = Node3D.new()
+			var lag3 = vgoon_lijf_in(gn)
+			gn.position = Vector3(float(p[0]), float(p[1]) - lag3, float(p[2]))
+			gn.basis = Basis(Vector3(r[0], r[3], r[6]), Vector3(r[1], r[4], r[7]), Vector3(r[2], r[5], r[8]))
+			wereld.add_child(gn)
+			echte_modellen += 1
+			continue
 		if naam != "vppirna1":
 			# ECHTE MODELLEN uit I76.ZFS. Positie en rotatie LETTERLIJK uit A01.MSN
 			# (p[1] is de eigen grondhoogte uit de data; gemeten verschil met mijn
@@ -439,7 +450,7 @@ func bouw_wereld():
 			wereld.add_child(pn)
 			echte_modellen += 1
 			continue
-		# TERUGVAL: de oude primitieven (vgoon1 heeft nog geen uitgelezen model)
+		# TERUGVAL: de oude primitieven (komt nu in de praktijk niet meer voor)
 		var node = Node3D.new()
 		var ii = clampi(int((p[0]-OORSPRONG_X)/SCHAAL), 0, N-1)
 		var jj = clampi(int((p[2]-OORSPRONG_Z)/SCHAAL), 0, N-1)
@@ -450,7 +461,7 @@ func bouw_wereld():
 		elif naam.begins_with("ijd27") or naam.begins_with("itd27") or naam.begins_with("ixd27"): bouw_grondvlak(node)
 		else: bouw_blok(node, 4.0, 3.0, 4.0, 190)
 		wereld.add_child(node)
-	print("  echte objectmodellen geplaatst: %d van %d (rest = terugval primitieven)" % [echte_modellen, objecten.size()])
+	print("  echte objectmodellen geplaatst: %d van %d" % [echte_modellen, objecten.size()])
 	# het doel zichtbaar maken: een paal op de rotonde, in de gele kleur uit het palet
 	var doel = MeshInstance3D.new(); var dm = CylinderMesh.new()
 	var di = clampi(int((DOEL_X-OORSPRONG_X)/SCHAAL), 0, N-1)
@@ -564,6 +575,69 @@ func piranha_lijf_in(ouder) -> float:
 		ouder.add_child(mi)
 		n_onderdelen += 1
 	print("  echte Piranha gebouwd: %d onderdelen op echte plek, laagste punt %.3f m" % [n_onderdelen, laagste])
+	return laagste
+
+func vgoon_lijf_in(ouder) -> float:
+	# bouwt de ECHTE geparkeerde auto (vgoon_af.json: GO11-variant 1 uit vgoong.pak,
+	# onderdeelposities uit vgoon.vdf) in `ouder`; geeft het laagste punt terug.
+	# Gebruikt voor de 6 vgoon1-objecten in de missie.
+	var f = FileAccess.open("res://vgoon_af.json", FileAccess.READ)
+	if f == null:
+		print("  FOUT: vgoon_af.json niet gevonden")
+		return 0.0
+	var d = JSON.parse_string(f.get_as_text()); f.close()
+	var laagste = 1e9
+	var n_onderdelen = 0
+	for o in d["onderdelen"]:
+		var hp = o["hoekpunten"]; var vlakken = o["vlakken"]
+		if hp.size() == 0 or vlakken.size() == 0: continue
+		if not bool(o["heeft_positie"]): continue
+		var pos = o["positie"]
+		var px = float(pos[0]); var py = float(pos[1]); var pz = float(pos[2])
+		var verts = PackedVector3Array(); var norms = PackedVector3Array(); var kl = PackedColorArray()
+		for vk in vlakken:
+			var rgb = vk["rgb"]
+			var r = int(rgb[0]); var g = int(rgb[1]); var b = int(rgb[2])
+			var c
+			if r == 0 and g == 0 and b == 0:
+				c = kleur_verlicht(253, lichtniveau)
+			else:
+				c = rgb_naar_verlicht(r, g, b)
+			var ps = []
+			var goed = true
+			for hh in vk["pt"]:
+				var i = int(hh[0])
+				if i < 0 or i >= hp.size(): goed = false; break
+				var q = hp[i]
+				var x = float(q[0]) + px
+				var y = float(q[1]) + py
+				var z = float(q[2]) + pz
+				ps.append(Vector3(x, y, z))
+				if y < laagste:
+					laagste = y
+			if not goed or ps.size() < 3: continue
+			var n = (ps[2]-ps[0]).cross(ps[1]-ps[0])
+			if n.length() > 0.00001:
+				n = n.normalized()
+			else:
+				n = Vector3.UP
+			for k in range(1, ps.size()-1):
+				verts.append(ps[0]); verts.append(ps[k]); verts.append(ps[k+1])
+				norms.append(n); norms.append(n); norms.append(n)
+				kl.append(c); kl.append(c); kl.append(c)
+		if verts.size() == 0: continue
+		var arrays = []; arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = verts; arrays[Mesh.ARRAY_NORMAL] = norms; arrays[Mesh.ARRAY_COLOR] = kl
+		var mesh = ArrayMesh.new(); mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var mi = MeshInstance3D.new(); mi.mesh = mesh
+		var smat = StandardMaterial3D.new()
+		smat.vertex_color_use_as_albedo = true
+		smat.roughness = 0.5; smat.metallic = 0.15
+		smat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mi.material_override = smat
+		ouder.add_child(mi)
+		n_onderdelen += 1
+	print("  echte geparkeerde auto gebouwd: %d onderdelen op echte plek, laagste punt %.3f m" % [n_onderdelen, laagste])
 	return laagste
 
 func bouw_wagen():
