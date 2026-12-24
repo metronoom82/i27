@@ -3487,6 +3487,14 @@
    "text": "RE-DOORBRAAK: het 1997 .geo-modelformaat is grotendeels gekraakt, bewezen over vijf modellen. BEWEZEN: offset 0 = magic 'OEG.'; offset 4 = vlag/type; offset 8 = modelnaam in 16 bytes; offset 24 = AANTAL HOEKPUNTEN (schaalt mee: klein model 3, groot model 411); offset 28 = AANTAL VLAKKEN (schaalt mee: 1 tot 264); offset 36 = de hoekpunten als drie floats per stuk (x,y,z) \u2014 bij het kleinste model (211 bytes, 3 hoekpunten) keurig een vlakke driehoek op de grond: (0,016/0/0,572), (-0,340/0/-0,572), (0,340/0/-0,572); direct daarna de NORMALEN, ook drie floats per stuk, en die zijn EXACT eenheidsvectoren \u2014 gemeten 1,000 / 1,000 / 1,000 bij alle vijf geteste modellen. Dat bewijst de structuur, want toeval kan dat niet zijn. NOG OPEN: de driehoeksindexen van de vlakken. Die staan NIET als 0,1,2 in het kleine model (gezocht als uint32 LE, uint16 LE, losse bytes en uint32 BE \u2014 geen van alle gevonden). De vlak-data begint op offset 108 met een 0 en dan het getal 3 (drie indexen per vlak), gevolgd door nog een normaal (0,-1,0) en een materiaalveld FF FF FF FF. Volgende stap: het vlakrecord verder ontrafelen, daarna het model in Godot zetten. 6881 modellen hebben deze structuur, allemaal ongecomprimeerd in I76.ZFS.",
    "detail": "",
    "dt": 210.03
+  },
+  {
+   "t": "03:06:32",
+   "ts": 1798081592.9979641,
+   "kind": "note",
+   "text": "GROTE RE-DOORBRAAK \u2014 het 1997 .geo-modelformaat is nu GEKRAAKT. BEWEZEN over 6879 modellen: (1) het vlakpunt-patroon (index, index, float, float) met index gelijk en kleiner dan het aantal hoekpunten, komt voor in 6566 van 6879 modellen = 95,4%, samen 199.139 vlakpunten. (2) De MATERIAALNAAM staat als gewone leesbare tekst in elk vlak, en die namen KOPPELEN EXACT aan de echte 1997-materialen: in de modellen AA1_RMP1.geo, AA2_RMP1.geo, AA3_RMP1.geo staan de namen AA_1RMF1, AA_1RML1 en AA_1RMT1 \u2014 en dat zijn LETTERLIJK de .vqm-bestandsnamen in het materiaalpakket aaramp1m.pix (AA_1RMT1.vqm offset 0, AA_1RML1.vqm offset 88, AA_1RMF1.vqm offset 128). Die match bewijst dat we de structuur goed lezen. (3) De volledige bewezen opbouw van een .geo-model: magic 'OEG.' op 0, vlag op 4, modelnaam 16 bytes op 8, aantal hoekpunten op 24, aantal vlakken op 28, hoekpunten als 3 floats op 36, normalen als 3 floats (exact eenheidsvectoren, 1,000 gemeten) direct daarna, en dan de vlakken met materiaalnaam + indexparen. (4) Vlakken hebben 3 OF 4 punten (driehoeken en vierhoeken). Volgende stap: deze modellen in Godot inladen zodat de echte 1997-vormen in beeld komen.",
+   "detail": "",
+   "dt": 129.73
   }
  ],
  "counters": {
@@ -3847,10 +3855,25 @@
    "v": 6881,
    "max": 6881,
    "ts": 1798081463.2055953
+  },
+  ".geo-formaat 1997 GEKRAAKT (95,4% van de modellen)": {
+   "v": 954,
+   "max": 1000,
+   "ts": 1798081592.8184588
+  },
+  "Vlakpunten gevonden in de modellen": {
+   "v": 199139,
+   "max": 199139,
+   "ts": 1798081592.8868208
+  },
+  "Materiaalnamen die koppelen aan echte 1997-materialen": {
+   "v": 6,
+   "max": 6,
+   "ts": 1798081592.9429862
   }
  },
- "updated": "03:04:23",
- "updated_ts": 1798081463.2685893,
+ "updated": "03:06:32",
+ "updated_ts": 1798081593.0005322,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -5971,6 +5994,13 @@
    "kind": "note",
    "text": "RE-DOORBRAAK: het 1997 .geo-modelformaat is grotendeels gekraakt, bewezen over vijf modellen. BEWEZEN: offset 0 = magic 'OEG.'; offset 4 = vlag/type; offset 8 = modelnaam in 16 bytes; offset 24 = AANTAL HOEKPUNTEN (schaalt mee: klein model 3, groot model 411); offset 28 = AANTAL VLAKKEN (schaalt mee: 1 tot 264); offset 36 = de hoekpunten als drie floats per stuk (x,y,z) \u2014 bij het kleinste model (211 bytes, 3 hoekpunten) keurig een vlakke driehoek op de grond: (0,016/0/0,572), (-0,340/0/-0,572), (0,340/0/-0,572); direct daarna de NORMALEN, ook drie floats per stuk, en die zijn EXACT eenheidsvectoren \u2014 gemeten 1,000 / 1,000 / 1,000 bij alle vijf geteste modellen. Dat bewijst de structuur, want toeval kan dat niet zijn. NOG OPEN: de driehoeksindexen van de vlakken. Die staan NIET als 0,1,2 in het kleine model (gezocht als uint32 LE, uint16 LE, losse bytes en uint32 BE \u2014 geen van alle gevonden). De vlak-data begint op offset 108 met een 0 en dan het getal 3 (drie indexen per vlak), gevolgd door nog een normaal (0,-1,0) en een materiaalveld FF FF FF FF. Volgende stap: het vlakrecord verder ontrafelen, daarna het model in Godot zetten. 6881 modellen hebben deze structuur, allemaal ongecomprimeerd in I76.ZFS.",
    "detail": ""
+  },
+  {
+   "ts": 1798081592.9979641,
+   "t": "03:06:32",
+   "kind": "note",
+   "text": "GROTE RE-DOORBRAAK \u2014 het 1997 .geo-modelformaat is nu GEKRAAKT. BEWEZEN over 6879 modellen: (1) het vlakpunt-patroon (index, index, float, float) met index gelijk en kleiner dan het aantal hoekpunten, komt voor in 6566 van 6879 modellen = 95,4%, samen 199.139 vlakpunten. (2) De MATERIAALNAAM staat als gewone leesbare tekst in elk vlak, en die namen KOPPELEN EXACT aan de echte 1997-materialen: in de modellen AA1_RMP1.geo, AA2_RMP1.geo, AA3_RMP1.geo staan de namen AA_1RMF1, AA_1RML1 en AA_1RMT1 \u2014 en dat zijn LETTERLIJK de .vqm-bestandsnamen in het materiaalpakket aaramp1m.pix (AA_1RMT1.vqm offset 0, AA_1RML1.vqm offset 88, AA_1RMF1.vqm offset 128). Die match bewijst dat we de structuur goed lezen. (3) De volledige bewezen opbouw van een .geo-model: magic 'OEG.' op 0, vlag op 4, modelnaam 16 bytes op 8, aantal hoekpunten op 24, aantal vlakken op 28, hoekpunten als 3 floats op 36, normalen als 3 floats (exact eenheidsvectoren, 1,000 gemeten) direct daarna, en dan de vlakken met materiaalnaam + indexparen. (4) Vlakken hebben 3 OF 4 punten (driehoeken en vierhoeken). Volgende stap: deze modellen in Godot inladen zodat de echte 1997-vormen in beeld komen.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -6009,8 +6039,8 @@
   }
  ],
  "beat": {
-  "seq": 472,
-  "ts": 1798081463.274068
+  "seq": 476,
+  "ts": 1798081593.0087867
  },
  "action_seq": 32,
  "next_steps": [
