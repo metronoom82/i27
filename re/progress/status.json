@@ -2,18 +2,16 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "Poort P0.3 v1.1: crash op Windows gereproduceerd en verholpen \u2014 exe's laten nu altijd een rapport achter",
-  "started_at": 1798073284.3393047,
-  "eta": 900,
-  "gap_before": 7310.7,
+  "text": "Poort P0.3 v1.3: jou Windows-rapporten bewijzen dat de crash weg is \u2014 compleet pakket met missiebestanden erbij",
+  "started_at": 1798073677.7370992,
+  "eta": 600,
+  "gap_before": 7704.1,
   "steps": [],
   "step": null,
   "reading": null,
   "prog": null,
   "reads": [],
-  "actions": [
-   "a-32"
-  ]
+  "actions": []
  },
  "queue": [
   {
@@ -327,6 +325,16 @@
    "gap_time": 282.5,
    "nlines": 0,
    "nactions": 10
+  },
+  {
+   "text": "Poort P0.3 v1.1: crash op Windows gereproduceerd en verholpen \u2014 exe's laten nu altijd een rapport achter",
+   "duration": 393.4,
+   "eta": 900,
+   "steps": 0,
+   "step_time": 0,
+   "gap_time": 0,
+   "nlines": 0,
+   "nactions": 1
   }
  ],
  "log": [
@@ -2905,6 +2913,38 @@
    "text": "\u2714 Windows-exe's v1.1 bouwen en PE controleren \u2014 exit 0 in 0.0s \u00b7 1 uitvoerregels",
    "detail": "",
    "dt": 0.02
+  },
+  {
+   "t": "00:54:37",
+   "ts": 1798073677.7370992,
+   "kind": "done",
+   "text": "Poort P0.3 v1.1: crash op Windows gereproduceerd en verholpen \u2014 exe's laten nu altijd een rapport achter (6m 33s) \u2014 [afgesloten door nieuwe actie]",
+   "detail": "",
+   "dt": 375.54
+  },
+  {
+   "t": "00:54:37",
+   "ts": 1798073677.7370992,
+   "kind": "start",
+   "text": "Poort P0.3 v1.3: jou Windows-rapporten bewijzen dat de crash weg is \u2014 compleet pakket met missiebestanden erbij \u2014 pauze sinds vorige actie: 2u 08m",
+   "detail": "",
+   "dt": 0.0
+  },
+  {
+   "t": "00:54:37",
+   "ts": 1798073677.8167596,
+   "kind": "note",
+   "text": "GEBRUIKER STUURDE DE TWEE ECHTE WINDOWS-RAPPORTEN (D:\\codingz\\interstate 26\\). BEWIJS 1: GEEN CRASH MEER op zijn eigen machine \u2014 beide programma's draaiden op Windows, schreven volledig rapport in de map van de exe, legden uit wat er speelde, stopten netjes met afsluitcode 1 (was 134). v1.1 werkt dus echt, bewezen op echte Windows. BEWIJS 2 (oorzaak waarom er niets uitkwam): zijn map D:\\codingz\\interstate 26 bevat GEEN MISSIONS \u2014 '-> NIETS GEVONDEN' in beide rapporten. Mijn eigen aanwijzing ('zet hem naast I76.EXE en MISSIONS') deugde niet: die bestanden staan op zijn Drive in i27/MISSIONS, niet daar. OPGELOST in v1.3: I76_POORT_COMPLEET.zip (11.255.328 B, 85 entries) met beide exe's + LEESMIJ.md + MISSIONS met alle 80 originele 1997-bestanden (40 .MSN + 40 .TER, 33 MB). Ook '(1)' uit de programmanaam gestript (Google Drive hernoemt tweede download) zodat het rapport weer i76_datatest_rapport.txt heet. END-TO-END BEWEZEN: zip uitgepakt in verse map, geen argumenten -> MISSIONS automatisch gevonden -> 34 OK / 0 FOUT + kaart_a01.png + iso_a01.png + beide rapporten, afsluitcode 0. Geupload naar Drive-map I76 GEBOUWDE EXE. Losse exe's daar ook naar v1.3 vervangen. Regressie 34 OK/0 FOUT en 21 OK/0 FOUT. Dashboard live.",
+   "detail": "",
+   "dt": 0.08
+  },
+  {
+   "t": "00:54:47",
+   "ts": 1798073687.7046075,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: BEWIJSPUNT 2 \u2014 Windows-.exe: door jou getest, crash weg bewezen, compleet pakket (v1.3)",
+   "detail": "",
+   "dt": 9.89
   }
  ],
  "counters": {
@@ -3050,10 +3090,25 @@
    "v": 1,
    "max": 134,
    "ts": 1798073302.121794
+  },
+  "Windows-proeven van de gebruiker gelukt (geen crash)": {
+   "v": 2,
+   "max": 2,
+   "ts": 1798073687.7727778
+  },
+  "Bestanden in het complete pakket": {
+   "v": 85,
+   "max": 85,
+   "ts": 1798073687.8259923
+  },
+  "End-to-end proef: alles groen": {
+   "v": 5,
+   "max": 5,
+   "ts": 1798073687.87745
   }
  },
- "updated": "00:48:22",
- "updated_ts": 1798073302.195043,
+ "updated": "00:54:47",
+ "updated_ts": 1798073687.8789783,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -4943,6 +4998,27 @@
    "kind": "other",
    "text": "\u2714 Windows-exe's v1.1 bouwen en PE controleren",
    "detail": "exit 0 \u00b7 0.0s \u00b7 1 regels"
+  },
+  {
+   "ts": 1798073677.7370992,
+   "t": "00:54:37",
+   "kind": "start",
+   "text": "Poort P0.3 v1.3: jou Windows-rapporten bewijzen dat de crash weg is \u2014 compleet pakket met missiebestanden erbij",
+   "detail": "pauze vooraf 2u 08m"
+  },
+  {
+   "ts": 1798073677.8167596,
+   "t": "00:54:37",
+   "kind": "note",
+   "text": "GEBRUIKER STUURDE DE TWEE ECHTE WINDOWS-RAPPORTEN (D:\\codingz\\interstate 26\\). BEWIJS 1: GEEN CRASH MEER op zijn eigen machine \u2014 beide programma's draaiden op Windows, schreven volledig rapport in de map van de exe, legden uit wat er speelde, stopten netjes met afsluitcode 1 (was 134). v1.1 werkt dus echt, bewezen op echte Windows. BEWIJS 2 (oorzaak waarom er niets uitkwam): zijn map D:\\codingz\\interstate 26 bevat GEEN MISSIONS \u2014 '-> NIETS GEVONDEN' in beide rapporten. Mijn eigen aanwijzing ('zet hem naast I76.EXE en MISSIONS') deugde niet: die bestanden staan op zijn Drive in i27/MISSIONS, niet daar. OPGELOST in v1.3: I76_POORT_COMPLEET.zip (11.255.328 B, 85 entries) met beide exe's + LEESMIJ.md + MISSIONS met alle 80 originele 1997-bestanden (40 .MSN + 40 .TER, 33 MB). Ook '(1)' uit de programmanaam gestript (Google Drive hernoemt tweede download) zodat het rapport weer i76_datatest_rapport.txt heet. END-TO-END BEWEZEN: zip uitgepakt in verse map, geen argumenten -> MISSIONS automatisch gevonden -> 34 OK / 0 FOUT + kaart_a01.png + iso_a01.png + beide rapporten, afsluitcode 0. Geupload naar Drive-map I76 GEBOUWDE EXE. Losse exe's daar ook naar v1.3 vervangen. Regressie 34 OK/0 FOUT en 21 OK/0 FOUT. Dashboard live.",
+   "detail": ""
+  },
+  {
+   "ts": 1798073687.7046075,
+   "t": "00:54:47",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: BEWIJSPUNT 2 \u2014 Windows-.exe: door jou getest, crash weg bewezen, compleet pakket (v1.3)",
+   "detail": "live toegevoegd, direct zichtbaar"
   }
  ],
  "panels": [
@@ -5156,6 +5232,17 @@
    "ts": 1798073296.021701,
    "t": "00:48:16",
    "html": ""
+  },
+  {
+   "id": "p-bewijspunt-2---windows--exe--door-jou-ge",
+   "title": "BEWIJSPUNT 2 \u2014 Windows-.exe: door jou getest, crash weg bewezen, compleet pakket (v1.3)",
+   "type": "custom",
+   "data": null,
+   "span": 2,
+   "order": 2,
+   "ts": 1798073687.7059946,
+   "t": "00:54:47",
+   "html": ""
   }
  ],
  "processes": [
@@ -5179,8 +5266,8 @@
   }
  ],
  "beat": {
-  "seq": 121,
-  "ts": 1798073302.19966
+  "seq": 127,
+  "ts": 1798073687.8845158
  },
  "action_seq": 32
 }

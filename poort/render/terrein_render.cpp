@@ -53,6 +53,21 @@ struct Beeld {
     bool schrijf(const std::string& pad) const {
         return stbi_write_png(pad.c_str(), w, h, 3, px.data(), w * 3) != 0;
     }
+    // controlesom over de ruwe pixels — FNV-1a 64-bit. Hiermee kunnen we bewijzen dat het beeld
+    // op Windows pixel voor pixel hetzelfde is als hier op Linux, zonder dat iemand een PNG hoeft
+    // op te sturen: de gebruiker stuurt alleen het rapport, en de getallen moeten kloppen.
+    unsigned long long som() const {
+        unsigned long long hsh = 1469598103934665603ULL;
+        for (unsigned char c : px) { hsh ^= c; hsh *= 1099511628211ULL; }
+        return hsh;
+    }
+    std::string controlesom() const {
+        char buf[220];
+        unsigned long long s = som();
+        std::snprintf(buf, sizeof(buf),
+                      "%dx%d pixels, %zu bytes ruwe RGB, FNV-1a = %016llX", w, h, px.size(), s);
+        return std::string(buf);
+    }
 };
 
 int main(int argc, char** argv) {
@@ -202,7 +217,9 @@ int main(int argc, char** argv) {
                 b.zet(x, z, r, g, bl);
             }
             std::string pad = uitmap + rapport::scheider() + "kaart_" + missie + ".png";
-            rapport::beide(std::string(b.schrijf(pad) ? "geschreven: " : "MISLUKT: ") + pad);
+            bool ok = b.schrijf(pad);
+            rapport::beide(std::string(ok ? "geschreven: " : "MISLUKT: ") + pad);
+            rapport::beide("  controlesom beeld 1 (kaart): " + b.controlesom());
         }
 
         // ---------- beeld 2: isometrisch hoogteveld (1997-achtig) ----------
@@ -249,7 +266,9 @@ int main(int argc, char** argv) {
                 for (int dy = -2; dy <= 2; ++dy) for (int dx = -2; dx <= 2; ++dx) b.zet(px + dx, py + dy, 220, 120, 220);
             }
             std::string pad = uitmap + rapport::scheider() + "iso_" + missie + ".png";
-            rapport::beide(std::string(b.schrijf(pad) ? "geschreven: " : "MISLUKT: ") + pad);
+            bool ok = b.schrijf(pad);
+            rapport::beide(std::string(ok ? "geschreven: " : "MISLUKT: ") + pad);
+            rapport::beide("  controlesom beeld 2 (iso):   " + b.controlesom());
         }
 
         rapport::kop("KLAAR");
