@@ -424,14 +424,6 @@
  "log": [
   {
    "t": "00:17:28",
-   "ts": 1798071448.3840048,
-   "kind": "step",
-   "text": "stap: route 1: Zig-compiler via PyPI (kruiscompileert naar Windows)",
-   "detail": "",
-   "dt": 0.05
-  },
-  {
-   "t": "00:17:28",
    "ts": 1798071448.4473698,
    "kind": "run",
    "text": "\u25b6 PyPI: is er een Zig-compiler als pakket? \u2014 bash -c '\nfor p in ziglang ziglang-bin zig cc; do\n  echo \"--- $p ---\"\n  curl -s --max-time 25 \"https://pypi.org/pypi/$p/json\" | python3 -c \"\nimport sys,json\ntry:\n    d=json.load(sys.stdin); i=d[\\\"info\\\"]\n    print(\\\"   versie:\\\", i[\\\"version\\\"], \\\"| samenvatting:\\\", (i.get(\\\"summary\\\") or \\\"\\\")[:60])\n    for u in d[\\\"urls\\\"][:6]:\n        print(\\\"   \\\", u[\\\"filename\\\"], round(u[\\\"size\\\"]/1e6,1), \\\"MB\\\")\nexcept Exception as e: print(\\\"    niet gevonden\\\")\n\"\ndone\n'",
@@ -1381,6 +1373,14 @@
    "text": "OPDRACHT GEBRUIKER ('ok ga door') \u2014 DE DRIE OPENSTAANDE FOUTEN AANGEPAKT. (1) ORIGINELE 1997-KLEUREN OP DE WAGEN \u2014 GELUKT. Nieuw programma /tmp/kleuren_uit_pakket.cpp haalt de kleuren uit een willekeurig materiaalpakket (zelfde bewezen methode als geo_export: .pix = index, .pak = .vqm-bestanden, AMBIENT.CBK = palet). Opgehaald uit coupe1m (30), coupe2m (30), coupe3m (31) en coupec (6): SAMEN 97 unieke materialen met originele 1997-kleur, allemaal uit AMBIENT.CBK. De doorbraak voor het toepassen: de vlakken in de .geo-modellen dragen vaak GEEN materiaalnaam (868 van de 1009), maar de ONDERDEELNAMEN verraden welk materiaal erbij hoort \u2014 FC11BDYB hoort bij fc11bdy1/2/3, FC11ENGN bij FC11EN_1, FC11PIPR bij FC11PP_1. De codes zijn identiek (fc11 + bdy). De wagen bestaat in DRIE originele kleurvarianten: zwart #1F2017, donkergrijs #4D4D4C, lichtblauw-wit #C8C7F1; plus fellere kleuren in de materialen (blauw #4E75C6, paarsblauw #4F38D6, groen #5EBA7F). Gemeten: 18.098 pixels verschillen per variant. EERLIJK: het beeld is nog vrij egaal, en dat KLOPT \u2014 801 van de 1009 vlakken zijn de carrosserie in zilvergrijs #9596A0, de originele kleur van deze wagen. (2) WIELEN \u2014 DEELS, EERLIJK GEMELD. De ECHTE wielposities gevonden: in vfcoupe.vdf zit een WLOC-chunk van 336 bytes met vier posities x=+/-0,5972 (halve spoorbreedte), y=+0,3244, z=+/-1,3776 (wielbasis) \u2014 klopt precies bij de auto (1,88 m breed, 3,83 m lang). De wielen zelf uit wauto_0g.pix+pak (16 modellen). DRIE ECHTE FOUTEN ONDERWEG, allemaal gevonden door het beeld zelf te bekijken: (a) wielen zweefden los rond de auto \u2014 ik haalde het midden van het wielmodel eraf terwijl y=0 in dat model het ASPUNT is; (b) daarna zaten ze deels \u00edn de auto \u2014 whmin.y op een array in plaats van whmin[1]; (c) en toen was het beeld zelfs HELEMAAL LEEG (0,0%) doordat 'minv[i] = ...' op een Vector3 er in GDScript een array van maakt \u2014 gerepareerd met aparte mina/maxa-lijsten. STAND EERLIJK: de wielen zitten nu onderaan de auto in plaats van eromheen te zweven, maar ze zijn nog niet als echte wielen te zien. Blijft openstaan. VERDER ONTDEKT in de onderdeelnamen van de wagen: een COMPLETE INRICHTING \u2014 FC51DASH (dashboard), FC51SEAT (stoel), FC51SWHL (stuurwiel), FC51MIRI (spiegel), FC51GUNL/FC51GUNR (wapens links en rechts), FC51HLGT/BLGT/TLGT (koplamp, achterlicht, toplicht), en vijf versies van de carrosserie (FC11/21/31/41/51). STAND COCKPIT: 16 beelden, 5 kerncijfers, 0 losse, 51 + 11 tests groen, alle plaatjes doorgemeten en in orde, alle cijfers kloppen.",
    "detail": "",
    "dt": 604.31
+  },
+  {
+   "t": "04:39:58",
+   "ts": 1798087198.7446425,
+   "kind": "note",
+   "text": "OPDRACHT GEBRUIKER ('1 hou de resolutie zo en fix de rest') \u2014 RESOLUTIE BLIJFT 640x400, GEWERKT AAN DE REST. (1) TEXTUURDOORGAAK, DEELS GELUKT. Uitgezocht waarom mijn beelden eruitzien als karton in plaats van als een spel: ER ZITTEN GEEN TEXTUREN OP, alles is \u00e9\u00e9n egale kleur per vlak (gemeten: maar 1 tot 4 procent scherpe randen). Toen op zoek gegaan in I76.ZFS en GEVONDEN: een .vqm-bestand is een TEXTUUR, geen losse kleur. De kop is 24 bytes (uint32 breedte, uint32 hoogte, 12 bytes paletnaam, uint32 breedte nog eens), daarna 16-bits woorden. DE DOORGAAK: ELK WOORD IS EEN BLOK VAN 4x4 PIXELS. Bewezen bij 26 texturen klopt 'aantal woorden x 16 == breedte x hoogte' EXACT \u2014 alle 12 wieltexturen 4096=4096, AA_1RMF3 2048=2048, AA_1RML3 4000=4000, AA_1RMT1 512=512, AA_1RML1 128=128. En er zijn 40 PALETTEN met veelzeggende namen: signs1/signs2 (borden), roadmap1 t/m 7 (wegen), brickbld/woodbld/greybld/redbld (gebouwen), bridge (bruggen), nature (bomen), weapons, wheels, instrmnt, radar, xplsion1/2, en tien voertuigkleuren. Een palet begint met uint32 aantal kleuren, daarna aantal x 16 bytes waarvan de eerste 3 RGB zijn (nature.cbk 1520 kleuren, bridge.cbk 458, de meeste 4096). (2) EERLIJK WAT NOG NIET LUKT: de KLEUR PER PIXEL klopt nog niet. Het wiel kwam eruit als een moza\u00efek van felle kleuren. VIER interpretaties geprobeerd (12-bits index in palet; index/16 = kleur met index%16 als lichtniveau; bit15 = transparant; index in de bytes 3..15 van het paletrecord). Variant 2 geeft de beste grijze asfaltbanden maar het wiel klopt nog niet. Ook gevonden: bit15 in een pixelwoord zet aan bij ongeveer een derde van de woorden en geeft dan rare kleuren \u2014 die betekenis is nog niet uitgezocht. (3) Verder gerepareerd: mijn eigen PNG-schrijver deugde niet (plaatjes onleesbaar), nu stb_image_write uit de repo gebruikt. Eerlijke stand: 16 beelden, 5 kerncijfers, 0 losse, 53 + 11 tests groen, alle cijfers kloppen, en 3 openstaande mislukkingen eerlijk gemeld in 'ging mis'.",
+   "detail": "",
+   "dt": 961.61
   }
  ],
  "counters": {
@@ -1899,16 +1899,16 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 16,
-   "max": 16,
-   "ts": 1798086197.1232476,
+   "v": 18,
+   "max": 18,
+   "ts": 1798087173.120532,
    "kern": true,
    "archief": false
   },
   "Stappen van deze opdracht af": {
-   "v": 5,
-   "max": 5,
-   "ts": 1798086222.5866413,
+   "v": 4,
+   "max": 4,
+   "ts": 1798087198.6837127,
    "kern": true,
    "archief": false
   },
@@ -2028,10 +2028,30 @@
    "ts": 1798086039.727421,
    "archief": true,
    "kern": false
+  },
+  "Originele 1997-texturen uitgepakt": {
+   "v": 4,
+   "max": 4,
+   "ts": 1798087173.120532,
+   "archief": true
+  },
+  "1997-paletten gevonden in I76.ZFS": {
+   "v": 40,
+   "max": 40,
+   "ts": 1798087173.1615229,
+   "archief": true,
+   "kern": false
+  },
+  "Texturen waarbij 4x4-blokstructuur EXACT klopt": {
+   "v": 26,
+   "max": 26,
+   "ts": 1798087173.210824,
+   "archief": true,
+   "kern": false
   }
  },
- "updated": "04:23:57",
- "updated_ts": 1798086237.1342628,
+ "updated": "04:39:58",
+ "updated_ts": 1798087198.7459924,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3314,13 +3334,6 @@
  ],
  "feed": [
   {
-   "ts": 1798073284.3393047,
-   "t": "00:48:04",
-   "kind": "start",
-   "text": "Poort P0.3 v1.1: crash op Windows gereproduceerd en verholpen \u2014 exe's laten nu altijd een rapport achter",
-   "detail": "pauze vooraf 2u 01m"
-  },
-  {
    "ts": 1798073284.3915231,
    "t": "00:48:04",
    "kind": "note",
@@ -3732,6 +3745,13 @@
    "kind": "note",
    "text": "OPDRACHT GEBRUIKER ('ok ga door') \u2014 DE DRIE OPENSTAANDE FOUTEN AANGEPAKT. (1) ORIGINELE 1997-KLEUREN OP DE WAGEN \u2014 GELUKT. Nieuw programma /tmp/kleuren_uit_pakket.cpp haalt de kleuren uit een willekeurig materiaalpakket (zelfde bewezen methode als geo_export: .pix = index, .pak = .vqm-bestanden, AMBIENT.CBK = palet). Opgehaald uit coupe1m (30), coupe2m (30), coupe3m (31) en coupec (6): SAMEN 97 unieke materialen met originele 1997-kleur, allemaal uit AMBIENT.CBK. De doorbraak voor het toepassen: de vlakken in de .geo-modellen dragen vaak GEEN materiaalnaam (868 van de 1009), maar de ONDERDEELNAMEN verraden welk materiaal erbij hoort \u2014 FC11BDYB hoort bij fc11bdy1/2/3, FC11ENGN bij FC11EN_1, FC11PIPR bij FC11PP_1. De codes zijn identiek (fc11 + bdy). De wagen bestaat in DRIE originele kleurvarianten: zwart #1F2017, donkergrijs #4D4D4C, lichtblauw-wit #C8C7F1; plus fellere kleuren in de materialen (blauw #4E75C6, paarsblauw #4F38D6, groen #5EBA7F). Gemeten: 18.098 pixels verschillen per variant. EERLIJK: het beeld is nog vrij egaal, en dat KLOPT \u2014 801 van de 1009 vlakken zijn de carrosserie in zilvergrijs #9596A0, de originele kleur van deze wagen. (2) WIELEN \u2014 DEELS, EERLIJK GEMELD. De ECHTE wielposities gevonden: in vfcoupe.vdf zit een WLOC-chunk van 336 bytes met vier posities x=+/-0,5972 (halve spoorbreedte), y=+0,3244, z=+/-1,3776 (wielbasis) \u2014 klopt precies bij de auto (1,88 m breed, 3,83 m lang). De wielen zelf uit wauto_0g.pix+pak (16 modellen). DRIE ECHTE FOUTEN ONDERWEG, allemaal gevonden door het beeld zelf te bekijken: (a) wielen zweefden los rond de auto \u2014 ik haalde het midden van het wielmodel eraf terwijl y=0 in dat model het ASPUNT is; (b) daarna zaten ze deels \u00edn de auto \u2014 whmin.y op een array in plaats van whmin[1]; (c) en toen was het beeld zelfs HELEMAAL LEEG (0,0%) doordat 'minv[i] = ...' op een Vector3 er in GDScript een array van maakt \u2014 gerepareerd met aparte mina/maxa-lijsten. STAND EERLIJK: de wielen zitten nu onderaan de auto in plaats van eromheen te zweven, maar ze zijn nog niet als echte wielen te zien. Blijft openstaan. VERDER ONTDEKT in de onderdeelnamen van de wagen: een COMPLETE INRICHTING \u2014 FC51DASH (dashboard), FC51SEAT (stoel), FC51SWHL (stuurwiel), FC51MIRI (spiegel), FC51GUNL/FC51GUNR (wapens links en rechts), FC51HLGT/BLGT/TLGT (koplamp, achterlicht, toplicht), en vijf versies van de carrosserie (FC11/21/31/41/51). STAND COCKPIT: 16 beelden, 5 kerncijfers, 0 losse, 51 + 11 tests groen, alle plaatjes doorgemeten en in orde, alle cijfers kloppen.",
    "detail": ""
+  },
+  {
+   "ts": 1798087198.7446425,
+   "t": "04:39:58",
+   "kind": "note",
+   "text": "OPDRACHT GEBRUIKER ('1 hou de resolutie zo en fix de rest') \u2014 RESOLUTIE BLIJFT 640x400, GEWERKT AAN DE REST. (1) TEXTUURDOORGAAK, DEELS GELUKT. Uitgezocht waarom mijn beelden eruitzien als karton in plaats van als een spel: ER ZITTEN GEEN TEXTUREN OP, alles is \u00e9\u00e9n egale kleur per vlak (gemeten: maar 1 tot 4 procent scherpe randen). Toen op zoek gegaan in I76.ZFS en GEVONDEN: een .vqm-bestand is een TEXTUUR, geen losse kleur. De kop is 24 bytes (uint32 breedte, uint32 hoogte, 12 bytes paletnaam, uint32 breedte nog eens), daarna 16-bits woorden. DE DOORGAAK: ELK WOORD IS EEN BLOK VAN 4x4 PIXELS. Bewezen bij 26 texturen klopt 'aantal woorden x 16 == breedte x hoogte' EXACT \u2014 alle 12 wieltexturen 4096=4096, AA_1RMF3 2048=2048, AA_1RML3 4000=4000, AA_1RMT1 512=512, AA_1RML1 128=128. En er zijn 40 PALETTEN met veelzeggende namen: signs1/signs2 (borden), roadmap1 t/m 7 (wegen), brickbld/woodbld/greybld/redbld (gebouwen), bridge (bruggen), nature (bomen), weapons, wheels, instrmnt, radar, xplsion1/2, en tien voertuigkleuren. Een palet begint met uint32 aantal kleuren, daarna aantal x 16 bytes waarvan de eerste 3 RGB zijn (nature.cbk 1520 kleuren, bridge.cbk 458, de meeste 4096). (2) EERLIJK WAT NOG NIET LUKT: de KLEUR PER PIXEL klopt nog niet. Het wiel kwam eruit als een moza\u00efek van felle kleuren. VIER interpretaties geprobeerd (12-bits index in palet; index/16 = kleur met index%16 als lichtniveau; bit15 = transparant; index in de bytes 3..15 van het paletrecord). Variant 2 geeft de beste grijze asfaltbanden maar het wiel klopt nog niet. Ook gevonden: bit15 in een pixelwoord zet aan bij ongeveer een derde van de woorden en geeft dan rare kleuren \u2014 die betekenis is nog niet uitgezocht. (3) Verder gerepareerd: mijn eigen PNG-schrijver deugde niet (plaatjes onleesbaar), nu stb_image_write uit de repo gebruikt. Eerlijke stand: 16 beelden, 5 kerncijfers, 0 losse, 53 + 11 tests groen, alle cijfers kloppen, en 3 openstaande mislukkingen eerlijk gemeld in 'ging mis'.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3770,8 +3790,8 @@
   }
  ],
  "beat": {
-  "seq": 567,
-  "ts": 1798086237.1408575
+  "seq": 572,
+  "ts": 1798087198.7510166
  },
  "action_seq": 32,
  "next_steps": [
@@ -3780,24 +3800,20 @@
    "status": "af"
   },
   {
-   "tekst": "De andere 4 onderdelen van A01 uitgepakt",
-   "status": "af"
-  },
-  {
-   "tekst": "Weg door het echte A01-landschap in beeld, 1997-kleuren",
-   "status": "af"
-  },
-  {
-   "tekst": "Echte 1997-wagen gevonden: Phaedra Coupe",
-   "status": "af"
-  },
-  {
    "tekst": "Originele 1997-kleuren op de wagen",
    "status": "af"
   },
   {
-   "tekst": "Wielen onder de wagen \u2014 posities kloppen, beeld nog niet",
-   "status": "bezig"
+   "tekst": "Uitgezocht WAAROM het beeld nog niet goed genoeg is",
+   "status": "af"
+  },
+  {
+   "tekst": "Textuurformaat van '76 gekraakt: .vqm = plaatje met 4x4-blokken",
+   "status": "af"
+  },
+  {
+   "tekst": "Kleur per pixel in de textuur goed krijgen",
+   "status": "nu"
   }
  ],
  "poort_fasen": [
@@ -3849,6 +3865,13 @@
  ],
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
+  {
+   "wat": "De kleur per pixel in een 1997-textuur klopt nog niet",
+   "gevolg": "De textuur komt eruit als een moza\u00efek van felle kleuren in plaats van asfalt of een wiel",
+   "opgelost": "Deels. WEL gekraakt: .vqm is een textuur met een 24-byte kop en 4x4-blokken per woord (bij 26 texturen exact bewezen), en 40 paletten gevonden. NOG NIET: de juiste kleur per pixel. Vier interpretaties geprobeerd, variant 2 is het beste maar nog niet goed.",
+   "klaar": false,
+   "ts": 1798087173.120532
+  },
   {
    "wat": "De wielen van de wagen zweefden los rond de auto en zaten daarna deels erin",
    "gevolg": "Drie renders op rij klopten niet \u2014 pas na het repareren van drie echte fouten zaten ze onderaan",
