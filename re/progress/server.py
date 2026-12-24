@@ -22,6 +22,12 @@ INDEX = os.path.join(HERE, "index.html")
 DEFRAG = os.path.join(HERE, "defrag.html")
 
 TICK = 1.0            # elke seconde een tik naar alle luisteraars
+# Map met BEWEGENDE REEKSEN (frames van een animatie). Elk frame is een echte
+# gerenderde afbeelding; de cockpit speelt ze automatisch af. Dit bestaat omdat de
+# gebruiker op 24-12-2026 zei: "ik wil beweging zien anders verveel ik me of denk ik dat
+# je bent gecrashed alleen de tellers zijn niet genoeg".
+REEKS_MAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reeks")
+
 # Map met gerenderde beelden. De cockpit verwijst hier met <img src="/beeld/bestandsnaam.png">
 # naar, zodat de browser ze normaal laadt en cachet. Vroeger gingen ze als base64 MEE in
 # status.json — en dat bestand wordt 4x per seconde volledig verstuurd -> traag en groot.
@@ -32,6 +38,7 @@ os.makedirs(BEELDEN, exist_ok=True)
 
 # Bijschriften bij de beelden; onbekende namen krijgen er gewoon geen.
 BEELD_BIJSCHRIFT = {
+    "wagen_phaedra_coupe.png": "★ DE PHAEDRA COUPE — een echte wagen uit Interstate '76 (1997), zojuist uit I76.ZFS gehaald. Dit is de wagen van Groove Champion, de hoofdfiguur van het spel. 92 onderdelen, 2.022 hoekpunten, 1.167 driehoeken, 1,88 x 2,11 x 3,83 meter. Onderdelen die we aantroffen: carrosserie in vier delen, de MOTOR, uitlaatpijpen links en rechts, de vooras. Gevonden door een spoor van vier bestanden te volgen: vfcoupe.vdf (de wagen zelf, met de naam \"Phaedra Coupe\" erin) bevat een VGEO-chunk van 95.204 bytes met de plaatsingsmatrices, en vfcoupeg.pix + vfcoupeg.pak bevatten de vormen als .geo-bestanden — hetzelfde formaat dat we eerder al kraakten. Eerlijk: de kleuren zijn nog eenvoudig (we vonden er 2) en de wielen zitten er nog niet onder. Die komen er nu bij.",
     "a01_weg_door_het_landschap.png": "★ DE WEG VAN MISSIE A01, en deze klopt nu. Het echte terrein uit A01.TER, met de ORIGINELE 1997-kleuren: asfalt #767977 op de wegen, zand #B5B591 op het landerij, beton #C9C9CA op de rand van de kaart — alle drie gemeten uit AMBIENT.CBK. TWEE ECHTE RE-VONDSTEN gemaakt vandaag die dit beeld mogelijk maakten: (1) de kaart van A01 begint niet op 0 maar op x=600, z=48600 — ik had dat fout, waardoor 94 van de 103 objecten in de grond zakten en de opritten als witte vlekken door het beeld staken. Nu klopt het hoogteverschil gemiddeld op 1,45 meter in plaats van 54 meter. (2) Ik had de oppervlakte-ids omgedraaid: id 3 zijn de WEGEN (in de kaart is een heel wegennet te zien), id 1 is de rand van de kaart. Eerlijk wat er nog niet is: er rijdt nog niets, en de gebouwen in de verte zijn nog blokken.",
     "a01_vanuit_de_auto.png": "★ VANAF DE WEG, zoals je in de auto zit — 1,6 meter boven het asfalt, kijkend de weg af. Zelfde echte terrein van missie A01, met de originele 1997-kleuren. Eerlijk wat er nog niet is: de weg heeft nog geen belijning, er staan nog geen borden langs, en er rijdt nog niets.",
     "a01_onderdeel_oprit.png": "★ ONDERDEEL VAN MISSIE A01: de oprit 'aaramp3' — af. 20 x 2 x 15 meter, 36 driehoeken, in de originele 1997-kleuren (asfalt, beton, zand). Staat twee keer in missie A01.",
@@ -52,6 +59,7 @@ BEELD_BIJSCHRIFT = {
 # Korte tekst voor IN het cockpitpaneel. De gebruiker was eerder stellig: er mag NIETS afgekapt
 # worden. De lange uitleg staat op de galerijpagina (/beelden); hier alleen één korte regel.
 BEELD_KORT = {
+    "wagen_phaedra_coupe.png": "★ ECHTE 1997-WAGEN — de Phaedra Coupe",
     "a01_weg_door_het_landschap.png": "★ DE WEG VAN MISSIE A01 — klopt nu, 1997-kleuren",
     "a01_vanuit_de_auto.png": "★ Vanaf de weg, zoals je in de auto zit",
     "a01_onderdeel_oprit.png": "★ A01-oprit — af, echte 1997-kleuren",
@@ -96,7 +104,7 @@ GALLERIJLINK = """<!doctype html>
 <div class="sub">__AANTAL__ beelden · klik op een afbeelding voor de volle grootte · deze pagina scrolt gewoon</div>
 <a class="terug" href="/">← terug naar de cockpit</a>
 __KAARTEN__
-<div class="tip">Deze beelden staan als bestand op de server in <code>re/progress/beelden/</code> en worden geleverd via <code>/beeld/…</code>. Ze worden rechtstreeks van schijf gelezen, dus een nieuw gerenderd beeld is hier meteen zichtbaar — verversen is genoeg.</div>
+<div class="tip">Deze beelden staan als bestand op de server in <code>re/progress/beelden/</code> en worden geleverd via <code>/beeld/…</code>. Ze worden rechtstreeks van schijf gelezen, dus een nieuw gerenderd beeld is hier meteen zichtbaar — verversen is niet nodig: nieuwe beelden verschijnen vanzelf.</div>
 </body></html>"""
 
 TAIL_LINES = 40       # zoveel laatste regels per gevolgd logbestand
@@ -247,6 +255,46 @@ class H(BaseHTTPRequestHandler):
                 # Nooit meer een stille HTTP 000: netjes melden wat er misging.
                 self._send(500, "text/html; charset=utf-8",
                            ("<h1>Galerij kon niet getoond worden</h1><pre>%s</pre>" % e).encode())
+        elif path == "/reeks.json":
+            # geeft de lopende animatiereeks terug, zodat de cockpit hem kan afspelen
+            reeksen = {}
+            try:
+                for f in sorted(os.listdir(REEKS_MAP)):
+                    if not f.lower().endswith(".png"):
+                        continue
+                    st = os.stat(os.path.join(REEKS_MAP, f))
+                    deel = f.rsplit("_", 1)
+                    naam = deel[0] if len(deel) == 2 and deel[1].split(".")[0].isdigit() else "los"
+                    reeksen.setdefault(naam, []).append({
+                        "naam": f, "bytes": st.st_size, "ts": st.st_mtime})
+            except Exception:
+                pass
+            uit = []
+            for naam, frames in reeksen.items():
+                frames.sort(key=lambda x: x["naam"])
+                uit.append({"reeks": naam, "aantal": len(frames), "frames": frames})
+            uit.sort(key=lambda x: -max((f["ts"] for f in x["frames"]), default=0))
+            body = json.dumps({"reeksen": uit}, ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+        elif path.startswith("/reeks/"):
+            naam = os.path.basename(path[len("/reeks/"):])
+            pad = os.path.join(REEKS_MAP, naam)
+            if os.path.isfile(pad) and naam.lower().endswith(".png"):
+                with open(pad, "rb") as fh:
+                    body = fh.read()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(body)
+            else:
+                self.send_error(404)
         elif path == "/beelden.json":
             # Tijdstip en grootte erbij, zodat het cockpitpaneel op 'nieuwste eerst' kan sorteren
             # en zelf kan zien dat er een nieuw beeld bij is gekomen (verzoek gebruiker 24-12-2026:

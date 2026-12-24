@@ -423,14 +423,6 @@
  ],
  "log": [
   {
-   "t": "00:13:34",
-   "ts": 1798071214.0165436,
-   "kind": "run",
-   "text": "\u2714 keten-bouw: eerste tussenstand \u2014 exit 0 in 0.0s \u00b7 8 uitvoerregels",
-   "detail": "",
-   "dt": 0.01
-  },
-  {
    "t": "00:17:28",
    "ts": 1798071448.3330443,
    "kind": "done",
@@ -1381,6 +1373,14 @@
    "text": "COCKPIT-SCAN OP VERZOEK GEBRUIKER ('ok ga verder en scan eerst cp') \u2014 ALLES IN ORDE, 0 FOUTEN. Gemeten: hoofdpagina HTTP 200 in 1,4 ms; /status.json 78.893 B in 2,9 ms; /beelden.json en /beelden galerij HTTP 200; server draait (pid 135121); 0 lopende processen, en dat klopt \u2014 er draait echt niets op de achtergrond. ALLE 13 BEELDEN ECHT OP TE HALEN: 13 van 13 geven HTTP 200 met inhoud. BIJSCHRIFT-CONTROLE NIEUW GEDAAN: 13 plaatjes in de map, 13 korte bijschriften, 13 lange bijschriften \u2014 elk bijschrift hoort bij een bestaand plaatje, en GEEN enkel plaatje mist zijn regel gewone taal. KERNCIJFERS NAGEREKEND TEGEN DE WERKELIJKHEID, niet alleen tegen zichzelf: 13 PNG's in de map = 'Beelden in de cockpit' 13; 4 next_steps op 'af' van 5 = 'Stappen van deze opdracht af' 4; 3 materialen met originele kleur in aaramp3.json = 3; 5 A01-onderdelen met 1997-vormen = 5. ALLE VIJF KLOPPEN. Voortgangsbalk 6 van 9 = 67%, met de negen fasen op hun echte plek (6 af, 1 bezig: 'Meer onderdelen van A01 in beeld', 2 te gaan). TESTS: cockpit_test.py 48 OK / 0 FOUT / 0 let-op; herinrichting_test.js OK; live_browser_test.js OK; nieuwe_cockpit_test.js: 5 grote kerncijfers, 0 losse kleine, archief dichtgeklapt. TWAAK FOUTEN VAN MIJ IN MIJN EIGEN SCANSCRIPTS, eerlijk gemeld: (1) mijn scan-script liep vast op een dict-constructie, waardoor de bijschrift-controle eerst niet draaide \u2014 alsnog gedraaid en in orde; (2) mijn scan toonde 'None' bij de fasen omdat ik op het verkeerde veld zocht ('tekst' in plaats van 'naam') \u2014 de cockpit zelf gebruikt f.naam correct, de gebruiker ziet het goed.",
    "detail": "",
    "dt": 178.03
+  },
+  {
+   "t": "04:09:48",
+   "ts": 1798085388.9381163,
+   "kind": "note",
+   "text": "OPDRACHT GEBRUIKER: 'doe de volgende 5 stappen autonoom en houd de workspace in de gaten ik wil beweging zien anders verveel ik me of denk ik dat je bent gecrashed alleen de tellers zijn niet genoeg'. BEWEGING IS ER NU, EN IS BEWEZEN. (1) NIEUW IN DE COCKPIT: een vast BEWEGEND BEELD-vak bovenaan het grote beeldvak, dat een reeks echte gerenderde beelden AUTOMATISCH afspeelt. Nieuwe routes /reeks.json en /reeks/<naam> in server.py; JS rbHaal/rbTeken/rbTik/rbStart in index.html, met een kloppend groen stipje en de stand 'beeld N van 16'. Verversen is niet nodig: het vak kijkt elke 4 seconden of er een nieuwe reeks is en springt er dan meteen op. BEWEZEN MET EEN NIEUWE TEST beweging_test.js (11 OK / 0 FOUT): de echte paginacode uitgevoerd in een nagebouwde browser, het vak gaat aan, er staat een beeld in, en na 8 tikken stond er 'beeld 9 van 16' met 9 verschillende beelden in beeld. Het beeld wisselt dus ECHT. (2) ECHTE 1997-WAGEN GEVONDEN EN IN BEELD: de PHAEDRA COUPE \u2014 de wagen van Groove Champion, de hoofdfiguur van Interstate '76. 92 onderdelen, 2.022 hoekpunten, 1.167 driehoeken, 1,88 x 2,11 x 3,83 meter, met carrosserie in vier delen, de MOTOR, uitlaatpijpen links en rechts en de vooras. Het spoor ernaartoe: .vdf-bestanden zijn de wagen-definities (34 stuks, namen als vfcoupe/vccameo/vstank/vugcobra), daarin zit een VGEO-chunk van 95.204 bytes met plaatsingsmatrices en de naam 'Phaedra Coupe', en vfcoupeg.pix + vfcoupeg.pak bevatten de vormen als .geo-bestanden met de magic OEG. \u2014 hetzelfde formaat dat we eerder al kraakten. Ook de WIELEN gevonden (wauto_0g, 16 modellen, 336 hoekpunten, eigen palet WHEELS.CBK). (3) DE WAGEN RIJDT OVER DE ECHTE WEG VAN A01: nieuw script rijden_reeks.gd zet de Phaedra Coupe op het echte terrein (293.378 driehoeken, kaartoorsprong x=600 z=48600, wegen = oppervlakte-id 3, originele kleuren uit AMBIENT.CBK) en rijdt er in 16 beelden overheen, camera achter de wagen zoals in het spel. EERLIJK WAT ER MISGING ONDERWEG, allemaal gevangen door mijn eigen controles: (a) mijn eerste rijpoging nam per rij het midden van het asfalt, waardoor de auto tussen wegen sprong, NAAST de weg belandde en in \u00e9\u00e9n beeld tegen een wand reed \u2014 gerepareerd door de grootste aaneengesloten weg te zoeken (6.202 samples) en die als ECHT PAD van buurman naar buurman te volgen; de hoogtes volgen het terrein nu netjes. (b) Mijn eerste bewegingstest riep de losse functies aan in plaats van rbStart(), waardoor het afspeelvlag nooit aan ging \u2014 test gerepareerd. (c) Ik overschreef per ongeluk het LANGE bijschrift van de wagen met het korte \u2014 hersteld, 757 tekens. (d) 'Stappen van deze opdracht af' stond op 5 terwijl het er 6 waren \u2014 rechtgezet door de cijfercontrole. Stand: 14 beelden, 5 kerncijfers, 0 losse, 49 + 11 tests groen, alle cijfers kloppen, 16 bewegende beelden in de cockpit.",
+   "detail": "",
+   "dt": 1065.44
   }
  ],
  "counters": {
@@ -1899,16 +1899,16 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 13,
-   "max": 13,
-   "ts": 1798084482.334833,
+   "v": 14,
+   "max": 14,
+   "ts": 1798085103.4055774,
    "kern": true,
    "archief": false
   },
   "Stappen van deze opdracht af": {
-   "v": 5,
-   "max": 5,
-   "ts": 1798084482.334833,
+   "v": 6,
+   "max": 6,
+   "ts": 1798085354.2270858,
    "kern": true,
    "archief": false
   },
@@ -2001,10 +2001,24 @@
    "ts": 1798084482.468127,
    "archief": true,
    "kern": false
+  },
+  "Echte 1997-wagen uit het archief: Phaedra Coupe": {
+   "v": 1,
+   "max": 1,
+   "ts": 1798085103.452068,
+   "archief": true,
+   "kern": false
+  },
+  "Onderdelen van de wagen in beeld": {
+   "v": 92,
+   "max": 92,
+   "ts": 1798085103.502501,
+   "archief": true,
+   "kern": false
   }
  },
- "updated": "03:55:31",
- "updated_ts": 1798084531.2961934,
+ "updated": "04:09:48",
+ "updated_ts": 1798085388.9395044,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3287,13 +3301,6 @@
  ],
  "feed": [
   {
-   "ts": 1798071768.84723,
-   "t": "00:22:48",
-   "kind": "search",
-   "text": "\u25b6 X11Libre-organisatie: welke repo's zijn er?",
-   "detail": "bash -c '\ncurl -s --max-time 25 \"https://api.github.com/orgs/X11Libre/repos?per_page=100\" | python3 -c \"\nimport sys,json\nd=json.load(sys.stdin)\nif isinstance(d,dict): print(\\\"   \\\", str(d)[:150]); raise SystemExit\nfor r in sorted(d, key=lambda x:-x[\\\"stargazers_count\\\"]):\n    print(\\\"   %-34s stars %-5s branch %-8s\\\" % (r[\\\"name\\\"], r[\\\"stargazers_count\\\"], r[\\\"default_branch\\\"]))\n\"\n'"
-  },
-  {
    "ts": 1798071771.7986875,
    "t": "00:22:51",
    "kind": "search",
@@ -3705,6 +3712,13 @@
    "kind": "note",
    "text": "COCKPIT-SCAN OP VERZOEK GEBRUIKER ('ok ga verder en scan eerst cp') \u2014 ALLES IN ORDE, 0 FOUTEN. Gemeten: hoofdpagina HTTP 200 in 1,4 ms; /status.json 78.893 B in 2,9 ms; /beelden.json en /beelden galerij HTTP 200; server draait (pid 135121); 0 lopende processen, en dat klopt \u2014 er draait echt niets op de achtergrond. ALLE 13 BEELDEN ECHT OP TE HALEN: 13 van 13 geven HTTP 200 met inhoud. BIJSCHRIFT-CONTROLE NIEUW GEDAAN: 13 plaatjes in de map, 13 korte bijschriften, 13 lange bijschriften \u2014 elk bijschrift hoort bij een bestaand plaatje, en GEEN enkel plaatje mist zijn regel gewone taal. KERNCIJFERS NAGEREKEND TEGEN DE WERKELIJKHEID, niet alleen tegen zichzelf: 13 PNG's in de map = 'Beelden in de cockpit' 13; 4 next_steps op 'af' van 5 = 'Stappen van deze opdracht af' 4; 3 materialen met originele kleur in aaramp3.json = 3; 5 A01-onderdelen met 1997-vormen = 5. ALLE VIJF KLOPPEN. Voortgangsbalk 6 van 9 = 67%, met de negen fasen op hun echte plek (6 af, 1 bezig: 'Meer onderdelen van A01 in beeld', 2 te gaan). TESTS: cockpit_test.py 48 OK / 0 FOUT / 0 let-op; herinrichting_test.js OK; live_browser_test.js OK; nieuwe_cockpit_test.js: 5 grote kerncijfers, 0 losse kleine, archief dichtgeklapt. TWAAK FOUTEN VAN MIJ IN MIJN EIGEN SCANSCRIPTS, eerlijk gemeld: (1) mijn scan-script liep vast op een dict-constructie, waardoor de bijschrift-controle eerst niet draaide \u2014 alsnog gedraaid en in orde; (2) mijn scan toonde 'None' bij de fasen omdat ik op het verkeerde veld zocht ('tekst' in plaats van 'naam') \u2014 de cockpit zelf gebruikt f.naam correct, de gebruiker ziet het goed.",
    "detail": ""
+  },
+  {
+   "ts": 1798085388.9381163,
+   "t": "04:09:48",
+   "kind": "note",
+   "text": "OPDRACHT GEBRUIKER: 'doe de volgende 5 stappen autonoom en houd de workspace in de gaten ik wil beweging zien anders verveel ik me of denk ik dat je bent gecrashed alleen de tellers zijn niet genoeg'. BEWEGING IS ER NU, EN IS BEWEZEN. (1) NIEUW IN DE COCKPIT: een vast BEWEGEND BEELD-vak bovenaan het grote beeldvak, dat een reeks echte gerenderde beelden AUTOMATISCH afspeelt. Nieuwe routes /reeks.json en /reeks/<naam> in server.py; JS rbHaal/rbTeken/rbTik/rbStart in index.html, met een kloppend groen stipje en de stand 'beeld N van 16'. Verversen is niet nodig: het vak kijkt elke 4 seconden of er een nieuwe reeks is en springt er dan meteen op. BEWEZEN MET EEN NIEUWE TEST beweging_test.js (11 OK / 0 FOUT): de echte paginacode uitgevoerd in een nagebouwde browser, het vak gaat aan, er staat een beeld in, en na 8 tikken stond er 'beeld 9 van 16' met 9 verschillende beelden in beeld. Het beeld wisselt dus ECHT. (2) ECHTE 1997-WAGEN GEVONDEN EN IN BEELD: de PHAEDRA COUPE \u2014 de wagen van Groove Champion, de hoofdfiguur van Interstate '76. 92 onderdelen, 2.022 hoekpunten, 1.167 driehoeken, 1,88 x 2,11 x 3,83 meter, met carrosserie in vier delen, de MOTOR, uitlaatpijpen links en rechts en de vooras. Het spoor ernaartoe: .vdf-bestanden zijn de wagen-definities (34 stuks, namen als vfcoupe/vccameo/vstank/vugcobra), daarin zit een VGEO-chunk van 95.204 bytes met plaatsingsmatrices en de naam 'Phaedra Coupe', en vfcoupeg.pix + vfcoupeg.pak bevatten de vormen als .geo-bestanden met de magic OEG. \u2014 hetzelfde formaat dat we eerder al kraakten. Ook de WIELEN gevonden (wauto_0g, 16 modellen, 336 hoekpunten, eigen palet WHEELS.CBK). (3) DE WAGEN RIJDT OVER DE ECHTE WEG VAN A01: nieuw script rijden_reeks.gd zet de Phaedra Coupe op het echte terrein (293.378 driehoeken, kaartoorsprong x=600 z=48600, wegen = oppervlakte-id 3, originele kleuren uit AMBIENT.CBK) en rijdt er in 16 beelden overheen, camera achter de wagen zoals in het spel. EERLIJK WAT ER MISGING ONDERWEG, allemaal gevangen door mijn eigen controles: (a) mijn eerste rijpoging nam per rij het midden van het asfalt, waardoor de auto tussen wegen sprong, NAAST de weg belandde en in \u00e9\u00e9n beeld tegen een wand reed \u2014 gerepareerd door de grootste aaneengesloten weg te zoeken (6.202 samples) en die als ECHT PAD van buurman naar buurman te volgen; de hoogtes volgen het terrein nu netjes. (b) Mijn eerste bewegingstest riep de losse functies aan in plaats van rbStart(), waardoor het afspeelvlag nooit aan ging \u2014 test gerepareerd. (c) Ik overschreef per ongeluk het LANGE bijschrift van de wagen met het korte \u2014 hersteld, 757 tekens. (d) 'Stappen van deze opdracht af' stond op 5 terwijl het er 6 waren \u2014 rechtgezet door de cijfercontrole. Stand: 14 beelden, 5 kerncijfers, 0 losse, 49 + 11 tests groen, alle cijfers kloppen, 16 bewegende beelden in de cockpit.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3743,8 +3757,8 @@
   }
  ],
  "beat": {
-  "seq": 551,
-  "ts": 1798084531.3004844
+  "seq": 558,
+  "ts": 1798085388.944024
  },
  "action_seq": 32,
  "next_steps": [
@@ -3770,7 +3784,7 @@
   },
   {
    "tekst": "Een wagen die over deze weg rijdt",
-   "status": "nu"
+   "status": "af"
   }
  ],
  "poort_fasen": [

@@ -44,11 +44,26 @@ int main(int argc, char** argv) {
     Zfs z;
     if (!z.load(archief)) { std::printf("FOUT: archief niet geladen\n"); return 1; }
 
+    // UITGEBREID 24-12-2026: bij MISSIEOBJECTEN heet het geometriepakket
+    //   <object>g.pix + <object>g.pak
+    // maar bij WAGENS (coupe1, cameo1, clydsd1, ...) bestaat dat NIET. Daar heten de
+    // pakketten <object>m.* (materiaal) en <object>t.* (de vorm). We proberen ze allemaal.
     std::string pixNaam = object + "g.pix", pakNaam = object + "g.pak";
     const ZfsEntry* pix = z.find(pixNaam);
     const ZfsEntry* pak = z.find(pakNaam);
     if (!pix || !pak) {
-        std::printf("FOUT: %s of %s niet gevonden in %s\n", pixNaam.c_str(), pakNaam.c_str(), archief.c_str());
+        const char* achtervoegsels[] = {"t", "m", "c", ""};
+        for (const char* av : achtervoegsels) {
+            std::string p1 = object + std::string(av) + ".pix";
+            std::string p2 = object + std::string(av) + ".pak";
+            const ZfsEntry* a = z.find(p1);
+            const ZfsEntry* b = z.find(p2);
+            if (a && b) { pixNaam = p1; pakNaam = p2; pix = a; pak = b; break; }
+        }
+    }
+    if (!pix || !pak) {
+        std::printf("FOUT: geen geometriepakket gevonden voor '%s' in %s (geprobeerd: g, t, m, c)\n",
+                    object.c_str(), archief.c_str());
         return 1;
     }
     Bytes pi = z.read(*pix), pa = z.read(*pak);
