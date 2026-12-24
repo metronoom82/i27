@@ -96,6 +96,8 @@ var diode_rects = []               # 5 conditie-diodes (zdde.map)
 var objectives = []                # a01.npt objectives (echte tekst)
 var failure_tekst = ""             # de echte failure-tekst uit a01.npt
 var hud_tex = {}                   # cache: png-pad -> ImageTexture (load() heeft de import-magie niet in een los script)
+var syst_labels = null             # zsye.map: het WHEEL/BRAKES/TIRE/ENGINE-blok (conditie-kleur)
+var syst_bogen = []                # zsye.map: 4 wiel-bogen, kleur per wiel-conditie
 
 func _init():
 	print("=== MISSIE A01 SPEELBAAR — alles uit de data ===")
@@ -532,6 +534,22 @@ func bouw_wereld():
 		dr.set_meta("zone", i2)
 		hud.add_child(dr)
 		diode_rects.append(dr)
+	# systeem-paneel-elementen (zsye.map): labels-blok + 4 wiel-bogen (2x2)
+	syst_labels = TextureRect.new()
+	syst_labels.texture = hud_textuur("res://ui/systeem/label_0.png")
+	syst_labels.position = Vector2(8.0, 148.0)
+	syst_labels.size = Vector2(61.0, 52.0)
+	syst_labels.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	hud.add_child(syst_labels)
+	for i3 in range(4):
+		var br = TextureRect.new()
+		br.texture = hud_textuur("res://ui/systeem/boog_1.png")
+		br.position = Vector2(76.0 + (i3 % 2) * 17.0, 148.0 + (i3 / 2) * 39.0)
+		br.size = Vector2(12.0, 36.0)
+		br.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		br.set_meta("wiel", i3)
+		hud.add_child(br)
+		syst_bogen.append(br)
 	var punten = PackedVector3Array(); var normalen = PackedVector3Array(); var kleuren = PackedColorArray()
 	# DE UV-COORDINATEN ONTBRAKEN. Zonder ARRAY_TEX_UV weet Godot niet hoe de echte
 	# zandtextuur tt081sd_.MAP over het land herhaald moet worden. Gemeten gevolg: een bruine
@@ -1440,6 +1458,25 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 			elif frac < 0.75: pad = "res://ui/diode_geel.png"
 			else: pad = "res://ui/diode_groen.png"
 			dr2.texture = hud_textuur(pad)
+	# wiel-bogen (zsye.map): kleur per wiel-conditie (AFGELEID drempels zoals de diodes)
+	var slechtste = 1.0
+	for br2 in syst_bogen:
+		var w = int(br2.get_meta("wiel"))
+		var frac2 = float(wiel_hp[w]) / float(wiel_max)
+		slechtste = min(slechtste, frac2)
+		var idx2 = 1
+		if frac2 <= 0.0: idx2 = 4
+		elif frac2 < 0.4: idx2 = 3
+		elif frac2 < 0.75: idx2 = 2
+		br2.texture = hud_textuur("res://ui/systeem/boog_%d.png" % idx2)
+	# labels-blok: de slechtste groep kleurt het blok (motor = groen zolang niet total loss,
+	# rood bij total loss) (AFGELEID spelregel)
+	var lidx = 1
+	if schade >= 100.0: lidx = 3   # total loss -> motor rood
+	elif slechtste <= 0.0: lidx = 4
+	elif slechtste < 0.4: lidx = 3
+	elif slechtste < 0.75: lidx = 2
+	syst_labels.texture = hud_textuur("res://ui/systeem/label_%d.png" % lidx)
 	# ---- MISSIESTATUS (stap 11 en 14) ----
 	if proef_naam == "" and afstand_tot_doel < 45.0 and not missie_geslaagd:
 		missie_geslaagd = true
