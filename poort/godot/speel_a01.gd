@@ -186,6 +186,11 @@ func lees_alles():
 			wiel_hp = [wiel_max, wiel_max, wiel_max, wiel_max]
 		var wn = []
 		for w in vj["wapens"]: wn.append(str(w["naam"]) + " (" + str(w["schade_per_schot"]) + ")")
+		if vj.has("basiswagen"):
+			var bw = vj["basiswagen"]
+			var bn = []
+			for w in bw["wapens"]: bn.append(str(w["naam"]) + " (" + str(w["schade_per_schot"]) + ")")
+			print("  basiswagen: %s — pantser %s, wapens: %s" % [str(bw["wagen"]), str(bw["pantser_zones"]), ", ".join(bn)])
 		print("  voertuig: %s — pantser %d in 8 zones, wapens: %s" % [voertuig_naam, pantser_max, ", ".join(wn)])
 	for o in d["oppervlakten"]:
 		oppervlakten.append({"grip": float(o["grip"]), "rolling": float(o["rolling"]),

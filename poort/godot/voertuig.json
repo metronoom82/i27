@@ -1,5 +1,5 @@
 {
- "bron": "vppa01.vcf + .gdf/.wdf uit I76.ZFS (BWD2-chunks); pantser 8 zones x u32 uit de VCFC; schade-per-schot uit het veld na 0x7FFFFFFF op +0x44 van elke GDFC/WDFC (gemeten met hexdump)",
+ "bron": "vppa01.vcf + vppirna1.vcf + .gdf/.wdf uit I76.ZFS (BWD2-chunks); pantser 8 zones x u32 uit de VCFC; schade-per-schot uit het veld na 0x7FFFFFFF op +0x44 van elke GDFC/WDFC (gemeten met hexdump)",
  "wagen": "Stock (Orange)",
  "pantser_zones": [
   600,
@@ -47,12 +47,53 @@
    "schade_per_schot": 120
   }
  ],
+ "basiswagen": {
+  "bron": "vppirna1.vcf (basis-Piranha, geen missie-overlay)",
+  "wagen": "432",
+  "pantser_zones": [
+   400,
+   400,
+   400,
+   400,
+   360,
+   360,
+   360,
+   360
+  ],
+  "wapens": [
+   {
+    "slot": 0,
+    "gdf": "goilslck.gdf",
+    "naam": "Oil Slick",
+    "schade_per_schot": 0
+   },
+   {
+    "slot": 1,
+    "gdf": "gfmedium.gdf",
+    "naam": "Gas Launcher",
+    "schade_per_schot": 30
+   },
+   {
+    "slot": 2,
+    "gdf": "gmmedium.gdf",
+    "naam": "50cal MG",
+    "schade_per_schot": 25
+   },
+   {
+    "slot": 3,
+    "gdf": "gcmedium.gdf",
+    "naam": "25mm Cannon",
+    "schade_per_schot": 60
+   }
+  ]
+ },
+ "zone_namen_opmerking": "AFGELEID: de VOLGORDE van de 8 zones staat niet in de data",
  "onderdelen": {
   "wiel_hp": 100,
   "wiel_hp_bron": "WDFC wauto_1a.wdf '13in Stock': u32 100 direct na het FF FF 7F 7F-veld — zelfde veldpositie als de wapenschade in GDFC. AFGELEID: betekenis 'schadepunten van het wiel'.",
   "wiel_model": "whe01",
   "wapen_hp": 200,
-  "wapen_hp_bron": "GDFC veld op 0x4C (u32 200) bij gdumb EN gmlight. AFGELEID: kandidaat onderdeel-hitpoints, betekenis onbewezen.",
+  "wapen_hp_bron": "GDFC veld op 0x4C: 200 bij gmlight/gdumb, 400 bij gfmedium/gmmedium/gcmedium. AFGELEID kandidaat-betekenissen: onderdeel-hitpoints OF munitie-max — onbewezen.",
   "wiel_posities": {
    "VL": [
     -0.86,
@@ -94,5 +135,6 @@
  "damage_visuals": {
   "bron": "vppirnha.vdf VCHK-chunks (4x): PP11BDYM->PPC1BDYM, PPC2BDYM, PP11MIRR->PPC1MIRR — PPC* = crushed-variant van het onderdeel (AFGELEID: 'C' = crushed)",
   "hardpoints": "HLOC x4: PP1_GDB1/PP1_GIB1/PP1_GPF1/PP1_GPF2 = de 4 wapen-mounts"
- }
+ },
+ "wagen_opmerking": "basiswagen-naam '432' staat letterlijk in het VCFC-naamveld van vppirna1.vcf; of dat een echte weergavenaam is, is AFGELEID"
 }
