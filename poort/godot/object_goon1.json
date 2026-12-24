@@ -1,0 +1,52 @@
+{
+ "object": "goon1",
+ "modellen": [
+
+ ],
+ "materialen": {
+  "go11ftf1.vqm": {"w": 180, "h": 131, "palet": "GREENVCL.CBK", "blokken": 1485, "woorden": 1485, "blokken_ok": false, "kleuren": []},
+  "go12ftf1.vqm": {"w": 180, "h": 131, "palet": "GREENVCL.CBK", "blokken": 1485, "woorden": 1485, "blokken_ok": false, "kleuren": []},
+  "go13ftf1.vqm": {"w": 180, "h": 126, "palet": "GREENVCL.CBK", "blokken": 1440, "woorden": 1440, "blokken_ok": false, "kleuren": []},
+  "go11bdy1.vqm": {"w": 1, "h": 1, "palet": "GREENVCL.CBK", "blokken": 1, "woorden": 1, "blokken_ok": false, "kleuren": []},
+  "go11ftr1.vqm": {"w": 123, "h": 103, "palet": "GREENVCL.CBK", "blokken": 806, "woorden": 806, "blokken_ok": false, "kleuren": []},
+  "go12ftr1.vqm": {"w": 123, "h": 103, "palet": "GREENVCL.CBK", "blokken": 806, "woorden": 806, "blokken_ok": false, "kleuren": []},
+  "go13ftr1.vqm": {"w": 124, "h": 101, "palet": "GREENVCL.CBK", "blokken": 806, "woorden": 806, "blokken_ok": false, "kleuren": []},
+  "go11ftl1.vqm": {"w": 123, "h": 103, "palet": "GREENVCL.CBK", "blokken": 806, "woorden": 806, "blokken_ok": false, "kleuren": []},
+  "go12ftl1.vqm": {"w": 123, "h": 103, "palet": "GREENVCL.CBK", "blokken": 806, "woorden": 806, "blokken_ok": false, "kleuren": []},
+  "go13ftl1.vqm": {"w": 124, "h": 101, "palet": "GREENVCL.CBK", "blokken": 806, "woorden": 806, "blokken_ok": false, "kleuren": []},
+  "go11ftt1.vqm": {"w": 90, "h": 78, "palet": "GREENVCL.CBK", "blokken": 460, "woorden": 460, "blokken_ok": false, "kleuren": []},
+  "go12ftt1.vqm": {"w": 90, "h": 78, "palet": "GREENVCL.CBK", "blokken": 460, "woorden": 460, "blokken_ok": false, "kleuren": []},
+  "go13ftt1.vqm": {"w": 89, "h": 75, "palet": "GREENVCL.CBK", "blokken": 437, "woorden": 437, "blokken_ok": false, "kleuren": []},
+  "go11mdr1.vqm": {"w": 96, "h": 111, "palet": "GREENVCL.CBK", "blokken": 672, "woorden": 672, "blokken_ok": false, "kleuren": []},
+  "go12mdr1.vqm": {"w": 96, "h": 111, "palet": "GREENVCL.CBK", "blokken": 672, "woorden": 672, "blokken_ok": false, "kleuren": []},
+  "go13mdr1.vqm": {"w": 94, "h": 109, "palet": "GREENVCL.CBK", "blokken": 672, "woorden": 672, "blokken_ok": false, "kleuren": []},
+  "go11mdl1.vqm": {"w": 96, "h": 111, "palet": "GREENVCL.CBK", "blokken": 672, "woorden": 672, "blokken_ok": false, "kleuren": []},
+  "go12mdl1.vqm": {"w": 96, "h": 111, "palet": "GREENVCL.CBK", "blokken": 672, "woorden": 672, "blokken_ok": false, "kleuren": []},
+  "go13mdl1.vqm": {"w": 94, "h": 109, "palet": "GREENVCL.CBK", "blokken": 672, "woorden": 672, "blokken_ok": false, "kleuren": []},
+  "go11mdu1.vqm": {"w": 90, "h": 63, "palet": "GREENVCL.CBK", "blokken": 368, "woorden": 368, "blokken_ok": false, "kleuren": []},
+  "go11bkr1.vqm": {"w": 84, "h": 112, "palet": "GREENVCL.CBK", "blokken": 588, "woorden": 588, "blokken_ok": false, "kleuren": []},
+  "go12bkr1.vqm": {"w": 84, "h": 112, "palet": "GREENVCL.CBK", "blokken": 588, "woorden": 588, "blokken_ok": false, "kleuren": []},
+  "go13bkr1.vqm": {"w": 84, "h": 110, "palet": "GREENVCL.CBK", "blokken": 588, "woorden": 588, "blokken_ok": false, "kleuren": []},
+  "go11bkl1.vqm": {"w": 84, "h": 112, "palet": "GREENVCL.CBK", "blokken": 588, "woorden": 588, "blokken_ok": false, "kleuren": []},
+  "go12bkl1.vqm": {"w": 84, "h": 112, "palet": "GREENVCL.CBK", "blokken": 588, "woorden": 588, "blokken_ok": false, "kleuren": []},
+  "go13bkl1.vqm": {"w": 84, "h": 110, "palet": "GREENVCL.CBK", "blokken": 588, "woorden": 588, "blokken_ok": false, "kleuren": []},
+  "go11bkt1.vqm": {"w": 90, "h": 53, "palet": "GREENVCL.CBK", "blokken": 322, "woorden": 322, "blokken_ok": false, "kleuren": []},
+  "go12bkt1.vqm": {"w": 90, "h": 53, "palet": "GREENVCL.CBK", "blokken": 322, "woorden": 322, "blokken_ok": false, "kleuren": []},
+  "go13bkt1.vqm": {"w": 87, "h": 51, "palet": "GREENVCL.CBK", "blokken": 286, "woorden": 286, "blokken_ok": false, "kleuren": []},
+  "go11bkb1.vqm": {"w": 90, "h": 72, "palet": "GREENVCL.CBK", "blokken": 414, "woorden": 414, "blokken_ok": false, "kleuren": []},
+  "go12bkb1.vqm": {"w": 180, "h": 143, "palet": "GREENVCL.CBK", "blokken": 1620, "woorden": 1620, "blokken_ok": false, "kleuren": []},
+  "go13bkb1.vqm": {"w": 180, "h": 172, "palet": "GREENVCL.CBK", "blokken": 1935, "woorden": 1935, "blokken_ok": false, "kleuren": []},
+  "go11tp_1.vqm": {"w": 90, "h": 69, "palet": "GREENVCL.CBK", "blokken": 414, "woorden": 414, "blokken_ok": false, "kleuren": []},
+  "go12tp_1.vqm": {"w": 80, "h": 61, "palet": "GREENVCL.CBK", "blokken": 320, "woorden": 320, "blokken_ok": false, "kleuren": []},
+  "go13tp_1.vqm": {"w": 77, "h": 59, "palet": "GREENVCL.CBK", "blokken": 300, "woorden": 300, "blokken_ok": false, "kleuren": []},
+  "go31mdf1.vqm": {"w": 60, "h": 44, "palet": "GREENVCL.CBK", "blokken": 165, "woorden": 165, "blokken_ok": false, "kleuren": []},
+  "go31mdr1.vqm": {"w": 150, "h": 62, "palet": "GREENVCL.CBK", "blokken": 608, "woorden": 608, "blokken_ok": false, "kleuren": []},
+  "go31mdl1.vqm": {"w": 94, "h": 109, "palet": "GREENVCL.CBK", "blokken": 672, "woorden": 672, "blokken_ok": false, "kleuren": []},
+  "go31mdt1.vqm": {"w": 79, "h": 150, "palet": "GREENVCL.CBK", "blokken": 760, "woorden": 760, "blokken_ok": false, "kleuren": []},
+  "go31mdb1.vqm": {"w": 60, "h": 48, "palet": "GREENVCL.CBK", "blokken": 180, "woorden": 180, "blokken_ok": false, "kleuren": []},
+  "goc1mdl1.vqm": {"w": 52, "h": 80, "palet": "GREENVCL.CBK", "blokken": 260, "woorden": 260, "blokken_ok": false, "kleuren": []}
+ },
+ "sdf": [
+
+ ]
+}

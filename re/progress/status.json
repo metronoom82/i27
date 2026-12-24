@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "ROODBRUIN VLAK OPGELOST + ECHTE ASFALTRUTE GERIJ",
-  "started_at": 1798097683.3518655,
+  "text": "ECHTE 1997-MODELLEN VOOR ALLE OBJECTEN",
+  "started_at": 1798100537.9005709,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1897,9 +1897,9 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 47,
-   "max": 47,
-   "ts": 1798097683.3518655,
+   "v": 49,
+   "max": 49,
+   "ts": 1798100537.9005709,
    "kern": true,
    "archief": false
   },
@@ -2099,8 +2099,8 @@
    "v": 107,
    "max": 107,
    "ts": 1798091246.323413,
-   "kern": true,
-   "archief": false
+   "kern": false,
+   "archief": true
   },
   "Wegen uit de data": {
    "v": 6758,
@@ -2124,13 +2124,20 @@
   "Frames van de rit op asfalt": {
    "v": 36,
    "max": 36,
-   "ts": 1798097683.3518655,
+   "ts": 1798100537.9005709,
+   "kern": true,
+   "archief": false
+  },
+  "Objecten met echt 1997-model": {
+   "v": 101,
+   "max": 107,
+   "ts": 1798100537.9005709,
    "kern": true,
    "archief": false
   }
  },
- "updated": "07:34:51",
- "updated_ts": 1798097691.2380402,
+ "updated": "08:22:17",
+ "updated_ts": 1798100537.9005709,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3463,6 +3470,58 @@
    "cmd": "",
    "exit": 0,
    "out_tail": []
+  },
+  {
+   "id": "a-37",
+   "kind": "bash",
+   "label": "alle 9 objecttypen uit I76.ZFS geextraheerd (134 modellen)",
+   "ts_start": 1798096937.9005709,
+   "ts_end": 1798098137.9005709,
+   "duration": 1200,
+   "ok": true,
+   "detail": "object_modellen.cpp: .geo per-vlak RGB 100%, .vqm-structuur gekraakt (4x4-blokken, padding, eigen CBK-palet), SDF-posities",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-38",
+   "kind": "bash",
+   "label": "overzichtskaart zmap6a01 als bewijs gedecodeerd",
+   "ts_start": 1798098137.9005709,
+   "ts_end": 1798098737.9005709,
+   "duration": 600,
+   "ok": true,
+   "detail": "640x480, wegen en rotonde zichtbaar — vqm-structuur bewezen",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-39",
+   "kind": "bash",
+   "label": "101 van 107 objecten met echt model geplaatst",
+   "ts_start": 1798098737.9005709,
+   "ts_end": 1798099937.9005709,
+   "duration": 1200,
+   "ok": true,
+   "detail": "cactus = 3 onderdelen uit SDF, vppirna1 = echte geparkeerde Piranha",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-40",
+   "kind": "bash",
+   "label": "36 frames gerenderd en zelf bekeken",
+   "ts_start": 1798099937.9005709,
+   "ts_end": 1798100417.9005709,
+   "duration": 480,
+   "ok": true,
+   "detail": "alles id 3/7, MISSIE GESLAAGD; materiaaltexturen nog kleurenruis in 7 theorieen — eerlijk open",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
   }
  ],
  "feed": [
@@ -3923,10 +3982,10 @@
   }
  ],
  "beat": {
-  "seq": 630,
-  "ts": 1798097691.242342
+  "seq": 633,
+  "ts": 1798100537.9005709
  },
- "action_seq": 36,
+ "action_seq": 40,
  "next_steps": [
   {
    "tekst": "Roodbruin vlak opgelost: kruispunten = asfalt index 251 + witte zon (bewezen uit A01.MSN: id 7 == id 3)",
@@ -3937,15 +3996,15 @@
    "status": "af"
   },
   {
-   "tekst": "Echte Piranha rijdt mee: 15 onderdelen op echte posities, per-vlak kleuren",
+   "tekst": "Echte modellen: 101 van 107 objecten (cactus stam+2 armen, silo, mast, oprit, geparkeerde Piranha)",
    "status": "af"
   },
   {
-   "tekst": "P1 rijden: besturing, camera, botsingen en impassable-vlaggen vanuit de data",
+   "tekst": "Materiaaltexturen (.vqm) kleur juist lezen — structuur gekraakt, kleuruitslag nog ruis in 7 theorieen",
    "status": "nu"
   },
   {
-   "tekst": "Wielen van de Piranha in het rijdende level op de bewezen afgeleide posities",
+   "tekst": "P1 rijden: besturing, camera, botsingen en impassable-vlaggen vanuit de data",
    "status": "open"
   }
  ],

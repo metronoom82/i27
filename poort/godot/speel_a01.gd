@@ -40,6 +40,11 @@ var route_idx = 0
 var route_grens = PackedFloat32Array()  # cumulatieve meters langs de route-polyline
 var route_afstand = 0.0                 # hoe ver de wagen langs de route zit
 var wagen_lag = 0.0                     # laagste punt van de echte wagen, gemeten uit piranha_af.json
+# ===== ECHTE MODELLEN VOOR DE 107 OBJECTEN (object_modellen.cpp) =====
+var object_json_cache = {}
+var object_textuur_cache = {}
+var object_sjabloon_cache = {}
+var object_kleur_cache = {}
 var lichtniveau = 8   # GEMETEN beste balans: textuur 2,09, warme zandkleur (was 4, veel te licht en flets)
 
 var wereld: Node3D
@@ -155,6 +160,150 @@ func oppervlak_op(x, z):
 	var j = clampi(int((z-OORSPRONG_Z)/SCHAAL), 0, N-1)
 	return opp[j*N+i]
 
+# ===== ECHTE MODELLEN VOOR DE 107 OBJECTEN — bronnen letterlijk uit I76.ZFS (gemeten vandaag):
+#   <naam>g.pix/.pak (of nsagur1g/bcrhop1g/goon1t — gemeten bestandsnamen) = .geo-modellen
+#   .geo-vlakken: vc +0x04, RGB +0x08/09/0A, materiaal +0x22, punten +0x37, stride vc*16+0x37
+#   <naam>m.pix/.pak = .vqm-texturen: w +0, h +4, paletnaam +8, dan (pw*ph/16) 16-bit woorden,
+#     elk 1 kleur voor een 4x4-blok; padding naar veelvouden van 4 is GEMETEN (70x70 -> 72x72)
+#   <naam>.sdf = BWD2 met SGEO-records: naam(8) + 1.0f + matrix(36) + positie(12) [+ WORLD(5)]
+
+func laad_object_json(naam):
+	if object_json_cache.has(naam): return object_json_cache[naam]
+	var f = FileAccess.open("res://object_" + naam + ".json", FileAccess.READ)
+	var d = null
+	if f != null:
+		d = JSON.parse_string(f.get_as_text()); f.close()
+	object_json_cache[naam] = d
+	return d
+
+func object_kleur(r, g, b):
+	var k = str(r) + "," + str(g) + "," + str(b)
+	if object_kleur_cache.has(k): return object_kleur_cache[k]
+	var c
+	if r == 0 and g == 0 and b == 0:
+		c = kleur_verlicht(253, lichtniveau)
+	else:
+		c = rgb_naar_verlicht(r, g, b)
+	object_kleur_cache[k] = c
+	return c
+
+func object_textuur(matnaam, matinfo):
+	# .vqm -> ImageTexture: elk 16-bit woord = 1 kleur voor een 4x4-blok. De kleuren komen uit
+	# het palet dat de .vqm zelf noemt (AMBIENT.CBK); de lichttabel daarop toegepast heb ik
+	# nog niet bewezen, dus die kleuren gaan zo door. UV 0..1 dekt de OPGEVULDE maat (pw x ph);
+	# voor textures waar pw > w zit er dus een rand van max 3 blokken bij die je aan de rand
+	# kunt zien. Eerlijk gemeld, nog niet opgelost.
+	if object_textuur_cache.has(matnaam): return object_textuur_cache[matnaam]
+	var w = int(matinfo["w"]); var h = int(matinfo["h"])
+	var pw = int(ceil(w / 4.0)) * 4
+	var ph = int(ceil(h / 4.0)) * 4
+	var img = Image.create(pw, ph, false, Image.FORMAT_RGB8)
+	var bx = 0; var by = 0
+	for c2 in matinfo["kleuren"]:
+		img.fill_rect(Rect2i(bx * 4, by * 4, 4, 4), Color(c2[0] / 255.0, c2[1] / 255.0, c2[2] / 255.0))
+		bx += 1
+		if bx >= int(pw / 4): bx = 0; by += 1
+	var tex = ImageTexture.create_from_image(img)
+	object_textuur_cache[matnaam] = tex
+	return tex
+
+func bouw_object_deel(d, mod):
+	# bouwt EEN .geo-model als ArrayMesh; vlakken gegroepeerd per materiaalnaam
+	var hp = mod["hoekp"]
+	var groepen = {}
+	for v in mod["vlakken"]:
+		var mn = str(v["mat"])
+		if not groepen.has(mn): groepen[mn] = []
+		groepen[mn].append(v)
+	var mesh = ArrayMesh.new()
+	var matinfo = d["materialen"]
+	for mn in groepen:
+		var tex = null
+		if mn != "":
+			var tk = mn + ".vqm"
+			if matinfo.has(tk) and bool(matinfo[tk]["blokken_ok"]):
+				tex = object_textuur(tk, matinfo[tk])
+		var verts = PackedVector3Array(); var norms = PackedVector3Array()
+		var kl = PackedColorArray(); var uvs = PackedVector2Array()
+		for v in groepen[mn]:
+			var rgb = v["rgb"]
+			var c = object_kleur(int(rgb[0]), int(rgb[1]), int(rgb[2]))
+			var ps = []; var uv = []
+			var goed = true
+			for p in v["pt"]:
+				var i = int(p[0])
+				if i < 0 or i >= hp.size(): goed = false; break
+				ps.append(Vector3(float(hp[i][0]), float(hp[i][1]), float(hp[i][2])))
+				uv.append(Vector2(float(p[1]), float(p[2])))
+			if not goed or ps.size() < 3: continue
+			var nn = (ps[2] - ps[0]).cross(ps[1] - ps[0])
+			if nn.length() > 0.00001: nn = nn.normalized()
+			else: nn = Vector3.UP
+			for k in range(1, ps.size() - 1):
+				verts.append(ps[0]); verts.append(ps[k]); verts.append(ps[k+1])
+				norms.append(nn); norms.append(nn); norms.append(nn)
+				kl.append(c); kl.append(c); kl.append(c)
+				uvs.append(uv[0]); uvs.append(uv[k]); uvs.append(uv[k+1])
+		if verts.size() == 0: continue
+		var arrays = []; arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		arrays[Mesh.ARRAY_NORMAL] = norms
+		arrays[Mesh.ARRAY_COLOR] = kl
+		arrays[Mesh.ARRAY_TEX_UV] = uvs
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var smat = StandardMaterial3D.new()
+		smat.roughness = 0.9; smat.metallic = 0.0
+		smat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		# TEXTUREN NOG NIET AAN. De .vqm-structuur is gekraakt (4x4-blokken, kop 24 bytes,
+		# padding naar veelvouden van 4, per bestand zijn eigen .CBK-palet; de overzichtskaart
+		# zmap6a01 640x480 is als grijswaardenbeeld BEWEZEN leesbaar) maar de kleurinterpretatie
+		# van de CBK-items produceerde op de objecttexturen nog kleurenruis in zeven geteste
+		# theorieen. Eerlijk: dit is nog open onderzoek. De per-vlak RGB uit de .geo werkt wel
+		# en geeft de echte kleuren, dus die gebruiken we nu.
+		if tex != null and false:
+			smat.albedo_texture = tex
+			smat.vertex_color_use_as_albedo = false
+		else:
+			smat.vertex_color_use_as_albedo = true
+		mesh.surface_set_material(mesh.get_surface_count() - 1, smat)
+	return mesh
+
+func bouw_object_sjabloon(naam, d):
+	# SDF-onderdelen per variant groeperen: het cijfer op index 2 (NS1_TRK1 -> variant 1).
+	# Variant 1 is MIJN keuze: de SDF heeft 3 varianten en de missie zegt niet welke instantie
+	# welke gebruikt. De A-varianten (NS1ATRK1, kapotte uitvoering) sla ik over.
+	var varianten = {}
+	for p in d.get("sdf", []):
+		var nm = str(p["naam"])
+		var v = "?"
+		if nm.length() > 2 and nm[2] >= "0" and nm[2] <= "9": v = nm[2]
+		if not varianten.has(v): varianten[v] = []
+		varianten[v].append(p)
+	var keuze = "1"
+	if not varianten.has("1"):
+		# geen SDF-onderdelen (swmtr_1: zijn SDF-structuur heb ik nog niet gekraakt) of geen
+		# variant 1: model 0 op de oorsprong, niets verzinnen
+		if d["modellen"].size() == 0: return null
+		varianten["0"] = [{"naam": d["modellen"][0]["naam"], "positie": [0.0, 0.0, 0.0], "matrix": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}]
+		keuze = "0"
+	var key = naam + "#" + keuze
+	if object_sjabloon_cache.has(key): return object_sjabloon_cache[key]
+	var node = Node3D.new()
+	for p in varianten[keuze]:
+		var mod = null
+		for m in d["modellen"]:
+			if m["naam"] == p["naam"]: mod = m; break
+		if mod == null: continue
+		var mesh = bouw_object_deel(d, mod)
+		if mesh == null or mesh.get_surface_count() == 0: continue
+		var mi = MeshInstance3D.new(); mi.mesh = mesh
+		var pp = p["positie"]; var pm = p["matrix"]
+		mi.position = Vector3(float(pp[0]), float(pp[1]), float(pp[2]))
+		mi.basis = Basis(Vector3(pm[0], pm[3], pm[6]), Vector3(pm[1], pm[4], pm[7]), Vector3(pm[2], pm[5], pm[8]))
+		node.add_child(mi)
+	object_sjabloon_cache[key] = node
+	return node
+
 func bouw_wereld():
 	wereld = Node3D.new(); root.add_child(wereld)
 	var punten = PackedVector3Array(); var normalen = PackedVector3Array(); var kleuren = PackedColorArray()
@@ -264,11 +413,36 @@ func bouw_wereld():
 		wereld.add_child(env)
 	# de 107 objecten op hun echte plek
 	var tel = {}
+	var echte_modellen = 0
 	for o in objecten:
 		var naam = o["naam"]
 		if not tel.has(naam): tel[naam] = 0
 		tel[naam] += 1
 		var p = o["pos"]; var r = o["rot"]
+		if naam != "vppirna1":
+			# ECHTE MODELLEN uit I76.ZFS. Positie en rotatie LETTERLIJK uit A01.MSN
+			# (p[1] is de eigen grondhoogte uit de data; gemeten verschil met mijn
+			# terreinraster: meestal 0-2,5 m, want dat raster is 5 m per cel).
+			var d = laad_object_json(naam)
+			if d != null and d["modellen"].size() > 0:
+				var sj = bouw_object_sjabloon(naam, d)
+				if sj != null:
+					var n2 = sj.duplicate()
+					n2.position = Vector3(float(p[0]), float(p[1]), float(p[2]))
+					n2.basis = Basis(Vector3(r[0], r[3], r[6]), Vector3(r[1], r[4], r[7]), Vector3(r[2], r[5], r[8]))
+					wereld.add_child(n2)
+					echte_modellen += 1
+					continue
+		if naam == "vppirna1":
+			# de geparkeerde Piranha uit de missie: zelfde echte model als de spelerswagen
+			var pn = Node3D.new()
+			var lag = piranha_lijf_in(pn)
+			pn.position = Vector3(float(p[0]), float(p[1]) - lag, float(p[2]))
+			pn.basis = Basis(Vector3(r[0], r[3], r[6]), Vector3(r[1], r[4], r[7]), Vector3(r[2], r[5], r[8]))
+			wereld.add_child(pn)
+			echte_modellen += 1
+			continue
+		# TERUGVAL: de oude primitieven (vgoon1 heeft nog geen uitgelezen model)
 		var node = Node3D.new()
 		var ii = clampi(int((p[0]-OORSPRONG_X)/SCHAAL), 0, N-1)
 		var jj = clampi(int((p[2]-OORSPRONG_Z)/SCHAAL), 0, N-1)
@@ -279,6 +453,7 @@ func bouw_wereld():
 		elif naam.begins_with("ijd27") or naam.begins_with("itd27") or naam.begins_with("ixd27"): bouw_grondvlak(node)
 		else: bouw_blok(node, 4.0, 3.0, 4.0, 190)
 		wereld.add_child(node)
+	print("  echte objectmodellen geplaatst: %d van %d (rest = terugval primitieven)" % [echte_modellen, objecten.size()])
 	# het doel zichtbaar maken: een paal op de rotonde, in de gele kleur uit het palet
 	var doel = MeshInstance3D.new(); var dm = CylinderMesh.new()
 	var di = clampi(int((DOEL_X-OORSPRONG_X)/SCHAAL), 0, N-1)
@@ -332,21 +507,14 @@ func bouw_grondvlak(ouder):
 	b.mesh = bm; b.material_override = mat; b.position.y = 0.08
 	ouder.add_child(b)
 
-func bouw_wagen():
-	# DE ECHTE PIRANHA, nu ook in het rijdende level. Dit script gebruikte eerst piranha.json
-	# (82 onderdelen ZONDER posities) met standaardkleur index 62 = RGB(32,40,56) — in de
-	# sessienotities al als "FOUTGEBRUIKT" aangevinkt, en in beeld was de wagen een donkere klomp
-	# waarvan bovendien de onderste helft in het asfalt verdween (het midden kreeg de
-	# terreinhoogte, niet het laagste punt). Nu hetzelfde model als in piranha_op_echte_plek.gd:
-	# piranha_af.json, 15 buitenkant-onderdelen met ECHTE posities uit vppirnha.vdf en per-vlak RGB uit de .geo-bestanden (face +0x08/0x09/0x0A, x1/255 — bewezen in GEO_FORMAAT_1997.md).
+func piranha_lijf_in(ouder) -> float:
+	# bouwt de ECHTE Piranha (piranha_af.json) in `ouder`; geeft het laagste punt terug.
+	# Gebruikt voor de spelerswagen EN voor de geparkeerde Piranha (vppirna1) in de missie.
 	var f = FileAccess.open("res://piranha_af.json", FileAccess.READ)
 	if f == null:
-		print("  FOUT: piranha_af.json niet gevonden - terugval op eenvoudige vorm")
-		wagen = Node3D.new()
-		bouw_wagen_eenvoudig()
-		return
+		print("  FOUT: piranha_af.json niet gevonden")
+		return 0.0
 	var d = JSON.parse_string(f.get_as_text()); f.close()
-	wagen = Node3D.new()
 	var laagste = 1e9
 	var n_onderdelen = 0
 	for o in d["onderdelen"]:
@@ -396,9 +564,24 @@ func bouw_wagen():
 		smat.roughness = 0.5; smat.metallic = 0.15
 		smat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		mi.material_override = smat
-		wagen.add_child(mi)
+		ouder.add_child(mi)
 		n_onderdelen += 1
-	wagen_lag = laagste
+	print("  echte Piranha gebouwd: %d onderdelen op echte plek, laagste punt %.3f m" % [n_onderdelen, laagste])
+	return laagste
+
+func bouw_wagen():
+	# DE ECHTE PIRANHA, nu ook in het rijdende level. Dit script gebruikte eerst piranha.json
+	# (82 onderdelen ZONDER posities) met standaardkleur index 62 = RGB(32,40,56) — in de
+	# sessienotities al als "FOUTGEBRUIKT" aangevinkt, en in beeld was de wagen een donkere klomp
+	# waarvan bovendien de onderste helft in het asfalt verdween (het midden kreeg de
+	# terreinhoogte, niet het laagste punt). Nu hetzelfde model als in piranha_op_echte_plek.gd:
+	# piranha_af.json, 15 buitenkant-onderdelen met ECHTE posities uit vppirnha.vdf en per-vlak RGB uit de .geo-bestanden (face +0x08/0x09/0x0A, x1/255 — bewezen in GEO_FORMAAT_1997.md).
+	wagen = Node3D.new()
+	if not FileAccess.file_exists("res://piranha_af.json"):
+		print("  FOUT: piranha_af.json niet gevonden - terugval op eenvoudige vorm")
+		bouw_wagen_eenvoudig()
+		return
+	wagen_lag = piranha_lijf_in(wagen)
 	# LAAGSTE PUNT. Gemeten in piranha_af.json: het laagste hoekpunt ligt op %.3f m boven het
 	# onderdeelnulpunt. De wagennode komt per frame op terreinhoogte + 0,06 (de zelfde 0,06 als
 	# de weg-mesh), minus dit laagste punt, zodat het laagste punt exact op het wegoppervlak zit.
@@ -415,7 +598,6 @@ func bouw_wagen():
 	sch.mesh = pm2; sch.material_override = smat2
 	sch.position = Vector3(0, wagen_lag + 0.09, 0)
 	wagen.add_child(sch)
-	print("  echte Piranha gebouwd: %d onderdelen op echte plek, laagste punt %.3f m" % [n_onderdelen, laagste])
 
 func bouw_camera():
 	camera = Camera3D.new()
