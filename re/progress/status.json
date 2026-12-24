@@ -423,30 +423,6 @@
  ],
  "log": [
   {
-   "t": "00:19:41",
-   "ts": 1798071581.4325578,
-   "kind": "run",
-   "text": "\u25b6 hallo.exe is een echte Windows-PE? header uitgelezen \u2014 python3 -",
-   "detail": "",
-   "dt": 12.87
-  },
-  {
-   "t": "00:19:41",
-   "ts": 1798071581.4643242,
-   "kind": "run",
-   "text": "\u2714 hallo.exe is een echte Windows-PE? header uitgelezen \u2014 exit 0 in 0.0s \u00b7 9 uitvoerregels",
-   "detail": "",
-   "dt": 0.03
-  },
-  {
-   "t": "00:19:51",
-   "ts": 1798071591.030765,
-   "kind": "step",
-   "text": "stap: onze eigen C++-data-laag compileren naar Windows-.exe (vorige stap duurde 2m 23s) \u00b7 pauze 2m 23s",
-   "detail": "",
-   "dt": 9.57
-  },
-  {
    "t": "00:19:51",
    "ts": 1798071591.10103,
    "kind": "run",
@@ -1381,6 +1357,30 @@
    "text": "paneel verwijderd: p-animatie",
    "detail": "",
    "dt": 17.95
+  },
+  {
+   "t": "06:45:36",
+   "ts": 1798094736.8028774,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: \u25b6 BEWEGING \u2014 de auto rijdt",
+   "detail": "",
+   "dt": 545.63
+  },
+  {
+   "t": "06:46:08",
+   "ts": 1798094768.8505862,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: Gerenderde screenshots \u2014 2 naast elkaar, blader met \u2039 \u203a",
+   "detail": "",
+   "dt": 32.05
+  },
+  {
+   "t": "06:46:08",
+   "ts": 1798094768.9033215,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-beweging",
+   "detail": "",
+   "dt": 0.05
   }
  ],
  "counters": {
@@ -2122,8 +2122,8 @@
    "archief": false
   }
  },
- "updated": "06:42:00",
- "updated_ts": 1798094520.2932932,
+ "updated": "06:47:22",
+ "updated_ts": 1798094842.1495752,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3406,20 +3406,6 @@
  ],
  "feed": [
   {
-   "ts": 1798073677.8167596,
-   "t": "00:54:37",
-   "kind": "note",
-   "text": "GEBRUIKER STUURDE DE TWEE ECHTE WINDOWS-RAPPORTEN (D:\\codingz\\interstate 26\\). BEWIJS 1: GEEN CRASH MEER op zijn eigen machine \u2014 beide programma's draaiden op Windows, schreven volledig rapport in de map van de exe, legden uit wat er speelde, stopten netjes met afsluitcode 1 (was 134). v1.1 werkt dus echt, bewezen op echte Windows. BEWIJS 2 (oorzaak waarom er niets uitkwam): zijn map D:\\codingz\\interstate 26 bevat GEEN MISSIONS \u2014 '-> NIETS GEVONDEN' in beide rapporten. Mijn eigen aanwijzing ('zet hem naast I76.EXE en MISSIONS') deugde niet: die bestanden staan op zijn Drive in i27/MISSIONS, niet daar. OPGELOST in v1.3: I76_POORT_COMPLEET.zip (11.255.328 B, 85 entries) met beide exe's + LEESMIJ.md + MISSIONS met alle 80 originele 1997-bestanden (40 .MSN + 40 .TER, 33 MB). Ook '(1)' uit de programmanaam gestript (Google Drive hernoemt tweede download) zodat het rapport weer i76_datatest_rapport.txt heet. END-TO-END BEWEZEN: zip uitgepakt in verse map, geen argumenten -> MISSIONS automatisch gevonden -> 34 OK / 0 FOUT + kaart_a01.png + iso_a01.png + beide rapporten, afsluitcode 0. Geupload naar Drive-map I76 GEBOUWDE EXE. Losse exe's daar ook naar v1.3 vervangen. Regressie 34 OK/0 FOUT en 21 OK/0 FOUT. Dashboard live.",
-   "detail": ""
-  },
-  {
-   "ts": 1798073687.7046075,
-   "t": "00:54:47",
-   "kind": "panel",
-   "text": "nieuwe weergavevorm: BEWIJSPUNT 2 \u2014 Windows-.exe: door jou getest, crash weg bewezen, compleet pakket (v1.3)",
-   "detail": "live toegevoegd, direct zichtbaar"
-  },
-  {
    "ts": 1798073999.7346826,
    "t": "00:59:59",
    "kind": "start",
@@ -3824,6 +3810,20 @@
    "kind": "panel",
    "text": "nieuwe weergavevorm: \u25b6 BEWEGING \u2014 de auto rijdt",
    "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798094736.8028774,
+   "t": "06:45:36",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: \u25b6 BEWEGING \u2014 de auto rijdt",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798094768.8505862,
+   "t": "06:46:08",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: Gerenderde screenshots \u2014 2 naast elkaar, blader met \u2039 \u203a",
+   "detail": "live toegevoegd, direct zichtbaar"
   }
  ],
  "panels": [
@@ -3833,21 +3833,10 @@
    "type": "custom",
    "data": null,
    "span": 2,
-   "order": 1,
-   "ts": 1798082026.0294244,
-   "t": "03:13:46",
-   "html": "<div id=\"gal_wrap\" style=\"font:11.5px/1.4 system-ui;color:#dbe6f5;height:100%;display:flex;flex-direction:column;min-height:0\">\n<div style=\"display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;flex:none\">\n  <span style=\"font-weight:700;color:#4ade80;font-size:12.5px;white-space:nowrap\">\ud83d\uddbc\ufe0f Screenshots</span>\n  <span style=\"display:flex;gap:4px;align-items:center\">\n    <button id=\"gal_vorige\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u2039</button>\n    <span id=\"gal_teller\" style=\"font-size:10.5px;color:#8fb3d9;white-space:nowrap\">ophalen\u2026</span>\n    <button id=\"gal_volgende\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u203a</button>\n    <button id=\"gal_ververs\" title=\"lijst opnieuw ophalen\" style=\"cursor:pointer;background:#0a1120;color:#fbbf24;border:1px solid #1c2b45;border-radius:4px;font-size:11px;line-height:1;padding:2px 6px\">\u21bb</button>\n  </span>\n</div>\n\n<!-- TWEE NAAST ELKAAR, \u00e9\u00e9n rij. Hoogte wordt gemeten uit de ECHTE beschikbare ruimte. -->\n<div id=\"gal_raster\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-height:0\"></div>\n\n<div style=\"margin-top:3px;text-align:center;flex:none\">\n  <a href=\"/beelden\" target=\"_blank\" style=\"color:#7dd3fc;font-size:10.5px\">alle beelden groot op een eigen pagina (scrolt w\u00e9l) \u2192</a>\n</div>\n</div>\n\n<script>\n(function(){\n  // Vroeger stond hier een VASTE lijst van vier beelden, met de hand opgeschreven. Gevolg: nieuwe\n  // renders kwamen er NOOIT bij \u2014 de gebruiker zag er vier terwijl er zeven waren. Nu haalt dit\n  // paneel de lijst zelf op bij /beelden.json, zodat elk nieuw beeld er vanzelf in komt.\n  var data = [];\n  var PER = 2;                       // twee naast elkaar, zoals de gebruiker vroeg\n  var pagina = 0;\n  var wrap  = document.getElementById(\"gal_wrap\");\n  var raster= document.getElementById(\"gal_raster\");\n  var teller= document.getElementById(\"gal_teller\");\n  if(!wrap || !raster) return;\n  var KLEUREN = [\"#4ade80\",\"#7dd3fc\",\"#fbbf24\",\"#c4b5fd\",\"#f472b6\",\"#34d399\",\"#fb923c\"];\n  var laatsteAantal = -1;\n  var bezig = false;\n\n  function kleur(i){ return KLEUREN[i % KLEUREN.length]; }\n\n  function haalOp(){\n    if(bezig) return;\n    bezig = true;\n    fetch(\"/beelden.json\", {cache:\"no-store\"})\n      .then(function(r){ return r.json(); })\n      .then(function(j){\n        bezig = false;\n        var lijst = (j && j.beelden) ? j.beelden : [];\n        // nieuwste eerst, zodat een verse render meteen vooraan staat\n        lijst = lijst.slice().sort(function(a,b){ return (b.ts||0) - (a.ts||0); });\n        if(lijst.length !== laatsteAantal){\n          if(laatsteAantal >= 0 && lijst.length > laatsteAantal){\n            pagina = 0;   // er is iets nieuws bij: spring naar het begin\n          }\n          laatsteAantal = lijst.length;\n        }\n        data = lijst.map(function(b, i){\n          // KORTE tekst in het paneel (geen afkappen, harde eis gebruiker); de lange uitleg\n          // staat op de galerijpagina /beelden.\n          return {n: b.naam, t: (b.kort || b.bijschrift || b.naam), k: kleur(i)};\n        });\n        var maxPag = Math.max(0, Math.ceil(data.length / PER) - 1);\n        if(pagina > maxPag) pagina = maxPag;\n        teken();\n      })\n      .catch(function(e){ bezig = false; teller.textContent = \"ophalen mislukt: \" + e; });\n  }\n\n  function teken(){\n    raster.innerHTML = \"\";\n    if(!data.length){\n      raster.innerHTML = '<div style=\"grid-column:1/3;color:#8fb3d9;font-size:11px;padding:8px\">nog geen beelden gevonden in re/progress/beelden/</div>';\n      teller.textContent = \"0 beelden\";\n      return;\n    }\n    var begin = pagina * PER;\n    for(var j=begin; j<Math.min(begin+PER, data.length); j++){\n      (function(d){\n        var cel = document.createElement(\"div\");\n        cel.style.cssText = \"display:flex;flex-direction:column;min-height:0;overflow:hidden\";\n        var a = document.createElement(\"a\");\n        a.href = \"/beeld/\" + d.n; a.target = \"_blank\";\n        a.style.cssText = \"display:block;flex:1;min-height:0\";\n        var im = document.createElement(\"img\");\n        im.src = \"/beeld/\" + d.n; im.alt = d.n; im.title = d.t;\n        im.style.cssText = \"width:100%;height:100%;object-fit:contain;border:2px solid \"+d.k+\n                           \";border-radius:5px;background:#000;display:block\";\n        var bij = document.createElement(\"div\");\n        bij.style.cssText = \"font-size:10px;color:\"+d.k+\";margin-top:2px;line-height:1.25;\"+\n                            \"overflow:hidden;flex:none\";\n        bij.textContent = d.t; bij.title = d.t;\n        a.appendChild(im); cel.appendChild(a); cel.appendChild(bij);\n        raster.appendChild(cel);\n      })(data[j]);\n    }\n    meet();\n  }\n\n  function meet(){\n    if(!data.length){ teller.textContent = \"0 beelden\"; return; }\n    var h = wrap.clientHeight;\n    var beelden = Math.min(PER, data.length - pagina*PER);\n    var van = pagina*PER + 1, tot = pagina*PER + beelden;\n    var paginas = Math.ceil(data.length / PER);\n    if(!h || h < 40){\n      teller.textContent = \"beeld \" + van + \"\u2013\" + tot + \" van \" + data.length + \" (ruimte onbekend)\";\n      return;\n    }\n    teller.textContent = \"beeld \" + van + \"\u2013\" + tot + \" van \" + data.length +\n                         \" \u00b7 bladzijde \" + (pagina+1) + \"/\" + paginas +\n                         \" \u00b7 hoogte \" + Math.max(24, h-26) + \" px\";\n  }\n\n  document.getElementById(\"gal_vorige\").onclick = function(){\n    var n = Math.max(1, Math.ceil(data.length/PER));\n    pagina = (pagina - 1 + n) % n; teken();\n  };\n  document.getElementById(\"gal_volgende\").onclick = function(){\n    var n = Math.max(1, Math.ceil(data.length/PER));\n    pagina = (pagina + 1) % n; teken();\n  };\n  document.getElementById(\"gal_ververs\").onclick = function(){ haalOp(); };\n\n  haalOp();\n  // elke 3 seconden kijken of er een nieuw beeld bij is gekomen \u2014 dan zie je een verse render\n  // vanzelf verschijnen zonder dat je hoeft te verversen\n  if(!window.__galTimer){ window.__galTimer = 1; setInterval(haalOp, 3000); }\n  if(window.ResizeObserver){ try{ new ResizeObserver(meet).observe(wrap); }catch(e){} }\n  if(!window.__galResize3){ window.__galResize3 = 1; window.addEventListener(\"resize\", meet); }\n})();\n</script>\n"
-  },
-  {
-   "id": "p-beweging",
-   "title": "\u25b6 BEWEGING \u2014 de auto rijdt",
-   "type": "custom",
-   "data": null,
-   "span": 2,
    "order": 0,
-   "ts": 1798094173.227975,
-   "t": "06:36:13",
-   "html": "<div id=\"beweging_span\" style=\"font:12px/1.4 system-ui;color:#dbe6f5\"></div>\n<script>\n(function(){\n  /* Dit script draait in de pagina die de gebruiker AL open heeft \u2014 ook met oudere code.\n     Het bouwt zo nodig zelf een groot bewegingsvak en zet daar de rijdende auto in.\n     Aanleiding 24-12-2026: \"animatie loopt nog steeds niet\" \u2014 het bewegingsvak bestond niet\n     in zijn oudste paginaversie, en de GIF werd in het paneel afgekapt tot 9em (130 px). */\n  try{\n    var oud=document.getElementById('grootbewegend');\n    if(oud){ oud.parentNode.removeChild(oud); }\n    var vak=document.createElement('div');\n    vak.id='grootbewegend';\n    vak.style.cssText='margin:0 0 8px 0;background:#050a13;border:3px solid #34d399;'+\n      'border-radius:8px;padding:6px;position:relative;z-index:5';\n    var kop=document.createElement('div');\n    kop.style.cssText='display:flex;align-items:center;gap:8px;margin-bottom:6px;'+\n      'font:700 14px system-ui;color:#4ade80';\n    kop.innerHTML='<span style=\"width:11px;height:11px;border-radius:50%;background:#34d399;'+\n      'display:inline-block\"></span>DE AUTO RIJDT \u2014 dit beeld beweegt echt, 28 echte beelden uit de engine';\n    var img=document.createElement('img');\n    img.src='/beeld/rijden_animatie.gif?t='+Date.now();\n    img.alt='de wagen rijdt over de weg van missie A01';\n    img.style.cssText='display:block;width:100%;height:auto;max-height:44vh;object-fit:contain;'+\n      'background:#050a13;border-radius:4px';\n    var voet=document.createElement('div');\n    voet.style.cssText='margin-top:5px;font:12px system-ui;color:#9fb3cc';\n    voet.textContent='Echte beelden uit de engine: de wagen rijdt over de weg van missie A01, 617 meter, '+\n      'en haalt de rotonde. Echt asfaltgrijs uit het level-palet, echte zandtextuur, licht uit t08.LUM.';\n    vak.appendChild(kop); vak.appendChild(img); vak.appendChild(voet);\n    /* zet het vak BOVENAAN in de beeldkaart, of als die er niet is bovenaan de pagina */\n    var doel=document.getElementById('rijdbeweging');\n    if(doel&&doel.parentNode){ doel.parentNode.insertBefore(vak,doel); doel.style.display='none'; }\n    else{\n      var p=document.getElementById('panels');\n      if(p&&p.parentNode){ p.parentNode.insertBefore(vak,p); }\n      else{\n        var h=document.querySelector('h1');\n        if(h&&h.parentNode){ h.parentNode.insertBefore(vak,h.nextSibling); }\n        else{ document.body.insertBefore(vak,document.body.firstChild); }\n      }\n    }\n    var sp=document.getElementById('beweging_span');\n    if(sp){ sp.textContent='\u25b6 Het grote bewegingsvak staat nu bovenaan in beeld \u2014 de auto rijdt.'; }\n  }catch(e){\n    var sp2=document.getElementById('beweging_span');\n    if(sp2){ sp2.textContent='bewegingsvak kon niet geplaatst worden: '+e.message; }\n  }\n})();\n</script>"
+   "ts": 1798094768.851992,
+   "t": "06:46:08",
+   "html": "<div id=\"gal_wrap\" style=\"font:11.5px/1.4 system-ui;color:#dbe6f5;height:100%;display:flex;flex-direction:column;min-height:0\">\n<div style=\"display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;flex:none\">\n  <span style=\"font-weight:700;color:#4ade80;font-size:12.5px;white-space:nowrap\">\ud83d\uddbc\ufe0f Screenshots</span>\n  <span style=\"display:flex;gap:4px;align-items:center\">\n    <button id=\"gal_vorige\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u2039</button>\n    <span id=\"gal_teller\" style=\"font-size:10.5px;color:#8fb3d9;white-space:nowrap\">ophalen\u2026</span>\n    <button id=\"gal_volgende\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u203a</button>\n    <button id=\"gal_ververs\" title=\"lijst opnieuw ophalen\" style=\"cursor:pointer;background:#0a1120;color:#fbbf24;border:1px solid #1c2b45;border-radius:4px;font-size:11px;line-height:1;padding:2px 6px\">\u21bb</button>\n  </span>\n</div>\n\n<!-- TWEE NAAST ELKAAR, \u00e9\u00e9n rij. Hoogte wordt gemeten uit de ECHTE beschikbare ruimte. -->\n<div id=\"gal_raster\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-height:0\"></div>\n\n<div style=\"margin-top:3px;text-align:center;flex:none\">\n  <a href=\"/beelden\" target=\"_blank\" style=\"color:#7dd3fc;font-size:10.5px\">alle beelden groot op een eigen pagina (scrolt w\u00e9l) \u2192</a>\n</div>\n</div>\n\n<script>\n(function(){\n  // Vroeger stond hier een VASTE lijst van vier beelden, met de hand opgeschreven. Gevolg: nieuwe\n  // renders kwamen er NOOIT bij \u2014 de gebruiker zag er vier terwijl er zeven waren. Nu haalt dit\n  // paneel de lijst zelf op bij /beelden.json, zodat elk nieuw beeld er vanzelf in komt.\n  var data = [];\n  var PER = 2;                       // twee naast elkaar, zoals de gebruiker vroeg\n  var pagina = 0;\n  var wrap  = document.getElementById(\"gal_wrap\");\n  var raster= document.getElementById(\"gal_raster\");\n  var teller= document.getElementById(\"gal_teller\");\n  if(!wrap || !raster) return;\n  var KLEUREN = [\"#4ade80\",\"#7dd3fc\",\"#fbbf24\",\"#c4b5fd\",\"#f472b6\",\"#34d399\",\"#fb923c\"];\n  var laatsteAantal = -1;\n  var bezig = false;\n\n  function kleur(i){ return KLEUREN[i % KLEUREN.length]; }\n\n  function haalOp(){\n    if(bezig) return;\n    bezig = true;\n    fetch(\"/beelden.json\", {cache:\"no-store\"})\n      .then(function(r){ return r.json(); })\n      .then(function(j){\n        bezig = false;\n        var lijst = (j && j.beelden) ? j.beelden : [];\n        // nieuwste eerst, zodat een verse render meteen vooraan staat\n        lijst = lijst.slice().sort(function(a,b){ return (b.ts||0) - (a.ts||0); });\n        if(lijst.length !== laatsteAantal){\n          if(laatsteAantal >= 0 && lijst.length > laatsteAantal){\n            pagina = 0;   // er is iets nieuws bij: spring naar het begin\n          }\n          laatsteAantal = lijst.length;\n        }\n        data = lijst.map(function(b, i){\n          // KORTE tekst in het paneel (geen afkappen, harde eis gebruiker); de lange uitleg\n          // staat op de galerijpagina /beelden.\n          return {n: b.naam, t: (b.kort || b.bijschrift || b.naam), k: kleur(i)};\n        });\n        var maxPag = Math.max(0, Math.ceil(data.length / PER) - 1);\n        if(pagina > maxPag) pagina = maxPag;\n        teken();\n      })\n      .catch(function(e){ bezig = false; teller.textContent = \"ophalen mislukt: \" + e; });\n  }\n\n  function teken(){\n    raster.innerHTML = \"\";\n    if(!data.length){\n      raster.innerHTML = '<div style=\"grid-column:1/3;color:#8fb3d9;font-size:11px;padding:8px\">nog geen beelden gevonden in re/progress/beelden/</div>';\n      teller.textContent = \"0 beelden\";\n      return;\n    }\n    var begin = pagina * PER;\n    for(var j=begin; j<Math.min(begin+PER, data.length); j++){\n      (function(d){\n        var cel = document.createElement(\"div\");\n        cel.style.cssText = \"display:flex;flex-direction:column;min-height:0;overflow:hidden\";\n        var a = document.createElement(\"a\");\n        a.href = \"/beeld/\" + d.n; a.target = \"_blank\";\n        a.style.cssText = \"display:block;flex:1;min-height:0\";\n        var im = document.createElement(\"img\");\n        im.src = \"/beeld/\" + d.n; im.alt = d.n; im.title = d.t;\n        im.style.cssText = \"width:100%;height:100%;object-fit:contain;border:2px solid \"+d.k+\n                           \";border-radius:5px;background:#000;display:block\";\n        var bij = document.createElement(\"div\");\n        bij.style.cssText = \"font-size:10px;color:\"+d.k+\";margin-top:2px;line-height:1.25;\"+\n                            \"overflow:hidden;flex:none\";\n        bij.textContent = d.t; bij.title = d.t;\n        a.appendChild(im); cel.appendChild(a); cel.appendChild(bij);\n        raster.appendChild(cel);\n      })(data[j]);\n    }\n    meet();\n  }\n\n  function meet(){\n    if(!data.length){ teller.textContent = \"0 beelden\"; return; }\n    var h = wrap.clientHeight;\n    var beelden = Math.min(PER, data.length - pagina*PER);\n    var van = pagina*PER + 1, tot = pagina*PER + beelden;\n    var paginas = Math.ceil(data.length / PER);\n    if(!h || h < 40){\n      teller.textContent = \"beeld \" + van + \"\u2013\" + tot + \" van \" + data.length + \" (ruimte onbekend)\";\n      return;\n    }\n    teller.textContent = \"beeld \" + van + \"\u2013\" + tot + \" van \" + data.length +\n                         \" \u00b7 bladzijde \" + (pagina+1) + \"/\" + paginas +\n                         \" \u00b7 hoogte \" + Math.max(24, h-26) + \" px\";\n  }\n\n  document.getElementById(\"gal_vorige\").onclick = function(){\n    var n = Math.max(1, Math.ceil(data.length/PER));\n    pagina = (pagina - 1 + n) % n; teken();\n  };\n  document.getElementById(\"gal_volgende\").onclick = function(){\n    var n = Math.max(1, Math.ceil(data.length/PER));\n    pagina = (pagina + 1) % n; teken();\n  };\n  document.getElementById(\"gal_ververs\").onclick = function(){ haalOp(); };\n\n  haalOp();\n  // elke 3 seconden kijken of er een nieuw beeld bij is gekomen \u2014 dan zie je een verse render\n  // vanzelf verschijnen zonder dat je hoeft te verversen\n  if(!window.__galTimer){ window.__galTimer = 1; setInterval(haalOp, 3000); }\n  if(window.ResizeObserver){ try{ new ResizeObserver(meet).observe(wrap); }catch(e){} }\n  if(!window.__galResize3){ window.__galResize3 = 1; window.addEventListener(\"resize\", meet); }\n})();\n</script>\n\n<script>\n(function(){\n  /* Dit script draait in de pagina die de gebruiker AL open heeft \u2014 ook met oudere code.\n     Twee klachten van de gebruiker 24-12-2026, allebei over de INDELING:\n       1. \"animatie loopt nog steeds niet\" -> het grote bewegingsvak bestond niet in zijn\n          oudste paginaversie, en de GIF werd in het paneel afgekapt tot 9em (130 px).\n       2. \"de screenshots vallen buiten beeld\" -> mijn vorige versie van dit script zette er\n          een vak van 44vh BOVENOP, terwijl de pagina html,body{height:100%;overflow:hidden}\n          is. Daardoor vielen de screenshots buiten beeld.\n     NU: het script VULT het bestaande bewegingsvak als dat er is (zonder extra ruimte te\n     vragen), en maakt alleen een bescheiden eigen vak als het echt niet bestaat. Het meet\n     zelf hoeveelhoogte er beschikbaar is en blijft daarbinnen. */\n  try{\n    var GIF='/beeld/rijden_animatie.gif';\n    var bestaand=document.getElementById('rijdbeweging');\n    var beeld=document.getElementById('rbbeeld');\n    var gemaakt=null;\n\n    function vul(img){\n      img.src=GIF+'?t='+Date.now();\n      img.alt='de wagen rijdt over de weg van missie A01';\n    }\n\n    if(bestaand && beeld){\n      /* het vak bestaat: vullen, niets extra's toevoegen. De ruimte is al verdeeld. */\n      vul(beeld);\n      beeld.style.cssText='width:100%;flex:1;min-height:0;display:block;background:#0b1220;object-fit:contain';\n      bestaand.style.display='flex';\n      bestaand.style.flexDirection='column';\n      var nm=document.getElementById('rbnaam');\n      if(nm) nm.textContent='\u25b6 DE AUTO RIJDT';\n      var st=document.getElementById('rbstand');\n      if(st) st.textContent='28 echte beelden uit de engine';\n      var sp0=document.getElementById('beweging_span');\n      if(sp0) sp0.textContent='\u25b6 De auto rijdt in het bewegingsvak \u2014 de screenshots staan er gewoon onder.';\n      return;\n    }\n\n    /* het vak bestaat NIET (zijn oudste versie): maak er een, maar BESCHEIDEN en gemeten */\n    var oud=document.getElementById('grootbewegend');\n    if(oud && oud.parentNode){ oud.parentNode.removeChild(oud); }\n    var vak=document.createElement('div');\n    vak.id='grootbewegend';\n    vak.style.cssText='background:#050a13;border:2px solid #34d399;border-radius:8px;'+\n      'padding:4px;display:flex;flex-direction:column;overflow:hidden;flex:none;margin-bottom:4px';\n    var kop=document.createElement('div');\n    kop.style.cssText='display:flex;align-items:center;gap:6px;font:700 13px system-ui;color:#4ade80;margin-bottom:3px';\n    kop.innerHTML='<span style=\"width:9px;height:9px;border-radius:50%;background:#34d399;display:inline-block\"></span>DE AUTO RIJDT';\n    var img=document.createElement('img');\n    img.style.cssText='display:block;width:100%;min-height:0;object-fit:contain;background:#050a13';\n    vul(img);\n    vak.appendChild(kop); vak.appendChild(img);\n\n    /* bepaal hoeveel ruimte er ECHT is, en blijf daarbinnen \u2014 zodat de screenshots blijven staan */\n    var kaart=document.querySelector('.beeldkaart');\n    if(!kaart) kaart=document.getElementById('panels');\n    if(kaart && kaart.getBoundingClientRect){\n      var r=kaart.getBoundingClientRect();\n      /* hooguit 42% van de kaart, en nooit meer dan 300 px \u2014 de rest is voor de screenshots */\n      var h=Math.max(120, Math.min(300, Math.floor(r.height*0.42)));\n      vak.style.height=h+'px';\n    } else {\n      vak.style.height='190px';\n    }\n\n    var p=document.getElementById('panels');\n    if(p && p.parentNode){ p.parentNode.insertBefore(vak, p); }\n    else { document.body.insertBefore(vak, document.body.firstChild); }\n    gemaakt=vak;\n    var sp=document.getElementById('beweging_span');\n    if(sp) sp.textContent='\u25b6 De auto rijdt hierboven \u2014 bescheiden vak, screenshots blijven in beeld.';\n  }catch(e){\n    var sp2=document.getElementById('beweging_span');\n    if(sp2) sp2.textContent='bewegingsvak kon niet geplaatst worden: '+e.message;\n  }\n})();\n</script>"
   }
  ],
  "processes": [
@@ -3873,8 +3862,8 @@
   }
  ],
  "beat": {
-  "seq": 618,
-  "ts": 1798094520.2974663
+  "seq": 625,
+  "ts": 1798094842.1543667
  },
  "action_seq": 32,
  "next_steps": [
@@ -3959,6 +3948,11 @@
  ],
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
+  {
+   "wat": "DE SCREENSHOTS VALLEN BUITEN BEELD \u2014 zijn klacht, en de oorzaak was MIJN EIGEN WIJZIGING. Ik had een bewegingsvak met een VASTE hoogte van min(46vh,430px) in de beeldkaart gezet. Maar de pagina is html,body{height:100%;overflow:hidden} \u2014 er mag niets buiten beeld vallen en scrollen kan niet. Met 430 px vulde dat vak de hele beeldkaart en werden de screenshots eronder gewoon afgesneden. Mijn vorige bewegingsscript maakte het nog erger met 44vh erbovenop. OPGELOST door de ruimte te VERDELEN in plaats van te stapelen: het bewegingsvak krijgt nu flex:0 1 44% van de kaarthoogte en krimpt mee, #panels krijgt flex:1 1 0 en dus de rest, en de plaatjes daarin schalen mee (max-height:100% in plaats van vast 9em). Doorgerekend op vijf schermformaten van 1280x720 tot en met 3840x2160 \u2014 bij allemaal passen beide vakken ruim binnen de kaart. OOK: het aparte bewegingspaneel is weg, want dat bezette zelf ruimte in #panels en dwong een tweede rij af. Het script zit nu IN het screenshotpaneel, zodat er nog maar EEN paneel is en de screenshots de volle hoogte houden. Zijn goedgekeurde weergave (2 naast elkaar, bladeren met \u2039 \u203a, hoogtemeting via ResizeObserver) is heel gebleven \u2014 nagerekend.",
+   "status": "opgelost",
+   "t": "2026-12-24"
+  },
   {
    "wat": "DE AUTO IS NU HERKENBAAR MAAR NOG NIET AF \u2014 eerlijk wat er nog ontbreekt: de WIELEN zijn niet te zien (de onderdelen PP11BWLL en PP11FWLL hebben geen eigen positie in vppirnha.vdf en worden overgeslagen), er zitten geen RAMEN in, en er is geen SCHADUW op de weg. Wat WEL af is en allemaal uit de data komt: het model, de echte onderdeelposities uit vppirnha.vdf (record van 100 bytes: naam+0, matrix+8, positie+44, WORLD+56), de echte kleur per vlak uit de .geo-bestanden, en de kleurnaam 'orange/black' letterlijk uit piranha1.vtf.",
    "status": "open",

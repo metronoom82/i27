@@ -48,9 +48,14 @@
 
   /* ---------- BEWEGEND BEELD (verzoek gebruiker 24-12-2026: "ik wil beweging zien
      anders verveel ik me of denk ik dat je bent gecrashed alleen de tellers zijn niet genoeg") ---------- */
-  #rijdbeweging{display:block;flex:none;margin-bottom:.5em;background:#050a13;
-    border:2px solid #34d399;
-    border:1px solid var(--line);border-radius:.6em;overflow:hidden;position:relative}
+  /* De gebruiker 24-12-2026: "de screenshots vallen buiten beeld".
+     OORZAAK: dit vak had een VASTE hoogte van min(46vh,430px). De pagina is
+     html,body{height:100%;overflow:hidden} — er mag niets buiten beeld vallen. Met 430 px
+     vulde dit vak de hele beeldkaart en werden de screenshots eronder afgesneden.
+     NU: het vak krijgt een DEEL (flex-basis 44%) van de kaarthoogte en krimpt mee; de
+     screenshots krijgen de rest. Zo passen BEIDE, op elk scherm. */
+  #rijdbeweging{display:flex;flex-direction:column;flex:0 1 44%;min-height:0;margin-bottom:.4em;
+    background:#050a13;border:2px solid #34d399;border-radius:.6em;overflow:hidden;position:relative}
   #rijdbeweging.aan{display:block}
   #rijdbeweging.leeg{display:none}
   #rbkop{display:flex;align-items:center;gap:.6em;padding:.35em .6em;
@@ -60,8 +65,8 @@
   @keyframes rbklop{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
   #rbnaam{font-weight:650;color:#eaf6ff}
   #rbstand{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
-  #rbbeeld{width:100%;display:block;background:#0b1220;image-rendering:auto;
-    min-height:min(46vh,430px);max-height:60vh;object-fit:contain}
+  #rbbeeld{width:100%;flex:1;min-height:0;display:block;background:#0b1220;image-rendering:auto;
+    object-fit:contain}
   #rijdbeweging{border-color:#34d399;box-shadow:0 0 0 1px rgba(52,211,153,.25)}
   #rbkop{background:linear-gradient(90deg,rgba(52,211,153,.12),transparent)}
   #rbvoet{padding:.3em .6em;font-size:.74em;color:var(--muted);border-top:1px solid var(--line)}
@@ -125,8 +130,10 @@
      alsnog af (dat was precies de klacht: 'ik zie nog maar 40%'). Met een vaste hoogte werkt de
      hoogtemeting in het screenshot-paneel wél en past alles altijd. */
   #panels{display:grid;gap:.4em;grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-auto-rows:minmax(0,1fr);align-content:stretch;min-height:0;overflow:hidden}
-  #panels img{max-height:9em;object-fit:contain}
+    grid-auto-rows:minmax(0,1fr);align-content:stretch;flex:1 1 0;min-height:0;overflow:hidden}
+  .beeldkaart{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  /* de stilstaande plaatjes in het screenshotpaneel: meeschalen met de kaart, niet vast 9em */
+  #panels img{max-height:100%;height:auto;object-fit:contain}
   /* De beweging kreeg eerder dezelfde 9em als de stilstaande plaatjes — daardoor zag de gebruiker
      een postzegel in plaats van een rijdende auto. Een animated GIF is BEWEGING en krijgt
      daarom de ruimte die het bewegingsvak ook heeft (harde eis 24-12-2026: "ik wil beweging zien
@@ -298,8 +305,8 @@
   </section>
 
   <!-- 4: panelen -->
-  <section class="card" style="grid-column:1 / span 2;grid-row:2">
-    <h2>Beeld <span class="r" id="panelnote"></span></h2>
+  <section class="card beeldkaart" style="grid-column:1 / span 2;grid-row:2">
+    <h2 style="flex:none">Beeld <span class="r" id="panelnote"></span></h2>
     <div id="rijdbeweging">
       <div id="rbkop"><span class="rbpunt"></span><span id="rbnaam">▶ BEWEGEND BEELD</span>
         <span id="rbstand">bezig met ophalen…</span></div>
