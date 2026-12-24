@@ -38,9 +38,9 @@ os.makedirs(BEELDEN, exist_ok=True)
 
 # Bijschriften bij de beelden; onbekende namen krijgen er gewoon geen.
 BEELD_BIJSCHRIFT = {
-    "wagen_phaedra_coupe.png": "★ DE PHAEDRA COUPE — een echte wagen uit Interstate '76 (1997), zojuist uit I76.ZFS gehaald. Dit is de wagen van Groove Champion, de hoofdfiguur van het spel. 92 onderdelen, 2.022 hoekpunten, 1.167 driehoeken, 1,88 x 2,11 x 3,83 meter. Onderdelen die we aantroffen: carrosserie in vier delen, de MOTOR, uitlaatpijpen links en rechts, de vooras. Gevonden door een spoor van vier bestanden te volgen: vfcoupe.vdf (de wagen zelf, met de naam \"Phaedra Coupe\" erin) bevat een VGEO-chunk van 95.204 bytes met de plaatsingsmatrices, en vfcoupeg.pix + vfcoupeg.pak bevatten de vormen als .geo-bestanden — hetzelfde formaat dat we eerder al kraakten. Eerlijk: de kleuren zijn nog eenvoudig (we vonden er 2) en de wielen zitten er nog niet onder. Die komen er nu bij.",
+    "wagen_phaedra_coupe.png": "★ DE PHAEDRA COUPE — echte 1997-wagen, maar LET OP, eerlijk over de kleuren: de VORM klopt (92 onderdelen, 2.022 hoekpunten, motor, uitlaatpijpen, vooras — gevonden in vfcoupe.vdf + vfcoupeg.pix/pak), maar de auto op dit plaatje is EENKLEURIG donkergrijs. De originele 1997-kleuren zijn zilvergrijs (#9596A0 en #929CA2) en die zie je hier NIET terug. Ook de wielen ontbreken nog. Dit plaatje bewijst dus de vorm, niet de kleur.",
     "a01_weg_door_het_landschap.png": "★ DE WEG VAN MISSIE A01, en deze klopt nu. Het echte terrein uit A01.TER, met de ORIGINELE 1997-kleuren: asfalt #767977 op de wegen, zand #B5B591 op het landerij, beton #C9C9CA op de rand van de kaart — alle drie gemeten uit AMBIENT.CBK. TWEE ECHTE RE-VONDSTEN gemaakt vandaag die dit beeld mogelijk maakten: (1) de kaart van A01 begint niet op 0 maar op x=600, z=48600 — ik had dat fout, waardoor 94 van de 103 objecten in de grond zakten en de opritten als witte vlekken door het beeld staken. Nu klopt het hoogteverschil gemiddeld op 1,45 meter in plaats van 54 meter. (2) Ik had de oppervlakte-ids omgedraaid: id 3 zijn de WEGEN (in de kaart is een heel wegennet te zien), id 1 is de rand van de kaart. Eerlijk wat er nog niet is: er rijdt nog niets, en de gebouwen in de verte zijn nog blokken.",
-    "a01_vanuit_de_auto.png": "★ VANAF DE WEG, zoals je in de auto zit — 1,6 meter boven het asfalt, kijkend de weg af. Zelfde echte terrein van missie A01, met de originele 1997-kleuren. Eerlijk wat er nog niet is: de weg heeft nog geen belijning, er staan nog geen borden langs, en er rijdt nog niets.",
+    "a01_vanuit_de_auto.png": "★ Weg door het A01-landschap — LET OP, eerlijk: de camera staat NAAST de weg, niet erop. Je kijkt tegen een zandheuvel aan met de weg rechts in beeld. Dit is dus nog niet het beeld 'in de auto zitten'; dat moet ik nog goed zetten. Wat wél klopt: het echte terrein uit A01.TER (293.378 driehoeken) in de originele 1997-kleuren — asfalt #767977, zand #B5B591, beton #C9C9CA, allemaal gemeten uit AMBIENT.CBK.",
     "a01_onderdeel_oprit.png": "★ ONDERDEEL VAN MISSIE A01: de oprit 'aaramp3' — af. 20 x 2 x 15 meter, 36 driehoeken, in de originele 1997-kleuren (asfalt, beton, zand). Staat twee keer in missie A01.",
     "a01_onderdeel_bord.png": "★ ONDERDEEL VAN MISSIE A01: het bord 'swmtr_1' — af. Een rechtopstaand bord van 1,9 x 2,0 meter met de originele groengrijze kleur (#8DA7A6) uit AMBIENT.CBK. Staat één keer in missie A01.",
     "a01_onderdeel_grondvlak.png": "ONDERDEEL VAN MISSIE A01: grondvlak 'ijd27t1' — DEELS gelukt, eerlijk gemeld. Het is een vlak vierkant van 10 x 10 meter, maar de twee driehoeken worden los van elkaar getekend in plaats van als één vlak. De oprit en het bord hierboven zijn wel goed. Dit onderdeel vraagt nog een betere vlak-parser.",
@@ -59,9 +59,9 @@ BEELD_BIJSCHRIFT = {
 # Korte tekst voor IN het cockpitpaneel. De gebruiker was eerder stellig: er mag NIETS afgekapt
 # worden. De lange uitleg staat op de galerijpagina (/beelden); hier alleen één korte regel.
 BEELD_KORT = {
-    "wagen_phaedra_coupe.png": "★ ECHTE 1997-WAGEN — de Phaedra Coupe",
+    "wagen_phaedra_coupe.png": "★ 1997-wagen — vorm klopt, kleuren nog niet",
     "a01_weg_door_het_landschap.png": "★ DE WEG VAN MISSIE A01 — klopt nu, 1997-kleuren",
-    "a01_vanuit_de_auto.png": "★ Vanaf de weg, zoals je in de auto zit",
+    "a01_vanuit_de_auto.png": "Weg door A01 — camera staat NAAST de weg",
     "a01_onderdeel_oprit.png": "★ A01-oprit — af, echte 1997-kleuren",
     "a01_onderdeel_bord.png": "★ A01-bord — af, echte 1997-kleuren",
     "a01_onderdeel_grondvlak.png": "A01-grondvlak — deels, zie uitleg",

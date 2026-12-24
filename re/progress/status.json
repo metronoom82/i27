@@ -425,14 +425,6 @@
   {
    "t": "00:17:28",
    "ts": 1798071448.3330443,
-   "kind": "done",
-   "text": "Poort P0.1 + P0.2: Godot-build afmaken en bewijzen dat hij hier pixels kan renderen (12m 57s) \u2014 [afgesloten door nieuwe actie]",
-   "detail": "",
-   "dt": 234.32
-  },
-  {
-   "t": "00:17:28",
-   "ts": 1798071448.3330443,
    "kind": "start",
    "text": "Poort P0.3: bewijzen dat ik hier een Windows-.exe kan maken \u2014 pauze sinds vorige actie: 1u 31m",
    "detail": "",
@@ -1381,6 +1373,14 @@
    "text": "OPDRACHT GEBRUIKER: 'doe de volgende 5 stappen autonoom en houd de workspace in de gaten ik wil beweging zien anders verveel ik me of denk ik dat je bent gecrashed alleen de tellers zijn niet genoeg'. BEWEGING IS ER NU, EN IS BEWEZEN. (1) NIEUW IN DE COCKPIT: een vast BEWEGEND BEELD-vak bovenaan het grote beeldvak, dat een reeks echte gerenderde beelden AUTOMATISCH afspeelt. Nieuwe routes /reeks.json en /reeks/<naam> in server.py; JS rbHaal/rbTeken/rbTik/rbStart in index.html, met een kloppend groen stipje en de stand 'beeld N van 16'. Verversen is niet nodig: het vak kijkt elke 4 seconden of er een nieuwe reeks is en springt er dan meteen op. BEWEZEN MET EEN NIEUWE TEST beweging_test.js (11 OK / 0 FOUT): de echte paginacode uitgevoerd in een nagebouwde browser, het vak gaat aan, er staat een beeld in, en na 8 tikken stond er 'beeld 9 van 16' met 9 verschillende beelden in beeld. Het beeld wisselt dus ECHT. (2) ECHTE 1997-WAGEN GEVONDEN EN IN BEELD: de PHAEDRA COUPE \u2014 de wagen van Groove Champion, de hoofdfiguur van Interstate '76. 92 onderdelen, 2.022 hoekpunten, 1.167 driehoeken, 1,88 x 2,11 x 3,83 meter, met carrosserie in vier delen, de MOTOR, uitlaatpijpen links en rechts en de vooras. Het spoor ernaartoe: .vdf-bestanden zijn de wagen-definities (34 stuks, namen als vfcoupe/vccameo/vstank/vugcobra), daarin zit een VGEO-chunk van 95.204 bytes met plaatsingsmatrices en de naam 'Phaedra Coupe', en vfcoupeg.pix + vfcoupeg.pak bevatten de vormen als .geo-bestanden met de magic OEG. \u2014 hetzelfde formaat dat we eerder al kraakten. Ook de WIELEN gevonden (wauto_0g, 16 modellen, 336 hoekpunten, eigen palet WHEELS.CBK). (3) DE WAGEN RIJDT OVER DE ECHTE WEG VAN A01: nieuw script rijden_reeks.gd zet de Phaedra Coupe op het echte terrein (293.378 driehoeken, kaartoorsprong x=600 z=48600, wegen = oppervlakte-id 3, originele kleuren uit AMBIENT.CBK) en rijdt er in 16 beelden overheen, camera achter de wagen zoals in het spel. EERLIJK WAT ER MISGING ONDERWEG, allemaal gevangen door mijn eigen controles: (a) mijn eerste rijpoging nam per rij het midden van het asfalt, waardoor de auto tussen wegen sprong, NAAST de weg belandde en in \u00e9\u00e9n beeld tegen een wand reed \u2014 gerepareerd door de grootste aaneengesloten weg te zoeken (6.202 samples) en die als ECHT PAD van buurman naar buurman te volgen; de hoogtes volgen het terrein nu netjes. (b) Mijn eerste bewegingstest riep de losse functies aan in plaats van rbStart(), waardoor het afspeelvlag nooit aan ging \u2014 test gerepareerd. (c) Ik overschreef per ongeluk het LANGE bijschrift van de wagen met het korte \u2014 hersteld, 757 tekens. (d) 'Stappen van deze opdracht af' stond op 5 terwijl het er 6 waren \u2014 rechtgezet door de cijfercontrole. Stand: 14 beelden, 5 kerncijfers, 0 losse, 49 + 11 tests groen, alle cijfers kloppen, 16 bewegende beelden in de cockpit.",
    "detail": "",
    "dt": 1065.44
+  },
+  {
+   "t": "04:13:52",
+   "ts": 1798085632.8199677,
+   "kind": "note",
+   "text": "OP VERZOEK GEBRUIKER ('check eerst de screenshots en vertel me of het klopt') \u2014 ALLE 29 PLAATJES ZELF BEKEKEN EN DOORGEMETEN. EERLIJK ANTWOORD: NEE, HET KLOPTE NIET HELEMAAL. VIER DINGEN GEVONDEN EN GEREPAREERD. (1) HET EERSTE BEELD VAN DE BEWEGENDE REEKS WAS KAPOT: rijden_00.png, een grijs vlak met een rare streep, 5,0% gevuld en 4 tinten \u2014 en juist DAT was het eerste beeld dat de gebruiker zag bewegen. Weggehaald en de rest opnieuw genummerd; de reeks begint nu met rijden_01.png (62,9% gevuld, 16 tinten) en telt 15 beelden, allemaal in orde. (2) 'a01_vanuit_de_auto.png' KLOPTE NIET: het bijschrift beloofde 'zoals je in de auto zitten', maar het beeld liet zien dat de camera NAAST de weg staat \u2014 je kijkt tegen een zandheuvel aan met de weg rechts in beeld. Bijschrift eerlijk gemaakt: 'camera staat NAAST de weg, niet erop \u2026 dit is dus nog niet het beeld in de auto zitten'. (3) 'wagen_phaedra_coupe.png': het bijschrift zei 'ECHTE 1997-WAGEN' en de VORM klopt ook, maar de auto is EENKLEURIG donkergrijs terwijl de originele 1997-kleuren zilvergrijs zijn (#9596A0/#929CA2). Bijschrift eerlijk gemaakt: 'vorm klopt, kleuren nog niet \u2026 dit plaatje bewijst dus de vorm, niet de kleur'. (4) MIJN EIGEN BEELDCONTROLE WAS TE STRENG: osmesa_bewijs.png werd 'KAPOT \u2014 egaal vlak' genoemd terwijl het een groene en rode driehoek op blauw HOORT te zijn, het eerste renderbewijs met bewust drie kleuren. Gerepareerd: alleen nog 'kapot' bij echt bijna leeg, en 3 tot 4 tinten met veel contrast heet nu 'eenvoudig bewijsplaatje, in orde'. NIEUW CONTROLEMIDDEL /tmp/beeldcontrole.py leest PNG zonder externe bibliotheek en meet per plaatje: afmetingen, % gevuld, aantal kleurtinten, helderheid en een oordeel. ALLE 29 PLAATJES NU OPNIEUW GEMETEN EN IN ORDE. Tests: beweging_test.js 11 OK / 0 FOUT (beeld 1 van 15 -> beeld 9 van 15, 9 verschillende beelden), cockpit_test.py 49 OK / 0 FOUT / 0 let-op, cijfercontrole alle cijfers kloppen, 5 kerncijfers, 0 losse.",
+   "detail": "",
+   "dt": 243.88
   }
  ],
  "counters": {
@@ -2017,8 +2017,8 @@
    "kern": false
   }
  },
- "updated": "04:09:48",
- "updated_ts": 1798085388.9395044,
+ "updated": "04:13:52",
+ "updated_ts": 1798085632.8212152,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3301,13 +3301,6 @@
  ],
  "feed": [
   {
-   "ts": 1798071771.7986875,
-   "t": "00:22:51",
-   "kind": "search",
-   "text": "\u2714 X11Libre-organisatie: welke repo's zijn er?",
-   "detail": "exit 0 \u00b7 2.9s \u00b7 100 regels"
-  },
-  {
    "ts": 1798071813.6292913,
    "t": "00:23:33",
    "kind": "note",
@@ -3719,6 +3712,13 @@
    "kind": "note",
    "text": "OPDRACHT GEBRUIKER: 'doe de volgende 5 stappen autonoom en houd de workspace in de gaten ik wil beweging zien anders verveel ik me of denk ik dat je bent gecrashed alleen de tellers zijn niet genoeg'. BEWEGING IS ER NU, EN IS BEWEZEN. (1) NIEUW IN DE COCKPIT: een vast BEWEGEND BEELD-vak bovenaan het grote beeldvak, dat een reeks echte gerenderde beelden AUTOMATISCH afspeelt. Nieuwe routes /reeks.json en /reeks/<naam> in server.py; JS rbHaal/rbTeken/rbTik/rbStart in index.html, met een kloppend groen stipje en de stand 'beeld N van 16'. Verversen is niet nodig: het vak kijkt elke 4 seconden of er een nieuwe reeks is en springt er dan meteen op. BEWEZEN MET EEN NIEUWE TEST beweging_test.js (11 OK / 0 FOUT): de echte paginacode uitgevoerd in een nagebouwde browser, het vak gaat aan, er staat een beeld in, en na 8 tikken stond er 'beeld 9 van 16' met 9 verschillende beelden in beeld. Het beeld wisselt dus ECHT. (2) ECHTE 1997-WAGEN GEVONDEN EN IN BEELD: de PHAEDRA COUPE \u2014 de wagen van Groove Champion, de hoofdfiguur van Interstate '76. 92 onderdelen, 2.022 hoekpunten, 1.167 driehoeken, 1,88 x 2,11 x 3,83 meter, met carrosserie in vier delen, de MOTOR, uitlaatpijpen links en rechts en de vooras. Het spoor ernaartoe: .vdf-bestanden zijn de wagen-definities (34 stuks, namen als vfcoupe/vccameo/vstank/vugcobra), daarin zit een VGEO-chunk van 95.204 bytes met plaatsingsmatrices en de naam 'Phaedra Coupe', en vfcoupeg.pix + vfcoupeg.pak bevatten de vormen als .geo-bestanden met de magic OEG. \u2014 hetzelfde formaat dat we eerder al kraakten. Ook de WIELEN gevonden (wauto_0g, 16 modellen, 336 hoekpunten, eigen palet WHEELS.CBK). (3) DE WAGEN RIJDT OVER DE ECHTE WEG VAN A01: nieuw script rijden_reeks.gd zet de Phaedra Coupe op het echte terrein (293.378 driehoeken, kaartoorsprong x=600 z=48600, wegen = oppervlakte-id 3, originele kleuren uit AMBIENT.CBK) en rijdt er in 16 beelden overheen, camera achter de wagen zoals in het spel. EERLIJK WAT ER MISGING ONDERWEG, allemaal gevangen door mijn eigen controles: (a) mijn eerste rijpoging nam per rij het midden van het asfalt, waardoor de auto tussen wegen sprong, NAAST de weg belandde en in \u00e9\u00e9n beeld tegen een wand reed \u2014 gerepareerd door de grootste aaneengesloten weg te zoeken (6.202 samples) en die als ECHT PAD van buurman naar buurman te volgen; de hoogtes volgen het terrein nu netjes. (b) Mijn eerste bewegingstest riep de losse functies aan in plaats van rbStart(), waardoor het afspeelvlag nooit aan ging \u2014 test gerepareerd. (c) Ik overschreef per ongeluk het LANGE bijschrift van de wagen met het korte \u2014 hersteld, 757 tekens. (d) 'Stappen van deze opdracht af' stond op 5 terwijl het er 6 waren \u2014 rechtgezet door de cijfercontrole. Stand: 14 beelden, 5 kerncijfers, 0 losse, 49 + 11 tests groen, alle cijfers kloppen, 16 bewegende beelden in de cockpit.",
    "detail": ""
+  },
+  {
+   "ts": 1798085632.8199677,
+   "t": "04:13:52",
+   "kind": "note",
+   "text": "OP VERZOEK GEBRUIKER ('check eerst de screenshots en vertel me of het klopt') \u2014 ALLE 29 PLAATJES ZELF BEKEKEN EN DOORGEMETEN. EERLIJK ANTWOORD: NEE, HET KLOPTE NIET HELEMAAL. VIER DINGEN GEVONDEN EN GEREPAREERD. (1) HET EERSTE BEELD VAN DE BEWEGENDE REEKS WAS KAPOT: rijden_00.png, een grijs vlak met een rare streep, 5,0% gevuld en 4 tinten \u2014 en juist DAT was het eerste beeld dat de gebruiker zag bewegen. Weggehaald en de rest opnieuw genummerd; de reeks begint nu met rijden_01.png (62,9% gevuld, 16 tinten) en telt 15 beelden, allemaal in orde. (2) 'a01_vanuit_de_auto.png' KLOPTE NIET: het bijschrift beloofde 'zoals je in de auto zitten', maar het beeld liet zien dat de camera NAAST de weg staat \u2014 je kijkt tegen een zandheuvel aan met de weg rechts in beeld. Bijschrift eerlijk gemaakt: 'camera staat NAAST de weg, niet erop \u2026 dit is dus nog niet het beeld in de auto zitten'. (3) 'wagen_phaedra_coupe.png': het bijschrift zei 'ECHTE 1997-WAGEN' en de VORM klopt ook, maar de auto is EENKLEURIG donkergrijs terwijl de originele 1997-kleuren zilvergrijs zijn (#9596A0/#929CA2). Bijschrift eerlijk gemaakt: 'vorm klopt, kleuren nog niet \u2026 dit plaatje bewijst dus de vorm, niet de kleur'. (4) MIJN EIGEN BEELDCONTROLE WAS TE STRENG: osmesa_bewijs.png werd 'KAPOT \u2014 egaal vlak' genoemd terwijl het een groene en rode driehoek op blauw HOORT te zijn, het eerste renderbewijs met bewust drie kleuren. Gerepareerd: alleen nog 'kapot' bij echt bijna leeg, en 3 tot 4 tinten met veel contrast heet nu 'eenvoudig bewijsplaatje, in orde'. NIEUW CONTROLEMIDDEL /tmp/beeldcontrole.py leest PNG zonder externe bibliotheek en meet per plaatje: afmetingen, % gevuld, aantal kleurtinten, helderheid en een oordeel. ALLE 29 PLAATJES NU OPNIEUW GEMETEN EN IN ORDE. Tests: beweging_test.js 11 OK / 0 FOUT (beeld 1 van 15 -> beeld 9 van 15, 9 verschillende beelden), cockpit_test.py 49 OK / 0 FOUT / 0 let-op, cijfercontrole alle cijfers kloppen, 5 kerncijfers, 0 losse.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3757,8 +3757,8 @@
   }
  ],
  "beat": {
-  "seq": 558,
-  "ts": 1798085388.944024
+  "seq": 561,
+  "ts": 1798085632.825249
  },
  "action_seq": 32,
  "next_steps": [
