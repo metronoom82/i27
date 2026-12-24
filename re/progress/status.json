@@ -3393,6 +3393,22 @@
    "text": "PLAATJES KLEINER ZODAT ER 2 NAAST ELKAAR PASSEN \u2014 verzoek uitgevoerd. Het probleem was dat ik height:30vh had gebruikt terwijl het paneel lager was dan 30% van je scherm, waardoor je maar 40% van \u00e9\u00e9n beeld zag. Nu: TWEE beelden naast elkaar op \u00e9\u00e9n rij, met bladeren per paar via \u2039 en \u203a. De beeldhoogte wordt niet meer geraden maar in de BROWSER zelf opgemeten uit de werkelijk beschikbare ruimte van het paneel (wrap.clientHeight), inclusief een ResizeObserver die opnieuw meet als je het venster versleept. GETEST met een nagebouwde DOM op drie formaten: paneel 300 px -> 2 cellen, hoogte 274 px; paneel 150 px -> 2 cellen, hoogte 124 px; bladeren 1-2 -> 3-4 -> terug naar 1-2 -> 3-4 klopt allemaal. (Eerste testuitkomst zei ten onrechte 'er klopt iets niet' doordat mijn eigen testassert na de laatste klik nog naar het verkeerde paar keek; de code deugde, assert gecorrigeerd.) DAARNAAST TWEE OORZAKEN WEG: (1) de panelen hadden GEEN vaste hoogte (grid-auto-rows stond op max-content), dus ze groeiden mee met hun inhoud en het vak kapte ze alsnog af \u2014 nu vaste rijhoogte minmax(0,1fr) en .body vult de resterende ruimte. (2) Het panelenvak zelf is hoger gemaakt (1.28fr -> 1.62fr) omdat daar de screenshots staan. Bijschriften zijn ingekort tot \u00e9\u00e9n regel zodat er meer hoogte overblijft voor de plaatjes zelf.",
    "detail": "",
    "dt": 205.7
+  },
+  {
+   "t": "02:51:47",
+   "ts": 1798080707.2751815,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-volgende-stappen",
+   "detail": "",
+   "dt": 121.58
+  },
+  {
+   "t": "02:52:03",
+   "ts": 1798080723.1149566,
+   "kind": "note",
+   "text": "VOORSTEL VAN DE GEBRUIK UITGEVOERD \u2014 en het leverde meer op dan gedacht. Hij stelde voor het 'Volgende stappen'-blok ergens anders te zetten zodat de renderplaatjes groter kunnen. Bleek nog beter: dat blok stond als tweede paneel in hetzelfde vak, en omdat de panelen met grid-auto-rows:minmax(0,1fr) werken, DWONG het een tweede rij af \u2014 waardoor de screenshots precies de HELFT van de hoogte kregen. Nu het weg is, krijgt het screenshot-paneel de VOLLEDIGE hoogte -> tweemaal zo grote plaatjes. Het blok staat nu compact in de kaart 'Nu bezig', onderaan in de ruimte die al vrij was (flex:1), onder de kop 'hierna'. Logische plek: het sluit aan op wat ik nu doe. De stappen komen live uit status.json onder next_steps (6 regels met status af/nu/open), zodat ik ze kan bijwerken zonder dat de gebruiker hoeft te verversen.",
+   "detail": "",
+   "dt": 15.84
   }
  ],
  "counters": {
@@ -3660,9 +3676,9 @@
    "ts": 1798080155.8237178
   },
   "Cockpitfouten vandaag gevonden en gerepareerd": {
-   "v": 9,
-   "max": 9,
-   "ts": 1798080585.6411273
+   "v": 10,
+   "max": 10,
+   "ts": 1798080723.0381114
   },
   "Screenshots te zien zonder scrollen": {
    "v": 2,
@@ -3683,10 +3699,15 @@
    "v": 3,
    "max": 3,
    "ts": 1798080585.5881371
+  },
+  "Paneelruimte voor screenshots": {
+   "v": 100,
+   "max": 100,
+   "ts": 1798080722.9604704
   }
  },
- "updated": "02:49:45",
- "updated_ts": 1798080585.695015,
+ "updated": "02:52:03",
+ "updated_ts": 1798080723.1177278,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -5765,6 +5786,13 @@
    "kind": "note",
    "text": "PLAATJES KLEINER ZODAT ER 2 NAAST ELKAAR PASSEN \u2014 verzoek uitgevoerd. Het probleem was dat ik height:30vh had gebruikt terwijl het paneel lager was dan 30% van je scherm, waardoor je maar 40% van \u00e9\u00e9n beeld zag. Nu: TWEE beelden naast elkaar op \u00e9\u00e9n rij, met bladeren per paar via \u2039 en \u203a. De beeldhoogte wordt niet meer geraden maar in de BROWSER zelf opgemeten uit de werkelijk beschikbare ruimte van het paneel (wrap.clientHeight), inclusief een ResizeObserver die opnieuw meet als je het venster versleept. GETEST met een nagebouwde DOM op drie formaten: paneel 300 px -> 2 cellen, hoogte 274 px; paneel 150 px -> 2 cellen, hoogte 124 px; bladeren 1-2 -> 3-4 -> terug naar 1-2 -> 3-4 klopt allemaal. (Eerste testuitkomst zei ten onrechte 'er klopt iets niet' doordat mijn eigen testassert na de laatste klik nog naar het verkeerde paar keek; de code deugde, assert gecorrigeerd.) DAARNAAST TWEE OORZAKEN WEG: (1) de panelen hadden GEEN vaste hoogte (grid-auto-rows stond op max-content), dus ze groeiden mee met hun inhoud en het vak kapte ze alsnog af \u2014 nu vaste rijhoogte minmax(0,1fr) en .body vult de resterende ruimte. (2) Het panelenvak zelf is hoger gemaakt (1.28fr -> 1.62fr) omdat daar de screenshots staan. Bijschriften zijn ingekort tot \u00e9\u00e9n regel zodat er meer hoogte overblijft voor de plaatjes zelf.",
    "detail": ""
+  },
+  {
+   "ts": 1798080723.1149566,
+   "t": "02:52:03",
+   "kind": "note",
+   "text": "VOORSTEL VAN DE GEBRUIK UITGEVOERD \u2014 en het leverde meer op dan gedacht. Hij stelde voor het 'Volgende stappen'-blok ergens anders te zetten zodat de renderplaatjes groter kunnen. Bleek nog beter: dat blok stond als tweede paneel in hetzelfde vak, en omdat de panelen met grid-auto-rows:minmax(0,1fr) werken, DWONG het een tweede rij af \u2014 waardoor de screenshots precies de HELFT van de hoogte kregen. Nu het weg is, krijgt het screenshot-paneel de VOLLEDIGE hoogte -> tweemaal zo grote plaatjes. Het blok staat nu compact in de kaart 'Nu bezig', onderaan in de ruimte die al vrij was (flex:1), onder de kop 'hierna'. Logische plek: het sluit aan op wat ik nu doe. De stappen komen live uit status.json onder next_steps (6 regels met status af/nu/open), zodat ik ze kan bijwerken zonder dat de gebruiker hoeft te verversen.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -5778,17 +5806,6 @@
    "ts": 1798080119.872719,
    "t": "02:41:59",
    "html": "<div id=\"gal_wrap\" style=\"font:11.5px/1.4 system-ui;color:#dbe6f5;height:100%;display:flex;flex-direction:column;min-height:0\">\n<div style=\"display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;flex:none\">\n  <span style=\"font-weight:700;color:#4ade80;font-size:12.5px;white-space:nowrap\">\ud83d\uddbc\ufe0f Screenshots</span>\n  <span style=\"display:flex;gap:4px;align-items:center\">\n    <button id=\"gal_vorige\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u2039</button>\n    <span id=\"gal_teller\" style=\"font-size:10.5px;color:#8fb3d9;white-space:nowrap\">\u2014</span>\n    <button id=\"gal_volgende\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u203a</button>\n  </span>\n</div>\n\n<!-- TWEE NAAST ELKAAR, \u00e9\u00e9n rij. Hoogte wordt gemeten uit de ECHTE beschikbare ruimte. -->\n<div id=\"gal_raster\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-height:0\"></div>\n\n<div style=\"margin-top:3px;text-align:center;flex:none\">\n  <a href=\"/beelden\" target=\"_blank\" style=\"color:#7dd3fc;font-size:10.5px\">alle beelden groot op een eigen pagina (scrolt w\u00e9l) \u2192</a>\n</div>\n</div>\n\n<script>\n(function(){\n  var data = [\n    {n:\"a01_in_beeld.png\", t:\"A01 \u2014 echt 1997-terrein. 1920x1920 m, h 2,7..320 m. Rood=impassable-vlag, groen=gras, wit=weg.\", k:\"#fbbf24\"},\n    {n:\"godot_render_bewijs.png\", t:\"Godot 4.4.1 rendert zelf. OpenGL 4.5 via OSMesa/llvmpipe.\", k:\"#4ade80\"},\n    {n:\"kaart_a01.png\", t:\"A01 platte kaart, eigen C++-renderer. Windows=Linux, som 61EC319911244EB7.\", k:\"#7dd3fc\"},\n    {n:\"iso_a01.png\", t:\"A01 isometrisch 1400x900. Windows=Linux, som BF2FEDDCC3A3458F.\", k:\"#c4b5fd\"}\n  ];\n  var PER = 2;                                  // twee naast elkaar\n  var pagina = 0;\n  var wrap  = document.getElementById(\"gal_wrap\");\n  var raster= document.getElementById(\"gal_raster\");\n  var teller= document.getElementById(\"gal_teller\");\n  if(!wrap || !raster) return;\n\n  function teken(){\n    raster.innerHTML = \"\";\n    var begin = pagina * PER;\n    for(var j=begin; j<Math.min(begin+PER, data.length); j++){\n      (function(d){\n        var cel = document.createElement(\"div\");\n        cel.style.cssText = \"display:flex;flex-direction:column;min-height:0;overflow:hidden\";\n        var a = document.createElement(\"a\");\n        a.href = \"/beeld/\" + d.n; a.target = \"_blank\";\n        a.style.cssText = \"display:block;flex:1;min-height:0\";\n        var im = document.createElement(\"img\");\n        im.src = \"/beeld/\" + d.n; im.alt = d.n; im.title = d.t;\n        im.style.cssText = \"width:100%;height:100%;object-fit:contain;border:2px solid \"+d.k+\n                           \";border-radius:5px;background:#000;display:block\";\n        var bij = document.createElement(\"div\");\n        bij.style.cssText = \"font-size:10px;color:\"+d.k+\";margin-top:2px;line-height:1.25;\"+\n                            \"overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none\";\n        bij.textContent = d.t; bij.title = d.t;\n        a.appendChild(im); cel.appendChild(a); cel.appendChild(bij);\n        raster.appendChild(cel);\n      })(data[j]);\n    }\n    meet();\n  }\n  function meet(){\n    var h = wrap.clientHeight;\n    if(!h || h < 40){ teller.textContent = \"ruimte onbekend\"; return; }\n    var beelden = Math.min(PER, data.length - pagina*PER);\n    teller.textContent = \"beeld \" + (pagina*PER+1) + \"\u2013\" + (pagina*PER+beelden) +\n                         \" van \" + data.length + \" \u00b7 hoogte \" + Math.max(24, h-26) + \" px\";\n  }\n  document.getElementById(\"gal_vorige\").onclick = function(){\n    pagina = (pagina - 1 + Math.ceil(data.length/PER)) % Math.ceil(data.length/PER); teken();\n  };\n  document.getElementById(\"gal_volgende\").onclick = function(){\n    pagina = (pagina + 1) % Math.ceil(data.length/PER); teken();\n  };\n  teken();\n  if(window.ResizeObserver){ try{ new ResizeObserver(meet).observe(wrap); }catch(e){} }\n  if(!window.__galResize2){ window.__galResize2 = 1; window.addEventListener(\"resize\", meet); }\n})();\n</script>"
-  },
-  {
-   "id": "p-volgende-stappen",
-   "title": "Volgende stappen",
-   "type": "custom",
-   "data": null,
-   "span": 1,
-   "order": 2,
-   "ts": 1798080155.7685122,
-   "t": "02:42:35",
-   "html": "<div style=\"font:12.5px/1.6 system-ui;color:#dbe6f5\">\n<div style=\"font-weight:700;color:#7dd3fc;font-size:13.5px;margin-bottom:6px\">\u25b6 VOLGENDE STAPPEN</div>\n<table style=\"width:100%;border-collapse:collapse;font-size:12px\">\n<tr><td style=\"padding:2px 6px 2px 0;color:#4ade80;white-space:nowrap\">\u2705 af</td><td>Godot bouwen + hier laten renderen <span style=\"color:#8fb3d9\">(P0.1, P0.2)</span></td></tr>\n<tr><td style=\"padding:2px 6px 2px 0;color:#4ade80;white-space:nowrap\">\u2705 af</td><td>Windows-.exe's die het op jouw pc doen <span style=\"color:#8fb3d9\">(P0.3, v1.5)</span></td></tr>\n<tr><td style=\"padding:2px 6px 2px 0;color:#4ade80;white-space:nowrap\">\u2705 af</td><td>Missie A01 in beeld <span style=\"color:#8fb3d9\">(P0.4)</span></td></tr>\n<tr><td style=\"padding:2px 6px 2px 0;color:#fbbf24;white-space:nowrap\">\u25b6 nu</td><td><b>Echte 1997-texturen</b> op dit terrein i.p.v. mijn eigen kleuren</td></tr>\n<tr><td style=\"padding:2px 6px 2px 0;color:#fbbf24;white-space:nowrap\">\u25b6 daarna</td><td><b>Rijden</b> \u2014 wagen over dit terrein</td></tr>\n<tr><td style=\"padding:2px 6px 2px 0;color:#8fb3d9;white-space:nowrap\">\u25cb</td><td>Tegenstanders en wapens <span style=\"color:#8fb3d9\">(P2)</span></td></tr>\n<tr><td style=\"padding:2px 6px 2px 0;color:#8fb3d9;white-space:nowrap\">\u25cb</td><td>Missie A01 van begin tot eind speelbaar <span style=\"color:#8fb3d9\">(P3)</span></td></tr>\n</table>\n</div>\n"
   }
  ],
  "processes": [
@@ -5816,8 +5833,34 @@
   }
  ],
  "beat": {
-  "seq": 442,
-  "ts": 1798080585.700716
+  "seq": 446,
+  "ts": 1798080723.1277444
  },
- "action_seq": 32
+ "action_seq": 32,
+ "next_steps": [
+  {
+   "tekst": "Godot bouwen + hier laten renderen",
+   "status": "af"
+  },
+  {
+   "tekst": "Windows-.exe's die het op jouw pc doen",
+   "status": "af"
+  },
+  {
+   "tekst": "Missie A01 in beeld brengen",
+   "status": "af"
+  },
+  {
+   "tekst": "Echte 1997-texturen op het terrein",
+   "status": "nu"
+  },
+  {
+   "tekst": "Rijden \u2014 wagen over dit terrein",
+   "status": "open"
+  },
+  {
+   "tekst": "Missie A01 van begin tot eind speelbaar",
+   "status": "open"
+  }
+ ]
 }

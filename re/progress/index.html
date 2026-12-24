@@ -202,7 +202,14 @@
       <div class="lbl">huidige stap</div><div id="steptext"></div>
     </div>
     <div class="kv" id="nowkv"></div>
-    <div class="grow" style="flex:1"></div>
+    <div class="grow" style="flex:1;min-height:.3em"></div>
+    <!-- Hierheen verplaatst (verzoek gebruiker 24-12-2026): dit blok stond als apart paneel in het
+         panelenvak en dwong daar een TWEEDE rij af, waardoor de screenshots maar de helft van de
+         hoogte kregen. Hier sluit het logisch aan op 'Nu bezig' en is het compacter. -->
+    <div id="hierna" style="flex:none">
+      <div class="lbl">hierna</div>
+      <div id="hiernalijst" style="font-size:.82em;line-height:1.45;margin-top:.15em"></div>
+    </div>
     <div id="sparkwrap">
       <div class="lbl">activiteit — echte handelingen per seconde, laatste 60 s</div>
       <div class="spark mono" id="spark"></div>
@@ -347,6 +354,7 @@ function render(){
     + (rxAge!=null? ' · beeld '+dur(rxAge)+' oud':'');
 
   renderNow(n);
+  renderHierna();
   renderFeed(n);
   renderProcs(n);
   renderPanels(n);
@@ -357,6 +365,20 @@ function render(){
   renderSpark(n);
 }
 
+function renderHierna(){
+  // Volgende stappen, compact, in de kaart 'Nu bezig'. Live uit status.json (next_steps),
+  // zodat ik ze tijdens het werk kan bijwerken zonder de pagina te verversen.
+  const el=$('hiernalijst'); if(!el) return;
+  const st=D.next_steps||[];
+  if(!st.length){ el.innerHTML='<span class="tick">niets ingepland</span>'; return; }
+  el.innerHTML = st.slice(0,6).map(s=>{
+    const k = s.status==='af' ? 'var(--green)' : (s.status==='nu' ? 'var(--amber)' : 'var(--muted)');
+    const teken = s.status==='af' ? '✔' : (s.status==='nu' ? '▶' : '○');
+    return `<div style="display:flex;gap:.35em;align-items:baseline;white-space:nowrap;overflow:hidden">
+      <span style="color:${k};flex:none">${teken}</span>
+      <span style="color:${s.status==='nu'?'#dbeafe':'var(--muted)'};overflow:hidden;text-overflow:ellipsis">${esc(s.tekst||'')}</span></div>`;
+  }).join('');
+}
 function renderNow(n){
   const c = D.current, ra = runningAction();
   if(!c && !ra){
