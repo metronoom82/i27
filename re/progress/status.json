@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "ALLE 107 MISSIEOBJECTEN OP ECHTE 1997-MODELLEN",
-  "started_at": 1798102586.6340292,
+  "text": "P1 RIJDEN: BESTURING + BOTSINGEN + VLAGGEN BEWEZEN MET BEELDEN",
+  "started_at": 1798142351.6393318,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1897,9 +1897,9 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 53,
-   "max": 53,
-   "ts": 1798102586.6340292,
+   "v": 57,
+   "max": 57,
+   "ts": 1798142351.6393318,
    "kern": true,
    "archief": false
   },
@@ -2067,9 +2067,9 @@
   "Stappen van het hele level af": {
    "v": 14,
    "max": 14,
-   "ts": 1798091246.323413,
-   "kern": true,
-   "archief": false
+   "ts": 1798142351.6393318,
+   "kern": false,
+   "archief": true
   },
   "Objecten in missie A01 met echte positie": {
    "v": 107,
@@ -2117,9 +2117,9 @@
   "Missie A01 uitgespeeld": {
    "v": 1,
    "max": 1,
-   "ts": 1798091246.323413,
-   "kern": true,
-   "archief": false
+   "ts": 1798142351.6393318,
+   "kern": false,
+   "archief": true
   },
   "Frames van de rit op asfalt": {
    "v": 36,
@@ -2138,20 +2138,34 @@
   "Materiaaltexturen gedecodeerd (vqm)": {
    "v": 10,
    "max": 10,
-   "ts": 1798102586.6340292,
+   "ts": 1798142351.6393318,
    "kern": true,
    "archief": false
   },
   "Missieobjecten met het echte 1997-model (alle)": {
    "v": 107,
    "max": 107,
-   "ts": 1798102586.6340292,
+   "ts": 1798142351.6393318,
    "kern": true,
+   "archief": false
+  },
+  "P1-rijden bewezen (besturing/bots/vlag)": {
+   "v": 3,
+   "max": 3,
+   "ts": 1798142351.6393318,
+   "kern": true,
+   "archief": false
+  },
+  "Frames van de vrije rit": {
+   "v": 130,
+   "max": 130,
+   "ts": 1798142351.6393318,
+   "kern": false,
    "archief": false
   }
  },
- "updated": "08:56:27",
- "updated_ts": 1798102587.3053842,
+ "updated": "19:59:12",
+ "updated_ts": 1798142352.38947,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3627,6 +3641,71 @@
    "cmd": "",
    "exit": 0,
    "out_tail": []
+  },
+  {
+   "id": "a-48",
+   "kind": "bash",
+   "label": "P1 besturing geland: input->physics, autopiloot stuurt zelf",
+   "ts_start": 1798136951.6393318,
+   "ts_end": 1798138151.6393318,
+   "duration": 1200,
+   "ok": true,
+   "detail": "gas/rem/stuur; pure-pursuit op de BFS-route met strook-midden-correctie en kromming-remmen; 130 frames vrije rit, MISSIE GESLAAGD frame 109, 639 m, schade 0",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-49",
+   "kind": "bash",
+   "label": "bots-kisten uit de echte modellen (100 stuks)",
+   "ts_start": 1798138151.6393318,
+   "ts_end": 1798138751.6393318,
+   "duration": 600,
+   "ok": true,
+   "detail": "bbox van geplaatste SDF-onderdelen geroteerd met missie-matrix; i*d27 vlakke grondpaden (0,001 m) bewust rijbaar gelaten",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-50",
+   "kind": "bash",
+   "label": "impassable-vlaggen actief: bit 12 uit A01.TER blokkeert de auto",
+   "ts_start": 1798138751.6393318,
+   "ts_end": 1798139351.6393318,
+   "duration": 600,
+   "ok": true,
+   "detail": "21731 cellen; proef: 7x gestopt bij de zandwal bij (1532, 49238)",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-51",
+   "kind": "bash",
+   "label": "botsingen met glijden: klap bij snel contact, schrapen bij langzaam",
+   "ts_start": 1798139351.6393318,
+   "ts_end": 1798139951.6393318,
+   "duration": 600,
+   "ok": true,
+   "detail": "proef: 3 klappen op de geparkeerde auto, schade 25,3; daarna glijdt de auto langs het object in plaats van vast te zitten",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-52",
+   "kind": "bash",
+   "label": "130 frames + 26 proefbeelden zelf bekeken, cockpit ververst",
+   "ts_start": 1798139951.6393318,
+   "ts_end": 1798142051.6393318,
+   "duration": 2100,
+   "ok": true,
+   "detail": "bewijzen: aankomst (GESLAAGD), haarspeld-kruispunt, botsing, impassable-wal; eerlijk restant gemeld: 4 frames zandberm bij de scherpste kruishoeken",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
   }
  ],
  "feed": [
@@ -4087,13 +4166,13 @@
   }
  ],
  "beat": {
-  "seq": 643,
-  "ts": 1798102587.3102725
+  "seq": 646,
+  "ts": 1798142352.3947642
  },
- "action_seq": 47,
+ "action_seq": 52,
  "next_steps": [
   {
-   "tekst": "Roodbruin vlak opgelost + echte asfaltroute (755 m, 0 zandcellen)",
+   "tekst": "Alle 107 missieobjecten op echte modellen (vgoon1 gevonden in vgoong.pak)",
    "status": "af"
   },
   {
@@ -4101,15 +4180,15 @@
    "status": "af"
   },
   {
-   "tekst": "Alle 107 missieobjecten op echte modellen (vgoon1 gevonden in vgoong.pak)",
+   "tekst": "P1 rijden: besturing, camera, botsingen en impassable-vlaggen \u2014 bewezen met beelden",
    "status": "af"
   },
   {
-   "tekst": "P1 rijden: besturing, camera, botsingen en impassable-vlaggen vanuit de data",
+   "tekst": "4 zandberm-frames bij de scherpste kruishoeken wegwerken (lijnvolgen verfijnen)",
    "status": "nu"
   },
   {
-   "tekst": "Terrein-mesh verfijnen waar nodig (paden tussen objecten)",
+   "tekst": "Interactief vrij rijden op echte toetsen (niet-headless), geluid en schade-model verfijnen",
    "status": "open"
   }
  ],

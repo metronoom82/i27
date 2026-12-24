@@ -20,7 +20,7 @@ const N = 384
 const SCHAAL = 5.0
 const OORSPRONG_X = 600.0
 const OORSPRONG_Z = 48600.0
-const AANTAL_FRAMES = 36   # 36: de hoek-veilige asfaltroute is 770 m en de rit moet bij de rotonde eindigen
+const AANTAL_FRAMES = 130  # 130: vrije fysiek (tijdsfactor 20), kromming-remmen door de haarspeldbochten, stop bij de rotonde
 const DOEL_X = 1560.0
 const DOEL_Z = 49650.0        # de rotonde in het midden — echt kruispunt uit de data
 
@@ -60,6 +60,18 @@ var afstand_afgelegd = 0.0
 var missie_geslaagd = false
 var missie_gestart = false
 var melding = ""
+# ===== P1 RIJDEN: besturing, botsingen en impassable-vlaggen =====
+var vlag = PackedByteArray()      # 384x384 bit 12 uit A01.TER: 1 = impassable (a01_vlag.bin)
+var bots_kisten = []              # {naam,x0,x1,z0,z1} uit a01_bots.json (geplaatste modellen)
+var autopilot_seg = 0             # laatste route-segment van de autopiloot
+var tijdsfactor = 20.0           # versneld: 90 frames x 20/60 s x ~25 m/s dekt de hele 755 m-route (AFGELEID; proeven rijden langzamer)
+const AUTO_R = 1.0                # botsingsstraal van de wagen = halve breedte uit het echte model (AFGELEID)
+var proef_invoer = []             # bij een proefrit: vaste [gas,rem,stuur] per frame
+var proef_naam = ""
+var proef_frame = 0
+var vlag_aanrijdingen = 0
+var bots_aanrijdingen = 0
+var bots_vast = false            # stond de auto al tegen een object? (geen nieuwe klap)
 
 func _init():
 	print("=== MISSIE A01 SPEELBAAR — alles uit de data ===")
@@ -83,6 +95,15 @@ func _init():
 		img.save_png(pad)
 		frames += 1
 	print("=== %d beelden gerenderd — laatste stand: %s ===" % [frames, melding])
+	# ==== P1 PROEFRITTEN: zelfde physics, nu op Echt tempo (tijdsfactor 10) ====
+	# 1) BOTSING: van het zand recht op de geparkeerde auto (vgoon1 op 1598, 49682)
+	vlag_aanrijdingen = 0; bots_aanrijdingen = 0
+	await proef_rit("bots", 1598.0, 49674.0, 0.0, 14, 10.0, 1.0)
+	print("=== proef BOTSING: %d klap(pen), eind-schade %.1f ===" % [bots_aanrijdingen, schade])
+	# 2) IMPASSABLE-VLAG: vanaf de weg richting de geblokkeerde cel bij (1532, 49238)
+	var vlag_begin = vlag_aanrijdingen
+	await proef_rit("vlag", 1541.0, 49235.5, -1.34, 12, 10.0, 1.0)
+	print("=== proef VLAG: %d keer geblokkeerd door impassable-bit ===" % (vlag_aanrijdingen - vlag_begin))
 	quit()
 
 func lees_alles():
@@ -115,6 +136,16 @@ func lees_alles():
 			route_grens.append(route_grens[k-1] + sqrt(pow(route[k][0]-route[k-1][0],2)+pow(route[k][1]-route[k-1][1],2)))
 	else:
 		print("  WAARSCHUWING: route.json niet gevonden - terugval op rechte lijn")
+	# P1: impassable-vlaggen (bit 12 uit A01.TER, 384x384, gemeten: 21731 cellen op 1)
+	vlag = FileAccess.get_file_as_bytes("res://a01_vlag.bin")
+	var nb = FileAccess.open("res://a01_bots.json", FileAccess.READ)
+	if nb:
+		var bj = JSON.parse_string(nb.get_as_text()); nb.close()
+		bots_kisten = bj["kisten"]
+		var nteller = 0
+		for b in vlag:
+			if b == 1: nteller += 1
+		print("  P1: %d impassable-vlag-cellen en %d bots-kisten uit de echte modellen geladen" % [nteller, bots_kisten.size()])
 	for o in d["oppervlakten"]:
 		oppervlakten.append({"grip": float(o["grip"]), "rolling": float(o["rolling"]),
 			"bump": float(o["bump"]), "schade": int(o["schade"])})
@@ -501,6 +532,33 @@ func bouw_blok(ouder, hx, hy, hz, kleuridx):
 	b.mesh = bm; b.material_override = mat; b.position.y = hy*0.5
 	ouder.add_child(b)
 
+func proef_rit(naam, sx, sz, hoek, aantal, factor, gasvast):
+	# P1 proefrit: zelfde rij-fysiek, vaste invoer (gas, geen sturen), Echt tempo-mogelijkheid.
+	# Bewijst besturing + botsingen + vlaggen met beelden.
+	proef_naam = naam
+	proef_frame = 0
+	proef_invoer = []
+	for i in range(aantal):
+		proef_invoer.append([gasvast, 0.0, 0.0])
+	wagen_x = sx; wagen_z = sz; wagen_hoek = hoek
+	snelheid = 0.0; schade = 0.0; afstand_afgelegd = 0.0
+	missie_geslaagd = false; missie_gestart = false
+	route_afstand = 0.0; autopilot_seg = 0
+	bots_vast = false
+	melding = ""
+	var oude_factor = tijdsfactor
+	tijdsfactor = factor
+	for i in range(aantal):
+		rij_een_frame(i)
+		proef_frame += 1
+		await process_frame
+		await process_frame
+		var img = root.get_texture().get_image()
+		img.save_png("proef_%s_%02d.png" % [naam, i+1])
+	tijdsfactor = oude_factor
+	proef_naam = ""
+	proef_invoer = []
+
 func bouw_wagen_eenvoudig():
 	# terugval als het echte model niet geladen kan worden
 	var mat = StandardMaterial3D.new(); mat.albedo_color = kleur_verlicht(62, lichtniveau)
@@ -696,6 +754,176 @@ func bouw_camera():
 			kind.environment.fog_density = 1.0/float(ver_kijken) * 1.2
 	print("  camera: ver kijken %d m (echte far_clip), mist erop afgesteld" % ver_kijken)
 
+func vlag_op(x, z) -> int:
+	# impassable-vlag op de terreincel (bit 12 uit A01.TER)
+	var i = clampi(int((x-OORSPRONG_X)/SCHAAL), 0, N-1)
+	var j = clampi(int((z-OORSPRONG_Z)/SCHAAL), 0, N-1)
+	return int(vlag[j*N+i])
+
+func bots_op(x, z) -> String:
+	# cirkel (AUTO_R) tegen de assen-uitgelijnde bots-kisten van de geplaatste modellen
+	for k in bots_kisten:
+		var cx = clampf(x, float(k["x0"]), float(k["x1"]))
+		var cz = clampf(z, float(k["z0"]), float(k["z1"]))
+		var dx = x - cx; var dz = z - cz
+		if dx*dx + dz*dz < AUTO_R*AUTO_R:
+			return str(k["naam"])
+	return ""
+
+func punt_op_route(afstand) -> Array:
+	# punt op de route-polyline op `afstand` meters
+	var seg = 0
+	while seg < route_grens.size()-2 and afstand > route_grens[seg+1]:
+		seg += 1
+	var segl = route_grens[seg+1] - route_grens[seg]
+	var f = 0.0
+	if segl >= 0.01:
+		f = clampf((afstand - route_grens[seg]) / segl, 0.0, 1.0)
+	return [route[seg][0] + (route[seg+1][0]-route[seg][0])*f, route[seg][1] + (route[seg+1][1]-route[seg][1])*f]
+
+func strook_midden(afstand) -> Array:
+	# [laterale afstand van het MIDDEN van de rijbare strook t.o.v. de routelijn, breedte
+	# in cellen]. De BFS-lijn volgt celcentra en ligt op smalle stukken tegen de zandrand.
+	# De BFS-lijn volgt celcentra en ligt op smalle stukken tegen de linker zandrand; een
+	# echte bestuurder rijdt in het midden van de weg, niet tegen de rasterlijn.
+	var p = punt_op_route(afstand)
+	var rh = richting_op(afstand)
+	var nx = cos(rh)   # normaal naar rechts van de rijrichting
+	var nz = -sin(rh)
+	var cel = []
+	for t in range(-3, 4):
+		var px = p[0] + nx*(t*5.0)
+		var pz = p[1] + nz*(t*5.0)
+		var id = oppervlak_op(px, pz)
+		# een cel met een bots-kist erin is NIET rijbaar, ook als de grond asfalt is:
+		# zo stuurt de regelaar vanzelf rond de cactussen en silo's op de route
+		var vrij = (id == 3 or id == 7) and bots_op(px, pz) == ""
+		cel.append(1 if vrij else 0)
+	# zoek de dichtstbijzijnde rijbare cel bij het midden en neem de aaneengesloten run
+	var midden = -1
+	var beste_d = 4
+	for k in range(cel.size()):
+		if cel[k] == 1 and abs(k - 3) < beste_d:
+			beste_d = abs(k - 3)
+			midden = k
+	if midden < 0:
+		return [0.0, 0]   # hele strook geblokkeerd: blijf op de routelijn
+	var l = midden
+	while l-1 >= 0 and cel[l-1] == 1: l -= 1
+	var r = midden
+	while r+1 < cel.size() and cel[r+1] == 1: r += 1
+	return [((l + r) / 2.0 - 3) * 5.0, r - l + 1]
+
+func projecteer_route() -> Array:
+	# projecteer de echte autopositie op de route-polyline rond het laatste segment;
+	# geeft [afstand langs de route, laterale afstand (positief = rechts)]. Dead-reckoning
+	# (route_afstand += stap) liep op bochten uit de pas en liet de auto naast de weg eindigen.
+	var beste = [route_afstand, 0.0]
+	var beste_af = 1e9
+	var beste_seg = autopilot_seg
+	var seg = maxi(0, autopilot_seg - 4)
+	var limiet = mini(route_grens.size()-2, autopilot_seg + 10)
+	while seg <= limiet:
+		var a = route[seg]; var b = route[seg+1]
+		var abx = b[0]-a[0]; var abz = b[1]-a[1]
+		var l2 = abx*abx + abz*abz
+		var t = 0.0
+		if l2 > 0.0001:
+			t = clampf(((wagen_x-a[0])*abx + (wagen_z-a[1])*abz)/l2, 0.0, 1.0)
+		var px = a[0]+abx*t; var pz = a[1]+abz*t
+		var af2 = (wagen_x-px)*(wagen_x-px) + (wagen_z-pz)*(wagen_z-pz)
+		if af2 < beste_af:
+			beste_af = af2
+			beste_seg = seg
+			var rh = atan2(abx, abz)
+			var lat = cos(rh)*(wagen_x-px) - sin(rh)*(wagen_z-pz)
+			beste = [route_grens[seg] + sqrt(l2)*t, lat]
+		seg += 1
+	autopilot_seg = beste_seg
+	return beste
+
+func richting_op(afstand) -> float:
+	var seg = 0
+	while seg < route_grens.size()-2 and afstand > route_grens[seg+1]: seg += 1
+	return atan2(route[seg+1][0]-route[seg][0], route[seg+1][1]-route[seg][1])
+
+func draai_vooruit(afstand, venster) -> float:
+	# totale richtingsverandering over de komende `venster` meters route — de kromming
+	# waarvoor de auto alvast moet afremmen (de rotonde-lus is 180 graden op ~12 m)
+	var d = richting_op(afstand + venster) - richting_op(afstand)
+	while d > PI: d -= 2.0*PI
+	while d < -PI: d += 2.0*PI
+	return abs(d)
+
+func besturing_input() -> Dictionary:
+	# P1 BESTURING: per frame [gas, rem, stuur]. Volgorde: proef-invoer (scripted),
+	# dan echte toetsen (Godot Input, werkt alleen interactief), dan autopiloot
+	# (zuivere achtervolging op de asfaltroute — stuurt zoals een speler zou sturen).
+	if proef_invoer.size() > 0:
+		var i = min(proef_frame, proef_invoer.size()-1)
+		return {"gas": float(proef_invoer[i][0]), "rem": float(proef_invoer[i][1]), "stuur": float(proef_invoer[i][2])}
+	if DisplayServer.get_name() != "headless":
+		var gas = 0.0
+		if Input.is_action_pressed("ui_up"): gas = 1.0
+		var rem = 0.0
+		if Input.is_action_pressed("ui_down"): rem = 1.0
+		var stuur = 0.0
+		if Input.is_action_pressed("ui_left"): stuur -= 1.0
+		if Input.is_action_pressed("ui_right"): stuur += 1.0
+		return {"gas": gas, "rem": rem, "stuur": stuur}
+	# autopiloot: kijk vooruit op de route en stuur ernaartoe (zuivere achtervolging)
+	if missie_geslaagd:
+		# de rotonde is bereikt: de rit is af, remmen en stoppen
+		return {"gas": 0.0, "rem": 1.0, "stuur": 0.0}
+	if route_grens.size() > 1:
+		# rem alvast voor de kromming: max draaisnelheid 0,45 rad/frame bij tijdsfactor 20
+		# = 1,35 rad/s, dus draaicirkel = snelheid / 1,35. De bocht zelf meten over 12 m
+		# (anders verdunt een haarspeld in een 25 m-venster) en ook 20 m vooruit kijken,
+		# zodat de auto op tijd vaart mindert VOOR de bocht.
+		var kromming = draai_vooruit(route_afstand, 12.0)
+		var r_bocht = 999.0
+		if kromming > 0.05: r_bocht = 12.0 / kromming
+		var v_max = clampf(0.85 * 1.35 * r_bocht, 7.0, 27.0)
+		var kromming2 = draai_vooruit(route_afstand + 20.0, 12.0)
+		var r2 = 999.0
+		if kromming2 > 0.05: r2 = 12.0 / kromming2
+		var v_aankomst = clampf(0.85 * 1.35 * r2, 7.0, 27.0)
+		# projecteer de auto op de route: echte voortgang + laterale afstand in één keer
+		var proj = projecteer_route()
+		route_afstand = proj[0]
+		var lat = proj[1]
+		var lookahead = clampf(snelheid*0.9, 8.0, 20.0)
+		var tgt = punt_op_route(route_afstand + lookahead)
+		var gewenste_hoek = atan2(tgt[0] - wagen_x, tgt[1] - wagen_z)
+		var fout = gewenste_hoek - wagen_hoek
+		while fout > PI: fout -= 2.0*PI
+		while fout < -PI: fout += 2.0*PI
+		# stuur naar het midden van de weg; maar in SCHERPE bochten (kromming > 0,5 rad
+		# over 12 m) volg je de BFS-lijn zelf: die loopt gegarandeerd over rijbare cellen,
+		# terwijl het strook-midden op een kruising de hoek kan afsnijden over het zand
+		var strook = strook_midden(route_afstand)
+		var offset = strook[0]
+		# in scherpe bochten op een SMALLE strook (<= 2 cellen) volg je de BFS-lijn zelf:
+		# die loopt gegarandeerd over rijbare cellen. Op brede wegen blijft het strook-midden
+		# geldig: daar ligt de BFS-lijn zelf tegen de rand.
+		if kromming > 0.5 and int(strook[1]) <= 2: offset = 0.0
+		var lat_fout = lat - offset
+		var stuur = clampf(fout*1.1 - lat_fout*0.18, -1.0, 1.0)
+		if snelheid > maxf(v_max, v_aankomst) + 3.0:
+			return {"gas": 0.0, "rem": 0.5, "stuur": stuur}
+		var gas = 1.0 if abs(fout) < 0.18 else 0.6
+		return {"gas": gas, "rem": 0.0, "stuur": stuur}
+	return {"gas": 1.0, "rem": 0.0, "stuur": 0.0}
+
+func camera_volgt():
+	# camera: laag achter de wagen, zoals in '76 (gedeeld door rit en proefritten)
+	var ii = clampi(int((wagen_x-OORSPRONG_X)/SCHAAL), 0, N-1)
+	var jj = clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL), 0, N-1)
+	var h = hoogte(ii,jj)
+	var terug = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 13.0
+	camera.position = Vector3(wagen_x, h + 4.2, wagen_z) + terug
+	camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0, h + 1.6, wagen_z + cos(wagen_hoek)*30.0), Vector3.UP)
+
 func rij_een_frame(frame, beweeg = true):
 	if not beweeg:
 		# warm-up: alleen renderen en de camera op de wagen zetten, NIET rijden
@@ -717,60 +945,91 @@ func rij_een_frame(frame, beweeg = true):
 	# de afstand tot het ECHTE doel (de rotonde), niet tot een tussenschot in de route
 	var dx = DOEL_X - wagen_x; var dz = DOEL_Z - wagen_z
 	var afstand_tot_doel = sqrt(dx*dx + dz*dz)
-	# snelheid: grip bepaalt hoe hard je kunt optrekken, rolling remt af
-	var doel_snelheid = 30.0 * grip / 1.9
-	snelheid = clampf(snelheid + (doel_snelheid - snelheid)*0.12 - rolling*2.0, 0.0, 40.0)
+	# ---- P1 BESTURING: input -> physics ----
+	# gas 0..1, rem 0..1, stuur -1..1; de autopiloot stuurt zoals een speler: hij kijkt
+	# vooruit op de asfaltroute en corrigeert. De snelheid reageert op grip/rolling uit
+	# de 8 echte oppervlaktesoorten (stap 12).
+	var inp = besturing_input()
+	var doel_snelheid = 30.0 * grip / 1.9 * inp.gas
+	var rem_factor = 0.12
+	if inp.rem > 0.0:
+		doel_snelheid = 0.0
+		rem_factor = 0.35
+	snelheid = clampf(snelheid + (doel_snelheid - snelheid)*rem_factor - rolling*2.0, 0.0, 40.0)
+	# sturen: draaisnelheid afgeremd bij lage grip (uit de data) en lage snelheid
+	var stap = snelheid / 60.0 * tijdsfactor
+	# maximale draaisnelheid 0,45 rad per frame (26 graden bij tijdsfactor 40) — de eerste
+	# poging stuurde 1,1 rad per frame en zigzagde over de weg (om de andere frame id 0).
+	var draai = inp.stuur * 0.45 * (0.4 + 0.6*grip/1.9) * clampf(snelheid/7.0, 0.0, 1.0)
+	wagen_hoek += draai
+	# ---- P1 verplaatsen MET checks: impassable-vlaggen en botsingen ----
+	var nx = wagen_x + sin(wagen_hoek) * stap
+	var nz = wagen_z + cos(wagen_hoek) * stap
+	var geblokkeerd = ""
+	if vlag_op(nx, nz) == 1:
+		geblokkeerd = "vlag"
+	elif bots_op(nx, nz) != "":
+		geblokkeerd = "bots"
+	if geblokkeerd == "vlag":
+		# de grond zelf blokkeert hier (bit 12 uit A01.TER): een klif, geen glijden mogelijk
+		snelheid = 0.0
+		vlag_aanrijdingen += 1
+		bots_vast = false
+		melding = "IMPOSSABLE-VLAG: deze cel blokkeert (bit 12 uit A01.TER) — de auto stopt"
+	elif geblokkeerd == "bots":
+		var n = str(bots_op(nx, nz))
+		if snelheid > 5.0 and not bots_vast:
+			# harde klap bij snel contact
+			schade += 3.0 + snelheid*0.6
+			bots_aanrijdingen += 1
+			melding = "BOTSING met %s — schade %.0f (snelheid %.0f m/s bij de klap)" % [n, schade, snelheid]
+			snelheid = 0.0
+			bots_vast = true
+		else:
+			# langzaam of net geklappt: GLIJDEN langs het obstakel (auto's schrapen langs
+			# elkaar), 45 en 90 graden van de rijrichting, zonder vlag of kist te raken
+			var gelukt = false
+			for w2 in [0.5, -0.5, 1.0, -1.0]:
+				var sx2 = wagen_x + sin(wagen_hoek + w2)*stap
+				var sz2 = wagen_z + cos(wagen_hoek + w2)*stap
+				if vlag_op(sx2, sz2) == 0 and bots_op(sx2, sz2) == "":
+					wagen_x = sx2; wagen_z = sz2
+					afstand_afgelegd += stap
+					snelheid = snelheid*0.85
+					gelukt = true
+					bots_vast = true
+					melding = "glijdt langs %s" % n
+					break
+			if not gelukt:
+				melding = "stil tegen %s" % n
+				snelheid = 0.0
+				bots_vast = true
+	else:
+		wagen_x = nx
+		wagen_z = nz
+		bots_vast = false
+		melding = ""   # anders blijft de oude melding staan (stale tekst bij het frame-print)
+		afstand_afgelegd += stap
+		if route_grens.size() > 1:
+			route_afstand = minf(route_afstand + stap, route_grens[route_grens.size()-1])
 	# schade op gevaarlijke ondergrond (echte schade uit A01.MSN)
 	if schade_per_seconde > 0:
 		schade += schade_per_seconde / 60.0
-		melding = "SCHADE! oppervlakte id %d doet %d schade per seconde" % [id, schade_per_seconde]
-	else:
+		if melding == "": melding = "SCHADE! oppervlakte id %d doet %d schade per seconde" % [id, schade_per_seconde]
+	elif melding == "":
 		melding = "rijden over oppervlakte id %d (grip %.2f, geen schade)" % [id, grip]
-	# verplaatsen
-	var stap = snelheid / 60.0 * 55.0   # versneld, zodat je in 24 frames de HELE rit tot de rotonde ziet
-	if route_grens.size() > 1:
-		# PRECIES over de gemeten route rijden. Eerste poging was sturen naar het volgende
-		# routepunt en dan rechtuit: de wagen dreef van het asfalt af en frames meldden id 0
-		# (zand). De route uit a01_oppervlak.bin wordt nu regel voor regel afgereden:
-		# route_afstand loopt in meters langs de polyline, elke positie wordt daartussen
-		# geinterpoleerd. Zo staat de wagen op elke meetbare plek op id 3 of id 7.
-		route_afstand = minf(route_afstand + stap, route_grens[route_grens.size()-1])
-		var seg = 0
-		while seg < route_grens.size()-2 and route_afstand > route_grens[seg+1]:
-			seg += 1
-		var segl = route_grens[seg+1] - route_grens[seg]
-		var f = 0.0
-		if segl >= 0.01:
-			f = clampf((route_afstand - route_grens[seg]) / segl, 0.0, 1.0)
-		var px = route[seg][0]; var pz = route[seg][1]
-		var nx = route[seg+1][0]; var nz = route[seg+1][1]
-		wagen_hoek = atan2(nx - px, nz - pz)
-		wagen_x = px + (nx - px) * f
-		wagen_z = pz + (nz - pz) * f
-		afstand_afgelegd = route_afstand
-	else:
-		# terugval als route.json ontbreekt: de OUDE rechte lijn
-		var gewenste_hoek = atan2(dx, dz)
-		var draai = clampf((gewenste_hoek - wagen_hoek) * 0.25, -0.06*grip, 0.06*grip)
-		wagen_hoek += draai
-		wagen_x += sin(wagen_hoek) * stap
-		wagen_z += cos(wagen_hoek) * stap
-		afstand_afgelegd += stap
 	# het terrein volgen
 	var ii = clampi(int((wagen_x-OORSPRONG_X)/SCHAAL), 0, N-1)
 	var jj = clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL), 0, N-1)
 	var h = hoogte(ii,jj)
 	wagen.position = Vector3(wagen_x, h + 0.06 - wagen_lag, wagen_z)  # 0,06 = weg-mesh-hoogte; -wagen_lag zet het LAAGSTE punt op de weg
 	wagen.rotation.y = wagen_hoek
-	# camera: laag achter de wagen, zoals in '76
-	var terug = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 13.0
-	camera.position = Vector3(wagen_x, h + 4.2, wagen_z) + terug
-	camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0, h + 1.6, wagen_z + cos(wagen_hoek)*30.0), Vector3.UP)
+	camera_volgt()
 	# ---- MISSIESTATUS (stap 11 en 14) ----
-	if afstand_tot_doel < 45.0 and not missie_geslaagd:
+	if proef_naam == "" and afstand_tot_doel < 45.0 and not missie_geslaagd:
 		missie_geslaagd = true
 		melding = "MISSIE GESLAAGD — je hebt de rotonde bereikt. Afgelegd %.0f m, schade %.0f" % [afstand_afgelegd, schade]
 	elif schade >= 100.0:
 		melding = "MISSIE MISLUKT — total loss. \"Wow. Let that be a lesson to you: Learn to drive right.\""
-	print("  frame %2d: x=%.0f z=%.0f  id=%d grip=%.2f  snelheid %.1f m/s  doel op %.0f m  %s" %
-		[frame+1, wagen_x, wagen_z, id, grip, snelheid, afstand_tot_doel, melding])
+	print("  %sframe %2d: x=%.0f z=%.0f  id=%d grip=%.2f  snelheid %.1f m/s  doel op %.0f m  %s" %
+		[proef_naam if proef_naam != "" else "", frame+1, wagen_x, wagen_z, id, grip, snelheid, afstand_tot_doel, melding])
