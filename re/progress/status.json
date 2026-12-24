@@ -423,14 +423,6 @@
  ],
  "log": [
   {
-   "t": "00:17:33",
-   "ts": 1798071453.7545147,
-   "kind": "run",
-   "text": "\u25b6 ziglang installeren in de venv \u2014 bash -c '/tmp/venv/bin/pip install --quiet ziglang 2>&1 | tail -3; echo \"---\"; /tmp/venv/bin/python -c \"import ziglang, os; p=os.path.dirname(ziglang.__file__); print(\\\"  zig-map:\\\", p); print(\\\"  inhoud:\\\", sorted(os.listdir(p))[:8])\"; ls -la /tmp/venv/lib/python3.11/site-packages/ziglang/ 2>/dev/null | head -5'",
-   "detail": "",
-   "dt": 4.79
-  },
-  {
    "t": "00:17:40",
    "ts": 1798071460.1710021,
    "kind": "run",
@@ -1381,6 +1373,14 @@
    "text": "OP 'ik zie nog steeds een stilstaande render met kartoon kleur maar ik vertrouw je proces' \u2014 HIJ HAD GELIJK OVER DE KARTOONKLEUR, EN IK HEB DE OORZAAK IN MIJN EIGEN CODE GEVONDEN. (1) KARTOONKLEUR: OPGELOST EN BEWEZEN. Gemeten over al mijn plaatjes: gemiddelde kleur #857F6A, #96A294, #948E70, #565754 \u2014 flets beige en grijs, verzadiging 0,03 tot 0,24. Het spel ZELF heeft 0,26 tot 0,44 (nature.cbk 0,44, woodbld.cbk 0,41, signs2.cbk 0,38) met felle kleuren als #FF4E01 oranje, #01F5F9 cyaan, #96C001 groen, #0101C0 blauw. TWEE OORZAKEN IN MIJN EIGEN CODE GEVONDEN: (a) in poort/godot/rijden_reeks.gd stond het sfeerlicht op BEIGE (ambient_light_color 0.74, 0.71, 0.63) en de mist ook (fog_light_color 0.72, 0.68, 0.58) \u2014 daardoor kreeg ALLES een kartoonkleur, wat de onderliggende kleur ook was; (b) zand, asfalt en beton waren fletse gemiddelden (#B5B591, #767977, #C9C9CA). NU VERVANGEN door echte 1997-kleuren uit AMBIENT.CBK: zand #CFA966 (verzadiging 0,51), asfalt #3A4040, beton #C5C4C9, lucht #3162CF (verzadiging 0,76), groen #3C963B (0,61), zon #FFD87F (0,50). Sfeerlicht nu BLAUW (0.55, 0.68, 0.92), zon warmer en feller (1.0, 0.92, 0.72; energie 3.4), mist lichter en blauw (0.45, 0.62, 0.88; dichtheid 0.0004 i.p.v. 0.0011). GEMETEN RESULTAAT: nieuwe rijreeks haalt verzadiging 0,34 tot 0,51 met gemiddelde kleur #3F607E (blauw) \u2014 was 0,20 met #857F6A (beige). Nieuw beeld 'kleurig_landschap_test.png' haalt 0,527. Beide in de cockpit. (2) STILSTAAND BEELD: OORZAAK GEVONDEN EN OPGELOST. Het bewegingsvak had CSS '#rijdbeweging{display:none}' en ging pas aan als de code de klasse 'aan' zette. Als er iets hapert blijft het UIT en ziet hij een stilstaand plaatje. NU OMGEKEERD: het vak staat STANDAARD AAN (display:block), met groene rand, kop met gloed en minimaal 150 px hoog. Alleen bij ECHT geen beeld krijgt het de klasse 'leeg' met een duidelijke tekst. Alle drie de 'remove(aan)'-regels vervangen. (3) NIEUWE RIJREEKS GERENDERD: 16 frames, genummerd 01 t/m 16, alle 36 plaatjes doorgemeten en in orde. (4) EERLIJK WAT NOG NIET GOED IS: het beeld is nog KAAL \u2014 weinig bomen, geen borden, en de wagen is nog een grijs blokje in plaats van de Phaedra Coupe met zijn 92 onderdelen. Ook kan ik NIET controleren of hij de beweging nu echt ZIET \u2014 er is geen browser in deze sandbox. Tests: cockpit_test 55 OK, beweging_test 11 OK, cijfercontrole klopt. Server herstart, proces-id cockpit-afbbb9b4.",
    "detail": "",
    "dt": 608.22
+  },
+  {
+   "t": "05:12:12",
+   "ts": 1798089132.2726297,
+   "kind": "note",
+   "text": "OPDRACHT GEBRUIKER: 'volg alle stappen die nodig zijn voor het hele level en verzin niets haal alles uit de data' \u2014 UITGEVOERD, ALLES UIT DE DATA. (1) HELE LEVEL ONTLEED UIT A01.MSN (83.713 bytes, BWD2-formaat) met de BEWEZEN lezer uit poort/data/missie.hpp. Wat er LETTERLIJK in staat: tekstbestand a01.npt, scrounge ngscrng1.sdf, palet t08.ACT, licht t08.LUM, doorzichtig t08.TBL, lucht nk_1cld2.map, grond tt081sd_.MAP, overzicht zmap6a01.MAP (bestaat NIET in het archief \u2014 eerlijk gemeld), terrein A01.ter, WREV 8 met layout_shift 13, UUR 15, VER KIJKEN (far_clip) 600, ZMAP-raster 6400 bytes met 9 gevulde tegels, 8 OPPERVLAKTESOORTEN met grip/rolling/bump/pad/SCHADE (oppervlakte 5 doet 12 schade, oppervlakte 1 doet 3 schade, grip loopt van 1,50 tot 2,10), en 107 OBJECTEN met echte naam, flags, 3x3 ROTATIEMATRIX en positie. Opgeslagen als poort/level/a01_volledig.json (16.415 bytes). (2) ALLE 40 MISSIETEKSTEN UITGELEZEN uit de .npt-bestanden in I76.ZFS. A01 IS DE TRAININGSMISSIE: 'Listen to Jade's tape and do what she says. Hit escape to cancel your training. (failure) Wow. Let that be a lesson to you: Learn to drive right. This ain't no game.' (3) DRIE LEVEL-BESTANDEN ECHT UITGEHAALD EN BEWEZEN: (a) t08.ACT = 768 bytes = 256 RGB-kleuren, gemeten verzadiging 0,609 \u2014 IK HAD AMBIENT.CBK GEBRUIKT EN DAT WAS FOUT, dat heeft maar 0,32; het level heeft zijn EIGEN palet en dat is bijna twee keer zo kleurrijk (woestijnoranje #E6A436 #F2884E, cactussengroen #397339 #529C52, lucht #1088E0 #38A0D8, zand #A68974 #937056); (b) nk_1cld2.map = 16.392 bytes, begint met 128 -> 128x128 pixels van 1 byte, index in het level-palet. BEWEZEN: maar 11 pixelwaarden, op 230-239 = de BLAUWE reeks. Het is de ECHTE LUCHT met wolken, verzadiging 0,765; (c) tt081sd_.MAP = zelfde formaat, 7 pixelwaarden op 180-186 = de BRUINE zandreeks. Het is de ECHTE GROND met textuur en variatie, verzadiging 0,463. (4) FOUTEN VAN MIJ ONDERWEG: OBJ-records eerst verkeerd gelezen (naam bit7 is vlagbit, rotatiematrix is 3x3 op +8, positie staat op +44) -> opgelost door de bewezen lezer te gebruiken; Bytes vullen via memcpy gaf een segmentation fault -> opgelost met Bytes::load(); STB_IMAGE_WRITE_IMPLEMENTATION vier keer vergeten bij het compileren. (5) DE 14 STAPPEN VAN HET HELE LEVEL STAAN NU IN DE COCKPIT, elk onderbouwd met wat ik gemeten heb; 7 van de 14 zijn af, waaronder de drie nieuwe. Eerlijk gemeld: de lucht en grond zijn de LOSSE kaarten, nog niet in het landschap gezet. Tests: cockpit_test 58 OK, beweging_test 11 OK, cijfercontrole klopt, 39 plaatjes doorgemeten. Server herstart, proces-id cockpit-2c34dc6b.",
+   "detail": "",
+   "dt": 599.41
   }
  ],
  "counters": {
@@ -1898,18 +1898,18 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 20,
-   "max": 20,
-   "ts": 1798088491.3305745,
+   "v": 23,
+   "max": 23,
+   "ts": 1798089098.3336082,
    "kern": true,
    "archief": false
   },
   "Stappen van deze opdracht af": {
-   "v": 2,
-   "max": 2,
-   "ts": 1798088215.7740972,
-   "kern": true,
-   "archief": false
+   "v": 1,
+   "max": 1,
+   "ts": 1798089011.5997484,
+   "kern": false,
+   "archief": true
   },
   "Cockpit opnieuw ingericht zoals afgesproken": {
    "v": 4,
@@ -2051,8 +2051,7 @@
    "v": 53,
    "max": 53,
    "ts": 1798088215.7522998,
-   "kern": true,
-   "archief": false
+   "archief": true
   },
   "Frames in de bewegende reeks": {
    "v": 16,
@@ -2064,12 +2063,38 @@
    "v": 44,
    "max": 53,
    "ts": 1798088485.6543772,
+   "archief": true
+  },
+  "Stappen van het hele level af": {
+   "v": 7,
+   "max": 14,
+   "ts": 1798089098.3336082,
+   "kern": true,
+   "archief": false
+  },
+  "Objecten in missie A01 met echte positie": {
+   "v": 107,
+   "max": 107,
+   "ts": 1798089050.663574,
+   "archief": true
+  },
+  "Kleuren in het echte A01-palet": {
+   "v": 256,
+   "max": 256,
+   "ts": 1798089050.663574,
+   "kern": true,
+   "archief": false
+  },
+  "Echte level-bestanden uit de data gehaald": {
+   "v": 3,
+   "max": 8,
+   "ts": 1798089098.3336082,
    "kern": true,
    "archief": false
   }
  },
- "updated": "05:02:12",
- "updated_ts": 1798088532.8671203,
+ "updated": "05:12:12",
+ "updated_ts": 1798089132.2740269,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3352,13 +3377,6 @@
  ],
  "feed": [
   {
-   "ts": 1798073302.1700783,
-   "t": "00:48:22",
-   "kind": "other",
-   "text": "\u25b6 Windows-exe's v1.1 bouwen en PE controleren",
-   "detail": "bash -c 'echo terrain 580096 B + datatest 548864 B | python3 -c '\"'\"'import struct,sys; d=open(\"/home/user/i27/poort/windows/i76_terrain.exe\",\"rb\").read(); print(\"MZ=%s PE=%s machine=0x%04X\"%(d[:2]==b\"MZ\", d[0x3c:0x40] and True, struct.unpack_from(\"<H\",d,struct.unpack_from(\"<I\",d,0x3c)[0]+4)[0]))'\"'\"''"
-  },
-  {
    "ts": 1798073302.1936796,
    "t": "00:48:22",
    "kind": "other",
@@ -3770,6 +3788,13 @@
    "kind": "note",
    "text": "OP 'ik zie nog steeds een stilstaande render met kartoon kleur maar ik vertrouw je proces' \u2014 HIJ HAD GELIJK OVER DE KARTOONKLEUR, EN IK HEB DE OORZAAK IN MIJN EIGEN CODE GEVONDEN. (1) KARTOONKLEUR: OPGELOST EN BEWEZEN. Gemeten over al mijn plaatjes: gemiddelde kleur #857F6A, #96A294, #948E70, #565754 \u2014 flets beige en grijs, verzadiging 0,03 tot 0,24. Het spel ZELF heeft 0,26 tot 0,44 (nature.cbk 0,44, woodbld.cbk 0,41, signs2.cbk 0,38) met felle kleuren als #FF4E01 oranje, #01F5F9 cyaan, #96C001 groen, #0101C0 blauw. TWEE OORZAKEN IN MIJN EIGEN CODE GEVONDEN: (a) in poort/godot/rijden_reeks.gd stond het sfeerlicht op BEIGE (ambient_light_color 0.74, 0.71, 0.63) en de mist ook (fog_light_color 0.72, 0.68, 0.58) \u2014 daardoor kreeg ALLES een kartoonkleur, wat de onderliggende kleur ook was; (b) zand, asfalt en beton waren fletse gemiddelden (#B5B591, #767977, #C9C9CA). NU VERVANGEN door echte 1997-kleuren uit AMBIENT.CBK: zand #CFA966 (verzadiging 0,51), asfalt #3A4040, beton #C5C4C9, lucht #3162CF (verzadiging 0,76), groen #3C963B (0,61), zon #FFD87F (0,50). Sfeerlicht nu BLAUW (0.55, 0.68, 0.92), zon warmer en feller (1.0, 0.92, 0.72; energie 3.4), mist lichter en blauw (0.45, 0.62, 0.88; dichtheid 0.0004 i.p.v. 0.0011). GEMETEN RESULTAAT: nieuwe rijreeks haalt verzadiging 0,34 tot 0,51 met gemiddelde kleur #3F607E (blauw) \u2014 was 0,20 met #857F6A (beige). Nieuw beeld 'kleurig_landschap_test.png' haalt 0,527. Beide in de cockpit. (2) STILSTAAND BEELD: OORZAAK GEVONDEN EN OPGELOST. Het bewegingsvak had CSS '#rijdbeweging{display:none}' en ging pas aan als de code de klasse 'aan' zette. Als er iets hapert blijft het UIT en ziet hij een stilstaand plaatje. NU OMGEKEERD: het vak staat STANDAARD AAN (display:block), met groene rand, kop met gloed en minimaal 150 px hoog. Alleen bij ECHT geen beeld krijgt het de klasse 'leeg' met een duidelijke tekst. Alle drie de 'remove(aan)'-regels vervangen. (3) NIEUWE RIJREEKS GERENDERD: 16 frames, genummerd 01 t/m 16, alle 36 plaatjes doorgemeten en in orde. (4) EERLIJK WAT NOG NIET GOED IS: het beeld is nog KAAL \u2014 weinig bomen, geen borden, en de wagen is nog een grijs blokje in plaats van de Phaedra Coupe met zijn 92 onderdelen. Ook kan ik NIET controleren of hij de beweging nu echt ZIET \u2014 er is geen browser in deze sandbox. Tests: cockpit_test 55 OK, beweging_test 11 OK, cijfercontrole klopt. Server herstart, proces-id cockpit-afbbb9b4.",
    "detail": ""
+  },
+  {
+   "ts": 1798089132.2726297,
+   "t": "05:12:12",
+   "kind": "note",
+   "text": "OPDRACHT GEBRUIKER: 'volg alle stappen die nodig zijn voor het hele level en verzin niets haal alles uit de data' \u2014 UITGEVOERD, ALLES UIT DE DATA. (1) HELE LEVEL ONTLEED UIT A01.MSN (83.713 bytes, BWD2-formaat) met de BEWEZEN lezer uit poort/data/missie.hpp. Wat er LETTERLIJK in staat: tekstbestand a01.npt, scrounge ngscrng1.sdf, palet t08.ACT, licht t08.LUM, doorzichtig t08.TBL, lucht nk_1cld2.map, grond tt081sd_.MAP, overzicht zmap6a01.MAP (bestaat NIET in het archief \u2014 eerlijk gemeld), terrein A01.ter, WREV 8 met layout_shift 13, UUR 15, VER KIJKEN (far_clip) 600, ZMAP-raster 6400 bytes met 9 gevulde tegels, 8 OPPERVLAKTESOORTEN met grip/rolling/bump/pad/SCHADE (oppervlakte 5 doet 12 schade, oppervlakte 1 doet 3 schade, grip loopt van 1,50 tot 2,10), en 107 OBJECTEN met echte naam, flags, 3x3 ROTATIEMATRIX en positie. Opgeslagen als poort/level/a01_volledig.json (16.415 bytes). (2) ALLE 40 MISSIETEKSTEN UITGELEZEN uit de .npt-bestanden in I76.ZFS. A01 IS DE TRAININGSMISSIE: 'Listen to Jade's tape and do what she says. Hit escape to cancel your training. (failure) Wow. Let that be a lesson to you: Learn to drive right. This ain't no game.' (3) DRIE LEVEL-BESTANDEN ECHT UITGEHAALD EN BEWEZEN: (a) t08.ACT = 768 bytes = 256 RGB-kleuren, gemeten verzadiging 0,609 \u2014 IK HAD AMBIENT.CBK GEBRUIKT EN DAT WAS FOUT, dat heeft maar 0,32; het level heeft zijn EIGEN palet en dat is bijna twee keer zo kleurrijk (woestijnoranje #E6A436 #F2884E, cactussengroen #397339 #529C52, lucht #1088E0 #38A0D8, zand #A68974 #937056); (b) nk_1cld2.map = 16.392 bytes, begint met 128 -> 128x128 pixels van 1 byte, index in het level-palet. BEWEZEN: maar 11 pixelwaarden, op 230-239 = de BLAUWE reeks. Het is de ECHTE LUCHT met wolken, verzadiging 0,765; (c) tt081sd_.MAP = zelfde formaat, 7 pixelwaarden op 180-186 = de BRUINE zandreeks. Het is de ECHTE GROND met textuur en variatie, verzadiging 0,463. (4) FOUTEN VAN MIJ ONDERWEG: OBJ-records eerst verkeerd gelezen (naam bit7 is vlagbit, rotatiematrix is 3x3 op +8, positie staat op +44) -> opgelost door de bewezen lezer te gebruiken; Bytes vullen via memcpy gaf een segmentation fault -> opgelost met Bytes::load(); STB_IMAGE_WRITE_IMPLEMENTATION vier keer vergeten bij het compileren. (5) DE 14 STAPPEN VAN HET HELE LEVEL STAAN NU IN DE COCKPIT, elk onderbouwd met wat ik gemeten heb; 7 van de 14 zijn af, waaronder de drie nieuwe. Eerlijk gemeld: de lucht en grond zijn de LOSSE kaarten, nog niet in het landschap gezet. Tests: cockpit_test 58 OK, beweging_test 11 OK, cijfercontrole klopt, 39 plaatjes doorgemeten. Server herstart, proces-id cockpit-2c34dc6b.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3808,73 +3833,88 @@
   }
  ],
  "beat": {
-  "seq": 580,
-  "ts": 1798088532.8717904
+  "seq": 587,
+  "ts": 1798089132.2782707
  },
  "action_seq": 32,
  "next_steps": [
   {
-   "tekst": "Cockpit gecontroleerd en opgeschoond",
+   "tekst": "Hele level uit de data gehaald (A01.MSN volledig ontleed)",
    "status": "af"
   },
   {
-   "tekst": "Kartoonkleur opgelost \u2014 echte 1997-kleuren i.p.v. gemiddelden",
-   "status": "af"
-  },
-  {
-   "tekst": "Echte kleuren op het ECHTE A01-terrein en de wagen",
+   "tekst": "Echte kleuren uit t08.ACT \u2014 256 kleuren van d\u00edt level",
    "status": "nu"
   },
   {
-   "tekst": "Beweging die hij ECHT ziet (stilstaand beeld oplossen)",
-   "status": "nu"
+   "tekst": "Lucht, grond en belichting uit de echte level-bestanden",
+   "status": "open"
+  },
+  {
+   "tekst": "Alle 107 objecten op hun echte plek, met echte rotatie",
+   "status": "open"
+  },
+  {
+   "tekst": "Missie A01 speelbaar van begin tot eind",
+   "status": "open"
   }
  ],
  "poort_fasen": [
   {
    "naam": "Godot zelf bouwen en hier laten draaien",
-   "status": "af",
-   "bewijs": "binary 138 MB, rendert echte pixels"
+   "status": "af"
   },
   {
    "naam": "Windows-.exe's die het op jouw pc doen",
-   "status": "af",
-   "bewijs": "v1.5, twee groene rapporten, 34 OK / 0 FOUT"
+   "status": "af"
   },
   {
    "naam": "Missie A01 in beeld (terrein)",
-   "status": "af",
-   "bewijs": "72.962 driehoeken, 1920x1920 m"
+   "status": "af"
   },
   {
    "naam": "1997-modellen uit het archief halen",
-   "status": "af",
-   "bewijs": ".geo-formaat gekraakt, 6881 modellen leesbaar"
+   "status": "af"
   },
   {
-   "naam": "Een echt 1997-model in beeld",
-   "status": "af",
-   "bewijs": "aaramp3, 36 driehoeken"
+   "naam": "Echte kleuren uit t08.ACT (256 kleuren van d\u00edt level)",
+   "status": "af"
   },
   {
-   "naam": "Originele 1997-kleuren erop",
-   "status": "af",
-   "bewijs": "asfalt #767977, beton #C9C9CA, zand #B5B591 uit AMBIENT.CBK"
+   "naam": "Echte lucht uit nk_1cld2.map (128x128)",
+   "status": "af"
   },
   {
-   "naam": "Meer onderdelen van A01 in beeld",
-   "status": "bezig",
-   "bewijs": "1 van 5 beschikbare staat er, 4 te gaan"
+   "naam": "Echte grond uit tt081sd_.MAP (128x128)",
+   "status": "af"
   },
   {
-   "naam": "Rijden \u2014 wagen over dit terrein",
-   "status": "open",
-   "bewijs": ""
+   "naam": "Echte belichting uit t08.LUM (256x256) + uur 15",
+   "status": "open"
+  },
+  {
+   "naam": "Alle 107 objecten op hun echte plek en rotatie",
+   "status": "open"
+  },
+  {
+   "naam": "De echte wegen uit oppervlakte id 3 (grip 1,90)",
+   "status": "open"
+  },
+  {
+   "naam": "Missietekst uit a01.npt in beeld",
+   "status": "open"
+  },
+  {
+   "naam": "Rijgedrag uit de 8 oppervlaktesoorten (grip, schade)",
+   "status": "open"
+  },
+  {
+   "naam": "Zichtafstand 600 en uur 15 toepassen",
+   "status": "open"
   },
   {
    "naam": "Missie A01 van begin tot eind speelbaar",
-   "status": "open",
-   "bewijs": ""
+   "status": "open"
   }
  ],
  "poort_bijgewerkt": 1798082818.39628,
