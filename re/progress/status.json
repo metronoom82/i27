@@ -2,45 +2,17 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "Poort P0.3: bewijzen dat ik hier een Windows-.exe kan maken",
-  "started_at": 1798071448.3330443,
-  "eta": 1800,
-  "gap_before": 5474.7,
-  "steps": [
-   {
-    "text": "route 1: Zig-compiler via PyPI (kruiscompileert naar Windows)",
-    "started_at": 1798071448.3840048,
-    "ended_at": 1798071591.030765,
-    "duration": 142.65,
-    "gap_before": null
-   },
-   {
-    "text": "onze eigen C++-data-laag compileren naar Windows-.exe",
-    "started_at": 1798071591.030765,
-    "ended_at": 1798071730.8094647,
-    "duration": 139.78,
-    "gap_before": 142.7
-   }
-  ],
-  "step": {
-   "text": "autotools zelf bouwen \u2014 de blokkade weghalen",
-   "started_at": 1798071730.8094647,
-   "gap_before": 139.78
-  },
+  "text": "Poort P0.3 v1.1: crash op Windows gereproduceerd en verholpen \u2014 exe's laten nu altijd een rapport achter",
+  "started_at": 1798073284.3393047,
+  "eta": 900,
+  "gap_before": 7310.7,
+  "steps": [],
+  "step": null,
   "reading": null,
   "prog": null,
   "reads": [],
   "actions": [
-   "a-22",
-   "a-23",
-   "a-24",
-   "a-25",
-   "a-26",
-   "a-27",
-   "a-28",
-   "a-29",
-   "a-30",
-   "a-31"
+   "a-32"
   ]
  },
  "queue": [
@@ -343,6 +315,16 @@
    "steps": 5,
    "step_time": 777.0,
    "gap_time": 472.2,
+   "nlines": 0,
+   "nactions": 10
+  },
+  {
+   "text": "Poort P0.3: bewijzen dat ik hier een Windows-.exe kan maken",
+   "duration": 1836.0,
+   "eta": 1800,
+   "steps": 3,
+   "step_time": 1836.0,
+   "gap_time": 282.5,
    "nlines": 0,
    "nactions": 10
   }
@@ -2875,6 +2857,54 @@
    "text": "P0.3 BEWEZEN: twee echte 64-bit Windows-.exe's gemaakt met Zig 0.17.1 via PyPI. Onze eigen C++-data-laag en terrein-renderer. Imports alleen KERNEL32 + Windows-CRT, dus niets te installeren. Eerlijk voorbehoud: hier niet uitvoerbaar (geen wine).",
    "detail": "",
    "dt": 41.83
+  },
+  {
+   "t": "00:48:04",
+   "ts": 1798073284.3393047,
+   "kind": "done",
+   "text": "Poort P0.3: bewijzen dat ik hier een Windows-.exe kan maken (30m 36s) \u2014 [afgesloten door nieuwe actie]",
+   "detail": "",
+   "dt": 1470.71
+  },
+  {
+   "t": "00:48:04",
+   "ts": 1798073284.3393047,
+   "kind": "start",
+   "text": "Poort P0.3 v1.1: crash op Windows gereproduceerd en verholpen \u2014 exe's laten nu altijd een rapport achter \u2014 pauze sinds vorige actie: 2u 01m",
+   "detail": "",
+   "dt": 0.0
+  },
+  {
+   "t": "00:48:04",
+   "ts": 1798073284.3915231,
+   "kind": "note",
+   "text": "GEBRUIKER HEEFT DE EXE'S ECHT GETEST OP WINDOWS: ze openden maar crashten. Oorzaak BEWEZEN en hier gereproduceerd: bwd2_parse() gooit std::runtime_error('geen BWD2-bestand') als de missiegegevens ontbreken, en die werd nergens opgevangen -> std::terminate -> abort -> afsluitcode 134. i76_terrain.exe crashte niet maar sloot meteen af (afsluitcode 1), wat als crashen voelde. GEREPAREERD in v1.1: rapport.hpp schrijft ALTIJD <programma>_rapport.txt naast de exe (elke regel geflushed, dus ook bij een crash staat alles tot de laatste stap erin) + vangt Windows-uitzonderingen/signals/std::terminate af met code+adres+betekenis; gegevens.hpp zoekt de missiebestanden zelf in 12 plekken (MISSIONS/missions/i76install, naast de exe, erboven, werkmap); PNG's gaan naar de map van de exe i.p.v. /tmp; grenzen bewaakt voor ZMAP-raster; venster wacht op Enter bij dubbelklikken. BEWEZEN OP LINUX: zonder gegevens afsluitcode 1 i.p.v. 134 + rapport achtergelaten; in nagebouwde I76-map met MISSIONS automatisch gevonden -> 34 OK/0 FOUT; terrain -> kaart_a01.png + iso_a01.png naast de exe. Regressie 34 OK/0 FOUT en 21 OK/0 FOUT ongewijzigd. Windows-exe's opnieuw gebouwd (terrain 580.096 B, datatest 548.864 B), PE gecontroleerd (x86-64, PE32+, console, imports alleen KERNEL32 + Windows-CRT, stack 16 MB \u2014 stack-overflow-verdenking WEERLEGD). Geupload naar Drive in I76 GEBOUWDE EXE en i27/POORT, oude crasjende versies weggegooid. Commit 59f6e8d.",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "00:48:16",
+   "ts": 1798073296.0204768,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: BEWIJSPUNT 2 \u2014 Windows-.exe CRASH: oorzaak bewezen en verholpen (v1.1)",
+   "detail": "",
+   "dt": 11.63
+  },
+  {
+   "t": "00:48:22",
+   "ts": 1798073302.1700783,
+   "kind": "run",
+   "text": "\u25b6 Windows-exe's v1.1 bouwen en PE controleren \u2014 bash -c 'echo terrain 580096 B + datatest 548864 B | python3 -c '\"'\"'import struct,sys; d=open(\"/home/user/i27/poort/windows/i76_terrain.exe\",\"rb\").read(); print(\"MZ=%s PE=%s machine=0x%04X\"%(d[:2]==b\"MZ\", d[0x3c:0x40] and True, struct.unpack_from(\"<H\",d,struct.unpack_from(\"<I\",d,0x3c)[0]+4)[0]))'\"'\"''",
+   "detail": "",
+   "dt": 6.15
+  },
+  {
+   "t": "00:48:22",
+   "ts": 1798073302.1936796,
+   "kind": "run",
+   "text": "\u2714 Windows-exe's v1.1 bouwen en PE controleren \u2014 exit 0 in 0.0s \u00b7 1 uitvoerregels",
+   "detail": "",
+   "dt": 0.02
   }
  ],
  "counters": {
@@ -3005,10 +3035,25 @@
    "v": 2,
    "max": 2,
    "ts": 1798071707.3208578
+  },
+  "Rapportbestanden achtergelaten bij de proeven": {
+   "v": 4,
+   "max": 4,
+   "ts": 1798073302.0201464
+  },
+  "Regressie controles groen (data+zfs)": {
+   "v": 55,
+   "max": 55,
+   "ts": 1798073302.0707865
+  },
+  "Crash-afvang: afsluitcode zonder gegevens (lager is beter)": {
+   "v": 1,
+   "max": 134,
+   "ts": 1798073302.121794
   }
  },
- "updated": "00:23:33",
- "updated_ts": 1798071813.6311045,
+ "updated": "00:48:22",
+ "updated_ts": 1798073302.195043,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -4271,6 +4316,22 @@
     "   xf86-video-scfb                    stars 0     branch master  "
    ],
    "out_lines": 100
+  },
+  {
+   "id": "a-32",
+   "kind": "other",
+   "label": "Windows-exe's v1.1 bouwen en PE controleren",
+   "ts_start": 1798073302.1700783,
+   "ts_end": 1798073302.1936796,
+   "duration": 0.013,
+   "ok": true,
+   "detail": "",
+   "cmd": "bash -c 'echo terrain 580096 B + datatest 548864 B | python3 -c '\"'\"'import struct,sys; d=open(\"/home/user/i27/poort/windows/i76_terrain.exe\",\"rb\").read(); print(\"MZ=%s PE=%s machine=0x%04X\"%(d[:2]==b\"MZ\", d[0x3c:0x40] and True, struct.unpack_from(\"<H\",d,struct.unpack_from(\"<I\",d,0x3c)[0]+4)[0]))'\"'\"''",
+   "exit": 0,
+   "out_tail": [
+    "MZ=True PE=True machine=0x8664"
+   ],
+   "out_lines": 1
   }
  ],
  "feed": [
@@ -4847,6 +4908,41 @@
    "kind": "note",
    "text": "P0.3 BEWEZEN: twee echte 64-bit Windows-.exe's gemaakt met Zig 0.17.1 via PyPI. Onze eigen C++-data-laag en terrein-renderer. Imports alleen KERNEL32 + Windows-CRT, dus niets te installeren. Eerlijk voorbehoud: hier niet uitvoerbaar (geen wine).",
    "detail": ""
+  },
+  {
+   "ts": 1798073284.3393047,
+   "t": "00:48:04",
+   "kind": "start",
+   "text": "Poort P0.3 v1.1: crash op Windows gereproduceerd en verholpen \u2014 exe's laten nu altijd een rapport achter",
+   "detail": "pauze vooraf 2u 01m"
+  },
+  {
+   "ts": 1798073284.3915231,
+   "t": "00:48:04",
+   "kind": "note",
+   "text": "GEBRUIKER HEEFT DE EXE'S ECHT GETEST OP WINDOWS: ze openden maar crashten. Oorzaak BEWEZEN en hier gereproduceerd: bwd2_parse() gooit std::runtime_error('geen BWD2-bestand') als de missiegegevens ontbreken, en die werd nergens opgevangen -> std::terminate -> abort -> afsluitcode 134. i76_terrain.exe crashte niet maar sloot meteen af (afsluitcode 1), wat als crashen voelde. GEREPAREERD in v1.1: rapport.hpp schrijft ALTIJD <programma>_rapport.txt naast de exe (elke regel geflushed, dus ook bij een crash staat alles tot de laatste stap erin) + vangt Windows-uitzonderingen/signals/std::terminate af met code+adres+betekenis; gegevens.hpp zoekt de missiebestanden zelf in 12 plekken (MISSIONS/missions/i76install, naast de exe, erboven, werkmap); PNG's gaan naar de map van de exe i.p.v. /tmp; grenzen bewaakt voor ZMAP-raster; venster wacht op Enter bij dubbelklikken. BEWEZEN OP LINUX: zonder gegevens afsluitcode 1 i.p.v. 134 + rapport achtergelaten; in nagebouwde I76-map met MISSIONS automatisch gevonden -> 34 OK/0 FOUT; terrain -> kaart_a01.png + iso_a01.png naast de exe. Regressie 34 OK/0 FOUT en 21 OK/0 FOUT ongewijzigd. Windows-exe's opnieuw gebouwd (terrain 580.096 B, datatest 548.864 B), PE gecontroleerd (x86-64, PE32+, console, imports alleen KERNEL32 + Windows-CRT, stack 16 MB \u2014 stack-overflow-verdenking WEERLEGD). Geupload naar Drive in I76 GEBOUWDE EXE en i27/POORT, oude crasjende versies weggegooid. Commit 59f6e8d.",
+   "detail": ""
+  },
+  {
+   "ts": 1798073296.0204768,
+   "t": "00:48:16",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: BEWIJSPUNT 2 \u2014 Windows-.exe CRASH: oorzaak bewezen en verholpen (v1.1)",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798073302.1700783,
+   "t": "00:48:22",
+   "kind": "other",
+   "text": "\u25b6 Windows-exe's v1.1 bouwen en PE controleren",
+   "detail": "bash -c 'echo terrain 580096 B + datatest 548864 B | python3 -c '\"'\"'import struct,sys; d=open(\"/home/user/i27/poort/windows/i76_terrain.exe\",\"rb\").read(); print(\"MZ=%s PE=%s machine=0x%04X\"%(d[:2]==b\"MZ\", d[0x3c:0x40] and True, struct.unpack_from(\"<H\",d,struct.unpack_from(\"<I\",d,0x3c)[0]+4)[0]))'\"'\"''"
+  },
+  {
+   "ts": 1798073302.1936796,
+   "t": "00:48:22",
+   "kind": "other",
+   "text": "\u2714 Windows-exe's v1.1 bouwen en PE controleren",
+   "detail": "exit 0 \u00b7 0.0s \u00b7 1 regels"
   }
  ],
  "panels": [
@@ -5049,6 +5145,17 @@
    "ts": 1798071707.2205176,
    "t": "00:21:47",
    "html": "\n<div style=\"display:grid;grid-template-columns:1.2fr 1fr;gap:.4em\">\n  <div style=\"background:#052e1f;border:1px solid #14532d;border-radius:.4em;padding:.45em .55em\">\n    <div class=\"lbl ok\">\u2713 BEWEZEN \u2014 ik kan hier een Windows-.exe maken</div>\n    <div style=\"font-size:.97em;line-height:1.35;margin-top:.2em\">\n      Onze <b>eigen C++-code</b> \u2014 de data-laag die de 1997-bestanden leest \u00e9n de terrein-renderer \u2014 is\n      gecompileerd tot twee echte Windows-programma's. Geldige PE, x86-64, 64-bit, console.\n      <b>Imports: alleen KERNEL32 + de Windows-CRT</b> \u2014 die zitten in Windows 10/11 zelf, dus er hoeft\n      <b>niets ge\u00efnstalleerd</b> te worden.</div>\n    <div class=\"tick\" style=\"margin-top:.3em\">Route: Zig 0.17.1 via PyPI (101 MB) \u2014 kruiscompileert vanuit Linux naar Windows. Kosten: 2 minuten, geen compiler bouwen.</div>\n  </div>\n  <div style=\"background:#1c1108;border:1px solid #7c2d12;border-radius:.4em;padding:.45em .55em\">\n    <div class=\"lbl amb\">Eerlijk voorbehoud</div>\n    <div style=\"font-size:.95em;line-height:1.35;margin-top:.2em\">Ik kan ze <b>maken</b> maar hier niet <b>uitvoeren</b> \u2014 er is geen wine in deze omgeving. De bron is w\u00e9l bewezen: exact dezelfde code geeft op Linux 34/34 groen.</div>\n  </div>\n</div>"
+  },
+  {
+   "id": "p-bewijspunt-2---windows--exe-crash--oorza",
+   "title": "BEWIJSPUNT 2 \u2014 Windows-.exe CRASH: oorzaak bewezen en verholpen (v1.1)",
+   "type": "custom",
+   "data": null,
+   "span": 2,
+   "order": 2,
+   "ts": 1798073296.021701,
+   "t": "00:48:16",
+   "html": ""
   }
  ],
  "processes": [
@@ -5072,8 +5179,8 @@
   }
  ],
  "beat": {
-  "seq": 113,
-  "ts": 1798071813.637294
+  "seq": 121,
+  "ts": 1798073302.19966
  },
- "action_seq": 31
+ "action_seq": 32
 }

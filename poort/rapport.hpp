@@ -14,6 +14,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <cctype>
 #include <ctime>
 #include <csignal>
 #include <exception>
@@ -69,6 +70,36 @@ inline std::string bestandsnaam_van(const std::string& p) {
 inline std::string zonder_extensie(const std::string& n) {
     size_t i = n.find_last_of('.');
     return (i == std::string::npos) ? n : n.substr(0, i);
+}
+
+// Google Drive noemt een tweede download "i76_datatest (1).exe". Dat " (1)" hoort niet in de
+// programmanaam of in de rapportnaam — de gebruiker stuurde ons twee rapporten die daardoor
+// "i76_datatest (1)_rapport.txt" heetten. Strip dat weg.
+inline std::string schoon_naam(const std::string& n) {
+    std::string r = n;
+    // strip " (1)", " (2)", ... aan het eind
+    while (true) {
+        if (r.size() < 4 || r.back() != ')') break;
+        size_t open = r.rfind(" (");
+        if (open == std::string::npos) break;
+        bool alleen_cijfers = true;
+        for (size_t i = open + 2; i + 1 < r.size(); ++i)
+            if (!std::isdigit(static_cast<unsigned char>(r[i]))) alleen_cijfers = false;
+        if (!alleen_cijfers || open + 2 == r.size() - 1) break;
+        r = r.substr(0, open);
+    }
+    // strip "- Kopie", " - kopie", "_kopie" en dergelijke
+    const char* staarten[] = {" - kopie", " - Kopie", "- kopie", "_kopie", " copy", " - Copy"};
+    bool weg = true;
+    while (weg) {
+        weg = false;
+        for (const char* s : staarten) {
+            size_t l = std::strlen(s);
+            if (r.size() > l && r.compare(r.size() - l, l, s) == 0) { r = r.substr(0, r.size() - l); weg = true; }
+        }
+    }
+    while (!r.empty() && (r.back() == ' ' || r.back() == '-')) r.pop_back();
+    return r.empty() ? std::string("programma") : r;
 }
 
 inline std::string werk_map() {
@@ -244,7 +275,7 @@ inline void installeer_afvang() {
 // ---------------------------------------------------------------- openen / sluiten
 // roep dit als ALLEREERSTE in main() aan
 inline void open(const std::string& naam, int argc, char** argv) {
-    programma = zonder_extensie(bestandsnaam_van(naam.empty() ? std::string("programma") : naam));
+    programma = schoon_naam(zonder_extensie(bestandsnaam_van(naam.empty() ? std::string("programma") : naam)));
     installeer_afvang();
 
     std::string ex = exe_pad();
