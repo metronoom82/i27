@@ -144,7 +144,11 @@
   .bar2{height:.42em;background:#060c17;border:1px solid var(--line2);border-radius:.3em;overflow:hidden;margin-top:.12em}
   .bar2>i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,var(--cyan));transition:width .3s linear}
   .bar2>i.full{background:linear-gradient(90deg,#10b981,var(--green))}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4em,1fr));gap:.3em;min-height:0;overflow:hidden;align-content:start}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4em,1fr));gap:.3em;min-height:0;
+         overflow-y:auto;overflow-x:hidden;align-content:start;padding-right:.15em}
+  .stats::-webkit-scrollbar{width:6px}
+  .stats::-webkit-scrollbar-thumb{background:#1c2b45;border-radius:3px}
+  .stats::-webkit-scrollbar-track{background:transparent}
   /* echte counters uit status.json — deze ontbraken volledig op het scherm */
   .cnt{background:var(--panel2);border:1px solid var(--line2);border-left:3px solid var(--cyan);
     border-radius:.4em;padding:.22em .4em;overflow:hidden}
@@ -741,7 +745,11 @@ function renderStats(n){
   let cnts=Object.entries(ruw).map(([k,v])=>({naam:k,v:(v&&typeof v==='object')?v.v:v,
       max:(v&&typeof v==='object')?(v.max||0):0, ts:(v&&typeof v==='object')?(v.ts||0):0}));
   cnts.sort((a,b)=>(b.ts||0)-(a.ts||0)||a.naam.localeCompare(b.naam));
-  const zichtbaar=cnts.slice(0,12);
+  // Vroeger stond hier slice(0,12): er waren 87 tellers, 12 zichtbaar en 75 ONZICHTBAAR en
+  // nergens op te vragen (klacht gebruiker 24-12-2026: 'ik wil het live kunnen volgen').
+  // Nu worden ze ALLEMAAL getoond, binnen het scrollbare vak hierboven. Nieuwste eerst,
+  // dus wat ik net toevoeg staat altijd bovenaan.
+  const zichtbaar=cnts;
   const rest=cnts.length-zichtbaar.length;
   let html=cs.map(c=>`<div class="stat"><div class="v mono ${c[2]}">${esc(c[1])}</div><div class="l">${esc(c[0])}</div></div>`).join('');
   html+=zichtbaar.map(c=>{
@@ -755,7 +763,7 @@ function renderStats(n){
     </div>`;}).join('');
   $('stats').innerHTML=html;
   $('statnote').textContent = cnts.length
-      ? cnts.length+' tellers · '+zichtbaar.length+' in beeld'+(rest>0?' · +'+rest+' oudere':'')
+      ? cnts.length+' tellers · alle zichtbaar · scroll dit vak'
       : 'alleen metingen';
 }
 

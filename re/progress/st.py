@@ -35,8 +35,9 @@ import json, os, sys, time, argparse, tempfile, subprocess, shlex
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATUS = os.path.join(HERE, "status.json")
 SCHEMA = 2
-MAX_ACTIONS = 400
-MAX_FEED = 300
+MAX_LOG = 120       # idem: 500 logregels was bijna de helft van het hele bestand
+MAX_ACTIONS = 40    # ruim genoeg voor het live scherm; 400 maakte status.json onnodig groot
+MAX_FEED = 60       # de actiestroom toont toch alleen de laatste regels
 DEFAULT_TAIL = 40
 
 
@@ -115,8 +116,8 @@ def log(s, kind, text, now=None, detail=""):
         dt = round(now - entries[-1]["ts"], 2)
     entries.append({"t": time.strftime("%H:%M:%S"), "ts": now, "kind": kind, "text": text,
                     "detail": detail, "dt": dt})
-    if len(entries) > 500:
-        s["log"] = entries[-500:]
+    if len(entries) > MAX_LOG:
+        s["log"] = entries[-MAX_LOG:]
 
 
 def feed(s, kind, text, detail="", now=None):

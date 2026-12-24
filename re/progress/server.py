@@ -101,6 +101,13 @@ def tail_file(pad, n, max_bytes=128 * 1024):
         return {"lines": ["[log niet leesbaar: %s]" % e], "bytes": 0, "mtime": 0, "error": str(e)}
 
 
+# Velden die WEL op schijf staan (voor de geschiedenis en om na te slaan) maar die de browser
+# NERGENS gebruikt. Ze gingen wel 4x per seconde volledig over de lijn: samen ~92 KB, oftewel
+# 58% van het hele bestand. Gemeten 24-12-2026: geen enkele plek in index.html leest D.log of
+# D.feed — de 'Live actiestroom' gebruikt D.actions. Die twee eruit filteren scheelt dus ruim de
+# helft aan verkeer, zonder dat de gebruiker ook maar iets mist.
+NIET_MEESTUREN = ("log", "feed")
+
 def live_status():
     """Status + alles wat de server er ZELF bij meet: klok, hartslag, verse proceslogs."""
     d = read_status()
@@ -141,6 +148,10 @@ def live_status():
         else:
             p["log_groei"] = 0
             p["log_leeft"] = None
+    # wegfilteren wat de browser toch niet gebruikt (zie NIET_MEESTUREN hierboven)
+    for veld in NIET_MEESTUREN:
+        d.pop(veld, None)
+
     return d
 
 
