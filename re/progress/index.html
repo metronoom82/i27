@@ -499,25 +499,59 @@ function renderProcs(n){
   }).join('');
 }
 
-/* ---------- uitbreidbare panelen ---------- */
+/* ---------- uitbreidbare panelen ----------
+   BELANGRIJK (gerepareerd 24-12-2026): vroeger werd host.innerHTML='' gezet en werden ALLE panelen
+   bij elke tik opnieuw opgebouwd — vier keer per seconde. Gevolg: interactieve panelen (knoppen,
+   carrousels, tekstselectie) sprongen steeds terug naar hun beginstand, en het scherm flikkerde.
+   Nu onthouden we per paneel een vingerafdruk van de inhoud; alleen wat ECHT veranderd is wordt
+   opnieuw getekend. De rest blijft gewoon staan, inclusief zijn toestand. */
+const PANELVINGERS = {};
+function vingerafdruk(p){
+  try{ return JSON.stringify([p.title,p.type,p.span,p.order,p.data,p.html]); }
+  catch(e){ return String(Math.random()); }
+}
 function renderPanels(n){
   const ps=(D.panels||[]).slice().sort((a,b)=>(a.order||100)-(b.order||100)||((b.ts||0)-(a.ts||0)));
   const host=$('panels');
   if(!ps.length){
     host.innerHTML='<div class="tick">nog geen panelen — ik voeg ze tijdens het werk toe; ze verschijnen hier direct, zonder herladen</div>';
-    $('panelnote').textContent='uitbreidbaar'; return;
+    $('panelnote').textContent='uitbreidbaar';
+    for(const k in PANELVINGERS) delete PANELVINGERS[k];
+    return;
   }
   $('panelnote').textContent = ps.length+' panelen · live toegevoegd ' + (ps[ps.length-1].t||'');
-  host.innerHTML='';
+
+  // weghalen wat niet meer bestaat
+  const bestaande = {};
+  for(const el of Array.from(host.children)){ if(el.dataset && el.dataset.pid) bestaande[el.dataset.pid]=el; }
+  const nuIds = {};
+  for(const p of ps) nuIds[p.id]=true;
+  for(const id in bestaande){
+    if(!nuIds[id]){ bestaande[id].remove(); delete PANELVINGERS[id]; }
+  }
+
   for(const p of ps){
-    const el=document.createElement('div');
+    const fp = vingerafdruk(p);
+    let el = bestaande[p.id];
+    if(el && PANELVINGERS[p.id]===fp) continue;      // onveranderd -> laten staan (toestand blijft!)
+
+    if(!el){
+      el = document.createElement('div');
+      el.dataset.pid = p.id;
+      host.appendChild(el);
+    }
     el.className='pnl'+((p.span||1)>1?' span2':'');
-    const age = p.ts ? dur(n-p.ts)+' geleden' : '';
     el.innerHTML = `<h3>${esc(p.title)}<span class="pts">${esc(p.t||'')}</span></h3><div class="body"></div>`;
     const body=el.querySelector('.body');
     try{ renderPanelBody(body,p,n); }
     catch(e){ body.innerHTML='<span class="no">paneelfout: '+esc(e.message)+'</span>'; }
-    host.appendChild(el);
+    PANELVINGERS[p.id]=fp;
+  }
+  // Volgorde kloppend maken. appendChild op een BESTAAND element verplaatst het alleen —
+  // het wordt niet opnieuw opgebouwd, dus toestand (carrousel, scroll, selectie) blijft intact.
+  for(const p of ps){
+    const el = Array.from(host.children).find(x=>x.dataset && x.dataset.pid===p.id);
+    if(el) host.appendChild(el);
   }
 }
 function renderPanelBody(body,p,n){

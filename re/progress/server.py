@@ -30,6 +30,47 @@ BEELD_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
                ".gif": "image/gif", ".webp": "image/webp", ".ppm": "image/x-portable-pixmap"}
 os.makedirs(BEELDEN, exist_ok=True)
 
+# Bijschriften bij de beelden; onbekende namen krijgen er gewoon geen.
+BEELD_BIJSCHRIFT = {
+    "a01_in_beeld.png": "Missie A01 — het echte 1997-terrein uit A01.TER. 1920 x 1920 meter, hoogte 2,7 tot 320 m, 72.962 driehoeken. Rood = impassable-vlag (bit 12), groen = gras, wit = weg. Gerenderd door Godot 4.4.1 op llvmpipe.",
+    "godot_render_bewijs.png": "Bewijs dat Godot 4.4.1 hier zelf rendert: rode doos, groene bol, grijze vloer met licht en schaduw. 1166 rode, 593 groene en 26843 grijze pixels, 0 doorzichtig. OpenGL 4.5 via OSMesa/llvmpipe, zonder X11 of EGL.",
+    "kaart_a01.png": "A01 als platte kaart, uit onze eigen C++-renderer. Dit draaide de gebruiker ook op Windows; controlesom 61EC319911244EB7, twee keer identiek aan Linux.",
+    "iso_a01.png": "A01 isometrisch, 1400 x 900. Ook op Windows gedraaid door de gebruiker; controlesom BF2FEDDCC3A3458F, twee keer identiek aan Linux.",
+    "osmesa_bewijs.png": "Het allereerste bewijs dat deze omgeving pixels kan renderen: groene en rode driehoek op blauw, 320 x 200, llvmpipe OpenGL 4.5. 13 controles groen.",
+}
+
+GALLERIJLINK = """<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Gerenderde screenshots — I76 poort</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--bg:#070c16;--panel:#0e1728;--line:#1c2b45;--txt:#dbe6f5;--dim:#8fb3d9;--groen:#4ade80;--geel:#fbbf24}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 28px 60px}
+  h1{font-size:26px;margin:0 0 4px;color:#fff}
+  .sub{color:var(--dim);margin-bottom:6px}
+  .terug{display:inline-block;margin:10px 0 22px;color:#7dd3fc;text-decoration:none;
+    border:1px solid var(--line);border-radius:8px;padding:7px 14px;background:var(--panel)}
+  .terug:hover{border-color:#7dd3fc}
+  .kaart{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px 16px;margin:0 0 26px}
+  .kaart img{display:block;width:100%;max-width:1500px;height:auto;border-radius:8px;
+    border:1px solid #16233a;background:#000}
+  figcaption{margin-top:10px}
+  figcaption b{display:block;font-size:17px;color:#fff}
+  figcaption span{display:block;color:var(--dim);font-size:14.5px;margin-top:3px;max-width:1100px}
+  .leeg{color:var(--dim)}
+  code{background:#0a1120;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+  .tip{color:var(--dim);font-size:14px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+</style></head><body>
+<h1>Gerenderde screenshots</h1>
+<div class="sub">__AANTAL__ beelden · klik op een afbeelding voor de volle grootte · deze pagina scrolt gewoon</div>
+<a class="terug" href="/">← terug naar de cockpit</a>
+__KAARTEN__
+<div class="tip">Deze beelden staan als bestand op de server in <code>re/progress/beelden/</code> en worden geleverd via <code>/beeld/…</code>. Ze worden rechtstreeks van schijf gelezen, dus een nieuw gerenderd beeld is hier meteen zichtbaar — verversen is genoeg.</div>
+</body></html>"""
+
 TAIL_LINES = 40       # zoveel laatste regels per gevolgd logbestand
 LOCK = threading.Lock()
 PROCHIST = {}        # {pid: [(ts, bytes), ...]} — echte groei over het laatste seconde-venster
@@ -141,14 +182,38 @@ class H(BaseHTTPRequestHandler):
             else:
                 with open(volledig, "rb") as f:
                     self._send(200, BEELD_TYPES[ext], f.read())
-        elif path == "/beelden":
-            # Overzicht van wat er staat, handig om te zien welke namen je kunt gebruiken.
+        elif path in ("/beelden", "/beelden/"):
+          try:
+            # Volwaardige galerijpagina: alle gerenderde beelden groot op een rij, met
+            # bijschrift, klikbaar voor volle grootte, en deze pagina mag WEL scrollen.
             namen = sorted(n for n in os.listdir(BEELDEN)
                            if os.path.splitext(n)[1].lower() in BEELD_TYPES)
-            body = "<h1>Beelden in de cockpit</h1>" + "".join(
-                f'<div style="margin:12px 0"><b>{n}</b><br><img src="/beeld/{n}" style="max-width:640px;border:1px solid #888"></div>'
-                for n in namen) if namen else "<h1>Nog geen beelden</h1>"
+            teksten = BEELD_BIJSCHRIFT
+            kaarten = ""
+            for n in namen:
+                uitleg = teksten.get(n, "")
+                kaarten += (
+                    '<figure class="kaart">'
+                    f'<a href="/beeld/{n}" target="_blank"><img src="/beeld/{n}" alt="{n}"></a>'
+                    f'<figcaption><b>{n}</b>' + (f'<span>{uitleg}</span>' if uitleg else '') + '</figcaption>'
+                    '</figure>')
+            leeg = "" if namen else '<p class="leeg">Nog geen beelden in <code>re/progress/beelden/</code>.</p>'
+            # LET OP: GEEN %-formatting gebruiken — de CSS staat vol met '100%' en dan
+            # klapt de handler eruit (HTTP 000, precies wat er net gebeurde). Vandaar .replace().
+            body = (GALLERIJLINK
+                    .replace("__AANTAL__", str(len(namen)))
+                    .replace("__KAARTEN__", kaarten + leeg))
             self._send(200, "text/html; charset=utf-8", body.encode())
+          except Exception as e:
+                # Nooit meer een stille HTTP 000: netjes melden wat er misging.
+                self._send(500, "text/html; charset=utf-8",
+                           ("<h1>Galerij kon niet getoond worden</h1><pre>%s</pre>" % e).encode())
+        elif path == "/beelden.json":
+            namen = sorted(n for n in os.listdir(BEELDEN)
+                           if os.path.splitext(n)[1].lower() in BEELD_TYPES)
+            self._send(200, "application/json", json.dumps(
+                {"beelden": [{"naam": n, "bijschrift": BEELD_BIJSCHRIFT.get(n, "")} for n in namen]}
+            ).encode())
         elif path == "/api/ping":
             self._send(200, "application/json", json.dumps({"ok": True, "t": time.time()}).encode())
         elif path == "/api/stream":
