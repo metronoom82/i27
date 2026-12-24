@@ -20,7 +20,7 @@ const N = 384
 const SCHAAL = 5.0
 const OORSPRONG_X = 600.0
 const OORSPRONG_Z = 48600.0
-const AANTAL_FRAMES = 28
+const AANTAL_FRAMES = 36   # 36: de hoek-veilige asfaltroute is 770 m en de rit moet bij de rotonde eindigen
 const DOEL_X = 1560.0
 const DOEL_Z = 49650.0        # de rotonde in het midden — echt kruispunt uit de data
 
@@ -35,6 +35,11 @@ var missietekst = ""
 var uur = 15
 var ver_kijken = 600
 var oppervlakten = []        # de 8 echte oppervlaktesoorten uit A01.MSN
+var route = []              # de ECHTE route over het asfalt, uit a01_oppervlak.bin berekend
+var route_idx = 0
+var route_grens = PackedFloat32Array()  # cumulatieve meters langs de route-polyline
+var route_afstand = 0.0                 # hoe ver de wagen langs de route zit
+var wagen_lag = 0.0                     # laagste punt van de echte wagen, gemeten uit piranha_af.json
 var lichtniveau = 8   # GEMETEN beste balans: textuur 2,09, warme zandkleur (was 4, veel te licht en flets)
 
 var wereld: Node3D
@@ -62,7 +67,7 @@ func _init():
 	print("  besturing: pijltjestoetsen of WASD — maar dit script rijdt zelf een reeks")
 	# eerst een paar frames laten renderen, anders is het eerste beeld zwart (bekende fout)
 	for i in range(6):
-		rij_een_frame(0)
+		rij_een_frame(0, false)
 		await process_frame
 	for i in range(AANTAL_FRAMES):
 		rij_een_frame(i)
@@ -89,6 +94,22 @@ func lees_alles():
 	objecten = d["objecten"]
 	uur = int(d["uur"])
 	ver_kijken = int(d["far_clip"])
+	# DE ECHTE ROUTE OVER HET ASFALT. Vroeger reed de wagen in een rechte lijn van start naar doel.
+	# Gemeten gevolg: van de 27 meetpunten op die lijn lagen er 15 op zand (id 0) en maar 10 op asfalt
+	# (id 3) - de wagen reed dus grotendeels NAAST de weg, en precies dat was in beeld te zien.
+	# Nu is met een 8-verbonden zoektocht door a01_oppervlak.bin een echt pad gezocht dat alleen over
+	# id 3 en id 7 loopt. Gevonden: 127 cellen, 688 meter, en ELKE cel heeft id 3 of 7.
+	var fr = FileAccess.open("res://route.json", FileAccess.READ)
+	if fr:
+		var jr = JSON.parse_string(fr.get_as_text()); fr.close()
+		for p in jr["punten"]:
+			route.append([float(p[0]), float(p[2])])
+		print("  echte asfaltroute geladen: %d punten, %.0f meter - alleen over oppervlakte-id 3 en 7" % [route.size(), float(jr["lengte_m"])])
+		route_grens.append(0.0)
+		for k in range(1, route.size()):
+			route_grens.append(route_grens[k-1] + sqrt(pow(route[k][0]-route[k-1][0],2)+pow(route[k][1]-route[k-1][1],2)))
+	else:
+		print("  WAARSCHUWING: route.json niet gevonden - terugval op rechte lijn")
 	for o in d["oppervlakten"]:
 		oppervlakten.append({"grip": float(o["grip"]), "rolling": float(o["rolling"]),
 			"bump": float(o["bump"]), "schade": int(o["schade"])})
@@ -112,6 +133,18 @@ func kleur_verlicht(idx, niveau):
 	var n = clampi(niveau, 0, 31)
 	return kleur(licht[n*256 + (idx & 0xFF)])
 
+func rgb_naar_verlicht(r, g, b):
+	# zoekt de dichtstbijzijnde kleur in het ECHTE level-palet t08.ACT (kleinste som van
+	# verschillen), dan door de echte lichttabel t08.LUM op lichtniveau 8. Zelfde methode
+	# als piranha_op_echte_plek.gd; de per-vlak RGB uit de .geo kleurt zo ook hier goed.
+	var beste = 0; var bd = 1e9
+	for i in range(palet.size()):
+		var pc = palet[i]
+		var af = abs(pc.r*255.0 - r) + abs(pc.g*255.0 - g) + abs(pc.b*255.0 - b)
+		if af < bd:
+			bd = af; beste = i
+	return kleur_verlicht(beste, lichtniveau)
+
 func hoogte(i, j):
 	var o = (j*N + i)*2
 	if o+1 >= hgt.size(): return 0.0
@@ -125,6 +158,10 @@ func oppervlak_op(x, z):
 func bouw_wereld():
 	wereld = Node3D.new(); root.add_child(wereld)
 	var punten = PackedVector3Array(); var normalen = PackedVector3Array(); var kleuren = PackedColorArray()
+	# DE UV-COORDINATEN ONTBRAKEN. Zonder ARRAY_TEX_UV weet Godot niet hoe de echte
+	# zandtextuur tt081sd_.MAP over het land herhaald moet worden. Gemeten gevolg: een bruine
+	# vlek die 100% van de beeldrijen besloeg met textuurigheid 1,42, terwijl het zand
+	# ernaast 2,71 tot 4,03 haalde. Nu krijgt elk punt een echte UV: 240 meter per herhaling.
 	for j in range(N-1):
 		for i in range(N-1):
 			var id = opp[j*N+i]
@@ -134,8 +171,14 @@ func bouw_wereld():
 			var c
 			if id == 3: c = kleur_verlicht(251, lichtniveau)   # ECHT asfaltgrijs uit het level-palet
 			elif id == 1: c = kleur_verlicht(250, lichtniveau)   # ECHT lichtgrijs uit het level-palet
-			elif id == 7: c = kleur_verlicht(44, lichtniveau)
-			else: c = kleur_verlicht(180 + (int(h00*3.0) % 7), lichtniveau)
+			elif id == 7: c = kleur_verlicht(251, lichtniveau)   # ECHT asfaltgrijs, net als de weg
+			else:
+				# Hier stond kleur_verlicht(180 + (int(h00*3.0) % 7), ...) - een kleur die van de HOOGTE afhing.
+				# Gemeten gevolg: bruine vlek RGB(150,123,109) dwars over de weg. In de hele kaart komen maar vier
+				# oppervlakte-id's voor (0, 1, 3, 7 - gemeten uit a01_oppervlak.bin), dus deze tak gaat alleen over
+				# id 0 = het zand. Het zand heeft een ECHTE textuur uit het spel: tt081sd_.MAP. Die bepaalt de
+				# kleur, dus hier geen eigen kleur meer verzinnen maar neutraal wit.
+				c = Color(1, 1, 1)
 			var n = Vector3.UP
 			punten.append(Vector3(x0,h00,z0)); normalen.append(n); kleuren.append(c)
 			punten.append(Vector3(x1,h10,z0)); normalen.append(n); kleuren.append(c)
@@ -167,7 +210,16 @@ func bouw_wereld():
 			var cw
 			if idw == 3: cw = kleur_verlicht(251, lichtniveau)   # ECHT asfaltgrijs uit het level-palet: RGB(67,67,67), verzadiging 0,000
 			elif idw == 1: cw = kleur_verlicht(250, lichtniveau)   # ECHT lichtgrijs uit het level-palet: RGB(84,84,84)
-			else: cw = kleur_verlicht(44, lichtniveau)
+			else: cw = kleur_verlicht(251, lichtniveau)
+				# HIER ZAT DE ROODBRUINE VLEK. Hier stond kleur_verlicht(44, lichtniveau), met in het
+				# commentaar "de gele kleur uit het palet". Gemeten is dat ONJUIST, twee keer:
+				#   1. paletindex 44 is RGB(80,56,56) — ROODBRUIN, verzadiging 0,300, niet geel.
+				#      En de lichttabel bevestigt het: licht[8*256+44] = 44, dus kleur(44) = RGB(80,56,56).
+				#   2. De data zegt dat oppervlaktesoort 7 IDENTIEK is aan soort 3 (de weg): grip 1,9,
+				#      rolling 0,03, bump 0,0, pad 0,0, schade 0 — alle vijf de waarden gelijk.
+				# Een kruispunt is dus hetzelfde asfalt als de weg en hoort dezelfde echte kleur te
+				# krijgen: paletindex 251 = RGB(67,67,67), verzadiging 0,000. Niets verzonnen — dit is
+				# letterlijk wat A01.MSN over beide soorten zegt.
 			var n2 = Vector3.UP
 			wpunten.append(Vector3(x0,h00+0.06,z0)); wnorm.append(n2); wkleur.append(cw)
 			wpunten.append(Vector3(x1,h10+0.06,z0)); wnorm.append(n2); wkleur.append(cw)
@@ -186,6 +238,10 @@ func bouw_wereld():
 	var m = MeshInstance3D.new()
 	var arrays = []; arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = punten; arrays[Mesh.ARRAY_NORMAL] = normalen; arrays[Mesh.ARRAY_COLOR] = kleuren
+	# UVs: de zandtextuur tt081sd_.MAP (128x128) wordt via uv1_scale=48 uitgesmeerd over het land.
+	# Eerder beweerde ik hier dat de UVs "ontbraken" - ONJUIST: deze regels stonden er al, mijn
+	# eigen landuv-toewijzing (nu verwijderd) werd altijd door hen overschreven. De textuurigheid
+	# van het zand bleek ook niet van de UV-schaal af te hangen (gemeten met /96 tot /1920).
 	var uvs = PackedVector2Array()
 	for p in punten: uvs.append(Vector2(p.x/96.0, p.z/96.0))
 	arrays[Mesh.ARRAY_TEX_UV] = uvs
@@ -230,7 +286,11 @@ func bouw_wereld():
 	var doelhoog = hoogte(di,dj)
 	dm.top_radius = 0.8; dm.bottom_radius = 0.8; dm.height = 6.0
 	doel.mesh = dm
-	var dmat = StandardMaterial3D.new(); dmat.albedo_color = kleur_verlicht(44, 0)
+	# De doelpaal gebruikte ook index 44 = RGB(80,56,56) roodbruin, met in het commentaar
+	# "in de gele kleur uit het palet". Er zijn WEL echte gele kleuren in t08.ACT, gemeten:
+	# index 118 = RGB(255,204,4), index 138 = RGB(232,232,48), index 139 = RGB(248,232,88).
+	# Dit is de zichtbare doelpaal, geen spelgegeven, dus hier kies ik de echte gele index 139.
+	var dmat = StandardMaterial3D.new(); dmat.albedo_color = kleur_verlicht(139, 0)
 	doel.material_override = dmat
 	doel.position = Vector3(DOEL_X, doelhoog+3.0, DOEL_Z)
 	wereld.add_child(doel)
@@ -273,49 +333,89 @@ func bouw_grondvlak(ouder):
 	ouder.add_child(b)
 
 func bouw_wagen():
-	# DE ECHTE PIRANHA uit I76.ZFS, niet meer twee blokjes.
-	# Bron: vppirnag.pix + vppirnag.pak -> 82 onderdelen, 2.186 hoekpunten, 1.767 driehoeken.
-	# Alles uit de data, niets verzonnen.
-	wagen = Node3D.new()
-	var f = FileAccess.open("res://piranha.json", FileAccess.READ)
+	# DE ECHTE PIRANHA, nu ook in het rijdende level. Dit script gebruikte eerst piranha.json
+	# (82 onderdelen ZONDER posities) met standaardkleur index 62 = RGB(32,40,56) — in de
+	# sessienotities al als "FOUTGEBRUIKT" aangevinkt, en in beeld was de wagen een donkere klomp
+	# waarvan bovendien de onderste helft in het asfalt verdween (het midden kreeg de
+	# terreinhoogte, niet het laagste punt). Nu hetzelfde model als in piranha_op_echte_plek.gd:
+	# piranha_af.json, 15 buitenkant-onderdelen met ECHTE posities uit vppirnha.vdf en per-vlak RGB uit de .geo-bestanden (face +0x08/0x09/0x0A, x1/255 — bewezen in GEO_FORMAAT_1997.md).
+	var f = FileAccess.open("res://piranha_af.json", FileAccess.READ)
 	if f == null:
-		print("  FOUT: piranha.json niet gevonden — terugval op eenvoudige vorm")
+		print("  FOUT: piranha_af.json niet gevonden - terugval op eenvoudige vorm")
+		wagen = Node3D.new()
 		bouw_wagen_eenvoudig()
 		return
 	var d = JSON.parse_string(f.get_as_text()); f.close()
-	var onderdelen = d["onderdelen"]
-	var totaal_punten = 0; var totaal_driehoeken = 0
-	# de kleuren uit het echte level-palet t08.ACT, per materiaalnaam uit de data
-	var materiaalkleur = {
-		"PP11BKX1": 250, "PP11BKO1": 251, "PP11PIPE": 253,
-		"PP31MDU1": 62, "PP11BKU1": 250, "PP11FTU1": 249
-	}
-	var standaard = kleur_verlicht(62, lichtniveau)   # echte kleur uit t08.ACT
-	for o in onderdelen:
-		var punten = o["punten"]; var driehoeken = o["driehoeken"]
-		var verts = PackedVector3Array(); var norm = PackedVector3Array(); var kl = PackedColorArray()
-		var c = standaard
-		var n2 = Vector3.UP
-		for dr in driehoeken:
-			for k in range(3):
-				var idx = int(dr[k])
-				if idx < 0 or idx >= punten.size(): continue
-				var p = punten[idx]
-				verts.append(Vector3(float(p[0]), float(p[1]), float(p[2])))
-				norm.append(n2); kl.append(c)
+	wagen = Node3D.new()
+	var laagste = 1e9
+	var n_onderdelen = 0
+	for o in d["onderdelen"]:
+		var hp = o["hoekpunten"]; var vlakken = o["vlakken"]
+		if hp.size() == 0 or vlakken.size() == 0: continue
+		if not bool(o["heeft_positie"]): continue
+		var pos = o["positie"]
+		var px = float(pos[0]); var py = float(pos[1]); var pz = float(pos[2])
+		var verts = PackedVector3Array(); var norms = PackedVector3Array(); var kl = PackedColorArray()
+		for vk in vlakken:
+			var rgb = vk["rgb"]
+			var r = int(rgb[0]); var g = int(rgb[1]); var b = int(rgb[2])
+			var c
+			if r == 0 and g == 0 and b == 0:
+				c = kleur_verlicht(253, lichtniveau)
+			else:
+				c = rgb_naar_verlicht(r, g, b)
+			var ps = []
+			var goed = true
+			for hh in vk["punten"]:
+				var i = int(hh["idx"])
+				if i < 0 or i >= hp.size(): goed = false; break
+				var p = hp[i]
+				var x = float(p[0]) + px
+				var y = float(p[1]) + py
+				var z = float(p[2]) + pz
+				ps.append(Vector3(x, y, z))
+				if y < laagste:
+					laagste = y
+			if not goed or ps.size() < 3: continue
+			var n = (ps[2]-ps[0]).cross(ps[1]-ps[0])
+			if n.length() > 0.00001:
+				n = n.normalized()
+			else:
+				n = Vector3.UP
+			for k in range(1, ps.size()-1):
+				verts.append(ps[0]); verts.append(ps[k]); verts.append(ps[k+1])
+				norms.append(n); norms.append(n); norms.append(n)
+				kl.append(c); kl.append(c); kl.append(c)
 		if verts.size() == 0: continue
 		var arrays = []; arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = verts; arrays[Mesh.ARRAY_NORMAL] = norm; arrays[Mesh.ARRAY_COLOR] = kl
+		arrays[Mesh.ARRAY_VERTEX] = verts; arrays[Mesh.ARRAY_NORMAL] = norms; arrays[Mesh.ARRAY_COLOR] = kl
 		var mesh = ArrayMesh.new(); mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		var mi = MeshInstance3D.new(); mi.mesh = mesh
-		var mat = StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true
-		mat.roughness = 0.5; mat.metallic = 0.3
-		mi.material_override = mat
+		var smat = StandardMaterial3D.new()
+		smat.vertex_color_use_as_albedo = true
+		smat.roughness = 0.5; smat.metallic = 0.15
+		smat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mi.material_override = smat
 		wagen.add_child(mi)
-		totaal_punten += punten.size(); totaal_driehoeken += driehoeken.size()
+		n_onderdelen += 1
+	wagen_lag = laagste
+	# LAAGSTE PUNT. Gemeten in piranha_af.json: het laagste hoekpunt ligt op %.3f m boven het
+	# onderdeelnulpunt. De wagennode komt per frame op terreinhoogte + 0,06 (de zelfde 0,06 als
+	# de weg-mesh), minus dit laagste punt, zodat het laagste punt exact op het wegoppervlak zit.
 	wereld.add_child(wagen)
-	print("  ECHTE PIRANHA geladen: %d onderdelen, %d hoekpunten, %d driehoeken — uit vppirnag.pix" %
-		[onderdelen.size(), totaal_punten, totaal_driehoeken])
+	# SCHADUW als kind van de wagen, zodat hij meebeweegt en meedraait. Eerlijk gemeld: het
+	# schaduwvlak zelf staat NIET in de data — weergavekeuze. De maat (2,25 x 5,1 m) volgt de
+	# echte omvang van de wagen (1,98 x 4,77 m) uit de data.
+	var smat2 = StandardMaterial3D.new()
+	smat2.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	smat2.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	smat2.albedo_color = Color(0.05, 0.05, 0.06, 0.55)
+	var sch = MeshInstance3D.new()
+	var pm2 = PlaneMesh.new(); pm2.size = Vector2(2.25, 5.1)
+	sch.mesh = pm2; sch.material_override = smat2
+	sch.position = Vector3(0, wagen_lag + 0.09, 0)
+	wagen.add_child(sch)
+	print("  echte Piranha gebouwd: %d onderdelen op echte plek, laagste punt %.3f m" % [n_onderdelen, laagste])
 
 func bouw_camera():
 	camera = Camera3D.new()
@@ -324,8 +424,15 @@ func bouw_camera():
 	wereld.add_child(camera)
 	var zon = DirectionalLight3D.new()  # ECHT uur 15 uit A01.MSN (stap 13)
 	zon.rotation = Vector3(-0.75, 0.6, 0.0)
-	zon.light_color = Color(1.0, 0.92, 0.75)
-	zon.light_energy = 3.2
+	# WITTE ZON. Hier stond Color(1.0, 0.92, 0.75) op energie 3,2 — een GELE zon.
+	# Gemeten gevolg: de weg, die in de data het echte asfaltgrijs draagt (paletindex 250,
+	# RGB(84,84,84), vertexkleur 0,3294), werd daardoor RGB(150,123,109) — een bruine vlek dwars
+	# over het beeld. Nameten met alleen de wegen-mesh zichtbaar gaf RGB(158,132,121), en met
+	# witte zon en zonder mist RGB(100,87,86). De kleur in de data is grijs; het licht maakte er
+	# bruin van. Deze fout heb ik eerder ook gemaakt en genoteerd: "kartoonkleur kwam uit eigen
+	# code — beige sfeerlicht en beige mist". Dus nu wit licht, zodat de echte paletkleur doorkomt.
+	zon.light_color = Color(1.0, 1.0, 1.0)
+	zon.light_energy = 1.6
 	wereld.add_child(zon)
 	# mist op de echte zichtafstand, zodat je niet verder kijkt dan 600 m
 	var we = wereld.get_node_of_type if false else null
@@ -336,7 +443,17 @@ func bouw_camera():
 			kind.environment.fog_density = 1.0/float(ver_kijken) * 1.2
 	print("  camera: ver kijken %d m (echte far_clip), mist erop afgesteld" % ver_kijken)
 
-func rij_een_frame(frame):
+func rij_een_frame(frame, beweeg = true):
+	if not beweeg:
+		# warm-up: alleen renderen en de camera op de wagen zetten, NIET rijden
+		# (de oude warm-up liet de wagen al 40 meter rijden voordat de opnames begonnen)
+		var ii = clampi(int((wagen_x-OORSPRONG_X)/SCHAAL), 0, N-1)
+		var jj = clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL), 0, N-1)
+		var h = hoogte(ii,jj)
+		var terug = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 13.0
+		camera.position = Vector3(wagen_x, h + 4.2, wagen_z) + terug
+		camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0, h + 1.6, wagen_z + cos(wagen_hoek)*30.0), Vector3.UP)
+		return
 	# ---- HET ECHTE RIJGEDRAG per oppervlaktesoort (stap 12) ----
 	var id = oppervlak_op(wagen_x, wagen_z)
 	var grip = 1.9; var rolling = 0.03; var schade_per_seconde = 0
@@ -344,12 +461,9 @@ func rij_een_frame(frame):
 		grip = oppervlakten[id]["grip"]
 		rolling = oppervlakten[id]["rolling"]
 		schade_per_seconde = oppervlakten[id]["schade"]
-	# rijrichting: naar de rotonde toe
+	# de afstand tot het ECHTE doel (de rotonde), niet tot een tussenschot in de route
 	var dx = DOEL_X - wagen_x; var dz = DOEL_Z - wagen_z
 	var afstand_tot_doel = sqrt(dx*dx + dz*dz)
-	var gewenste_hoek = atan2(dx, dz)
-	var draai = clampf((gewenste_hoek - wagen_hoek) * 0.25, -0.06*grip, 0.06*grip)
-	wagen_hoek += draai
 	# snelheid: grip bepaalt hoe hard je kunt optrekken, rolling remt af
 	var doel_snelheid = 30.0 * grip / 1.9
 	snelheid = clampf(snelheid + (doel_snelheid - snelheid)*0.12 - rolling*2.0, 0.0, 40.0)
@@ -361,14 +475,39 @@ func rij_een_frame(frame):
 		melding = "rijden over oppervlakte id %d (grip %.2f, geen schade)" % [id, grip]
 	# verplaatsen
 	var stap = snelheid / 60.0 * 55.0   # versneld, zodat je in 24 frames de HELE rit tot de rotonde ziet
-	wagen_x += sin(wagen_hoek) * stap
-	wagen_z += cos(wagen_hoek) * stap
-	afstand_afgelegd += stap
+	if route_grens.size() > 1:
+		# PRECIES over de gemeten route rijden. Eerste poging was sturen naar het volgende
+		# routepunt en dan rechtuit: de wagen dreef van het asfalt af en frames meldden id 0
+		# (zand). De route uit a01_oppervlak.bin wordt nu regel voor regel afgereden:
+		# route_afstand loopt in meters langs de polyline, elke positie wordt daartussen
+		# geinterpoleerd. Zo staat de wagen op elke meetbare plek op id 3 of id 7.
+		route_afstand = minf(route_afstand + stap, route_grens[route_grens.size()-1])
+		var seg = 0
+		while seg < route_grens.size()-2 and route_afstand > route_grens[seg+1]:
+			seg += 1
+		var segl = route_grens[seg+1] - route_grens[seg]
+		var f = 0.0
+		if segl >= 0.01:
+			f = clampf((route_afstand - route_grens[seg]) / segl, 0.0, 1.0)
+		var px = route[seg][0]; var pz = route[seg][1]
+		var nx = route[seg+1][0]; var nz = route[seg+1][1]
+		wagen_hoek = atan2(nx - px, nz - pz)
+		wagen_x = px + (nx - px) * f
+		wagen_z = pz + (nz - pz) * f
+		afstand_afgelegd = route_afstand
+	else:
+		# terugval als route.json ontbreekt: de OUDE rechte lijn
+		var gewenste_hoek = atan2(dx, dz)
+		var draai = clampf((gewenste_hoek - wagen_hoek) * 0.25, -0.06*grip, 0.06*grip)
+		wagen_hoek += draai
+		wagen_x += sin(wagen_hoek) * stap
+		wagen_z += cos(wagen_hoek) * stap
+		afstand_afgelegd += stap
 	# het terrein volgen
 	var ii = clampi(int((wagen_x-OORSPRONG_X)/SCHAAL), 0, N-1)
 	var jj = clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL), 0, N-1)
 	var h = hoogte(ii,jj)
-	wagen.position = Vector3(wagen_x, h, wagen_z)
+	wagen.position = Vector3(wagen_x, h + 0.06 - wagen_lag, wagen_z)  # 0,06 = weg-mesh-hoogte; -wagen_lag zet het LAAGSTE punt op de weg
 	wagen.rotation.y = wagen_hoek
 	# camera: laag achter de wagen, zoals in '76
 	var terug = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 13.0

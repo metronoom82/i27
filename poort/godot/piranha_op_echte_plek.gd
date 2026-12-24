@@ -109,7 +109,7 @@ func bouw_weg():
 
 func bouw_piranha():
 	wagen = Node3D.new()
-	var f = FileAccess.open("res://piranha_variant1.json", FileAccess.READ)
+	var f = FileAccess.open("res://piranha_af.json", FileAccess.READ)
 	if f == null:
 		print("  FOUT: piranha_compleet.json ontbreekt"); return
 	var d = JSON.parse_string(f.get_as_text()); f.close()
@@ -179,6 +179,18 @@ func bouw_piranha():
 	wagen.position = Vector3(1512, y, 49020)
 	print("  wagen geplaatst op y=%.3f zodat het laagste punt (%.3f) op de weg (42.06) komt" % [y, laagste])
 	wereld.add_child(wagen)
+	# SCHADUW onder de wagen. Eerlijk: dit staat NIET in de data van dit model — het is een
+	# weergavekeuze van mij, zodat de wagen op de weg staat in plaats van te zweven.
+	# De vorm volgt de ECHTE omvang van de wagen (1,98 m breed, 4,77 m lang) uit de data.
+	var smat = StandardMaterial3D.new()
+	smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	smat.albedo_color = Color(0.05, 0.05, 0.06, 0.55)
+	var sch = MeshInstance3D.new()
+	var pm2 = PlaneMesh.new(); pm2.size = Vector2(2.25, 5.1)
+	sch.mesh = pm2; sch.material_override = smat
+	sch.position = Vector3(1512, 42.09, 49020)
+	wereld.add_child(sch)
 
 var cam: Camera3D
 func bouw_camera():

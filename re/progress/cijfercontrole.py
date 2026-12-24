@@ -15,8 +15,8 @@ def check(naam, verwacht, reden):
     else:
         print(f"  OK    {naam} = {nw}")
 
-n_beeld = len([f for f in os.listdir("beelden") if f.endswith(".png")])
-check("Beelden in de cockpit", n_beeld, "PNG's in re/progress/beelden/")
+n_beeld = len([f for f in os.listdir("beelden") if f.endswith(".png") or f.endswith(".gif")])
+check("Beelden in de cockpit", n_beeld, "beelden (PNG + GIF) in re/progress/beelden/ — de galerij serveert allebei")
 ns = d.get("next_steps") or []
 check("Stappen van deze opdracht af", sum(1 for s in ns if s.get("status") == "af"), "next_steps met status 'af'")
 j = json.load(open("/tmp/aaramp3.json"))
