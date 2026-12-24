@@ -74,6 +74,11 @@ var proef_frame = 0
 var vlag_aanrijdingen = 0
 var bots_aanrijdingen = 0
 var bots_vast = false            # stond de auto al tegen een object? (geen nieuwe klap)
+var voertuig_naam = ""            # "Stock (Orange)" uit vppa01.vcf
+var pantser = []                  # 8 pantserzones uit de .vcf (600 per zone bij de missie-wagen)
+var pantser_max = 0               # som van de 8 zones (4800); AFGELEID totaal
+var dbg_r = 999.0                 # diagnose: draaicirkel op de huidige route-plek
+var dbg_v = 27.0                   # diagnose: remtempo uit het vooruitkijk-trapje
 
 func _init():
 	print("=== MISSIE A01 SPEELBAAR — alles uit de data ===")
@@ -108,7 +113,7 @@ func _init():
 	# 1) BOTSING: van het zand recht op de geparkeerde auto (vgoon1 op 1598, 49682)
 	vlag_aanrijdingen = 0; bots_aanrijdingen = 0
 	await proef_rit("bots", 1598.0, 49674.0, 0.0, 14, 10.0, 1.0)
-	print("=== proef BOTSING: %d klap(pen), eind-schade %.1f ===" % [bots_aanrijdingen, schade])
+	print("=== proef BOTSING: %d klap(pen), pantser per zone na de proef: %s (totaal %.0f%%) ===" % [bots_aanrijdingen, pantser, schade_perc()])
 	# 2) IMPASSABLE-VLAG: vanaf de weg richting de geblokkeerde cel bij (1532, 49238)
 	var vlag_begin = vlag_aanrijdingen
 	await proef_rit("vlag", 1541.0, 49235.5, -1.34, 12, 10.0, 1.0)
@@ -165,6 +170,18 @@ func lees_alles():
 		auto_tex_data = JSON.parse_string(af2.get_as_text()); af2.close()
 		print("  auto-texturen: %d vqm geladen, toewijzing voor %d Piranha- en %d GO-onderdelen" %
 			[auto_tex_data["materialen"].size(), auto_tex_data["toewijzing"].size(), auto_tex_data["toewijzing_vgoon1"].size()])
+	# het echte voertuig-profiel: pantser per zone + wapens (vppa01.vcf + .gdf/.wdf)
+	var vf = FileAccess.open("res://voertuig.json", FileAccess.READ)
+	if vf:
+		var vj = JSON.parse_string(vf.get_as_text()); vf.close()
+		voertuig_naam = str(vj["wagen"])
+		pantser = []
+		pantser_max = 0
+		for v in vj["pantser_zones"]:
+			pantser.append(int(v)); pantser_max += int(v)
+		var wn = []
+		for w in vj["wapens"]: wn.append(str(w["naam"]) + " (" + str(w["schade_per_schot"]) + ")")
+		print("  voertuig: %s — pantser %d in 8 zones, wapens: %s" % [voertuig_naam, pantser_max, ", ".join(wn)])
 	for o in d["oppervlakten"]:
 		oppervlakten.append({"grip": float(o["grip"]), "rolling": float(o["rolling"]),
 			"bump": float(o["bump"]), "schade": int(o["schade"])})
@@ -603,7 +620,8 @@ func proef_rit(naam, sx, sz, hoek, aantal, factor, gasvast, stuurvast = 0.0):
 	for i in range(aantal):
 		proef_invoer.append([gasvast, 0.0, stuurvast])
 	wagen_x = sx; wagen_z = sz; wagen_hoek = hoek
-	snelheid = 0.0; schade = 0.0; afstand_afgelegd = 0.0
+	snelheid = 0.0; afstand_afgelegd = 0.0
+	for z in range(pantser.size()): pantser[z] = pantser_max / pantser.size()
 	missie_geslaagd = false; missie_gestart = false
 	route_afstand = 0.0; autopilot_seg = 0
 	bots_vast = false
@@ -636,10 +654,11 @@ func rij_interactief():
 			break
 		if Input.is_key_pressed(KEY_R):
 			wagen_x = 1512.0; wagen_z = 49020.0; wagen_hoek = 0.0
-			snelheid = 0.0; schade = 0.0; afstand_afgelegd = 0.0
+			snelheid = 0.0; afstand_afgelegd = 0.0
 			route_afstand = 0.0; autopilot_seg = 0
 			bots_vast = false
-			melding = "terug op de startpositie"
+			for z in range(pantser.size()): pantser[z] = pantser_max / pantser.size()
+			melding = "terug op de startpositie — pantser hersteld"
 		rij_een_frame(n, true, false)
 		if n % 30 == 0:
 			print("  rij-frame %d: x=%.0f z=%.0f id=%d snelheid %.1f m/s schade %.0f  %s" %
@@ -1030,12 +1049,27 @@ func besturing_input() -> Dictionary:
 		# over een 12 m-venster. Eén venster miste de haarspeld (die over ~18 m loopt):
 		# de auto reed met 18 m/s de bocht in en sleepte 2 frames door de berm. Nu bepaalt
 		# het SCHERPSTE venster het tempo, waar het ook langs de route ligt.
+		dbg_r = r_bocht
 		var v_aankomst = 27.0
 		for af in [12.0, 24.0, 36.0, 48.0]:
+			# KROMMING ROND HET DOEL TELT NIET MEE: zodra dit vooruitkijk-punt binnen de
+			# 45 m-missiegrens van de rotonde ligt, is afremmen zinloos (GESLAAGD stopt
+			# de rit daar toch). Zonder dit remde de trap al 48 m voor de lus af en
+			# haalde de auto het doel niet eens.
+			var vp = punt_op_route(route_afstand + af)
+			var vd = sqrt(pow(DOEL_X - vp[0], 2.0) + pow(DOEL_Z - vp[1], 2.0))
+			if vd < 45.0: continue
 			var k2 = draai_vooruit(route_afstand + af, 12.0)
 			var r2 = 999.0
 			if k2 > 0.05: r2 = 12.0 / k2
-			v_aankomst = minf(v_aankomst, clampf(0.85 * 1.35 * r2, 4.5, 27.0))
+			# AFREM-AFSTAND-TRAP: een bocht op afstand `af` vraagt niet al NU zijn
+			# bocht-tempo, maar max sqrt(v_req^2 + 2*a*af): wat met a=7,5 m/s^2 (drie keer
+			# minder dan de gemeten rem van 21 m/s^2) nog haalbaar is. Het oude MIN-beleid
+			# klemde de auto op 4,5-9 m/s op elke kronkel en haalde 12,9 m/s gemiddeld:
+			# het doel was dan niet bereikbaar binnen 130 frames.
+			var v_req = clampf(0.85 * 1.35 * r2, 4.5, 27.0)
+			v_aankomst = minf(v_aankomst, sqrt(v_req*v_req + 2.0*7.5*af))
+		dbg_v = v_aankomst
 		# projecteer de auto op de route: echte voortgang + laterale afstand in één keer
 		var proj = projecteer_route()
 		route_afstand = proj[0]
@@ -1077,6 +1111,28 @@ func camera_volgt():
 	var terug = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 13.0
 	camera.position = Vector3(wagen_x, h + 4.2, wagen_z) + terug
 	camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0, h + 1.6, wagen_z + cos(wagen_hoek)*30.0), Vector3.UP)
+
+func pantser_totaal() -> int:
+	var t = 0
+	for p in pantser: t += p
+	return t
+
+func pantser_voor_klap(rijrichting) -> int:
+	# welke van de 8 zones krijgt de klap: de klaprichting t.o.v. de rijrichting.
+	# AFGELEID: de 8 waarden in de .vcf zijn 8 sectoren rond de wagen; de VOLGORDE is
+	# niet gedecodeerd, ik reken zone 0 = de neus (de hoek tussen klap en rijrichting
+	# deelt het rondje in 8 gelijke sectoren).
+	var rel = rijrichting - wagen_hoek
+	while rel > PI: rel -= 2.0*PI
+	while rel < -PI: rel += 2.0*PI
+	var sect = int(round(rel / (2.0*PI/8.0)))
+	if sect < 0: sect += 8
+	return sect % 8
+
+func schade_perc() -> float:
+	# AFGELEID totaalcijfer: 100% = al het pantser uit de .vcf weg
+	if pantser_max <= 0: return schade
+	return 100.0 * (1.0 - float(pantser_totaal()) / float(pantser_max))
 
 func rij_een_frame(frame, beweeg = true, praten = true):
 	if not beweeg:
@@ -1133,10 +1189,15 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	elif geblokkeerd == "bots":
 		var n = str(bots_op(nx, nz))
 		if snelheid > 5.0 and not bots_vast:
-			# harde klap bij snel contact
-			schade += 3.0 + snelheid*0.6
+			# harde klap bij snel contact: het pantser van de geraakte zone neemt de
+			# klap (botskracht uit de oude proeven: 3 + 0,6 per m/s), het totaalcijfer
+			# is AFGELEID van het echte pantser uit vppa01.vcf
+			var klap = 3.0 + snelheid*0.6
+			var zone = pantser_voor_klap(wagen_hoek)
+			pantser[zone] = maxi(0, int(pantser[zone]) - int(klap))
 			bots_aanrijdingen += 1
-			melding = "BOTSING met %s — schade %.0f (snelheid %.0f m/s bij de klap)" % [n, schade, snelheid]
+			var zone_max = int(pantser_max) / pantser.size()
+			melding = "BOTSING met %s — zone %d pantser %d/%d, totale schade %.1f%% (%.0f m/s)" % [n, zone, pantser[zone], zone_max, schade_perc(), snelheid]
 			snelheid = 0.0
 			bots_vast = true
 		else:
@@ -1168,8 +1229,11 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 			route_afstand = minf(route_afstand + stap, route_grens[route_grens.size()-1])
 	# schade op gevaarlijke ondergrond (echte schade uit A01.MSN)
 	if schade_per_seconde > 0:
-		schade += schade_per_seconde / 60.0
-		if melding == "": melding = "SCHADE! oppervlakte id %d doet %d schade per seconde" % [id, schade_per_seconde]
+		# gevaarlijke ondergrond slijt al het pantser (per zone, echt tempo = /60)
+		var pz = int(schade_per_seconde / 60.0)
+		for z in range(pantser.size()):
+			pantser[z] = maxi(0, int(pantser[z]) - pz)
+		if melding == "": melding = "SCHADE! oppervlakte id %d doet %d schade per seconde — pantser %d/%d" % [id, schade_per_seconde, pantser_totaal(), pantser_max]
 	elif melding == "":
 		melding = "rijden over oppervlakte id %d (grip %.2f, geen schade)" % [id, grip]
 	# het terrein volgen
@@ -1186,5 +1250,5 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	elif schade >= 100.0:
 		melding = "MISSIE MISLUKT — total loss. \"Wow. Let that be a lesson to you: Learn to drive right.\""
 	if praten:
-		print("  %sframe %2d: x=%.0f z=%.0f  id=%d grip=%.2f  snelheid %.1f m/s  doel op %.0f m  %s" %
-			[proef_naam if proef_naam != "" else "", frame+1, wagen_x, wagen_z, id, grip, snelheid, afstand_tot_doel, melding])
+		print("  %sframe %2d: x=%.0f z=%.0f  id=%d grip=%.2f  snelheid %.1f m/s  r=%.0f v%.0f  doel op %.0f m  %s" %
+			[proef_naam if proef_naam != "" else "", frame+1, wagen_x, wagen_z, id, grip, snelheid, minf(dbg_r,999.0), minf(dbg_v,27.0), afstand_tot_doel, melding])

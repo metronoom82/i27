@@ -68,6 +68,12 @@ BEELD_BIJSCHRIFT = {
     "sturen_in_een_bocht.png": "★ INTERACTIEF RIJDEN STAAT IN HET SCRIPT: met -- rij opent Godot een echt venster en sturen JOUW toetsen (WASD of pijltjes) dezelfde physics die de proeven bewezen hebben. Dit beeld is het stuur-bewijs 1: vol gas plus vaste stuur-invoer 0,4 (de invoer-pad dat ook de toetsen nemen) — de auto trekt op en DRAAIT zichtbaar bij, de weg loopt al schuin door het beeld.",
     "halve_cirkel_op_gas_en_stuur.png": "★ Stuur-bewijs 2: na 18 frames op vol gas en stuur 0,4 staat de auto een HALVE CIRKEL verder — gemeten koers 180 graden (start koers 0), eindpositie (1548, 49004). De besturing-invoer stuurt de echte rij-fysiek, dus de toetsen in de interactieve modus doen exact hetzelfde.",
 
+    "rijden_pantser_start.png": "★ SCHADE-MODEL UIT DE DATA: de missie-Piranha is \"Stock (Orange)\" uit vppa01.vcf — 8 pantserzones van 600 (4800 totaal) en 4 wapens met echte schade-per-schot (Oil Slick 0, 30cal MG 15, FireRite Rkt 120). De klap bij een botsing gaat van het pantser van de geraakte zone af: kracht 3 + 0,6 per m/s, zone gekozen op de klaprichting (AFGELEID: de volgorde van de 8 zones staat niet in de data).",
+    "rijden_kruispunt.png": "★ Onderweg op het kruispunt. Nieuw in het rijscript: het vooruitkijk-trapje rekent nu met afrem-afstand (sqrt(v_req^2 + 2*a*d), a=7,5) in plaats van het oude MIN-beleid dat de auto al 48 m voor een bocht op bocht-tempo klemde. De missie was daardoor niet haalbaar binnen 130 frames — nu wel: GESLAAGD op frame 118, 632 m, schade 0.",
+    "spelen_96.png": "★ De auto klipt de zandberm aan (frame 96) — een van de 3 zand-touches van de hele rit (frames 96, 97 en 114), alles bij de 5 m-haarspelden. Géén schade: oppervlakte-schade gaat nu per pantserzone en zand doet 0.",
+    "geslaagd_bij_de_rotunde.png": "★ MISSIE GESLAAGD op frame 118 van 130 — de rotonde binnen 44 m, afgelegd 632 m, schade 0. Het schade-model draait mee: elke botsing haakt een pantserzone uit de .vcf krom, het totaalcijfer is 100% x (1 - pantser-over/4800) (AFGELEID van de echte zone-waarden).",
+    "vrij_rijden_na_geslaagd.png": "★ Na GESLAAGD rijdt de auto gewoon door (vrij rijden) — hier net voorbij de rotonde. De pantser-waarden en de wapens uit voertuig.json worden ook geladen in de interactieve modus (-- rij): herstel met R.",
+    "proef_bots_05.png": "★ PROEF BOTSING MET HET NIEUWE MODEL: 3 klappen op de geparkeerde auto — pantser zone 0: 600, 589, 583, 577 (per klap 3 + 0,6 per m/s). De totaal-schade blijft 0%: de 4800 pantser-punten uit vppa01.vcf slikken dit makkelijk op, precies zoals de data het bedoelt.",
     "getextureerde_spelerswagen.png": "★ AUTO-TEXTUREN LUKKEN: de spelerswagen draagt nu de ECHTE Piranha-lak uit I76.ZFS. Hoe het werkt: de tex-code op elk vlak (\"V1 FT FT\" = voorkant-boven, \"V1 BO DY\" = carrosserie-effen kleur enz.) wordt via de 23 .TMT-tabellen uit pirana1t.pak vertaald naar de echte .vqm (pp11ftf1 enz., 4 varianten per code: PP11/PP12/PP13/PP14). Die .vqm\u0027s (180x71) zitten in pirana1m.pak met hun eigen voertuig-paletten (ORNGEVCL.CBK / COMONVCL.CBK) en zijn met hetzelfde bewezen dither-decoder omgezet naar 38 + 18 = 56 teksturen. Zichtbaar in dit beeld: oranje lak met de ingebakken 1997-dither-shading en het zwart-wit scannende dak.",
     "parkeerde_auto_getextureerd.png": "★ De geparkeerde auto (GO11-variant) heeft zijn eigen teksturen: go11ftf1 e.d. uit goon1m.pak, gemapt via de 23 TMT-tabellen van goon1t.pak (zelfde systeem als de Piranha). De V1-codes op zijn vlakken (\"V1 FT LF\", \"V1 BO DY\") wijzen rechtstreeks naar de goon-.vqm\u0027s.",
 
@@ -126,6 +132,12 @@ BEELD_KORT = {
     "sturen_in_een_bocht.png": "★ Interactief rijden in het script (-- rij): stuur-bewijs, auto draait bij",
     "halve_cirkel_op_gas_en_stuur.png": "★ Stuur-bewijs: halve cirkel, koers 0 naar 180 graden",
 
+    "rijden_pantser_start.png": "★ Pantser-schade uit de .vcf: 8 zones van 600, wapens met echte schadewaarden",
+    "rijden_kruispunt.png": "★ Afrem-afstand-trap (a=7,5): GESLAAGD fr 118 haalbaar i.p.v. stranden bij 86 m",
+    "spelen_96.png": "★ Zand-touch bij de haarspeld (3 in de hele rit, geen schade)",
+    "geslaagd_bij_de_rotunde.png": "★ MISSIE GESLAAGD fr 118/130 — 632 m, schade 0",
+    "vrij_rijden_na_geslaagd.png": "★ Vrij rijden na GESLAAGD — pantser herstelbaar met R",
+    "proef_bots_05.png": "★ Bots-proef met pantser-zones: zone 0 600 naar 577 in 3 klappen",
     "getextureerde_spelerswagen.png": "★ Auto-texturen: spelerswagen in echte Piranha-lak (56 vqm)",
     "parkeerde_auto_getextureerd.png": "★ Geparkeerde auto met zijn eigen goon-texturen",
     "piranha_met_wielen_en_schaduw.png": "★ De auto staat op de weg — met wielen en schaduw",

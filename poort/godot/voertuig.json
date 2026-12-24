@@ -1,0 +1,7 @@
+{
+ "bron": "vppa01.vcf + .gdf/.wdf uit I76.ZFS (BWD2-chunks); pantser 8 zones x u32 uit de VCFC; schade-per-schot uit het veld na 0x7FFFFFFF op +0x44 van elke GDFC/WDFC (gemeten met hexdump)",
+ "wagen": "Stock (Orange)",
+ "pantser_zones": [600,600,600,600,600,600,600,600],
+ "zone_namen": ["VL","VR","AL","AR","BL","BR","OL","OR"],
+ "wapens": [{"slot": 0, "gdf": "goilslck.gdf", "naam": "Oil Slick", "schade_per_schot": 0},{"slot": 1, "gdf": "gmlight.gdf", "naam": "30cal MG", "schade_per_schot": 15},{"slot": 2, "gdf": "gmlight.gdf", "naam": "30cal MG", "schade_per_schot": 15},{"slot": 3, "gdf": "gdumb.gdf", "naam": "FireRite Rkt", "schade_per_schot": 120}]
+}
