@@ -1897,9 +1897,9 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 29,
-   "max": 29,
-   "ts": 1798090350.797166,
+   "v": 32,
+   "max": 32,
+   "ts": 1798091246.323413,
    "kern": true,
    "archief": false
   },
@@ -2065,9 +2065,9 @@
    "archief": true
   },
   "Stappen van het hele level af": {
-   "v": 10,
+   "v": 14,
    "max": 14,
-   "ts": 1798090350.797166,
+   "ts": 1798091246.323413,
    "kern": true,
    "archief": false
   },
@@ -2098,7 +2098,7 @@
   "Objecten op hun echte plek": {
    "v": 107,
    "max": 107,
-   "ts": 1798089686.5949364,
+   "ts": 1798091246.323413,
    "kern": true,
    "archief": false
   },
@@ -2106,19 +2106,24 @@
    "v": 6758,
    "max": 6758,
    "ts": 1798089686.5949364,
-   "kern": true,
-   "archief": false
+   "archief": true
   },
   "Lichtniveaus uit t08.LUM": {
    "v": 32,
    "max": 32,
    "ts": 1798090350.797166,
+   "archief": true
+  },
+  "Missie A01 uitgespeeld": {
+   "v": 1,
+   "max": 1,
+   "ts": 1798091246.323413,
    "kern": true,
    "archief": false
   }
  },
- "updated": "05:32:47",
- "updated_ts": 1798090367.1889114,
+ "updated": "05:47:54",
+ "updated_ts": 1798091274.302173,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3857,8 +3862,8 @@
   }
  ],
  "beat": {
-  "seq": 595,
-  "ts": 1798090367.1947713
+  "seq": 599,
+  "ts": 1798091274.3066463
  },
  "action_seq": 32,
  "next_steps": [
@@ -3926,29 +3931,36 @@
   },
   {
    "naam": "Missietekst uit a01.npt in beeld",
-   "status": "open"
+   "status": "af"
   },
   {
    "naam": "Rijgedrag uit de 8 oppervlaktesoorten (grip, schade)",
-   "status": "open"
+   "status": "af"
   },
   {
    "naam": "Zichtafstand 600 en uur 15 toepassen",
-   "status": "open"
+   "status": "af"
   },
   {
    "naam": "Missie A01 van begin tot eind speelbaar",
-   "status": "open"
+   "status": "af"
   }
  ],
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
   {
-   "wat": "De koppeling van uur 15 naar een lichtniveau is MIJN keuze, niet uit de data",
-   "gevolg": "Ik gebruik nu niveau 4 voor het levelbeeld, maar dat heb ik niet bewezen",
-   "opgelost": "Nog niet. A01.MSN zegt letterlijk 'uur 15' en t08.LUM heeft 32 lichtniveaus, maar WELK niveau bij welk uur hoort heb ik nog niet in de bestanden gevonden. De belichting zelf is WEL af en bewezen: 32 niveaus, niveau 0 volop licht, niveau 31 donkerst, niveau 7 de identiteit.",
+   "wat": "Ik dacht dat de bewegende reeks niet in de cockpit kwam \u2014 mijn meting was fout",
+   "gevolg": "Ik dacht even dat je geen beweging zou zien",
+   "opgelost": "Ja, opgelost, en het lag aan MIJ. Ik zocht in /reeks.json naar 'reeks' op het hoogste niveau, maar het zit in 'reeksen'[0]. De server gaf het wel goed terug: reeks 'rijden' met 28 frames. Nameten met beweging_test.js bevestigt het: na 8 tikken stond er 'beeld 9 van 28' en er waren 9 verschillende beelden in beeld geweest. Het beeld wisselt dus echt.",
+   "klaar": true,
+   "ts": 1798091303.5109694
+  },
+  {
+   "wat": "Het level is speelbaar, maar de wagen is nog een eenvoudige vorm",
+   "gevolg": "Je kunt rijden en de missie halen, maar de auto zelf is nog geen 1997-model",
+   "opgelost": "Deels. Het rijden, de ondergrond, de belichting, de missietekst en het doel kloppen allemaal en komen uit de data. Maar de wagen die je ziet is een eenvoudige vorm met wielen en dak. Het ECHTE model van de Piranha staat wel in het archief \u2014 vppirnag.pix met 89 modellen en 2.214 hoekpunten, en ik heb het al uitgepakt. Dat model erin hangen is de volgende stap.",
    "klaar": false,
-   "ts": 1798090350.797166
+   "ts": 1798091246.323413
   },
   {
    "wat": "Tweede poging voor het levelbeeld: de cactussen zijn nu te klein en de gebouwen zijn zwart",

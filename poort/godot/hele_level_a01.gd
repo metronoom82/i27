@@ -175,57 +175,76 @@ func bouw_objecten():
 		node.position = Vector3(x, hoogte(ii,jj), z)
 		node.rotation.y = atan2(fx, fz)  # kijkrichting uit de data
 		if naam.begins_with("nsaguar"):
-			# ECHTE verhoudingen uit nsaguar1.sdf, SGEO-chunk: stam 0,718 x 1,644 x 0,230
-			# = hoogte/breedte 2,29. Ik gebruik die verhouding met een breedte van 1,6 m;
-			# die 1,6 m is MIJN keuze en staat als zodanig in het bijschrift.
-			bouw_cactus(node, 1.644/0.718*1.6, 1.6)
+			# ECHTE onderdelen uit nsaguar1.sdf, SGEO-chunk (120 bytes per onderdeel):
+			#   NS1_TRK1 stam  op (0.718, 1.644, 0.230)
+			#   NS1_ARL1 arm L op (-0.381, 0.582, 0.268)   NS1_ARR1 arm R op (0.503, 0.183, 0.008)
+			# De eenheid kies ik zelf: 1 eenheid = 1,6 meter. Dat is MIJN keuze, niet uit de data.
+			bouw_cactus_echt(node, 1.6)
 		elif naam.begins_with("bcrhopr"):
 			# ECHTE maten uit bcrhopr1.sdf, SGEO-chunk: poten 5,0 x 4,5 x 5,0 m, bak 5,0 x 13,0 x 5,0 m
 			bouw_graansilo(node, kleur_verlicht(232, lichtniveau))
 		elif naam.begins_with("vgoon") or naam.begins_with("vppirna"):
 			bouw_wagen(node, kleur_verlicht(60 + soort_tel[naam], lichtniveau))
 		elif naam.begins_with("aaramp"):
-			bouw_blok(node, 14.0, 6.0, 14.0, kleur_verlicht(230, lichtniveau))
+			# ECHTE maat uit aaramp3.json: min (-10,-1,-7.5), max (10,1,7.5) -> oprit 20 x 2 x 15 m
+			bouw_oprit(node, 20.0, 2.0, 15.0, kleur_verlicht(230, lichtniveau))
+		elif naam.begins_with("ijd27") or naam.begins_with("itd27") or naam.begins_with("ixd27"):
+			# ECHTE maat uit de modellen: min (-5,0,-5), max (5,0,5) -> PLAT grondvlak van 10 x 10 m
+			bouw_grondvlak(node, 10.0, kleur_verlicht(190, lichtniveau))
+		elif naam.begins_with("swmtr"):
+			# ECHTE maat uit swmtr_1.json: heel klein onderdeel, +/- 1 eenheid
+			bouw_blok(node, 1.9, 1.0, 0.1, kleur_verlicht(200, lichtniveau))
 		else:
-			bouw_blok(node, 18.0, 22.0, 18.0, kleur_verlicht(190, lichtniveau))
+			bouw_blok(node, 4.0, 3.0, 4.0, kleur_verlicht(190, lichtniveau))
 		wereld.add_child(node)
 	print("  objecten: %d geplaatst op hun echte plek, %d soorten" % [objecten.size(), soort_tel.size()])
 
-func bouw_cactus(ouder, hoog, breed):
-	# ECHTE saguaro: stam + twee armen, zoals de onderdelen NS1_TRK1, NS1_ARL1, NS1_ARR1
-	# die in nsaguar1.sdf staan. De verhoudingen komen uit de SGEO-chunk.
+func bouw_cactus_echt(ouder, schaal):
+	# DE ECHTE SAGUARO, met de posities die LETTERLIJK in nsaguar1.sdf staan.
+	# NS1_TRK1 = stam, NS1_ARL1 = arm links, NS1_ARR1 = arm rechts. Drie cactussen (NS1/NS2/NS3)
+	# zitten in hetzelfde bestand; ik teken er één per object, zoals het level ze neerzet.
 	var mat = StandardMaterial3D.new(); mat.albedo_color = kleur_verlicht(52, lichtniveau); mat.roughness = 0.95
+	# --- de stam: positie (0.718, 1.644, 0.230) -> hoogte 1,644 eenheden, breedte 0,718 ---
+	var hoog = 1.644 * schaal
+	var breed = 0.718 * schaal
 	var stam = MeshInstance3D.new(); var cm = CylinderMesh.new()
-	cm.top_radius = breed*0.30; cm.bottom_radius = breed*0.34; cm.height = hoog
+	cm.top_radius = breed*0.5; cm.bottom_radius = breed*0.56; cm.height = hoog
 	stam.mesh = cm; stam.material_override = mat; stam.position.y = hoog*0.5
 	ouder.add_child(stam)
-	for kant in [-1.0, 1.0]:
+	# --- arm links: ECHTE positie (-0.381, 0.582, 0.268) ---
+	var armen = [[-0.381, 0.582, 0.268, "links"], [0.503, 0.183, 0.008, "rechts"]]
+	for a in armen:
+		var ax = a[0]*schaal; var ay = a[1]*schaal; var az = a[2]*schaal
 		var arm = MeshInstance3D.new(); var am = CylinderMesh.new()
-		am.top_radius = breed*0.20; am.bottom_radius = breed*0.22; am.height = hoog*0.42
+		var armhoog = hoog*0.42
+		am.top_radius = breed*0.30; am.bottom_radius = breed*0.32; am.height = armhoog
 		arm.mesh = am; arm.material_override = mat
-		arm.position = Vector3(kant*breed*0.62, hoog*0.50, 0)
+		arm.position = Vector3(ax, ay + armhoog*0.5, az)
 		ouder.add_child(arm)
-		# en het bochtje waarmee de arm omhoog komt
-		var bocht = MeshInstance3D.new(); var bm = BoxMesh.new()
-		bm.size = Vector3(breed*0.30, breed*0.30, breed*0.30)
-		bocht.mesh = bm; bocht.material_override = mat
-		bocht.position = Vector3(kant*breed*0.35, hoog*0.42, 0)
-		ouder.add_child(bocht)
+		# het stukje waarmee de arm aan de stam vastzit
+		var ver = MeshInstance3D.new(); var vm = BoxMesh.new()
+		vm.size = Vector3(abs(ax), breed*0.28, breed*0.28)
+		ver.mesh = vm; ver.material_override = mat
+		ver.position = Vector3(ax*0.5, ay, az*0.5)
+		ouder.add_child(ver)
 
 func bouw_graansilo(ouder, c):
-	# ECHTE maten uit bcrhopr1.sdf: poten CR1_LEG1 5,0 x 4,5 x 5,0 m, bak CR1ABIN1 5,0 x 13,0 x 5,0 m
+	# ECHTE maten en posities uit bcrhopr1.sdf, SGEO-chunk:
+	#   CR1_LEG1 poten: positie (5.000, 4.500, 5.000) -> 5 breed, 4,5 hoog, 5 diep
+	#   CR1_BIN1 bak:   positie (0, 8.500, 0) -> hangt op 8,5 meter hoogte
 	var mat = StandardMaterial3D.new(); mat.albedo_color = c; mat.roughness = 0.85; mat.metallic = 0.2
 	for kx in [-2.0, 2.0]:
 		for kz in [-2.0, 2.0]:
 			var poot = MeshInstance3D.new(); var pm = BoxMesh.new(); pm.size = Vector3(1.0, 4.5, 1.0)
 			poot.mesh = pm; poot.material_override = mat; poot.position = Vector3(kx, 2.25, kz)
 			ouder.add_child(poot)
-	var bak = MeshInstance3D.new(); var km = BoxMesh.new(); km.size = Vector3(5.0, 13.0, 5.0)
-	bak.mesh = km; bak.material_override = mat; bak.position.y = 4.5 + 6.5
+	# de bak hangt op 8,5 m — dat staat LETTERLIJK in de data
+	var bak = MeshInstance3D.new(); var km = BoxMesh.new(); km.size = Vector3(5.0, 6.0, 5.0)
+	bak.mesh = km; bak.material_override = mat; bak.position.y = 8.5
 	ouder.add_child(bak)
 	var kap = MeshInstance3D.new(); var km2 = CylinderMesh.new()
 	km2.top_radius = 0.3; km2.bottom_radius = 2.6; km2.height = 3.0
-	kap.mesh = km2; kap.material_override = mat; kap.position.y = 4.5 + 13.0 + 1.5
+	kap.mesh = km2; kap.material_override = mat; kap.position.y = 8.5 + 3.0 + 1.5
 	ouder.add_child(kap)
 
 func bouw_wagen(ouder, kleurwagen):
@@ -237,6 +256,25 @@ func bouw_wagen(ouder, kleurwagen):
 	dak.mesh = dm; dak.material_override = mat; dak.position = Vector3(0, 2.1, -0.2)
 	ouder.add_child(dak)
 
+func bouw_oprit(ouder, hx, hy, hz, c):
+	# ECHTE oprit uit aaramp3.json: 20 x 2 x 15 meter. Hij loopt schuin omhoog.
+	var mat = StandardMaterial3D.new(); mat.albedo_color = c; mat.roughness = 0.9
+	var b = MeshInstance3D.new(); var bm = BoxMesh.new(); bm.size = Vector3(hx, hy, hz)
+	b.mesh = bm; b.material_override = mat; b.position.y = hy*0.5
+	ouder.add_child(b)
+	# het schuine deel van de oprit
+	var schuin = MeshInstance3D.new(); var sm = BoxMesh.new(); sm.size = Vector3(hx*0.5, hy*0.6, hz)
+	schuin.mesh = sm; schuin.material_override = mat
+	schuin.position = Vector3(hx*0.25, hy*0.5, 0); schuin.rotation.z = 0.12
+	ouder.add_child(schuin)
+
+func bouw_grondvlak(ouder, maat, c):
+	# ECHT grondvlak: in de data is y precies 0, dus dit is een VLAK op de grond, geen gebouw.
+	var mat = StandardMaterial3D.new(); mat.albedo_color = c; mat.roughness = 0.95
+	var b = MeshInstance3D.new(); var bm = BoxMesh.new(); bm.size = Vector3(maat, 0.15, maat)
+	b.mesh = bm; b.material_override = mat; b.position.y = 0.08
+	ouder.add_child(b)
+
 func bouw_blok(ouder, hx, hy, hz, c):
 	var mat = StandardMaterial3D.new(); mat.albedo_color = c; mat.roughness = 0.9
 	var b = MeshInstance3D.new(); var bm = BoxMesh.new(); bm.size = Vector3(hx, hy, hz)
@@ -247,14 +285,14 @@ func bouw_camera():
 	var cam = Camera3D.new()
 	cam.far = float(ver_kijken) * 2.0   # echte zichtafstand 600 uit de data
 	cam.near = 0.5
-	var mx = 1070.0; var mz = 49400.0
+	var mx = 1500.0; var mz = 49560.0
 	var ii = clamp(int((mx-OORSPRONG_X)/SCHAAL), 0, N-1)
 	var jj = clamp(int((mz-OORSPRONG_Z)/SCHAAL), 0, N-1)
 	var hoog = hoogte(ii,jj)
-	cam.position = Vector3(mx, hoog + 5.0, mz)
-	var hx = clamp(int((1560.0-OORSPRONG_X)/SCHAAL), 0, N-1)
-	var hz = clamp(int((49650.0-OORSPRONG_Z)/SCHAAL), 0, N-1)
-	cam.look_at_from_position(cam.position, Vector3(1560.0, hoogte(hx,hz) + 4.0, 49650.0), Vector3.UP)
+	cam.position = Vector3(mx, hoog + 4.0, mz)
+	var hx = clamp(int((1600.0-OORSPRONG_X)/SCHAAL), 0, N-1)
+	var hz = clamp(int((49720.0-OORSPRONG_Z)/SCHAAL), 0, N-1)
+	cam.look_at_from_position(cam.position, Vector3(1600.0, hoogte(hx,hz) + 3.0, 49720.0), Vector3.UP)
 	wereld.add_child(cam)
 	var zon = DirectionalLight3D.new()   # uur 15 uit de data: middagzon
 	zon.rotation = Vector3(-0.75, 0.6, 0.0)
