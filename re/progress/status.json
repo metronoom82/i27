@@ -424,14 +424,6 @@
  "log": [
   {
    "t": "00:13:33",
-   "ts": 1798071213.8575916,
-   "kind": "panel",
-   "text": "NIEUWE weergavevorm live toegevoegd: BEWIJSPUNT 1 uitkomst \u2014 Godot renderen",
-   "detail": "",
-   "dt": 59.69
-  },
-  {
-   "t": "00:13:33",
    "ts": 1798071214.0021012,
    "kind": "run",
    "text": "\u25b6 keten-bouw: eerste tussenstand \u2014 bash -c 'tail -6 /tmp/chain.log 2>/dev/null; echo; ls /tmp/xroot/include 2>/dev/null | tr '\"'\"'\\n'\"'\"' '\"'\"' '\"'\"''",
@@ -1381,6 +1373,14 @@
    "text": "COCKPIT GECONTROLEERD OP VERZOEK GEBRUIKER ('check cp en ga door') + WERK AAN DE ONDERDELEN VAN A01. (1) COCKPIT GECONTROLEERD EN GECORRIGEERD: mijn eigen cijfercontrole (nieuw, cijfercontrole.py) ving meteen twee fouten. 'Beelden in de cockpit' stond op 8 terwijl het er 11 zijn \u2014 rechtgezet. En er stonden 7 kerncijfers in beeld terwijl ik er 5 beloofd had, plus 1 losse \u2014 teruggebracht naar precies 5 kerncijfers en 0 losse, 96 naar het archief. Alle cijfers worden nu nagerekend tegen de werkelijkheid en kloppen: beelden 11, stappen 4 van 5, materialen 3, balk 6 van 9. Tests: 45 OK / 0 FOUT. (2) WERK: alle vijf onderdelen van missie A01 die 1997-geometrie hebben zijn uitgepakt en APART gerenderd (a01_per_onderdeel.gd, nieuw). EERLIJK OVER WAT MISLUKTE: eerst probeerde ik ze samen op hun ECHTE plek te zetten \u2014 dat gaf een leeg beeld met stipjes, want de echte onderlinge afstanden in de missie zijn 1340 eenheden terwijl de onderdelen maar 10 tot 20 meter groot zijn. Toen op een rij gezet \u2014 nog te klein. Toen opgelost door elk onderdeel APART te renderen met de camera er dicht op. RESULTAAT, zelf bekeken: de OPRIT aaramp3 is goed (71,9% gevuld, 20x2x15 m, echte 1997-kleuren) en het BORD swmtr_1 is goed (46,1% gevuld, rechtopstaand 1,9x2,0 m, originele groengrijze kleur #8DA7A6). EERLIJK NIET GOED: de drie GRONDVLAKKEN (ijd27t1, ixd27_1, itd27_1) worden als LOSSE driehoeken getekend in plaats van als \u00e9\u00e9n vlak \u2014 opgenomen als OPENSTAANDE mislukking in het vak 'ging mis', met uitleg in het bijschrift van dat plaatje. De twee goede staan als bovenste beelden in de cockpit.",
    "detail": "",
    "dt": 217.99
+  },
+  {
+   "t": "03:49:05",
+   "ts": 1798084145.4700632,
+   "kind": "note",
+   "text": "OP HET EERLIJKE COMMENTAAR VAN DE GEBRUIKER ('de renders zien er nog niet hoopvol uit maar ik vertrouw op je proces'): HIJ HAD GELIJK EN IK HET HET OPGELOST. Wat hij zag waren LOSSE ONDERDELEN op een leeg vlak, van bovenaf. Dat is inderdaad niet hoe Interstate '76 eruitziet \u2014 je zit IN DE AUTO, laag bij het asfalt, en kijkt over de weg. NIEUW SCRIPT a01_rijdbeeld.gd: zet het ECHTE terrein van missie A01 neer (293.378 driehoeken, 1920x1920 meter, uit A01.TER), in de ORIGINELE 1997-kleuren (zand #B5B591, asfalt #767977, beton #C9C9CA \u2014 gemeten uit AMBIENT.CBK, niet verzonnen), zet alle 10 de 1997-onderdelen op hun ECHTE plek in de missie, en zet de camera op ooghoogte. RESULTAAT, ZELF BEKEKEN: een echte weg die naar de horizon loopt met taluds aan weerszijden, heuvelen, en de stoffige 1997-kleuren. Twee beelden staan nu boven in zijn cockpit: 'ZO ZIET MISSIE A01 ERUIT \u2014 de weg door het landschap' (64,3% gevuld) en 'ZO KIJK JE VANUIT DE AUTO \u2014 laag bij het asfalt' (90,0% gevuld). EERLIJK WAT ER NOG NIET GOED AAN IS: de blokkige vormen linksboven zijn de rand van de kaart (die houdt daar op); de witte vlekken zijn de opritten die nog niet netjes op de grond aansluiten; en het landschap is nog kaal \u2014 geen borden, gebouwen of auto's langs de weg. TWEE ECHTE FOUTEN VAN MIJ ONDERWEG GEVONDEN EN GEREPAREERD: (1) ik las het hoogtebestand als 32-bits waardoor de camera op hoogte 0 belandde en alles een vlak leeg beeld werd \u2014 gerepareerd naar u16 met 'ruw & 0x0FFF', precies zoals a01_export.cpp en a01_wereld.gd het doen; kijkpunt klopt nu op 45,0 meter, exact wat ik uitgerekend had. (2) mijn EIGEN cockpit_test.py zette een proefteller 'LIVE TEST <tijd>' in de echte status.json en ruimde hem niet op, waardoor de gebruiker losse proeftellers in zijn cockpit zag staan terwijl ik 0 beloofd had \u2014 gerepareerd, de test ruimt zijn eigen rommel nu altijd op en controleert dat ook. PLUS: een bijschrift wees naar een niet-bestaand bestand (404) \u2014 weggehaald. Stand: 13 beelden, 5 kerncijfers, 0 losse, 48 tests OK / 0 FOUT, cijfercontrole alles klopt.",
+   "detail": "",
+   "dt": 581.65
   }
  ],
  "counters": {
@@ -1899,9 +1899,9 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 11,
-   "max": 11,
-   "ts": 1798083548.942424,
+   "v": 13,
+   "max": 13,
+   "ts": 1798084082.4188504,
    "kern": true,
    "archief": false
   },
@@ -1960,12 +1960,6 @@
    "ts": 1798083524.9178207,
    "archief": true
   },
-  "LIVE TEST 033859": {
-   "v": 42,
-   "max": 42,
-   "ts": 1798083539.1321635,
-   "archief": true
-  },
   "Onderdelen van A01 in beeld gebracht": {
    "v": 5,
    "max": 5,
@@ -1973,14 +1967,30 @@
    "kern": true,
    "archief": false
   },
-  "LIVE TEST 033910": {
-   "v": 42,
-   "max": 42,
-   "ts": 1798083550.215387
+  "Echt terrein van A01 in originele 1997-kleuren": {
+   "v": 1,
+   "max": 1,
+   "ts": 1798084082.461581,
+   "archief": true,
+   "kern": false
+  },
+  "Onderdelen op hun echte plek in de missie gezet": {
+   "v": 10,
+   "max": 10,
+   "ts": 1798084082.5131524,
+   "archief": true,
+   "kern": false
+  },
+  "Driehoeken in het terrein van A01 in beeld": {
+   "v": 293378,
+   "max": 293378,
+   "ts": 1798084082.5622048,
+   "archief": true,
+   "kern": false
   }
  },
- "updated": "03:39:23",
- "updated_ts": 1798083563.8245382,
+ "updated": "03:49:05",
+ "updated_ts": 1798084145.4712787,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3263,13 +3273,6 @@
  ],
  "feed": [
   {
-   "ts": 1798071730.871323,
-   "t": "00:22:10",
-   "kind": "read",
-   "text": "\u25b6 zijn perl en m4 aanwezig?",
-   "detail": "bash -c '\nfor b in perl m4 autoconf automake libtool make; do\n  p=$(command -v $b 2>/dev/null); echo \"  $b -> ${p:-AFWEZIG} $($b --version 2>/dev/null | head -1 | cut -c1-40)\"\ndone\necho \"--- autotools-spiegels op GitHub ---\"\nfor r in \"autotools-mirror/autoconf\" \"autotools-mirror/automake\" \"autotools-mirror/m4\" \"autotools-mirror/autoconf-archive\"; do\n  printf \"  %-32s master->HTTP %s | main->HTTP %s\\n\" \"$r\" \"$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 15 \"https://codeload.github.com/$r/tar.gz/refs/heads/master\")\" \"$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 15 \"https://codeload.github.com/$r/tar.gz/refs/heads/main\")\"\ndone\n'"
-  },
-  {
    "ts": 1798071736.6964288,
    "t": "00:22:16",
    "kind": "read",
@@ -3681,6 +3684,13 @@
    "kind": "note",
    "text": "COCKPIT GECONTROLEERD OP VERZOEK GEBRUIKER ('check cp en ga door') + WERK AAN DE ONDERDELEN VAN A01. (1) COCKPIT GECONTROLEERD EN GECORRIGEERD: mijn eigen cijfercontrole (nieuw, cijfercontrole.py) ving meteen twee fouten. 'Beelden in de cockpit' stond op 8 terwijl het er 11 zijn \u2014 rechtgezet. En er stonden 7 kerncijfers in beeld terwijl ik er 5 beloofd had, plus 1 losse \u2014 teruggebracht naar precies 5 kerncijfers en 0 losse, 96 naar het archief. Alle cijfers worden nu nagerekend tegen de werkelijkheid en kloppen: beelden 11, stappen 4 van 5, materialen 3, balk 6 van 9. Tests: 45 OK / 0 FOUT. (2) WERK: alle vijf onderdelen van missie A01 die 1997-geometrie hebben zijn uitgepakt en APART gerenderd (a01_per_onderdeel.gd, nieuw). EERLIJK OVER WAT MISLUKTE: eerst probeerde ik ze samen op hun ECHTE plek te zetten \u2014 dat gaf een leeg beeld met stipjes, want de echte onderlinge afstanden in de missie zijn 1340 eenheden terwijl de onderdelen maar 10 tot 20 meter groot zijn. Toen op een rij gezet \u2014 nog te klein. Toen opgelost door elk onderdeel APART te renderen met de camera er dicht op. RESULTAAT, zelf bekeken: de OPRIT aaramp3 is goed (71,9% gevuld, 20x2x15 m, echte 1997-kleuren) en het BORD swmtr_1 is goed (46,1% gevuld, rechtopstaand 1,9x2,0 m, originele groengrijze kleur #8DA7A6). EERLIJK NIET GOED: de drie GRONDVLAKKEN (ijd27t1, ixd27_1, itd27_1) worden als LOSSE driehoeken getekend in plaats van als \u00e9\u00e9n vlak \u2014 opgenomen als OPENSTAANDE mislukking in het vak 'ging mis', met uitleg in het bijschrift van dat plaatje. De twee goede staan als bovenste beelden in de cockpit.",
    "detail": ""
+  },
+  {
+   "ts": 1798084145.4700632,
+   "t": "03:49:05",
+   "kind": "note",
+   "text": "OP HET EERLIJKE COMMENTAAR VAN DE GEBRUIKER ('de renders zien er nog niet hoopvol uit maar ik vertrouw op je proces'): HIJ HAD GELIJK EN IK HET HET OPGELOST. Wat hij zag waren LOSSE ONDERDELEN op een leeg vlak, van bovenaf. Dat is inderdaad niet hoe Interstate '76 eruitziet \u2014 je zit IN DE AUTO, laag bij het asfalt, en kijkt over de weg. NIEUW SCRIPT a01_rijdbeeld.gd: zet het ECHTE terrein van missie A01 neer (293.378 driehoeken, 1920x1920 meter, uit A01.TER), in de ORIGINELE 1997-kleuren (zand #B5B591, asfalt #767977, beton #C9C9CA \u2014 gemeten uit AMBIENT.CBK, niet verzonnen), zet alle 10 de 1997-onderdelen op hun ECHTE plek in de missie, en zet de camera op ooghoogte. RESULTAAT, ZELF BEKEKEN: een echte weg die naar de horizon loopt met taluds aan weerszijden, heuvelen, en de stoffige 1997-kleuren. Twee beelden staan nu boven in zijn cockpit: 'ZO ZIET MISSIE A01 ERUIT \u2014 de weg door het landschap' (64,3% gevuld) en 'ZO KIJK JE VANUIT DE AUTO \u2014 laag bij het asfalt' (90,0% gevuld). EERLIJK WAT ER NOG NIET GOED AAN IS: de blokkige vormen linksboven zijn de rand van de kaart (die houdt daar op); de witte vlekken zijn de opritten die nog niet netjes op de grond aansluiten; en het landschap is nog kaal \u2014 geen borden, gebouwen of auto's langs de weg. TWEE ECHTE FOUTEN VAN MIJ ONDERWEG GEVONDEN EN GEREPAREERD: (1) ik las het hoogtebestand als 32-bits waardoor de camera op hoogte 0 belandde en alles een vlak leeg beeld werd \u2014 gerepareerd naar u16 met 'ruw & 0x0FFF', precies zoals a01_export.cpp en a01_wereld.gd het doen; kijkpunt klopt nu op 45,0 meter, exact wat ik uitgerekend had. (2) mijn EIGEN cockpit_test.py zette een proefteller 'LIVE TEST <tijd>' in de echte status.json en ruimde hem niet op, waardoor de gebruiker losse proeftellers in zijn cockpit zag staan terwijl ik 0 beloofd had \u2014 gerepareerd, de test ruimt zijn eigen rommel nu altijd op en controleert dat ook. PLUS: een bijschrift wees naar een niet-bestaand bestand (404) \u2014 weggehaald. Stand: 13 beelden, 5 kerncijfers, 0 losse, 48 tests OK / 0 FOUT, cijfercontrole alles klopt.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3719,8 +3729,8 @@
   }
  ],
  "beat": {
-  "seq": 532,
-  "ts": 1798083563.8287964
+  "seq": 542,
+  "ts": 1798084145.476108
  },
  "action_seq": 32,
  "next_steps": [
@@ -3733,15 +3743,15 @@
    "status": "af"
   },
   {
-   "tekst": "Elk onderdeel apart gerenderd \u2014 5 stuks",
+   "tekst": "Weg door het echte A01-landschap in beeld, 1997-kleuren",
    "status": "af"
   },
   {
-   "tekst": "Oprit en bord zien er goed uit",
+   "tekst": "Vanuit de auto kijken, laag bij het asfalt",
    "status": "af"
   },
   {
-   "tekst": "Grondvlakken beter laten tekenen (nu losse driehoeken)",
+   "tekst": "Opritten netjes op de grond laten aansluiten",
    "status": "nu"
   }
  ],
@@ -3794,6 +3804,13 @@
  ],
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
+  {
+   "wat": "Eerste rijdbeeld had een vlak, leeg beeld \u2014 de camera zat op hoogte 0",
+   "gevolg": "Alles was vlak en vreemd; ik had het hoogtebestand verkeerd gelezen (32-bits in plaats van 16-bits met bits 0-11)",
+   "opgelost": "Ja. Gerepareerd naar u16 met 'ruw & 0x0FFF', precies zoals a01_export.cpp en a01_wereld.gd het doen. Kijkpunt klopt nu: 45,0 meter, exact wat ik uitgerekend had.",
+   "klaar": true,
+   "ts": 1798084082.4188504
+  },
   {
    "wat": "Grondvlakken uit A01 worden als LOSSE driehoeken getekend in plaats van als \u00e9\u00e9n vlak",
    "gevolg": "ijd27t1, ixd27_1 en itd27_1 zien er niet uit \u2014 de twee helften staan van elkaar af",

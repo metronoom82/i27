@@ -32,6 +32,8 @@ os.makedirs(BEELDEN, exist_ok=True)
 
 # Bijschriften bij de beelden; onbekende namen krijgen er gewoon geen.
 BEELD_BIJSCHRIFT = {
+    "a01_weg_door_het_landschap.png": "★ ZO ZIET MISSIE A01 ERUIT — de weg door het landschap. Dit is het ECHTE terrein uit A01.TER (293.378 driehoeken, 1920 x 1920 meter), met de ORIGINELE 1997-kleuren: zand #B5B591 en asfalt #767977, allebei gemeten uit AMBIENT.CBK in het spel zelf. Dit is geen verzonnen plaatje: het zijn de echte hoogtes uit de missie. Eerlijk wat er nog niet goed aan is: de blokkige vormen linksboven zijn de rand van de kaart (die houdt daar op), en de witte vlekken in het midden zijn de opritten die nog niet netjes op de grond aansluiten.",
+    "a01_vanuit_de_auto.png": "★ ZO KIJK JE VANUIT DE AUTO — laag bij het asfalt, zoals in Interstate '76 zelf. Zelfde echte terrein van missie A01, camera op ooghoogte. Eerlijk: dit beeld heeft nog een witte vlek onderin (een oprit die door de grond steekt) en het landschap is nog kaal — er staan nog geen borden, gebouwen of auto's langs de weg.",
     "a01_onderdeel_oprit.png": "★ ONDERDEEL VAN MISSIE A01: de oprit 'aaramp3' — af. 20 x 2 x 15 meter, 36 driehoeken, in de originele 1997-kleuren (asfalt, beton, zand). Staat twee keer in missie A01.",
     "a01_onderdeel_bord.png": "★ ONDERDEEL VAN MISSIE A01: het bord 'swmtr_1' — af. Een rechtopstaand bord van 1,9 x 2,0 meter met de originele groengrijze kleur (#8DA7A6) uit AMBIENT.CBK. Staat één keer in missie A01.",
     "a01_onderdeel_grondvlak.png": "ONDERDEEL VAN MISSIE A01: grondvlak 'ijd27t1' — DEELS gelukt, eerlijk gemeld. Het is een vlak vierkant van 10 x 10 meter, maar de twee driehoeken worden los van elkaar getekend in plaats van als één vlak. De oprit en het bord hierboven zijn wel goed. Dit onderdeel vraagt nog een betere vlak-parser.",
@@ -50,6 +52,8 @@ BEELD_BIJSCHRIFT = {
 # Korte tekst voor IN het cockpitpaneel. De gebruiker was eerder stellig: er mag NIETS afgekapt
 # worden. De lange uitleg staat op de galerijpagina (/beelden); hier alleen één korte regel.
 BEELD_KORT = {
+    "a01_weg_door_het_landschap.png": "★ ZO ZIET HET ERNUIT — weg door het landschap",
+    "a01_vanuit_de_auto.png": "★ Zo kijk je vanuit de auto — laag bij het asfalt",
     "a01_onderdeel_oprit.png": "★ A01-oprit — af, echte 1997-kleuren",
     "a01_onderdeel_bord.png": "★ A01-bord — af, echte 1997-kleuren",
     "a01_onderdeel_grondvlak.png": "A01-grondvlak — deels, zie uitleg",

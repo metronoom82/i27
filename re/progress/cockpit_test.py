@@ -88,6 +88,18 @@ try:
     check("  zichtbaar binnen 1 seconde", schrijftijd + t < 1.0, f"samen {(schrijftijd+t)*1000:.0f} ms")
     subprocess.run(["python3", "st.py", "counter", naam, "42", "--max", "42"],
                    cwd="/home/user/i27/re/progress", capture_output=True, timeout=15)
+    # OPRUIMEN (gerepareerd 24-12-2026): deze test zette een proefteller in de ECHTE
+    # status.json en ruimde hem niet op. Gevolg: de gebruiker zag "LIVE TEST 033910"
+    # als losse teller in zijn cockpit staan, terwijl ik beloofd had dat er 0 losse zijn.
+    # De test ruimt zijn eigen rommel nu altijd op.
+    sp = "/home/user/i27/re/progress/status.json"
+    dd = json.load(open(sp))
+    if naam in (dd.get("counters") or {}):
+        del dd["counters"][naam]
+        json.dump(dd, open(sp, "w"), indent=1)
+    st3, h3, d3, t3 = haal("/status.json")
+    check("  proefteller is weer opgeruimd",
+          (json.loads(d3).get("counters") or {}).get(naam) is None, "geen rommel achtergelaten")
 except Exception as e:
     check("live wijziging doorkomt", False, str(e))
 
