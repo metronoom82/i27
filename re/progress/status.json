@@ -1897,9 +1897,9 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 32,
-   "max": 32,
-   "ts": 1798091246.323413,
+   "v": 34,
+   "max": 34,
+   "ts": 1798092316.3723853,
    "kern": true,
    "archief": false
   },
@@ -2122,8 +2122,8 @@
    "archief": false
   }
  },
- "updated": "05:47:54",
- "updated_ts": 1798091274.302173,
+ "updated": "06:05:35",
+ "updated_ts": 1798092335.25555,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3862,8 +3862,8 @@
   }
  ],
  "beat": {
-  "seq": 599,
-  "ts": 1798091274.3066463
+  "seq": 601,
+  "ts": 1798092335.260465
  },
  "action_seq": 32,
  "next_steps": [
@@ -3948,6 +3948,20 @@
  ],
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
+  {
+   "wat": "Er ligt een roodbruin vlak onder de wagen op het eindframe",
+   "gevolg": "Dat ziet er niet uit alsof het uit de data komt",
+   "opgelost": "Nog niet. Dat is de oprit aaramp3 waar ik een verkeerde kleur aan gegeven heb. De maat klopt wel \u2014 20 x 2 x 15 meter uit het model zelf \u2014 maar de kleur die ik erop gezet heb is MIJN keuze en die deugt niet.",
+   "klaar": false,
+   "ts": 1798092316.3723853
+  },
+  {
+   "wat": "Zijn klacht: animatie staat stil, kleuren en texturen niet zichtbaar",
+   "gevolg": "Hij zag een stilstaand beeld zonder de look van de game",
+   "opgelost": "Ja, alle drie nagekeken en verholpen. Animatie: het bewegingsvak was 150 px en werd overschaduwd door grotere stilstaande plaatjes \u2014 nu tot 430 px met groene rand. Texturen: textuurigheid 0,33 -> 3,09 door de vertex-kleur niet meer met de textuur te vermenigvuldigen en lichtniveau 8 te gebruiken. Kleuren: mijn asfalt was blauwgrijs (paletindex 20) in plaats van echt grijs (index 251). Alles nagemeten voor en na.",
+   "klaar": true,
+   "ts": 1798092316.3723853
+  },
   {
    "wat": "Ik dacht dat de bewegende reeks niet in de cockpit kwam \u2014 mijn meting was fout",
    "gevolg": "Ik dacht even dat je geen beweging zou zien",

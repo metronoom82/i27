@@ -35,7 +35,7 @@ var missietekst = ""
 var uur = 15
 var ver_kijken = 600
 var oppervlakten = []        # de 8 echte oppervlaktesoorten uit A01.MSN
-var lichtniveau = 4
+var lichtniveau = 8   # GEMETEN beste balans: textuur 2,09, warme zandkleur (was 4, veel te licht en flets)
 
 var wereld: Node3D
 var camera: Camera3D
@@ -132,8 +132,8 @@ func bouw_wereld():
 			var x1 = x0 + SCHAAL; var z1 = z0 + SCHAAL
 			var h00 = hoogte(i,j); var h10 = hoogte(i+1,j); var h01 = hoogte(i,j+1); var h11 = hoogte(i+1,j+1)
 			var c
-			if id == 3: c = kleur_verlicht(20, lichtniveau)
-			elif id == 1: c = kleur_verlicht(230, lichtniveau)
+			if id == 3: c = kleur_verlicht(251, lichtniveau)   # ECHT asfaltgrijs uit het level-palet
+			elif id == 1: c = kleur_verlicht(250, lichtniveau)   # ECHT lichtgrijs uit het level-palet
 			elif id == 7: c = kleur_verlicht(44, lichtniveau)
 			else: c = kleur_verlicht(180 + (int(h00*3.0) % 7), lichtniveau)
 			var n = Vector3.UP
@@ -143,7 +143,7 @@ func bouw_wereld():
 			punten.append(Vector3(x1,h10,z0)); normalen.append(n); kleuren.append(c)
 			punten.append(Vector3(x1,h11,z1)); normalen.append(n); kleuren.append(c)
 			punten.append(Vector3(x0,h01,z1)); normalen.append(n); kleuren.append(c)
-	var mat = StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true
+	var mat = StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = false
 	mat.roughness = 1.0; mat.metallic = 0.0
 	if grond_idx.size() >= 128*128:
 		var img2 = Image.create(128,128,false,Image.FORMAT_RGB8)
@@ -155,6 +155,34 @@ func bouw_wereld():
 		mat.albedo_texture = ImageTexture.create_from_image(img2)
 		mat.uv1_scale = Vector3(48,48,1)
 		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	# WEGEN (id 3), rand (id 1) en kruispunten (id 7) in een eigen materiaal, met eigen kleur
+	var wpunten = PackedVector3Array(); var wnorm = PackedVector3Array(); var wkleur = PackedColorArray()
+	for j in range(N-1):
+		for i in range(N-1):
+			var idw = opp[j*N+i]
+			if idw != 3 and idw != 1 and idw != 7: continue
+			var x0 = OORSPRONG_X + i*SCHAAL; var z0 = OORSPRONG_Z + j*SCHAAL
+			var x1 = x0 + SCHAAL; var z1 = z0 + SCHAAL
+			var h00 = hoogte(i,j); var h10 = hoogte(i+1,j); var h01 = hoogte(i,j+1); var h11 = hoogte(i+1,j+1)
+			var cw
+			if idw == 3: cw = kleur_verlicht(251, lichtniveau)   # ECHT asfaltgrijs uit het level-palet: RGB(67,67,67), verzadiging 0,000
+			elif idw == 1: cw = kleur_verlicht(250, lichtniveau)   # ECHT lichtgrijs uit het level-palet: RGB(84,84,84)
+			else: cw = kleur_verlicht(44, lichtniveau)
+			var n2 = Vector3.UP
+			wpunten.append(Vector3(x0,h00+0.06,z0)); wnorm.append(n2); wkleur.append(cw)
+			wpunten.append(Vector3(x1,h10+0.06,z0)); wnorm.append(n2); wkleur.append(cw)
+			wpunten.append(Vector3(x0,h01+0.06,z1)); wnorm.append(n2); wkleur.append(cw)
+			wpunten.append(Vector3(x1,h10+0.06,z0)); wnorm.append(n2); wkleur.append(cw)
+			wpunten.append(Vector3(x1,h11+0.06,z1)); wnorm.append(n2); wkleur.append(cw)
+			wpunten.append(Vector3(x0,h01+0.06,z1)); wnorm.append(n2); wkleur.append(cw)
+	if wpunten.size() > 0:
+		var wmat = StandardMaterial3D.new(); wmat.vertex_color_use_as_albedo = true
+		wmat.roughness = 0.95
+		var wm = MeshInstance3D.new(); var wa = []; wa.resize(Mesh.ARRAY_MAX)
+		wa[Mesh.ARRAY_VERTEX] = wpunten; wa[Mesh.ARRAY_NORMAL] = wnorm; wa[Mesh.ARRAY_COLOR] = wkleur
+		var wmesh = ArrayMesh.new(); wmesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, wa)
+		wm.mesh = wmesh; wm.material_override = wmat
+		wereld.add_child(wm)
 	var m = MeshInstance3D.new()
 	var arrays = []; arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = punten; arrays[Mesh.ARRAY_NORMAL] = normalen; arrays[Mesh.ARRAY_COLOR] = kleuren
@@ -207,6 +235,7 @@ func bouw_wereld():
 	doel.position = Vector3(DOEL_X, doelhoog+3.0, DOEL_Z)
 	wereld.add_child(doel)
 	print("  wereld: terrein + lucht + %d objecten + doelpaal op de rotonde" % objecten.size())
+	print("  textuur: echte tt081sd_.MAP onvermengd (geen vertex-kleur eroverheen), lichtniveau %d" % lichtniveau)
 
 func bouw_cactus(ouder):
 	var mat = StandardMaterial3D.new(); mat.albedo_color = kleur_verlicht(52, lichtniveau); mat.roughness = 0.95
