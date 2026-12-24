@@ -1882,8 +1882,7 @@
    "v": 1,
    "max": 5,
    "ts": 1798083548.942424,
-   "kern": true,
-   "archief": false
+   "archief": true
   },
   "Originele 1997-materialen gekoppeld": {
    "v": 3,
@@ -1898,9 +1897,9 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 26,
-   "max": 26,
-   "ts": 1798089686.5949364,
+   "v": 27,
+   "max": 27,
+   "ts": 1798089762.4016323,
    "kern": true,
    "archief": false
   },
@@ -3938,6 +3937,20 @@
  ],
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
+  {
+   "wat": "Stap 8 \u2014 ik weet nog niet zeker wat t08.LUM precies is",
+   "gevolg": "De belichting van het level is nog niet uit de data gehaald",
+   "opgelost": "Nog niet helemaal. Ik heb vier hypothesen getest op de 65.536 bytes. De beste: een opzoektabel van 256 kleuren x 256 lichtniveaus, want dat is precies 256x256 en mijn toets gaf 3 van 3 goed. Maar als ik de getallen zelf bekijk springen ze op en neer in plaats van netjes te dalen, dus dat is NIET overtuigend. Wat ik wel gemeten heb: het gemiddelde verschil tussen buren is 38,5 \u2014 dus het is GEEN gladde kaart over het level. En t08.TBL is even groot maar deelt maar 0,47% van de bytes, dus het zijn twee verschillende tabellen. Volgende stap: de vorm van de tabel afleiden uit hoe het spel hem gebruikt.",
+   "klaar": false,
+   "ts": 1798089799.3109362
+  },
+  {
+   "wat": "Tweede poging voor het levelbeeld: de cactussen zijn nu te klein en de gebouwen zijn zwart",
+   "gevolg": "Het levelbeeld is nog niet goed genoeg om te laten zien als af",
+   "opgelost": "Nog niet. Ik sukkel met de schaal van de onderdelen. De oorzaak is dat ik gok in plaats van de ECHTE geometrie te lezen \u2014 die zit in de SGEO-chunk van de .SDF-bestanden, in blokken van 360 bytes per onderdeel. Die ga ik nu ontleden. Wat WEL af is en blijft staan: het echte wegennet met rotonde, alle 107 objecten op hun echte plek en kijkrichting, de echte lucht, de echte grondtextuur en de echte kleuren.",
+   "klaar": false,
+   "ts": 1798089762.4016323
+  },
   {
    "wat": "De cactussen in het levelbeeld zijn dunne sprieten",
    "gevolg": "Het beeld klopt niet, ook al staan de objecten wel op hun echte plek",

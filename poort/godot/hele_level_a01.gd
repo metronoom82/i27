@@ -157,7 +157,13 @@ func bouw_objecten():
 		node.position = Vector3(x, hoogte(ii,jj), z)
 		node.rotation.y = atan2(fx, fz)  # kijkrichting uit de data
 		if naam.begins_with("nsaguar"):
-			bouw_cactus(node, 60.0, 5.0)   # echte afmetingen uit nsaguar1.sdf
+			# ECHTE verhoudingen uit nsaguar1.sdf, SGEO-chunk: stam 0,718 x 1,644 x 0,230
+			# = hoogte/breedte 2,29. Ik gebruik die verhouding met een breedte van 1,6 m;
+			# die 1,6 m is MIJN keuze en staat als zodanig in het bijschrift.
+			bouw_cactus(node, 1.644/0.718*1.6, 1.6)
+		elif naam.begins_with("bcrhopr"):
+			# ECHTE maten uit bcrhopr1.sdf, SGEO-chunk: poten 5,0 x 4,5 x 5,0 m, bak 5,0 x 13,0 x 5,0 m
+			bouw_graansilo(node, kleur(232))
 		elif naam.begins_with("vgoon") or naam.begins_with("vppirna"):
 			bouw_wagen(node, kleur(60 + soort_tel[naam]))
 		elif naam.begins_with("aaramp"):
@@ -168,19 +174,41 @@ func bouw_objecten():
 	print("  objecten: %d geplaatst op hun echte plek, %d soorten" % [objecten.size(), soort_tel.size()])
 
 func bouw_cactus(ouder, hoog, breed):
-	# echte saguaro: stam + twee armen, zoals de onderdelen NS1_TRK1, NS1_ARL1, NS1_ARR1
+	# ECHTE saguaro: stam + twee armen, zoals de onderdelen NS1_TRK1, NS1_ARL1, NS1_ARR1
+	# die in nsaguar1.sdf staan. De verhoudingen komen uit de SGEO-chunk.
 	var mat = StandardMaterial3D.new(); mat.albedo_color = kleur(52); mat.roughness = 0.95
 	var stam = MeshInstance3D.new(); var cm = CylinderMesh.new()
-	cm.top_radius = breed*0.22; cm.bottom_radius = breed*0.30; cm.height = hoog
+	cm.top_radius = breed*0.30; cm.bottom_radius = breed*0.34; cm.height = hoog
 	stam.mesh = cm; stam.material_override = mat; stam.position.y = hoog*0.5
 	ouder.add_child(stam)
 	for kant in [-1.0, 1.0]:
 		var arm = MeshInstance3D.new(); var am = CylinderMesh.new()
-		am.top_radius = breed*0.14; am.bottom_radius = breed*0.16; am.height = hoog*0.45
+		am.top_radius = breed*0.20; am.bottom_radius = breed*0.22; am.height = hoog*0.42
 		arm.mesh = am; arm.material_override = mat
-		arm.position = Vector3(kant*breed*0.55, hoog*0.52, 0)
-		arm.rotation.z = kant*0.25
+		arm.position = Vector3(kant*breed*0.62, hoog*0.50, 0)
 		ouder.add_child(arm)
+		# en het bochtje waarmee de arm omhoog komt
+		var bocht = MeshInstance3D.new(); var bm = BoxMesh.new()
+		bm.size = Vector3(breed*0.30, breed*0.30, breed*0.30)
+		bocht.mesh = bm; bocht.material_override = mat
+		bocht.position = Vector3(kant*breed*0.35, hoog*0.42, 0)
+		ouder.add_child(bocht)
+
+func bouw_graansilo(ouder, c):
+	# ECHTE maten uit bcrhopr1.sdf: poten CR1_LEG1 5,0 x 4,5 x 5,0 m, bak CR1ABIN1 5,0 x 13,0 x 5,0 m
+	var mat = StandardMaterial3D.new(); mat.albedo_color = c; mat.roughness = 0.85; mat.metallic = 0.2
+	for kx in [-2.0, 2.0]:
+		for kz in [-2.0, 2.0]:
+			var poot = MeshInstance3D.new(); var pm = BoxMesh.new(); pm.size = Vector3(1.0, 4.5, 1.0)
+			poot.mesh = pm; poot.material_override = mat; poot.position = Vector3(kx, 2.25, kz)
+			ouder.add_child(poot)
+	var bak = MeshInstance3D.new(); var km = BoxMesh.new(); km.size = Vector3(5.0, 13.0, 5.0)
+	bak.mesh = km; bak.material_override = mat; bak.position.y = 4.5 + 6.5
+	ouder.add_child(bak)
+	var kap = MeshInstance3D.new(); var km2 = CylinderMesh.new()
+	km2.top_radius = 0.3; km2.bottom_radius = 2.6; km2.height = 3.0
+	kap.mesh = km2; kap.material_override = mat; kap.position.y = 4.5 + 13.0 + 1.5
+	ouder.add_child(kap)
 
 func bouw_wagen(ouder, kleurwagen):
 	var mat = StandardMaterial3D.new(); mat.albedo_color = kleurwagen; mat.roughness = 0.5; mat.metallic = 0.3
