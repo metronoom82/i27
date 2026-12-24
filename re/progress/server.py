@@ -210,11 +210,22 @@ class H(BaseHTTPRequestHandler):
                 self._send(500, "text/html; charset=utf-8",
                            ("<h1>Galerij kon niet getoond worden</h1><pre>%s</pre>" % e).encode())
         elif path == "/beelden.json":
-            namen = sorted(n for n in os.listdir(BEELDEN)
-                           if os.path.splitext(n)[1].lower() in BEELD_TYPES)
-            self._send(200, "application/json", json.dumps(
-                {"beelden": [{"naam": n, "bijschrift": BEELD_BIJSCHRIFT.get(n, "")} for n in namen]}
-            ).encode())
+            # Tijdstip en grootte erbij, zodat het cockpitpaneel op 'nieuwste eerst' kan sorteren
+            # en zelf kan zien dat er een nieuw beeld bij is gekomen (verzoek gebruiker 24-12-2026:
+            # "er zijn maar 4 screenshopt" — het paneel had een vaste lijst van vier ingebakken).
+            items = []
+            for n in sorted(os.listdir(BEELDEN)):
+                if os.path.splitext(n)[1].lower() not in BEELD_TYPES:
+                    continue
+                pad = os.path.join(BEELDEN, n)
+                try:
+                    st = os.stat(pad)
+                    ts, grootte = st.st_mtime, st.st_size
+                except OSError:
+                    ts, grootte = 0, 0
+                items.append({"naam": n, "bijschrift": BEELD_BIJSCHRIFT.get(n, ""),
+                              "ts": ts, "bytes": grootte})
+            self._send(200, "application/json", json.dumps({"beelden": items}).encode())
         elif path == "/api/ping":
             self._send(200, "application/json", json.dumps({"ok": True, "t": time.time()}).encode())
         elif path == "/api/stream":

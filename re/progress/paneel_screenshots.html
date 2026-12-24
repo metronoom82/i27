@@ -1,0 +1,126 @@
+<div id="gal_wrap" style="font:11.5px/1.4 system-ui;color:#dbe6f5;height:100%;display:flex;flex-direction:column;min-height:0">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;flex:none">
+  <span style="font-weight:700;color:#4ade80;font-size:12.5px;white-space:nowrap">🖼️ Screenshots</span>
+  <span style="display:flex;gap:4px;align-items:center">
+    <button id="gal_vorige" style="cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px">‹</button>
+    <span id="gal_teller" style="font-size:10.5px;color:#8fb3d9;white-space:nowrap">ophalen…</span>
+    <button id="gal_volgende" style="cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px">›</button>
+    <button id="gal_ververs" title="lijst opnieuw ophalen" style="cursor:pointer;background:#0a1120;color:#fbbf24;border:1px solid #1c2b45;border-radius:4px;font-size:11px;line-height:1;padding:2px 6px">↻</button>
+  </span>
+</div>
+
+<!-- TWEE NAAST ELKAAR, één rij. Hoogte wordt gemeten uit de ECHTE beschikbare ruimte. -->
+<div id="gal_raster" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-height:0"></div>
+
+<div style="margin-top:3px;text-align:center;flex:none">
+  <a href="/beelden" target="_blank" style="color:#7dd3fc;font-size:10.5px">alle beelden groot op een eigen pagina (scrolt wél) →</a>
+</div>
+</div>
+
+<script>
+(function(){
+  // Vroeger stond hier een VASTE lijst van vier beelden, met de hand opgeschreven. Gevolg: nieuwe
+  // renders kwamen er NOOIT bij — de gebruiker zag er vier terwijl er zeven waren. Nu haalt dit
+  // paneel de lijst zelf op bij /beelden.json, zodat elk nieuw beeld er vanzelf in komt.
+  var data = [];
+  var PER = 2;                       // twee naast elkaar, zoals de gebruiker vroeg
+  var pagina = 0;
+  var wrap  = document.getElementById("gal_wrap");
+  var raster= document.getElementById("gal_raster");
+  var teller= document.getElementById("gal_teller");
+  if(!wrap || !raster) return;
+  var KLEUREN = ["#4ade80","#7dd3fc","#fbbf24","#c4b5fd","#f472b6","#34d399","#fb923c"];
+  var laatsteAantal = -1;
+  var bezig = false;
+
+  function kleur(i){ return KLEUREN[i % KLEUREN.length]; }
+
+  function haalOp(){
+    if(bezig) return;
+    bezig = true;
+    fetch("/beelden.json", {cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        bezig = false;
+        var lijst = (j && j.beelden) ? j.beelden : [];
+        // nieuwste eerst, zodat een verse render meteen vooraan staat
+        lijst = lijst.slice().sort(function(a,b){ return (b.ts||0) - (a.ts||0); });
+        if(lijst.length !== laatsteAantal){
+          if(laatsteAantal >= 0 && lijst.length > laatsteAantal){
+            pagina = 0;   // er is iets nieuws bij: spring naar het begin
+          }
+          laatsteAantal = lijst.length;
+        }
+        data = lijst.map(function(b, i){
+          return {n: b.naam, t: (b.bijschrift || b.naam), k: kleur(i)};
+        });
+        var maxPag = Math.max(0, Math.ceil(data.length / PER) - 1);
+        if(pagina > maxPag) pagina = maxPag;
+        teken();
+      })
+      .catch(function(e){ bezig = false; teller.textContent = "ophalen mislukt: " + e; });
+  }
+
+  function teken(){
+    raster.innerHTML = "";
+    if(!data.length){
+      raster.innerHTML = '<div style="grid-column:1/3;color:#8fb3d9;font-size:11px;padding:8px">nog geen beelden gevonden in re/progress/beelden/</div>';
+      teller.textContent = "0 beelden";
+      return;
+    }
+    var begin = pagina * PER;
+    for(var j=begin; j<Math.min(begin+PER, data.length); j++){
+      (function(d){
+        var cel = document.createElement("div");
+        cel.style.cssText = "display:flex;flex-direction:column;min-height:0;overflow:hidden";
+        var a = document.createElement("a");
+        a.href = "/beeld/" + d.n; a.target = "_blank";
+        a.style.cssText = "display:block;flex:1;min-height:0";
+        var im = document.createElement("img");
+        im.src = "/beeld/" + d.n; im.alt = d.n; im.title = d.t;
+        im.style.cssText = "width:100%;height:100%;object-fit:contain;border:2px solid "+d.k+
+                           ";border-radius:5px;background:#000;display:block";
+        var bij = document.createElement("div");
+        bij.style.cssText = "font-size:10px;color:"+d.k+";margin-top:2px;line-height:1.25;"+
+                            "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none";
+        bij.textContent = d.t; bij.title = d.t;
+        a.appendChild(im); cel.appendChild(a); cel.appendChild(bij);
+        raster.appendChild(cel);
+      })(data[j]);
+    }
+    meet();
+  }
+
+  function meet(){
+    if(!data.length){ teller.textContent = "0 beelden"; return; }
+    var h = wrap.clientHeight;
+    var beelden = Math.min(PER, data.length - pagina*PER);
+    var van = pagina*PER + 1, tot = pagina*PER + beelden;
+    var paginas = Math.ceil(data.length / PER);
+    if(!h || h < 40){
+      teller.textContent = "beeld " + van + "–" + tot + " van " + data.length + " (ruimte onbekend)";
+      return;
+    }
+    teller.textContent = "beeld " + van + "–" + tot + " van " + data.length +
+                         " · bladzijde " + (pagina+1) + "/" + paginas +
+                         " · hoogte " + Math.max(24, h-26) + " px";
+  }
+
+  document.getElementById("gal_vorige").onclick = function(){
+    var n = Math.max(1, Math.ceil(data.length/PER));
+    pagina = (pagina - 1 + n) % n; teken();
+  };
+  document.getElementById("gal_volgende").onclick = function(){
+    var n = Math.max(1, Math.ceil(data.length/PER));
+    pagina = (pagina + 1) % n; teken();
+  };
+  document.getElementById("gal_ververs").onclick = function(){ haalOp(); };
+
+  haalOp();
+  // elke 3 seconden kijken of er een nieuw beeld bij is gekomen — dan zie je een verse render
+  // vanzelf verschijnen zonder dat je hoeft te verversen
+  if(!window.__galTimer){ window.__galTimer = 1; setInterval(haalOp, 3000); }
+  if(window.ResizeObserver){ try{ new ResizeObserver(meet).observe(wrap); }catch(e){} }
+  if(!window.__galResize3){ window.__galResize3 = 1; window.addEventListener("resize", meet); }
+})();
+</script>
