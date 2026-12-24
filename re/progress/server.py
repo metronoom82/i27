@@ -34,6 +34,9 @@ REEKS_MAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reeks")
 BEELDEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "beelden")
 BEELD_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
                ".gif": "image/gif", ".webp": "image/webp", ".ppm": "image/x-portable-pixmap"}
+GELUID_TYPES = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".ogg": "audio/ogg"}
+GELUID_MAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "geluid")
+os.makedirs(GELUID_MAP, exist_ok=True)
 os.makedirs(BEELDEN, exist_ok=True)
 
 # Bijschriften bij de beelden; onbekende namen krijgen er gewoon geen.
@@ -427,6 +430,22 @@ class H(BaseHTTPRequestHandler):
             self._send(200, "application/json", json.dumps({"ok": True, "t": time.time()}).encode())
         elif path == "/api/stream":
             self._stream()
+        elif path.startswith("/geluid/"):
+            # motor-loops uit I76.ZFS (.gpw -> .wav): beluisterbaar in de cockpit
+            naam = os.path.basename(path[len("/geluid/"):])
+            pad = os.path.join(GELUID_MAP, naam)
+            ext = os.path.splitext(naam)[1].lower()
+            if naam and os.path.isfile(pad) and ext in GELUID_TYPES:
+                with open(pad, "rb") as fh:
+                    body = fh.read()
+                self.send_response(200)
+                self.send_header("Content-Type", GELUID_TYPES[ext])
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(body)
+            else:
+                self._send(404, "text/plain", b"geluid niet gevonden")
         else:
             self._send(404, "text/plain", b"404")
 

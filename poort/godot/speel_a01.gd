@@ -81,6 +81,9 @@ var dbg_r = 999.0                 # diagnose: draaicirkel op de huidige route-pl
 var dbg_v = 27.0                   # diagnose: remtempo uit het vooruitkijk-trapje
 var wiel_hp = [100, 100, 100, 100]  # VL VR AL AR (100 uit wauto_1a.wdf, AFGELEID)
 var wiel_max = 100                  # moet boven de func-definities staan voor het laden
+var motor_speler = null             # AudioStreamPlayer met de echte engine-loop
+var start_speler = null             # AudioStreamPlayer met het startgeluid
+var motor_rpm = 1050.0              # idle (uit de exe-RE: 1050-7000, pitch = f(rpm))
 
 func _init():
 	print("=== MISSIE A01 SPEELBAAR — alles uit de data ===")
@@ -423,6 +426,26 @@ func bouw_object_sjabloon(naam, d):
 
 func bouw_wereld():
 	wereld = Node3D.new(); root.add_child(wereld)
+	# ---- MOTORGLUID (RE: sound.md — loop is mode-1, pitch = f(rpm), stock 11025 Hz mono) ----
+	# loop-keuze: de exe pakt de engsnd.dat-row per ENG-num (exe niet in het archief);
+	# de Unity-port gebruikte de VDFC size (1..6 -> eishp/eihp/einp1/eisv/eimarx/eitank).
+	# De Piranha heeft VDFC size 2 -> eihp (AFGELEID). Formule f(rpm) is VERIFIED exe-RE.
+	motor_speler = AudioStreamPlayer.new()
+	var loop = AudioStreamWAV.load_from_file("res://geluid/eihp.wav")
+	if loop:
+		loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		loop.loop_begin = 0
+		loop.loop_end = int(loop.get_length() * loop.mix_rate)
+		motor_speler.stream = loop
+		motor_speler.volume_db = -6.0
+		root.add_child(motor_speler)
+		motor_speler.play()
+	start_speler = AudioStreamPlayer.new()
+	var ign = AudioStreamWAV.load_from_file("res://geluid/esnp1.wav")
+	if ign:
+		start_speler.stream = ign
+		start_speler.volume_db = -6.0
+		root.add_child(start_speler)
 	var punten = PackedVector3Array(); var normalen = PackedVector3Array(); var kleuren = PackedColorArray()
 	# DE UV-COORDINATEN ONTBRAKEN. Zonder ARRAY_TEX_UV weet Godot niet hoe de echte
 	# zandtextuur tt081sd_.MAP over het land herhaald moet worden. Gemeten gevolg: een bruine
@@ -1205,6 +1228,18 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 		doel_snelheid = 0.0
 		rem_factor = 0.35
 	snelheid = clampf(snelheid + (doel_snelheid - snelheid)*rem_factor - rolling*2.0, 0.0, 40.0)
+	# ---- MOTORGLUID: rpm volgt de snelheid (AFGELEID spelregel), bij stil staan
+	# volgt het het gaspedaal (vrij-uitlaat). De pitch-formule is de VERIFIED exe-RE:
+	# f(Hz) = 8268.75 + 8268.75 x (rpm - 1050) / 4950, stock-loop 11025 Hz.
+	var rpm_doel = 1050.0 + 4950.0 * (snelheid / 25.0)
+	if snelheid < 1.0: rpm_doel = 1050.0 + 2200.0 * inp.gas
+	rpm_doel = clampf(rpm_doel, 850.0, 7000.0)
+	motor_rpm = lerpf(motor_rpm, rpm_doel, 0.08)
+	if frame == 0 and start_speler and start_speler.stream:
+		start_speler.play()  # startgeluid (esnp1) bij het aanzetten, daarna neemt de loop het over
+	if motor_speler and motor_speler.playing:
+		var f = 8268.75 + 8268.75 * (motor_rpm - 1050.0) / 4950.0
+		motor_speler.pitch_scale = f / 11025.0
 	# sturen: draaisnelheid afgeremd bij lage grip (uit de data) en lage snelheid
 	var stap = snelheid / 60.0 * tijdsfactor
 	# maximale draaisnelheid 0,45 rad per frame (26 graden bij tijdsfactor 40) — de eerste
@@ -1295,5 +1330,5 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	elif schade >= 100.0:
 		melding = "MISSIE MISLUKT — total loss. \"Wow. Let that be a lesson to you: Learn to drive right.\""
 	if praten:
-		print("  %sframe %2d: x=%.0f z=%.0f  id=%d grip=%.2f  snelheid %.1f m/s  r=%.0f v%.0f  doel op %.0f m  %s" %
-			[proef_naam if proef_naam != "" else "", frame+1, wagen_x, wagen_z, id, grip, snelheid, minf(dbg_r,999.0), minf(dbg_v,27.0), afstand_tot_doel, melding])
+		print("  %sframe %2d: x=%.0f z=%.0f  id=%d grip=%.2f  snelheid %.1f m/s  r=%.0f v%.0f rpm=%d  doel op %.0f m  %s" %
+			[proef_naam if proef_naam != "" else "", frame+1, wagen_x, wagen_z, id, grip, snelheid, minf(dbg_r,999.0), minf(dbg_v,27.0), int(motor_rpm), afstand_tot_doel, melding])
