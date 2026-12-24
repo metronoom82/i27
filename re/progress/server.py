@@ -37,6 +37,7 @@ BEELD_BIJSCHRIFT = {
     "kaart_a01.png": "A01 als platte kaart, uit onze eigen C++-renderer. Dit draaide de gebruiker ook op Windows; controlesom 61EC319911244EB7, twee keer identiek aan Linux.",
     "iso_a01.png": "A01 isometrisch, 1400 x 900. Ook op Windows gedraaid door de gebruiker; controlesom BF2FEDDCC3A3458F, twee keer identiek aan Linux.",
     "osmesa_bewijs.png": "Het allereerste bewijs dat deze omgeving pixels kan renderen: groene en rode driehoek op blauw, 320 x 200, llvmpipe OpenGL 4.5. 13 controles groen.",
+    "model_1997_oprit.png": "★ ORIGINEEL 1997-MODEL UIT INTERSTATE '76. De oprit 'aaramp3' die echt in missie A01 staat — niet nagebouwd, de echte geometrie uit I76.ZFS. 20,0 x 2,0 x 15,0 meter, 28 hoekpunten, 8 vlakken, 36 driehoeken, drie originele materialen (AA_1RMF3, AA_1RML3, AA_1RMT3). Uitgepakt met onze eigen RE-code en gerenderd door Godot. De VORM is 100% origineel; de kleuren zijn nog van ons (eigen palet per materiaalnaam).",
 }
 
 GALLERIJLINK = """<!doctype html>
