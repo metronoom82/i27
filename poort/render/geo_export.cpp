@@ -159,6 +159,52 @@ int main(int argc, char** argv) {
         aantalModellen++; aantalHoek += hoek; aantalVlakken += (int)vlakken.size();
     }
     json += "\n  ],\n";
+
+    // ---- ORIGINELE 1997-KLEUREN erbij zoeken (RE 24-12-2026) ----
+    // Een materiaal heet in het model bv "AA_1RMF3"; dat bestaat als .vqm-bestand in
+    // <object>m.pak, met een index in <object>m.pix. Zo'n .vqm begint met de paletnaam
+    // (hier AMBIENT.CBK) gevolgd door 16-bits waarden die INDEXEN in dat palet zijn.
+    {
+        std::string mpixNaam = object + "m.pix", mpakNaam = object + "m.pak";
+        const ZfsEntry* mpix = z.find(mpixNaam);
+        const ZfsEntry* mpak = z.find(mpakNaam);
+        const ZfsEntry* pal  = z.find("AMBIENT.CBK");
+        json += "  \"kleuren\": {\n";
+        bool eersteKleur = true;
+        if (mpix && mpak && pal) {
+            Bytes mi = z.read(*mpix), ma = z.read(*mpak), pb = z.read(*pal);
+            std::string mt((const char*)mi.data(), mi.size());
+            size_t pos2 = mt.find('\n'); pos2 = (pos2 == std::string::npos) ? 0 : pos2 + 1;
+            while (pos2 < mt.size()) {
+                size_t en = mt.find('\n', pos2); if (en == std::string::npos) en = mt.size();
+                std::string regel = mt.substr(pos2, en - pos2); pos2 = en + 1;
+                char nm[64]; long off = 0, gr = 0;
+                if (std::sscanf(regel.c_str(), "%63s %ld %ld", nm, &off, &gr) < 3) continue;
+                if (gr < 24 || off < 0 || (size_t)(off + gr) > ma.size()) continue;
+                std::string materiaal = nm;
+                { auto dp = materiaal.rfind('.'); if (dp != std::string::npos) materiaal = materiaal.substr(0, dp); }
+                size_t o = (size_t)off + 24;          // na: 4 + 4 + 12 (paletnaam) + 4
+                double sr = 0, sg = 0, sb = 0; int geteld = 0;
+                while (o + 2 <= (size_t)(off + gr)) {
+                    uint16_t w; memcpy(&w, ma.data() + o, 2); o += 2;
+                    uint32_t idx = w & 0xFFF;          // 12-bits index
+                    size_t po = 4 + (size_t)idx * 16;  // palet = 4096 kleuren van 16 bytes
+                    if (po + 3 <= pb.size()) { sr += pb.data()[po]; sg += pb.data()[po+1]; sb += pb.data()[po+2]; geteld++; }
+                }
+                if (geteld) {
+                    int r = (int)(sr / geteld), g = (int)(sg / geteld), b = (int)(sb / geteld);
+                    char hb[16]; std::snprintf(hb, sizeof hb, "#%02X%02X%02X", r, g, b);
+                    if (!eersteKleur) json += ",\n";
+                    json += "    \"" + materiaal + "\": { \"hex\": \"" + hb +
+                            "\", \"rgb\": [" + std::to_string(r) + ", " + std::to_string(g) + ", " + std::to_string(b) +
+                            "], \"waarden\": " + std::to_string(geteld) + ", \"bron\": \"AMBIENT.CBK (1997)\" }";
+                    eersteKleur = false;
+                }
+            }
+        }
+        json += "\n  },\n";
+    }
+
     json += "  \"totalen\": { \"modellen\": " + std::to_string(aantalModellen) +
             ", \"hoekpunten\": " + std::to_string(aantalHoek) +
             ", \"vlakken\": " + std::to_string(aantalVlakken) +

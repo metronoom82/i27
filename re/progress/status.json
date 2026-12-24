@@ -1932,10 +1932,15 @@
    "v": 3,
    "max": 3,
    "ts": 1798083119.3319628
+  },
+  "1997-model in ORIGINELE kleuren in beeld": {
+   "v": 1,
+   "max": 1,
+   "ts": 1798083186.137857
   }
  },
- "updated": "03:31:59",
- "updated_ts": 1798083119.4127963,
+ "updated": "03:33:06",
+ "updated_ts": 1798083186.139237,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3674,13 +3679,13 @@
   }
  ],
  "beat": {
-  "seq": 515,
-  "ts": 1798083119.416951
+  "seq": 516,
+  "ts": 1798083186.1438417
  },
  "action_seq": 32,
  "next_steps": [
   {
-   "tekst": "Uitzoeken hoe 1997 kleuren opsloeg \u2014 GEKRAAKT",
+   "tekst": "Hoe 1997 kleuren opsloeg \u2014 gekraakt",
    "status": "af"
   },
   {
@@ -3688,12 +3693,16 @@
    "status": "af"
   },
   {
-   "tekst": "Op het model leggen in Godot",
-   "status": "nu"
+   "tekst": "Op het model gelegd in Godot \u2014 STAAT IN BEELD",
+   "status": "af"
   },
   {
    "tekst": "Nieuw plaatje in de cockpit",
-   "status": "open"
+   "status": "af"
+  },
+  {
+   "tekst": "Meer onderdelen van A01 in beeld (4 te gaan)",
+   "status": "nu"
   }
  ],
  "poort_fasen": [
@@ -3720,17 +3729,17 @@
   {
    "naam": "Een echt 1997-model in beeld",
    "status": "af",
-   "bewijs": "aaramp3, 36 driehoeken, 3 originele materialen"
+   "bewijs": "aaramp3, 36 driehoeken"
   },
   {
    "naam": "Originele 1997-kleuren erop",
-   "status": "bezig",
-   "bewijs": "nu mee bezig"
+   "status": "af",
+   "bewijs": "asfalt #767977, beton #C9C9CA, zand #B5B591 uit AMBIENT.CBK"
   },
   {
    "naam": "Meer onderdelen van A01 in beeld",
-   "status": "open",
-   "bewijs": "4 van de 5 beschikbare nog te doen"
+   "status": "bezig",
+   "bewijs": "1 van 5 beschikbare staat er, 4 te gaan"
   },
   {
    "naam": "Rijden \u2014 wagen over dit terrein",

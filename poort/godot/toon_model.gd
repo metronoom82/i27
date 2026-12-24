@@ -9,14 +9,14 @@ extends SceneTree
 #   godot --display-driver headless --rendering-driver opengl3 --fixed-fps 60 --script toon_model.gd
 
 const JSON_PAD = "res://aaramp3.json"
-const PNG_UIT  = "res://model_1997_in_beeld.png"
+const PNG_UIT  = "res://model_1997_echte_kleuren.png"
 
 var frames = 0
 var klaar = false
 var meta = {}
 
 func _initialize():
-	print("== ECHT 1997-MODEL IN BEELD — origineel uit Interstate '76 ==")
+	print("== ECHT 1997-MODEL MET DE ORIGINELE 1997-KLEUREN ==")
 	var f = FileAccess.open(JSON_PAD, FileAccess.READ)
 	if f == null:
 		print("  FOUT: kan ", JSON_PAD, " niet lezen")
@@ -36,12 +36,25 @@ func _initialize():
 	print("  vlakken       : ", tot["vlakken"])
 	print("  vlakpunten    : ", tot["vlakpunten"])
 
-	# ---- kleuren per materiaalnaam: elke 1997-materiaalnaam krijgt een eigen, vaste kleur ----
-	var palet = {
-		"AA_1RMF3": Color(0.85, 0.55, 0.25),   # vloer/dek — zandkleur
-		"AA_1RML3": Color(0.30, 0.60, 0.85),   # zijkant — blauw
-		"AA_1RMT3": Color(0.75, 0.78, 0.80),   # bovenkant — licht grijs
-	}
+	# ---- DE ORIGINELE 1997-KLEUREN, uit het palet AMBIENT.CBK ----
+	# Vroeger stond hier een eigen, verzonnen palet van mij (bruin/blauw/grijs). Nu komen de
+	# kleuren uit het spel zelf: elk materiaal (.vqm) bevat indexen in AMBIENT.CBK, en onze
+	# export rekent daar de echte gemiddelde kleur van uit. Valt iets weg, dan pas grijpen we terug.
+	var palet = {}
+	var bron_kleuren = meta.get("kleuren", {})
+	for naam in bron_kleuren.keys():
+		var rgb = bron_kleuren[naam].get("rgb", null)
+		if rgb != null and rgb.size() >= 3:
+			palet[naam] = Color(float(rgb[0]) / 255.0, float(rgb[1]) / 255.0, float(rgb[2]) / 255.0)
+			print("  originele kleur ", naam, " -> ", bron_kleuren[naam].get("hex", "?"),
+				  "  (", bron_kleuren[naam].get("bron", "?"), ")")
+	if palet.is_empty():
+		print("  LET OP: geen originele kleuren gevonden — terugval op eigen palet")
+		palet = {
+			"AA_1RMF3": Color(0.85, 0.55, 0.25),
+			"AA_1RML3": Color(0.30, 0.60, 0.85),
+			"AA_1RMT3": Color(0.75, 0.78, 0.80),
+		}
 
 	# ---- bouw één mesh uit alle modellen ----
 	var oppervlakken = {}   # materiaalnaam -> { punten: [], normalen: [], kleuren: [] }

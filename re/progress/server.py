@@ -34,6 +34,7 @@ os.makedirs(BEELDEN, exist_ok=True)
 BEELD_BIJSCHRIFT = {
     # Gewone taal, geen vaktermen (verzoek gebruiker 24-12-2026: bij elk plaatje één regel
     # gewone taal: wat het is, en of het af is).
+    "model_1997_echte_kleuren.png": "★ ORIGINEEL 1997-MODEL IN ORIGINELE KLEUREN — af. De oprit 'aaramp3' uit missie A01, met de kleuren die Interstate '76 er in 1997 zelf op legde. Grijs asfalt van boven (#767977), lichtgrijs beton aan de zijkant (#C9C9CA), zandkleurige onderrand (#B5B591). Die kleuren komen uit het originele palet AMBIENT.CBK in I76.ZFS — 4096 kleuren, door ons ontleed. Niet geraden, niet verzonnen.",
     "model_1997_oprit.png": "★ ECHT 1997-MODEL — af. Dit is de oprit uit missie A01, precies zoals hij in 1997 in het spel zat. Niet nagebouwd: de echte vorm uit het originele archief. De kleuren zijn nog van ons; die van 1997 komen hierna.",
     "a01_in_beeld.png": "Missie A01 — af. Het echte terrein uit 1997, 1920 bij 1920 meter. Groen is gras, wit is de weg, rood is waar je niet kunt rijden.",
     "godot_render_bewijs.png": "Bewijs dat Godot hier zelf kan tekenen — af. Een rode doos, een groene bol en een grijze vloer, met licht en schaduw.",
@@ -46,6 +47,7 @@ BEELD_BIJSCHRIFT = {
 # Korte tekst voor IN het cockpitpaneel. De gebruiker was eerder stellig: er mag NIETS afgekapt
 # worden. De lange uitleg staat op de galerijpagina (/beelden); hier alleen één korte regel.
 BEELD_KORT = {
+    "model_1997_echte_kleuren.png": "★ Echt 1997-model, ECHTE kleuren — af",
     "model_1997_oprit.png": "★ Echt 1997-model — af",
     "a01_in_beeld.png": "Missie A01, echt terrein — af",
     "godot_render_bewijs.png": "Godot tekent zelf — af",
