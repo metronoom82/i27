@@ -3385,6 +3385,14 @@
    "text": "SCROLLEN IN HET PNG-VAK OPGELOST \u2014 twee oplossingen naast elkaar. (1) IN DE COCKPIT: een carrousel die EEN beeld tegelijk toont, met vaste hoogte 30vh en object-fit:contain, dus hij past ALTIJD \u2014 nooit scrollen of afkappen. Bladeren met knoppen \u2039 \u203a, of klikken op de miniaturen eronder, of op het beeld voor volle grootte. Met een nagebouwde DOM hier in node ECHT getest: start op beeld 1 van 4, en volgende/volgende/volgende/volgende/vorige leveren exact de juiste beelden op inclusief het rondgaan van 4 terug naar 1 \u2014 5 van 5 stappen goed. (2) APARTE GALERIJ op /beelden: volwaardige pagina die WEL scrolt, met alle beelden groot op een rij, bijschrift erbij, klikbaar voor volle grootte en een teruglink naar de cockpit. Onderweg drie echte fouten gevonden en verholpen: (a) renderPanels gooide 4x per seconde ALLE panelen weg en bouwde ze opnieuw op \u2014 daardoor zou elke carrousel steeds terugspringen naar beeld 1 en flikkerde het scherm. Nu onthoudt elk paneel een vingerafdruk van zijn inhoud en wordt alleen getekend wat echt veranderd is; de rest blijft staan inclusief zijn toestand. (b) De galerij gaf HTTP 000: mijn HTML-sjabloon gebruikte %-opmaak terwijl de CSS vol '100%' stond -> ValueError: unsupported format character ';'. Nu .replace() i.p.v. % , plus een vangnet dat netjes meldt wat er misging in plaats van een stille 000. (c) st.py panel-html las nooit uit stdin (al eerder gemeld). ALLES GETEST: /beelden HTTP 200 met 6 kaarten en 6 bijschriften, /beelden.json 200, alle vier de PNG's 200 met image/png, carrousel-HTML compleet met 2 knoppen en miniaturen.",
    "detail": "",
    "dt": 224.06
+  },
+  {
+   "t": "02:49:45",
+   "ts": 1798080585.693376,
+   "kind": "note",
+   "text": "PLAATJES KLEINER ZODAT ER 2 NAAST ELKAAR PASSEN \u2014 verzoek uitgevoerd. Het probleem was dat ik height:30vh had gebruikt terwijl het paneel lager was dan 30% van je scherm, waardoor je maar 40% van \u00e9\u00e9n beeld zag. Nu: TWEE beelden naast elkaar op \u00e9\u00e9n rij, met bladeren per paar via \u2039 en \u203a. De beeldhoogte wordt niet meer geraden maar in de BROWSER zelf opgemeten uit de werkelijk beschikbare ruimte van het paneel (wrap.clientHeight), inclusief een ResizeObserver die opnieuw meet als je het venster versleept. GETEST met een nagebouwde DOM op drie formaten: paneel 300 px -> 2 cellen, hoogte 274 px; paneel 150 px -> 2 cellen, hoogte 124 px; bladeren 1-2 -> 3-4 -> terug naar 1-2 -> 3-4 klopt allemaal. (Eerste testuitkomst zei ten onrechte 'er klopt iets niet' doordat mijn eigen testassert na de laatste klik nog naar het verkeerde paar keek; de code deugde, assert gecorrigeerd.) DAARNAAST TWEE OORZAKEN WEG: (1) de panelen hadden GEEN vaste hoogte (grid-auto-rows stond op max-content), dus ze groeiden mee met hun inhoud en het vak kapte ze alsnog af \u2014 nu vaste rijhoogte minmax(0,1fr) en .body vult de resterende ruimte. (2) Het panelenvak zelf is hoger gemaakt (1.28fr -> 1.62fr) omdat daar de screenshots staan. Bijschriften zijn ingekort tot \u00e9\u00e9n regel zodat er meer hoogte overblijft voor de plaatjes zelf.",
+   "detail": "",
+   "dt": 205.7
   }
  ],
  "counters": {
@@ -3652,9 +3660,9 @@
    "ts": 1798080155.8237178
   },
   "Cockpitfouten vandaag gevonden en gerepareerd": {
-   "v": 8,
-   "max": 8,
-   "ts": 1798080379.9395993
+   "v": 9,
+   "max": 9,
+   "ts": 1798080585.6411273
   },
   "Screenshots te zien zonder scrollen": {
    "v": 2,
@@ -3665,10 +3673,20 @@
    "v": 5,
    "max": 5,
    "ts": 1798080379.8898795
+  },
+  "Screenshots naast elkaar die passen": {
+   "v": 2,
+   "max": 2,
+   "ts": 1798080585.53459
+  },
+  "Layout-tests met nagebouwde DOM geslaagd": {
+   "v": 3,
+   "max": 3,
+   "ts": 1798080585.5881371
   }
  },
- "updated": "02:46:19",
- "updated_ts": 1798080379.9927173,
+ "updated": "02:49:45",
+ "updated_ts": 1798080585.695015,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -5740,19 +5758,26 @@
    "kind": "note",
    "text": "SCROLLEN IN HET PNG-VAK OPGELOST \u2014 twee oplossingen naast elkaar. (1) IN DE COCKPIT: een carrousel die EEN beeld tegelijk toont, met vaste hoogte 30vh en object-fit:contain, dus hij past ALTIJD \u2014 nooit scrollen of afkappen. Bladeren met knoppen \u2039 \u203a, of klikken op de miniaturen eronder, of op het beeld voor volle grootte. Met een nagebouwde DOM hier in node ECHT getest: start op beeld 1 van 4, en volgende/volgende/volgende/volgende/vorige leveren exact de juiste beelden op inclusief het rondgaan van 4 terug naar 1 \u2014 5 van 5 stappen goed. (2) APARTE GALERIJ op /beelden: volwaardige pagina die WEL scrolt, met alle beelden groot op een rij, bijschrift erbij, klikbaar voor volle grootte en een teruglink naar de cockpit. Onderweg drie echte fouten gevonden en verholpen: (a) renderPanels gooide 4x per seconde ALLE panelen weg en bouwde ze opnieuw op \u2014 daardoor zou elke carrousel steeds terugspringen naar beeld 1 en flikkerde het scherm. Nu onthoudt elk paneel een vingerafdruk van zijn inhoud en wordt alleen getekend wat echt veranderd is; de rest blijft staan inclusief zijn toestand. (b) De galerij gaf HTTP 000: mijn HTML-sjabloon gebruikte %-opmaak terwijl de CSS vol '100%' stond -> ValueError: unsupported format character ';'. Nu .replace() i.p.v. % , plus een vangnet dat netjes meldt wat er misging in plaats van een stille 000. (c) st.py panel-html las nooit uit stdin (al eerder gemeld). ALLES GETEST: /beelden HTTP 200 met 6 kaarten en 6 bijschriften, /beelden.json 200, alle vier de PNG's 200 met image/png, carrousel-HTML compleet met 2 knoppen en miniaturen.",
    "detail": ""
+  },
+  {
+   "ts": 1798080585.693376,
+   "t": "02:49:45",
+   "kind": "note",
+   "text": "PLAATJES KLEINER ZODAT ER 2 NAAST ELKAAR PASSEN \u2014 verzoek uitgevoerd. Het probleem was dat ik height:30vh had gebruikt terwijl het paneel lager was dan 30% van je scherm, waardoor je maar 40% van \u00e9\u00e9n beeld zag. Nu: TWEE beelden naast elkaar op \u00e9\u00e9n rij, met bladeren per paar via \u2039 en \u203a. De beeldhoogte wordt niet meer geraden maar in de BROWSER zelf opgemeten uit de werkelijk beschikbare ruimte van het paneel (wrap.clientHeight), inclusief een ResizeObserver die opnieuw meet als je het venster versleept. GETEST met een nagebouwde DOM op drie formaten: paneel 300 px -> 2 cellen, hoogte 274 px; paneel 150 px -> 2 cellen, hoogte 124 px; bladeren 1-2 -> 3-4 -> terug naar 1-2 -> 3-4 klopt allemaal. (Eerste testuitkomst zei ten onrechte 'er klopt iets niet' doordat mijn eigen testassert na de laatste klik nog naar het verkeerde paar keek; de code deugde, assert gecorrigeerd.) DAARNAAST TWEE OORZAKEN WEG: (1) de panelen hadden GEEN vaste hoogte (grid-auto-rows stond op max-content), dus ze groeiden mee met hun inhoud en het vak kapte ze alsnog af \u2014 nu vaste rijhoogte minmax(0,1fr) en .body vult de resterende ruimte. (2) Het panelenvak zelf is hoger gemaakt (1.28fr -> 1.62fr) omdat daar de screenshots staan. Bijschriften zijn ingekort tot \u00e9\u00e9n regel zodat er meer hoogte overblijft voor de plaatjes zelf.",
+   "detail": ""
   }
  ],
  "panels": [
   {
    "id": "p-screenshots",
-   "title": "Gerenderde screenshots \u2014 blader met \u2039 \u203a",
+   "title": "Gerenderde screenshots \u2014 2 naast elkaar, blader met \u2039 \u203a",
    "type": "custom",
    "data": null,
    "span": 2,
    "order": 1,
    "ts": 1798080119.872719,
    "t": "02:41:59",
-   "html": "<div style=\"font:12.5px/1.5 system-ui;color:#dbe6f5\">\n<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:6px\">\n  <span style=\"font-weight:700;color:#4ade80;font-size:14px\">\ud83d\uddbc\ufe0f Gerenderde screenshots</span>\n  <span style=\"font-size:11px;color:#8fb3d9\" id=\"gal_teller\">\u2014</span>\n</div>\n\n<!-- E\u00e9n beeld tegelijk, vaste hoogte in vh -> past ALTIJD, nooit scrollen of afkappen -->\n<div style=\"display:flex;gap:8px;align-items:stretch\">\n  <button id=\"gal_vorige\" style=\"flex:none;width:2.4em;font-size:18px;cursor:pointer;\n    background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:6px\">\u2039</button>\n\n  <div style=\"flex:1;min-width:0;text-align:center\">\n    <a id=\"gal_link\" href=\"/beeld/a01_in_beeld.png\" target=\"_blank\" style=\"display:block\">\n      <img id=\"gal_beeld\" src=\"/beeld/a01_in_beeld.png\" alt=\"\"\n           style=\"max-width:100%;height:30vh;object-fit:contain;border:2px solid #fbbf24;\n                  border-radius:6px;background:#000;display:block;margin:0 auto\">\n    </a>\n    <div id=\"gal_bijschrift\" style=\"font-size:11.5px;color:#fcd9a0;margin-top:5px;min-height:2.6em\"></div>\n  </div>\n\n  <button id=\"gal_volgende\" style=\"flex:none;width:2.4em;font-size:18px;cursor:pointer;\n    background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:6px\">\u203a</button>\n</div>\n\n<!-- miniaturen om direct te kiezen -->\n<div id=\"gal_mini\" style=\"display:flex;gap:6px;justify-content:center;margin-top:7px;flex-wrap:nowrap\"></div>\n\n<div style=\"margin-top:6px;text-align:center\">\n  <a href=\"/beelden\" target=\"_blank\" style=\"color:#7dd3fc;font-size:11.5px\">volledige galerij op een eigen pagina (scrolt w\u00e9l) \u2192</a>\n</div>\n</div>\n\n<script>\n(function(){\n  var data = [\n    {n:\"a01_in_beeld.png\", t:\"Missie A01 \u2014 het echte 1997-terrein. 1920x1920 m, hoogte 2,7..320 m, 72.962 driehoeken. Rood = impassable-vlag (bit 12), groen = gras, wit = weg.\", k:\"#fbbf24\"},\n    {n:\"godot_render_bewijs.png\", t:\"Godot 4.4.1 rendert zelf: rode doos, groene bol, grijze vloer met licht en schaduw. OpenGL 4.5 via OSMesa/llvmpipe, zonder X11 of EGL.\", k:\"#4ade80\"},\n    {n:\"kaart_a01.png\", t:\"A01 als platte kaart uit onze eigen C++-renderer. Ook op Windows gedraaid; controlesom 61EC319911244EB7, 2x identiek aan Linux.\", k:\"#7dd3fc\"},\n    {n:\"iso_a01.png\", t:\"A01 isometrisch, 1400x900. Ook op Windows gedraaid; controlesom BF2FEDDCC3A3458F, 2x identiek aan Linux.\", k:\"#c4b5fd\"}\n  ];\n  var i = 0;\n  var beeld = document.getElementById(\"gal_beeld\");\n  var link  = document.getElementById(\"gal_link\");\n  var bij   = document.getElementById(\"gal_bijschrift\");\n  var teller= document.getElementById(\"gal_teller\");\n  var mini  = document.getElementById(\"gal_mini\");\n  if(!beeld) return;\n\n  function toon(){\n    var d = data[i];\n    beeld.src = \"/beeld/\" + d.n;\n    beeld.style.borderColor = d.k;\n    link.href = \"/beeld/\" + d.n;\n    bij.textContent = d.t;\n    bij.style.color = d.k;\n    teller.textContent = \"beeld \" + (i+1) + \" van \" + data.length + \" \u00b7 klik voor volle grootte\";\n    var knopen = mini.querySelectorAll(\"img\");\n    for(var j=0;j<knopen.length;j++){\n      knopen[j].style.borderColor = (j===i) ? d.k : \"#1c2b45\";\n      knopen[j].style.opacity = (j===i) ? \"1\" : \".55\";\n    }\n  }\n  for(var j=0;j<data.length;j++){\n    (function(idx){\n      var im = document.createElement(\"img\");\n      im.src = \"/beeld/\" + data[idx].n;\n      im.title = data[idx].n;\n      im.style.cssText = \"width:3.6em;height:2.5em;object-fit:cover;border:2px solid #1c2b45;\"+\n                         \"border-radius:4px;cursor:pointer;background:#000;opacity:.55\";\n      im.onclick = function(){ i = idx; toon(); };\n      mini.appendChild(im);\n    })(j);\n  }\n  document.getElementById(\"gal_vorige\").onclick  = function(){ i = (i - 1 + data.length) % data.length; toon(); };\n  document.getElementById(\"gal_volgende\").onclick= function(){ i = (i + 1) % data.length; toon(); };\n  toon();\n})();\n</script>"
+   "html": "<div id=\"gal_wrap\" style=\"font:11.5px/1.4 system-ui;color:#dbe6f5;height:100%;display:flex;flex-direction:column;min-height:0\">\n<div style=\"display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;flex:none\">\n  <span style=\"font-weight:700;color:#4ade80;font-size:12.5px;white-space:nowrap\">\ud83d\uddbc\ufe0f Screenshots</span>\n  <span style=\"display:flex;gap:4px;align-items:center\">\n    <button id=\"gal_vorige\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u2039</button>\n    <span id=\"gal_teller\" style=\"font-size:10.5px;color:#8fb3d9;white-space:nowrap\">\u2014</span>\n    <button id=\"gal_volgende\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u203a</button>\n  </span>\n</div>\n\n<!-- TWEE NAAST ELKAAR, \u00e9\u00e9n rij. Hoogte wordt gemeten uit de ECHTE beschikbare ruimte. -->\n<div id=\"gal_raster\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-height:0\"></div>\n\n<div style=\"margin-top:3px;text-align:center;flex:none\">\n  <a href=\"/beelden\" target=\"_blank\" style=\"color:#7dd3fc;font-size:10.5px\">alle beelden groot op een eigen pagina (scrolt w\u00e9l) \u2192</a>\n</div>\n</div>\n\n<script>\n(function(){\n  var data = [\n    {n:\"a01_in_beeld.png\", t:\"A01 \u2014 echt 1997-terrein. 1920x1920 m, h 2,7..320 m. Rood=impassable-vlag, groen=gras, wit=weg.\", k:\"#fbbf24\"},\n    {n:\"godot_render_bewijs.png\", t:\"Godot 4.4.1 rendert zelf. OpenGL 4.5 via OSMesa/llvmpipe.\", k:\"#4ade80\"},\n    {n:\"kaart_a01.png\", t:\"A01 platte kaart, eigen C++-renderer. Windows=Linux, som 61EC319911244EB7.\", k:\"#7dd3fc\"},\n    {n:\"iso_a01.png\", t:\"A01 isometrisch 1400x900. Windows=Linux, som BF2FEDDCC3A3458F.\", k:\"#c4b5fd\"}\n  ];\n  var PER = 2;                                  // twee naast elkaar\n  var pagina = 0;\n  var wrap  = document.getElementById(\"gal_wrap\");\n  var raster= document.getElementById(\"gal_raster\");\n  var teller= document.getElementById(\"gal_teller\");\n  if(!wrap || !raster) return;\n\n  function teken(){\n    raster.innerHTML = \"\";\n    var begin = pagina * PER;\n    for(var j=begin; j<Math.min(begin+PER, data.length); j++){\n      (function(d){\n        var cel = document.createElement(\"div\");\n        cel.style.cssText = \"display:flex;flex-direction:column;min-height:0;overflow:hidden\";\n        var a = document.createElement(\"a\");\n        a.href = \"/beeld/\" + d.n; a.target = \"_blank\";\n        a.style.cssText = \"display:block;flex:1;min-height:0\";\n        var im = document.createElement(\"img\");\n        im.src = \"/beeld/\" + d.n; im.alt = d.n; im.title = d.t;\n        im.style.cssText = \"width:100%;height:100%;object-fit:contain;border:2px solid \"+d.k+\n                           \";border-radius:5px;background:#000;display:block\";\n        var bij = document.createElement(\"div\");\n        bij.style.cssText = \"font-size:10px;color:\"+d.k+\";margin-top:2px;line-height:1.25;\"+\n                            \"overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none\";\n        bij.textContent = d.t; bij.title = d.t;\n        a.appendChild(im); cel.appendChild(a); cel.appendChild(bij);\n        raster.appendChild(cel);\n      })(data[j]);\n    }\n    meet();\n  }\n  function meet(){\n    var h = wrap.clientHeight;\n    if(!h || h < 40){ teller.textContent = \"ruimte onbekend\"; return; }\n    var beelden = Math.min(PER, data.length - pagina*PER);\n    teller.textContent = \"beeld \" + (pagina*PER+1) + \"\u2013\" + (pagina*PER+beelden) +\n                         \" van \" + data.length + \" \u00b7 hoogte \" + Math.max(24, h-26) + \" px\";\n  }\n  document.getElementById(\"gal_vorige\").onclick = function(){\n    pagina = (pagina - 1 + Math.ceil(data.length/PER)) % Math.ceil(data.length/PER); teken();\n  };\n  document.getElementById(\"gal_volgende\").onclick = function(){\n    pagina = (pagina + 1) % Math.ceil(data.length/PER); teken();\n  };\n  teken();\n  if(window.ResizeObserver){ try{ new ResizeObserver(meet).observe(wrap); }catch(e){} }\n  if(!window.__galResize2){ window.__galResize2 = 1; window.addEventListener(\"resize\", meet); }\n})();\n</script>"
   },
   {
    "id": "p-volgende-stappen",
@@ -5791,8 +5816,8 @@
   }
  ],
  "beat": {
-  "seq": 438,
-  "ts": 1798080379.99743
+  "seq": 442,
+  "ts": 1798080585.700716
  },
  "action_seq": 32
 }
