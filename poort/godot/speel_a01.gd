@@ -79,6 +79,8 @@ var pantser = []                  # 8 pantserzones uit de .vcf (600 per zone bij
 var pantser_max = 0               # som van de 8 zones (4800); AFGELEID totaal
 var dbg_r = 999.0                 # diagnose: draaicirkel op de huidige route-plek
 var dbg_v = 27.0                   # diagnose: remtempo uit het vooruitkijk-trapje
+var wiel_hp = [100, 100, 100, 100]  # VL VR AL AR (100 uit wauto_1a.wdf, AFGELEID)
+var wiel_max = 100                  # moet boven de func-definities staan voor het laden
 
 func _init():
 	print("=== MISSIE A01 SPEELBAAR — alles uit de data ===")
@@ -113,7 +115,7 @@ func _init():
 	# 1) BOTSING: van het zand recht op de geparkeerde auto (vgoon1 op 1598, 49682)
 	vlag_aanrijdingen = 0; bots_aanrijdingen = 0
 	await proef_rit("bots", 1598.0, 49674.0, 0.0, 14, 10.0, 1.0)
-	print("=== proef BOTSING: %d klap(pen), pantser per zone na de proef: %s (totaal %.0f%%) ===" % [bots_aanrijdingen, pantser, schade_perc()])
+	print("=== proef BOTSING: %d klap(pen), pantser per zone: %s, wielen [VL,VR,AL,AR]: %s ===" % [bots_aanrijdingen, pantser, wiel_hp])
 	# 2) IMPASSABLE-VLAG: vanaf de weg richting de geblokkeerde cel bij (1532, 49238)
 	var vlag_begin = vlag_aanrijdingen
 	await proef_rit("vlag", 1541.0, 49235.5, -1.34, 12, 10.0, 1.0)
@@ -179,6 +181,9 @@ func lees_alles():
 		pantser_max = 0
 		for v in vj["pantser_zones"]:
 			pantser.append(int(v)); pantser_max += int(v)
+		if vj.has("onderdelen") and vj["onderdelen"].get("wiel_hp") != null:
+			wiel_max = int(vj["onderdelen"]["wiel_hp"])
+			wiel_hp = [wiel_max, wiel_max, wiel_max, wiel_max]
 		var wn = []
 		for w in vj["wapens"]: wn.append(str(w["naam"]) + " (" + str(w["schade_per_schot"]) + ")")
 		print("  voertuig: %s — pantser %d in 8 zones, wapens: %s" % [voertuig_naam, pantser_max, ", ".join(wn)])
@@ -622,6 +627,7 @@ func proef_rit(naam, sx, sz, hoek, aantal, factor, gasvast, stuurvast = 0.0):
 	wagen_x = sx; wagen_z = sz; wagen_hoek = hoek
 	snelheid = 0.0; afstand_afgelegd = 0.0
 	for z in range(pantser.size()): pantser[z] = pantser_max / pantser.size()
+	wiel_hp = [wiel_max, wiel_max, wiel_max, wiel_max]
 	missie_geslaagd = false; missie_gestart = false
 	route_afstand = 0.0; autopilot_seg = 0
 	bots_vast = false
@@ -658,7 +664,8 @@ func rij_interactief():
 			route_afstand = 0.0; autopilot_seg = 0
 			bots_vast = false
 			for z in range(pantser.size()): pantser[z] = pantser_max / pantser.size()
-			melding = "terug op de startpositie — pantser hersteld"
+			wiel_hp = [wiel_max, wiel_max, wiel_max, wiel_max]
+			melding = "terug op de startpositie — pantser en wielen hersteld"
 		rij_een_frame(n, true, false)
 		if n % 30 == 0:
 			print("  rij-frame %d: x=%.0f z=%.0f id=%d snelheid %.1f m/s schade %.0f  %s" %
@@ -1044,7 +1051,7 @@ func besturing_input() -> Dictionary:
 		var kromming = draai_vooruit(route_afstand, 12.0)
 		var r_bocht = 999.0
 		if kromming > 0.05: r_bocht = 12.0 / kromming
-		var v_max = clampf(0.85 * 1.35 * r_bocht, 7.0, 27.0)
+		var v_max = clampf(0.85 * 1.35 * r_bocht, 7.0, 27.0) * wiel_tempo_factor()
 		# VOORUITKIJK-TRAPJE: kromming gemeten op +12/+24/+36/+48 m langs de route, elk
 		# over een 12 m-venster. Eén venster miste de haarspeld (die over ~18 m loopt):
 		# de auto reed met 18 m/s de bocht in en sleepte 2 frames door de berm. Nu bepaalt
@@ -1129,6 +1136,33 @@ func pantser_voor_klap(rijrichting) -> int:
 	if sect < 0: sect += 8
 	return sect % 8
 
+func wiel_voor_zone(zone) -> int:
+	# 8 pantser-sectoren -> het wiel dat het meest "in" die richting ligt.
+	# AFGELEID: zone 7/0/1 = neus (voorwielen), 3/4/5 = kont (achterwielen),
+	# 2 = rechterkant (VR), 6 = linkerkant (VL); wielen zijn [VL,VR,AL,AR].
+	if zone == 2: return 1
+	if zone == 6: return 0
+	if zone >= 3 and zone <= 5: return 2 if zone != 3 else 3
+	if zone == 7: return 1
+	if zone == 1: return 0
+	return 1  # zone 0 = neus (AFGELEID: sector 0 = de rijrichting)
+
+func wiel_trek() -> float:
+	# kapotte wielen trekken het stuur naar de kant van het slechtste wiel
+	# (spelregel AFGELEID uit de HP-waarde, geen data-constante)
+	var trek = 0.0
+	if wiel_hp[0] <= 0: trek -= 0.18
+	if wiel_hp[1] <= 0: trek += 0.18
+	if wiel_hp[2] <= 0: trek -= 0.10
+	if wiel_hp[3] <= 0: trek += 0.10
+	return trek
+
+func wiel_tempo_factor() -> float:
+	# kapot wiel = max 65% van het tempo (spelregel AFGELEID)
+	for h in wiel_hp:
+		if h <= 0: return 0.65
+	return 1.0
+
 func schade_perc() -> float:
 	# AFGELEID totaalcijfer: 100% = al het pantser uit de .vcf weg
 	if pantser_max <= 0: return schade
@@ -1171,7 +1205,9 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	# maximale draaisnelheid 0,45 rad per frame (26 graden bij tijdsfactor 40) — de eerste
 	# poging stuurde 1,1 rad per frame en zigzagde over de weg (om de andere frame id 0).
 	var draai = inp.stuur * 0.45 * (0.4 + 0.6*grip/1.9) * clampf(snelheid/7.0, 0.0, 1.0)
-	wagen_hoek += draai
+	# onderdeelschade: kapotte wielen trekken de wagen weg van de koers en drukken het
+	# tempo; wiel-HP zelf komt uit de data (wauto_1a.wdf), het effect is een spelregel
+	wagen_hoek += draai + wiel_trek() * clampf(snelheid/14.0, 0.0, 1.0)
 	# ---- P1 verplaatsen MET checks: impassable-vlaggen en botsingen ----
 	var nx = wagen_x + sin(wagen_hoek) * stap
 	var nz = wagen_z + cos(wagen_hoek) * stap
@@ -1195,6 +1231,10 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 			var klap = 3.0 + snelheid*0.6
 			var zone = pantser_voor_klap(wagen_hoek)
 			pantser[zone] = maxi(0, int(pantser[zone]) - int(klap))
+			# onderdeelschade: het dichtstbijzijnde wiel van de geraakte zone neemt ook een deel
+			# van de klap (spelregel AFGELEID; wiel-HP zelf is echt: 100 uit de WDFC)
+			var wiel = wiel_voor_zone(zone)
+			wiel_hp[wiel] = maxi(0, wiel_hp[wiel] - int(klap) / 2)
 			bots_aanrijdingen += 1
 			var zone_max = int(pantser_max) / pantser.size()
 			melding = "BOTSING met %s — zone %d pantser %d/%d, totale schade %.1f%% (%.0f m/s)" % [n, zone, pantser[zone], zone_max, schade_perc(), snelheid]

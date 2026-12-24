@@ -1,7 +1,98 @@
 {
  "bron": "vppa01.vcf + .gdf/.wdf uit I76.ZFS (BWD2-chunks); pantser 8 zones x u32 uit de VCFC; schade-per-schot uit het veld na 0x7FFFFFFF op +0x44 van elke GDFC/WDFC (gemeten met hexdump)",
  "wagen": "Stock (Orange)",
- "pantser_zones": [600,600,600,600,600,600,600,600],
- "zone_namen": ["VL","VR","AL","AR","BL","BR","OL","OR"],
- "wapens": [{"slot": 0, "gdf": "goilslck.gdf", "naam": "Oil Slick", "schade_per_schot": 0},{"slot": 1, "gdf": "gmlight.gdf", "naam": "30cal MG", "schade_per_schot": 15},{"slot": 2, "gdf": "gmlight.gdf", "naam": "30cal MG", "schade_per_schot": 15},{"slot": 3, "gdf": "gdumb.gdf", "naam": "FireRite Rkt", "schade_per_schot": 120}]
+ "pantser_zones": [
+  600,
+  600,
+  600,
+  600,
+  600,
+  600,
+  600,
+  600
+ ],
+ "zone_namen": [
+  "VL",
+  "VR",
+  "AL",
+  "AR",
+  "BL",
+  "BR",
+  "OL",
+  "OR"
+ ],
+ "wapens": [
+  {
+   "slot": 0,
+   "gdf": "goilslck.gdf",
+   "naam": "Oil Slick",
+   "schade_per_schot": 0
+  },
+  {
+   "slot": 1,
+   "gdf": "gmlight.gdf",
+   "naam": "30cal MG",
+   "schade_per_schot": 15
+  },
+  {
+   "slot": 2,
+   "gdf": "gmlight.gdf",
+   "naam": "30cal MG",
+   "schade_per_schot": 15
+  },
+  {
+   "slot": 3,
+   "gdf": "gdumb.gdf",
+   "naam": "FireRite Rkt",
+   "schade_per_schot": 120
+  }
+ ],
+ "onderdelen": {
+  "wiel_hp": 100,
+  "wiel_hp_bron": "WDFC wauto_1a.wdf '13in Stock': u32 100 direct na het FF FF 7F 7F-veld — zelfde veldpositie als de wapenschade in GDFC. AFGELEID: betekenis 'schadepunten van het wiel'.",
+  "wiel_model": "whe01",
+  "wapen_hp": 200,
+  "wapen_hp_bron": "GDFC veld op 0x4C (u32 200) bij gdumb EN gmlight. AFGELEID: kandidaat onderdeel-hitpoints, betekenis onbewezen.",
+  "wiel_posities": {
+   "VL": [
+    -0.86,
+    0.47,
+    1.375
+   ],
+   "VR": [
+    0.86,
+    0.47,
+    1.375
+   ],
+   "AL": [
+    -0.86,
+    0.47,
+    -1.3
+   ],
+   "AR": [
+    0.86,
+    0.47,
+    -1.3
+   ],
+   "bron": "montage PP11FWLL (0.0006,0.4701,1.3754) en PP11BWLL (0.0008,0.4688,-1.3015) + lokaal x-extreem 0,96; x=0,86 = AFGELEID wiel-centrum, y/z uit de data"
+  },
+  "vdfc_extra": {
+   "waarde_na_ff": 1330.0,
+   "type": "float",
+   "betekenis": "onbewezen — kandidaat massa of motorvermogen (Picard Piranha)",
+   "params": [
+    70.0,
+    35.0,
+    30.0,
+    25.0
+   ],
+   "params_bron": "4 floats die in VDFC, alle GDFC's (70/35/30/25) en de WDFC (160/100/70/30) terugkeren — functie onbewezen"
+  },
+  "motor_hp": null,
+  "motor_bron": "GEEN motor-component gevonden in de 192 .gdf/.wdf/.vtf-bestanden (alleen wapens/wielen/verf). Motor-onderdeelschade zit niet als expliciet HP-veld in de data; het voertuig heeft VCHK-crush-maps (PP11BDYM->PPC1BDYM) als damage-visuals."
+ },
+ "damage_visuals": {
+  "bron": "vppirnha.vdf VCHK-chunks (4x): PP11BDYM->PPC1BDYM, PPC2BDYM, PP11MIRR->PPC1MIRR — PPC* = crushed-variant van het onderdeel (AFGELEID: 'C' = crushed)",
+  "hardpoints": "HLOC x4: PP1_GDB1/PP1_GIB1/PP1_GPF1/PP1_GPF2 = de 4 wapen-mounts"
+ }
 }

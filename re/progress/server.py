@@ -73,7 +73,7 @@ BEELD_BIJSCHRIFT = {
     "spelen_96.png": "★ De auto klipt de zandberm aan (frame 96) — een van de 3 zand-touches van de hele rit (frames 96, 97 en 114), alles bij de 5 m-haarspelden. Géén schade: oppervlakte-schade gaat nu per pantserzone en zand doet 0.",
     "geslaagd_bij_de_rotunde.png": "★ MISSIE GESLAAGD op frame 118 van 130 — de rotonde binnen 44 m, afgelegd 632 m, schade 0. Het schade-model draait mee: elke botsing haakt een pantserzone uit de .vcf krom, het totaalcijfer is 100% x (1 - pantser-over/4800) (AFGELEID van de echte zone-waarden).",
     "vrij_rijden_na_geslaagd.png": "★ Na GESLAAGD rijdt de auto gewoon door (vrij rijden) — hier net voorbij de rotonde. De pantser-waarden en de wapens uit voertuig.json worden ook geladen in de interactieve modus (-- rij): herstel met R.",
-    "proef_bots_05.png": "★ PROEF BOTSING MET HET NIEUWE MODEL: 3 klappen op de geparkeerde auto — pantser zone 0: 600, 589, 583, 577 (per klap 3 + 0,6 per m/s). De totaal-schade blijft 0%: de 4800 pantser-punten uit vppa01.vcf slikken dit makkelijk op, precies zoals de data het bedoelt.",
+    "proef_bots_05.png": "★ PROEF BOTSING MET HET NIEUWE MODEL: 3 klappen op de geparkeerde auto — pantser zone 0: 600, 589, 583, 577 (per klap 3 + 0,6 per m/s) en het rechter-voorwiel verliest 11 van zijn 100 HP (wiel-HP uit wauto_1a.wdf, AFGELEID spelregel: het dichtstbijzijnde wiel neemt de helft van de klap). De totaal-schade blijft 0%: de 4800 pantser-punten uit vppa01.vcf slikken dit makkelijk op.",
     "getextureerde_spelerswagen.png": "★ AUTO-TEXTUREN LUKKEN: de spelerswagen draagt nu de ECHTE Piranha-lak uit I76.ZFS. Hoe het werkt: de tex-code op elk vlak (\"V1 FT FT\" = voorkant-boven, \"V1 BO DY\" = carrosserie-effen kleur enz.) wordt via de 23 .TMT-tabellen uit pirana1t.pak vertaald naar de echte .vqm (pp11ftf1 enz., 4 varianten per code: PP11/PP12/PP13/PP14). Die .vqm\u0027s (180x71) zitten in pirana1m.pak met hun eigen voertuig-paletten (ORNGEVCL.CBK / COMONVCL.CBK) en zijn met hetzelfde bewezen dither-decoder omgezet naar 38 + 18 = 56 teksturen. Zichtbaar in dit beeld: oranje lak met de ingebakken 1997-dither-shading en het zwart-wit scannende dak.",
     "parkeerde_auto_getextureerd.png": "★ De geparkeerde auto (GO11-variant) heeft zijn eigen teksturen: go11ftf1 e.d. uit goon1m.pak, gemapt via de 23 TMT-tabellen van goon1t.pak (zelfde systeem als de Piranha). De V1-codes op zijn vlakken (\"V1 FT LF\", \"V1 BO DY\") wijzen rechtstreeks naar de goon-.vqm\u0027s.",
 
@@ -137,7 +137,7 @@ BEELD_KORT = {
     "spelen_96.png": "★ Zand-touch bij de haarspeld (3 in de hele rit, geen schade)",
     "geslaagd_bij_de_rotunde.png": "★ MISSIE GESLAAGD fr 118/130 — 632 m, schade 0",
     "vrij_rijden_na_geslaagd.png": "★ Vrij rijden na GESLAAGD — pantser herstelbaar met R",
-    "proef_bots_05.png": "★ Bots-proef met pantser-zones: zone 0 600 naar 577 in 3 klappen",
+    "proef_bots_05.png": "★ Bots-proef met pantser-zones en wielschade: zone 0 577/600, wiel VR 89/100 in 3 klappen",
     "getextureerde_spelerswagen.png": "★ Auto-texturen: spelerswagen in echte Piranha-lak (56 vqm)",
     "parkeerde_auto_getextureerd.png": "★ Geparkeerde auto met zijn eigen goon-texturen",
     "piranha_met_wielen_en_schaduw.png": "★ De auto staat op de weg — met wielen en schaduw",
