@@ -1898,9 +1898,9 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 23,
-   "max": 23,
-   "ts": 1798089098.3336082,
+   "v": 26,
+   "max": 26,
+   "ts": 1798089686.5949364,
    "kern": true,
    "archief": false
   },
@@ -2066,9 +2066,9 @@
    "archief": true
   },
   "Stappen van het hele level af": {
-   "v": 7,
+   "v": 9,
    "max": 14,
-   "ts": 1798089098.3336082,
+   "ts": 1798089545.427608,
    "kern": true,
    "archief": false
   },
@@ -2089,12 +2089,31 @@
    "v": 3,
    "max": 8,
    "ts": 1798089098.3336082,
+   "archief": true
+  },
+  "Wegsamples uit de data": {
+   "v": 6758,
+   "max": 6758,
+   "ts": 1798089506.7178717,
+   "archief": true
+  },
+  "Objecten op hun echte plek": {
+   "v": 107,
+   "max": 107,
+   "ts": 1798089686.5949364,
+   "kern": true,
+   "archief": false
+  },
+  "Wegen uit de data": {
+   "v": 6758,
+   "max": 6758,
+   "ts": 1798089686.5949364,
    "kern": true,
    "archief": false
   }
  },
- "updated": "05:12:12",
- "updated_ts": 1798089132.2740269,
+ "updated": "05:15:52",
+ "updated_ts": 1798089352.7709022,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3833,8 +3852,8 @@
   }
  ],
  "beat": {
-  "seq": 587,
-  "ts": 1798089132.2782707
+  "seq": 589,
+  "ts": 1798089352.7749677
  },
  "action_seq": 32,
  "next_steps": [
@@ -3894,11 +3913,11 @@
   },
   {
    "naam": "Alle 107 objecten op hun echte plek en rotatie",
-   "status": "open"
+   "status": "af"
   },
   {
    "naam": "De echte wegen uit oppervlakte id 3 (grip 1,90)",
-   "status": "open"
+   "status": "af"
   },
   {
    "naam": "Missietekst uit a01.npt in beeld",
@@ -3919,6 +3938,20 @@
  ],
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
+  {
+   "wat": "De cactussen in het levelbeeld zijn dunne sprieten",
+   "gevolg": "Het beeld klopt niet, ook al staan de objecten wel op hun echte plek",
+   "opgelost": "Nog niet. Ik las in nsaguar1.sdf de getallen 60, 5 en 2 en maakte daar 60 meter hoog van. Dat was MIJN interpretatie en het klopt niet. Ik heb de SDFC-chunk opnieuw doorgemeten: de naam en de getallen staan er echt, maar hun betekenis weet ik nog niet zeker. De echte vorm zit in de SGEO-chunk en die moet ik nog ontleden.",
+   "klaar": false,
+   "ts": 1798089686.5949364
+  },
+  {
+   "wat": "Ik las mijn eigen wegenmeting verkeerd (rijen van 1450 m leken onzin)",
+   "gevolg": "Ik dacht dat 'id 3 = de wegen' niet klopte",
+   "opgelost": "Ja, opgelost. De kaart getekend en toen was meteen duidelijk: het IS een wegennet met een rotonde. De ovale weg loopt aan twee kanten door elke rij, dus je ziet links en rechts tegelijk. Mijn meting klopte, ik las hem verkeerd.",
+   "klaar": true,
+   "ts": 1798089506.7178717
+  },
   {
    "wat": "Mijn beelden zagen eruit als karton \u2014 gebruiker wees me erop",
    "gevolg": "Alles was flets beige en grijs in plaats van de kleuren van Interstate '76",
