@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "RICHTING BEPALEN: SCHERM-UI, MISSIE-UI (A01.NPT), OF WINDOWS-BUILD",
-  "started_at": 1798148542.5326252,
+  "text": "RICHTING BEPALEN: MEER HUD-WIDGETS (ZDUE/ZSYE/ZCM) OF WINDOWS-BUILD",
+  "started_at": 1798150427.4818437,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1897,16 +1897,16 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 71,
-   "max": 71,
-   "ts": 1798146528.6567812,
+   "v": 144,
+   "max": 144,
+   "ts": 1798150427.4818437,
    "kern": true,
    "archief": false
   },
   "Stappen van deze opdracht af": {
-   "v": 8,
-   "max": 8,
-   "ts": 1798148542.5326252,
+   "v": 9,
+   "max": 9,
+   "ts": 1798150427.4818437,
    "archief": true
   },
   "Cockpit opnieuw ingericht zoals afgesproken": {
@@ -2224,10 +2224,24 @@
    "ts": 1798148542.5326252,
    "kern": false,
    "archief": false
+  },
+  "HUD-elementen uit de data": {
+   "v": 3,
+   "max": 3,
+   "ts": 1798150427.4818437,
+   "kern": false,
+   "archief": false
+  },
+  "Radar-frames gedecodeerd": {
+   "v": 62,
+   "max": 62,
+   "ts": 1798150427.4818437,
+   "kern": false,
+   "archief": false
   }
  },
- "updated": "21:42:23",
- "updated_ts": 1798148543.3192081,
+ "updated": "22:14:00",
+ "updated_ts": 1798150440.1540022,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -4342,6 +4356,13 @@
    "kind": "start",
    "text": "WAPEN-GELUIDEN GELAND: de fire-geluiden staan IN de GDFC's (string-scan: gmlight -> wlmgun.wav + xmuzz1.xdf, gdumb -> wrock.wav, goilslck -> doil.wav + oppervlak-loop vcdoil.wav, gfmedium -> wmflame.wav, gmmedium -> wmmgun.wav, gcmedium -> wmcan.wav). 12 nieuwe .gpw -> .wav ge\u00ebxtraheerd. Rijscript: proef WAPEN vuurt elk wapen met zijn echte geluid (Oil Slick 1,53 s / 30cal 1,31 s / FireRite 2,16 s); botsing -> vvch2; zand -> vcdsand-loop; glijden langs object -> tskid1-loop. Alles beluisterbaar op /geluid/.",
    "detail": ""
+  },
+  {
+   "ts": 1798150427.4818437,
+   "t": "22:13:47",
+   "kind": "start",
+   "text": "SCHERM-UI + MISSIE-UI GELAND: a01.npt is platte tekst (2 objectives + de echte failure-tekst, letterlijk in het HUD). Radar gekraakt: zradf000.pak = 62 VQM-frames 174x120 via radar.cbk (2504 ditheritems); frame 30 = het lege 'off'-frame uit de exe-spec \u2014 bewezen door beeld. zdde.map = 70 diode-sprites (fade groen/geel/rood/grijs). zmap3a01.map = het fullscreen kaart-scherm (hand + 'CANNIBAL ROAD'). HUD draait in het rijscript: radar-cyclus 0,2 s/frame, diodes aan het pantser, objectives bovenaan. Rit onveranderd GESLAAGD fr 118.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -4380,8 +4401,8 @@
   }
  ],
  "beat": {
-  "seq": 667,
-  "ts": 1798148543.3290565
+  "seq": 671,
+  "ts": 1798150440.1598096
  },
  "action_seq": 61,
  "next_steps": [
@@ -4418,7 +4439,11 @@
    "status": "af"
   },
   {
-   "tekst": "Richting bepalen: scherm-UI uit de data (cockpit-grafiek, vuur-knoppen), missie-UI (a01.npt-objectives), of Windows-build herrijzen",
+   "tekst": "Scherm-UI + missie-UI AF: radar (62 VQM-frames, frame 30 = leeg volgens exe-spec), diodes (zdde.map fade), npt-objectives letterlijk, kaart-scherm gekraakt (zmap3a01.map = 320 kolommen a 200 B) \u2014 HUD in het rijscript",
+   "status": "af"
+  },
+  {
+   "tekst": "Richting bepalen: meer HUD-widgets (zdue wapen-on/off, zsye schade-diagram, zcm kompas) of Windows-build",
    "status": "nu"
   }
  ],

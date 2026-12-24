@@ -90,6 +90,12 @@ var zand_speler = null              # vcdsand-loop (mode 2, speler-only in de ex
 var zand_loopt = false
 var skid_speler = null              # tskid1-loop tijdens het glijden langs een object
 var skid_loopt = false
+var hud = null                     # CanvasLayer met de 1997-cockpit-UI
+var radar_rect = null              # de radar (echte frames uit zradf000.pak)
+var diode_rects = []               # 5 conditie-diodes (zdde.map)
+var objectives = []                # a01.npt objectives (echte tekst)
+var failure_tekst = ""             # de echte failure-tekst uit a01.npt
+var hud_tex = {}                   # cache: png-pad -> ImageTexture (load() heeft de import-magie niet in een los script)
 
 func _init():
 	print("=== MISSIE A01 SPEELBAAR — alles uit de data ===")
@@ -221,6 +227,16 @@ func lees_alles():
 	for o in d["oppervlakten"]:
 		oppervlakten.append({"grip": float(o["grip"]), "rolling": float(o["rolling"]),
 			"bump": float(o["bump"]), "schade": int(o["schade"])})
+	# de missie-objectives, letterlijk uit a01.npt (platte tekst, \r\n-regeleindes)
+	var npt = FileAccess.get_file_as_string("res://a01_npt.txt")
+	var deelm = npt.split("(failure)")
+	if deelm.size() == 2:
+		objectives = []
+		for regel in deelm[0].split("\n"):
+			regel = regel.strip_edges()
+			if regel != "": objectives.append(regel)
+		failure_tekst = deelm[1].strip_edges()
+		print("  a01.npt: %d objectives, failure-tekst %d tekens" % [objectives.size(), failure_tekst.length()])
 	# de ECHTE missietekst uit a01.npt, letterlijk
 	f = FileAccess.open("res://a01_missietekst.txt", FileAccess.READ)
 	if f:
@@ -289,6 +305,14 @@ func object_kleur(r, g, b):
 		c = rgb_naar_verlicht(r, g, b)
 	object_kleur_cache[k] = c
 	return c
+
+func hud_textuur(pad):
+	if hud_tex.has(pad): return hud_tex[pad]
+	var img = Image.load_from_file(pad)
+	if img == null: return null
+	var tex = ImageTexture.create_from_image(img)
+	hud_tex[pad] = tex
+	return tex
 
 func auto_tex(naam):
 	# autotextuur uit auto_tex.json -> ImageTexture via het level-palet; ZELFDE bewezen
@@ -488,6 +512,26 @@ func bouw_wereld():
 		sk.loop_end = int(sk.get_length() * sk.mix_rate)
 		skid_speler.stream = sk; skid_speler.volume_db = -8.0
 		root.add_child(skid_speler)
+	# ---- HUD uit de 1997-assets: radar (zradf000.pak), diodes (zdde.map), npt-tekst ----
+	hud = CanvasLayer.new()
+	root.add_child(hud)
+	radar_rect = TextureRect.new()
+	radar_rect.texture = hud_textuur("res://ui/radar/radar_00.png")
+	radar_rect.position = Vector2(640.0-174.0-6.0, 400.0-120.0-4.0)
+	radar_rect.size = Vector2(174.0, 120.0)
+	radar_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	hud.add_child(radar_rect)
+	# 5 conditie-diodes (de originele UI heeft 5 rijen: 4 wapens + 1); spelregel AFGELEID:
+	# rij i = pantser-zone i. Kleuren zijn de echte zdde.map-sprites.
+	for i2 in range(5):
+		var dr = TextureRect.new()
+		dr.texture = hud_textuur("res://ui/diode_groen.png")
+		dr.position = Vector2(8.0, 400.0-100.0-8.0 + i2*22.0)
+		dr.size = Vector2(18.0, 18.0)
+		dr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		dr.set_meta("zone", i2)
+		hud.add_child(dr)
+		diode_rects.append(dr)
 	var punten = PackedVector3Array(); var normalen = PackedVector3Array(); var kleuren = PackedColorArray()
 	# DE UV-COORDINATEN ONTBRAKEN. Zonder ARRAY_TEX_UV weet Godot niet hoe de echte
 	# zandtextuur tt081sd_.MAP over het land herhaald moet worden. Gemeten gevolg: een bruine
@@ -1270,6 +1314,14 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 		doel_snelheid = 0.0
 		rem_factor = 0.35
 	snelheid = clampf(snelheid + (doel_snelheid - snelheid)*rem_factor - rolling*2.0, 0.0, 40.0)
+	# objectives bij de start tonen (echte tekst uit a01.npt)
+	if hud and frame == 0 and objectives.size() > 0:
+		var ol = Label.new()
+		ol.text = "\n".join(objectives)
+		ol.position = Vector2(8.0, 8.0)
+		ol.add_theme_color_override("font_color", Color(0.2, 1.0, 0.2))
+		ol.add_theme_font_size_override("font_size", 14)
+		hud.add_child(ol)
 	# ---- MOTORGLUID: rpm volgt de snelheid (AFGELEID spelregel), bij stil staan
 	# volgt het het gaspedaal (vrij-uitlaat). De pitch-formule is de VERIFIED exe-RE:
 	# f(Hz) = 8268.75 + 8268.75 x (rpm - 1050) / 4950, stock-loop 11025 Hz.
@@ -1374,12 +1426,26 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	wagen.position = Vector3(wagen_x, h + 0.06 - wagen_lag, wagen_z)  # 0,06 = weg-mesh-hoogte; -wagen_lag zet het LAAGSTE punt op de weg
 	wagen.rotation.y = wagen_hoek
 	camera_volgt()
+	# ---- HUD: radar-frame-cyclus (exe-RE: 0,2 s per stap, bank 0 = frames 0-29,
+	# frame 30 is het lege frame voor "off") + diodes op het pantser (AFGELEID spelregel)
+	if hud and radar_rect:
+		var rf = (frame / 12) % 30
+		radar_rect.texture = hud_textuur("res://ui/radar/radar_%02d.png" % rf)
+		for dr2 in diode_rects:
+			var zone = int(dr2.get_meta("zone"))
+			var frac = float(pantser[zone]) / float(pantser_max / pantser.size())
+			var pad = "res://ui/diode_grijs.png"
+			if frac <= 0.0: pad = "res://ui/diode_grijs.png"
+			elif frac < 0.4: pad = "res://ui/diode_rood.png"
+			elif frac < 0.75: pad = "res://ui/diode_geel.png"
+			else: pad = "res://ui/diode_groen.png"
+			dr2.texture = hud_textuur(pad)
 	# ---- MISSIESTATUS (stap 11 en 14) ----
 	if proef_naam == "" and afstand_tot_doel < 45.0 and not missie_geslaagd:
 		missie_geslaagd = true
 		melding = "MISSIE GESLAAGD — je hebt de rotonde bereikt. Afgelegd %.0f m, schade %.0f" % [afstand_afgelegd, schade]
 	elif schade >= 100.0:
-		melding = "MISSIE MISLUKT — total loss. \"Wow. Let that be a lesson to you: Learn to drive right.\""
+		melding = "MISSIE MISLUKT — total loss. %s" % failure_tekst
 	if praten:
 		print("  %sframe %2d: x=%.0f z=%.0f  id=%d grip=%.2f  snelheid %.1f m/s  r=%.0f v%.0f rpm=%d  doel op %.0f m  %s" %
 			[proef_naam if proef_naam != "" else "", frame+1, wagen_x, wagen_z, id, grip, snelheid, minf(dbg_r,999.0), minf(dbg_v,27.0), int(motor_rpm), afstand_tot_doel, melding])
