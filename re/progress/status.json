@@ -413,14 +413,6 @@
  ],
  "log": [
   {
-   "t": "00:12:23",
-   "ts": 1798071143.2143822,
-   "kind": "run",
-   "text": "\u25b6 RENDERPROEF 1: headless + gl_compatibility \u2014 bash -c '\ncd /tmp/godotrender && rm -f frame.png\ntimeout 60 /tmp/godot-src/bin/godot.linuxbsd.editor.x86_64 --headless --script probe.gd 2>&1 | head -30\necho \"--- frame.png? ---\"; ls -la /tmp/godotrender/frame.png 2>&1 | tail -1\n'",
-   "detail": "",
-   "dt": 0.06
-  },
-  {
    "t": "00:12:24",
    "ts": 1798071144.4109905,
    "kind": "run",
@@ -1371,6 +1363,14 @@
    "text": "\u2605 MIJLPAAL 2: het 1997-model staat nu in zijn ORIGINELE kleuren in beeld, en het staat in de cockpit. Wat er veranderd is: eerst verzon ik de kleuren (blauw bovenvlak, bruine zijkant) \u2014 nu komen ze uit het spel zelf. Het verschil is duidelijk te zien: grijs asfalt van boven, lichtgrijs beton aan de zijkant, zandkleurige onderrand. Dat ziet eruit als een echte oprit uit 1997. HOE: geo_export.cpp rekent nu per materiaal de echte gemiddelde kleur uit via het palet AMBIENT.CBK en schrijft die mee in de JSON; toon_model.gd gebruikt die in plaats van mijn eigen palet, met een eerlijke melding als ze ontbreken. De drie originele kleuren: AA_1RMF3 #B5B591 zand (128 waarden), AA_1RML3 #C9C9CA beton (250 waarden), AA_1RMT3 #767977 asfalt (75 waarden). GEMETEN: 36 driehoeken, 108 hoekpunten, 3 oppervlakken, beeld 640x400, 64,4% wijkt af van de achtergrond, 5 kleurtinten. NIEUW PLAATJE: model_1997_echte_kleuren.png staat als bovenste (nieuwste) in de cockpit, met bijschrift '\u2605 Echt 1997-model, ECHTE kleuren \u2014 af'. STAND VAN DE POORT: 6 van 9 fasen af \u2014 erbij gekomen: 'Originele 1997-kleuren erop'. Lopende fase: 'Meer onderdelen van A01 in beeld' (1 van de 5 beschikbare staat er, 4 te gaan). Beelden in de cockpit nu 8.",
    "detail": "",
    "dt": 100.76
+  },
+  {
+   "t": "03:34:10",
+   "ts": 1798083250.1586523,
+   "kind": "note",
+   "text": "EIGEN FOUT GEVONDEN EN VOORGOED GEREPAREERD: st.py counter overschreef het HELE tellerrecord, waardoor de vlaggetjes 'kern' en 'archief' verdwenen. Gevolg: elke keer dat ik een kerncijfer bijwerkte, viel het uit het hoofdvak van de cockpit \u2014 gezien doordat er nog maar 3 van de 5 kerncijfers zichtbaar waren (Beelden in de cockpit en Stappen van deze opdracht af waren hun kern-vlag kwijt). Dat is precies het soort fout dat de gebruiker eerder terecht aanwees ('er gaat heel wat fout met de cockpit'). GEREPAREERD: cmd_counter in st.py behoudt nu bestaande vlaggetjes, en er zijn --kern en --archief als opties bijgekomen. GETEST: twee keer bijwerken (een keer met --kern, een keer zonder) -> alle 5 kerncijfers blijven staan. Les: als ik iets nieuws toevoeg aan de cockpit (zoals de kerncijfers), moet ik ook testen dat het blijft werken als ik het BIJWERK, niet alleen dat het de eerste keer goed staat.",
+   "detail": "",
+   "dt": 29.99
   }
  ],
  "counters": {
@@ -1892,12 +1892,16 @@
   "Beelden in de cockpit": {
    "v": 8,
    "max": 8,
-   "ts": 1798083220.070123
+   "ts": 1798083241.4247012,
+   "kern": true,
+   "archief": false
   },
   "Stappen van deze opdracht af": {
    "v": 5,
    "max": 5,
-   "ts": 1798083220.119565
+   "ts": 1798083220.119565,
+   "kern": true,
+   "archief": false
   },
   "LIVE TEST 032855": {
    "v": 42,
@@ -1935,8 +1939,8 @@
    "ts": 1798083186.137857
   }
  },
- "updated": "03:33:40",
- "updated_ts": 1798083220.1696632,
+ "updated": "03:34:10",
+ "updated_ts": 1798083250.1598215,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3219,13 +3223,6 @@
  ],
  "feed": [
   {
-   "ts": 1798071707.2192411,
-   "t": "00:21:47",
-   "kind": "panel",
-   "text": "nieuwe weergavevorm: BEWIJSPUNT 2 uitkomst \u2014 Windows-.exe",
-   "detail": "live toegevoegd, direct zichtbaar"
-  },
-  {
    "ts": 1798071707.3723822,
    "t": "00:21:47",
    "kind": "gap",
@@ -3637,6 +3634,13 @@
    "kind": "note",
    "text": "\u2605 MIJLPAAL 2: het 1997-model staat nu in zijn ORIGINELE kleuren in beeld, en het staat in de cockpit. Wat er veranderd is: eerst verzon ik de kleuren (blauw bovenvlak, bruine zijkant) \u2014 nu komen ze uit het spel zelf. Het verschil is duidelijk te zien: grijs asfalt van boven, lichtgrijs beton aan de zijkant, zandkleurige onderrand. Dat ziet eruit als een echte oprit uit 1997. HOE: geo_export.cpp rekent nu per materiaal de echte gemiddelde kleur uit via het palet AMBIENT.CBK en schrijft die mee in de JSON; toon_model.gd gebruikt die in plaats van mijn eigen palet, met een eerlijke melding als ze ontbreken. De drie originele kleuren: AA_1RMF3 #B5B591 zand (128 waarden), AA_1RML3 #C9C9CA beton (250 waarden), AA_1RMT3 #767977 asfalt (75 waarden). GEMETEN: 36 driehoeken, 108 hoekpunten, 3 oppervlakken, beeld 640x400, 64,4% wijkt af van de achtergrond, 5 kleurtinten. NIEUW PLAATJE: model_1997_echte_kleuren.png staat als bovenste (nieuwste) in de cockpit, met bijschrift '\u2605 Echt 1997-model, ECHTE kleuren \u2014 af'. STAND VAN DE POORT: 6 van 9 fasen af \u2014 erbij gekomen: 'Originele 1997-kleuren erop'. Lopende fase: 'Meer onderdelen van A01 in beeld' (1 van de 5 beschikbare staat er, 4 te gaan). Beelden in de cockpit nu 8.",
    "detail": ""
+  },
+  {
+   "ts": 1798083250.1586523,
+   "t": "03:34:10",
+   "kind": "note",
+   "text": "EIGEN FOUT GEVONDEN EN VOORGOED GEREPAREERD: st.py counter overschreef het HELE tellerrecord, waardoor de vlaggetjes 'kern' en 'archief' verdwenen. Gevolg: elke keer dat ik een kerncijfer bijwerkte, viel het uit het hoofdvak van de cockpit \u2014 gezien doordat er nog maar 3 van de 5 kerncijfers zichtbaar waren (Beelden in de cockpit en Stappen van deze opdracht af waren hun kern-vlag kwijt). Dat is precies het soort fout dat de gebruiker eerder terecht aanwees ('er gaat heel wat fout met de cockpit'). GEREPAREERD: cmd_counter in st.py behoudt nu bestaande vlaggetjes, en er zijn --kern en --archief als opties bijgekomen. GETEST: twee keer bijwerken (een keer met --kern, een keer zonder) -> alle 5 kerncijfers blijven staan. Les: als ik iets nieuws toevoeg aan de cockpit (zoals de kerncijfers), moet ik ook testen dat het blijft werken als ik het BIJWERK, niet alleen dat het de eerste keer goed staat.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3675,8 +3679,8 @@
   }
  ],
  "beat": {
-  "seq": 519,
-  "ts": 1798083220.1749425
+  "seq": 522,
+  "ts": 1798083250.1640124
  },
  "action_seq": 32,
  "next_steps": [

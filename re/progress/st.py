@@ -380,7 +380,18 @@ def cmd_counter(a, now):
         v = int(a.value)
     except ValueError:
         v = a.value
-    s.setdefault("counters", {})[a.name] = {"v": v, "max": a.max, "ts": now}
+    # Vroeger werd het hele tellerrecord OVERSCHREVEN, waardoor de vlaggetjes 'kern' en
+    # 'archief' verdwenen. Gevolg: elke keer dat ik een kerncijfer bijwerkte, viel het uit
+    # het hoofdvak van de cockpit (gezien 24-12-2026: nog maar 3 van de 5 kerncijfers over).
+    # Nu blijven bestaande vlaggetjes behouden, en zijn ze expliciet te zetten.
+    bestaand = s.setdefault("counters", {}).get(a.name) or {}
+    rec = {"v": v, "max": a.max, "ts": now}
+    for vlag in ("kern", "archief"):
+        if vlag in bestaand:
+            rec[vlag] = bestaand[vlag]
+    if getattr(a, "kern", False): rec["kern"] = True; rec["archief"] = False
+    if getattr(a, "archief", False): rec["archief"] = True; rec["kern"] = False
+    s["counters"][a.name] = rec
     save(s)
     print(f"counter {a.name} = {v}" + (f"/{a.max}" if a.max else ""))
 
@@ -704,6 +715,8 @@ def main():
     q.add_argument("--pos", type=int, default=-1)
     sub.add_parser("queue-pop"); sub.add_parser("queue-clear")
     c = sub.add_parser("counter"); c.add_argument("name"); c.add_argument("value"); c.add_argument("--max", type=int, default=0)
+    c.add_argument("--kern", action="store_true", help="dit is een kerncijfer (komt groot in beeld)")
+    c.add_argument("--archief", action="store_true", help="dit is archief (uit het hoofdvak)")
     k = sub.add_parser("cat"); k.add_argument("name"); k.add_argument("done", type=int); k.add_argument("total", type=int)
     k.add_argument("--unit", default="")
     g = sub.add_parser("gap"); g.add_argument("text"); g.add_argument("--status", default="open",
