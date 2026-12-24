@@ -84,6 +84,12 @@ var wiel_max = 100                  # moet boven de func-definities staan voor h
 var motor_speler = null             # AudioStreamPlayer met de echte engine-loop
 var start_speler = null             # AudioStreamPlayer met het startgeluid
 var motor_rpm = 1050.0              # idle (uit de exe-RE: 1050-7000, pitch = f(rpm))
+var geluid_wapens = {}              # gdf -> AudioStreamWAV (fire-geluid uit de GDFC's)
+var vuur_speler = null              # eenmalige speler voor vuur/bots-geluid
+var zand_speler = null              # vcdsand-loop (mode 2, speler-only in de exe-RE)
+var zand_loopt = false
+var skid_speler = null              # tskid1-loop tijdens het glijden langs een object
+var skid_loopt = false
 
 func _init():
 	print("=== MISSIE A01 SPEELBAAR — alles uit de data ===")
@@ -127,6 +133,19 @@ func _init():
 	# echte bocht (bewijs dat de besturing-invoer de physics stuurt, zoals jouw toetsen dat doen)
 	await proef_rit("stuur", 1512.0, 49020.0, 0.0, 18, 10.0, 1.0, 0.4)
 	print("=== proef STUUR: eindpositie x=%.0f z=%.0f, koers %.0f graden (start koers 0) ===" % [wagen_x, wagen_z, rad_to_deg(wagen_hoek)])
+		# 4) WAPEN: elk wapen van de missie-wagen vuurt een keer — fire-geluid uit zijn GDFC
+	for w2 in ["goilslck.gdf","gmlight.gdf","gdumb.gdf"]:
+		if geluid_wapens.has(w2):
+			vuur_speler.stream = geluid_wapens[w2]
+			vuur_speler.play()
+			print("  proef WAPEN: %s vuurt — geluid geladen (%.2f s)" % [w2, vuur_speler.stream.get_length()])
+		else:
+			print("  proef WAPEN: %s — geen geluid gevonden" % w2)
+		await process_frame
+	# het vuur-geluid terug op de botsing zetten (vvch2) voor de volgende rit
+	if vuur_speler:
+		var bg2 = AudioStreamWAV.load_from_file("res://geluid/vvch2.wav")
+		if bg2: vuur_speler.stream = bg2
 	quit()
 
 func lees_alles():
@@ -189,6 +208,10 @@ func lees_alles():
 			wiel_hp = [wiel_max, wiel_max, wiel_max, wiel_max]
 		var wn = []
 		for w in vj["wapens"]: wn.append(str(w["naam"]) + " (" + str(w["schade_per_schot"]) + ")")
+		for w in vj["wapens"]:
+			if w.has("geluid"):
+				var gs = AudioStreamWAV.load_from_file("res://geluid/" + str(w["geluid"]))
+				if gs: geluid_wapens[str(w["gdf"])] = gs
 		if vj.has("basiswagen"):
 			var bw = vj["basiswagen"]
 			var bn = []
@@ -446,6 +469,25 @@ func bouw_wereld():
 		start_speler.stream = ign
 		start_speler.volume_db = -6.0
 		root.add_child(start_speler)
+	# wapen/bots-geluid (one-shot) + de twee loops (zand, skid) — namen uit de GDFC's
+	vuur_speler = AudioStreamPlayer.new(); vuur_speler.volume_db = -4.0
+	var bg = AudioStreamWAV.load_from_file("res://geluid/vvch2.wav")
+	if bg: vuur_speler.stream = bg  # voertuig-botsing (vvch2), standby tot de eerste klap
+	root.add_child(vuur_speler)
+	zand_speler = AudioStreamPlayer.new()
+	var zs = AudioStreamWAV.load_from_file("res://geluid/vcdsand.wav")
+	if zs:
+		zs.loop_mode = AudioStreamWAV.LOOP_FORWARD; zs.loop_begin = 0
+		zs.loop_end = int(zs.get_length() * zs.mix_rate)
+		zand_speler.stream = zs; zand_speler.volume_db = -8.0
+		root.add_child(zand_speler)
+	skid_speler = AudioStreamPlayer.new()
+	var sk = AudioStreamWAV.load_from_file("res://geluid/tskid1.wav")
+	if sk:
+		sk.loop_mode = AudioStreamWAV.LOOP_FORWARD; sk.loop_begin = 0
+		sk.loop_end = int(sk.get_length() * sk.mix_rate)
+		skid_speler.stream = sk; skid_speler.volume_db = -8.0
+		root.add_child(skid_speler)
 	var punten = PackedVector3Array(); var normalen = PackedVector3Array(); var kleuren = PackedColorArray()
 	# DE UV-COORDINATEN ONTBRAKEN. Zonder ARRAY_TEX_UV weet Godot niet hoe de echte
 	# zandtextuur tt081sd_.MAP over het land herhaald moet worden. Gemeten gevolg: een bruine
@@ -1275,6 +1317,7 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 			# van de klap (spelregel AFGELEID; wiel-HP zelf is echt: 100 uit de WDFC)
 			var wiel = wiel_voor_zone(zone)
 			wiel_hp[wiel] = maxi(0, wiel_hp[wiel] - int(klap) / 2)
+			if vuur_speler and vuur_speler.stream: vuur_speler.play()  # vvch2
 			bots_aanrijdingen += 1
 			var zone_max = int(pantser_max) / pantser.size()
 			melding = "BOTSING met %s — zone %d pantser %d/%d, totale schade %.1f%% (%.0f m/s)" % [n, zone, pantser[zone], zone_max, schade_perc(), snelheid]
@@ -1316,6 +1359,14 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 		if melding == "": melding = "SCHADE! oppervlakte id %d doet %d schade per seconde — pantser %d/%d" % [id, schade_per_seconde, pantser_totaal(), pantser_max]
 	elif melding == "":
 		melding = "rijden over oppervlakte id %d (grip %.2f, geen schade)" % [id, grip]
+	# ---- loop-beheer (spelregels AFGELEID; de loops zelf zijn echt uit de .gpw's) ----
+	if zand_speler and zand_speler.stream:
+		if id == 0 and not zand_loopt: zand_speler.play(); zand_loopt = true
+		elif id != 0 and zand_loopt: zand_speler.stop(); zand_loopt = false
+	if skid_speler and skid_speler.stream:
+		var glijdt = melding.begins_with("glijdt")
+		if glijdt and not skid_loopt: skid_speler.play(); skid_loopt = true
+		elif not glijdt and skid_loopt: skid_speler.stop(); skid_loopt = false
 	# het terrein volgen
 	var ii = clampi(int((wagen_x-OORSPRONG_X)/SCHAAL), 0, N-1)
 	var jj = clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL), 0, N-1)

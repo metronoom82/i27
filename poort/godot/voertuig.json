@@ -26,25 +26,32 @@
    "slot": 0,
    "gdf": "goilslck.gdf",
    "naam": "Oil Slick",
-   "schade_per_schot": 0
+   "schade_per_schot": 0,
+   "geluid": "doil.wav",
+   "geluid_oppervlak": "vcdoil.wav"
   },
   {
    "slot": 1,
    "gdf": "gmlight.gdf",
    "naam": "30cal MG",
-   "schade_per_schot": 15
+   "schade_per_schot": 15,
+   "geluid": "wlmgun.wav",
+   "effect": "xmuzz1.xdf"
   },
   {
    "slot": 2,
    "gdf": "gmlight.gdf",
    "naam": "30cal MG",
-   "schade_per_schot": 15
+   "schade_per_schot": 15,
+   "geluid": "wlmgun.wav",
+   "effect": "xmuzz1.xdf"
   },
   {
    "slot": 3,
    "gdf": "gdumb.gdf",
    "naam": "FireRite Rkt",
-   "schade_per_schot": 120
+   "schade_per_schot": 120,
+   "geluid": "wrock.wav"
   }
  ],
  "basiswagen": {
@@ -65,25 +72,32 @@
     "slot": 0,
     "gdf": "goilslck.gdf",
     "naam": "Oil Slick",
-    "schade_per_schot": 0
+    "schade_per_schot": 0,
+    "geluid": "doil.wav",
+    "geluid_oppervlak": "vcdoil.wav"
    },
    {
     "slot": 1,
     "gdf": "gfmedium.gdf",
     "naam": "Gas Launcher",
-    "schade_per_schot": 30
+    "schade_per_schot": 30,
+    "geluid": "wmflame.wav"
    },
    {
     "slot": 2,
     "gdf": "gmmedium.gdf",
     "naam": "50cal MG",
-    "schade_per_schot": 25
+    "schade_per_schot": 25,
+    "geluid": "wmmgun.wav",
+    "effect": "xmuzz1.xdf"
    },
    {
     "slot": 3,
     "gdf": "gcmedium.gdf",
     "naam": "25mm Cannon",
-    "schade_per_schot": 60
+    "schade_per_schot": 60,
+    "geluid": "wmcan.wav",
+    "effect": "xmuzz1.xdf"
    }
   ]
  },
@@ -136,5 +150,6 @@
   "bron": "vppirnha.vdf VCHK-chunks (4x): PP11BDYM->PPC1BDYM, PPC2BDYM, PP11MIRR->PPC1MIRR — PPC* = crushed-variant van het onderdeel (AFGELEID: 'C' = crushed)",
   "hardpoints": "HLOC x4: PP1_GDB1/PP1_GIB1/PP1_GPF1/PP1_GPF2 = de 4 wapen-mounts"
  },
- "wagen_opmerking": "basiswagen-naam '432' staat letterlijk in het VCFC-naamveld van vppirna1.vcf; of dat een echte weergavenaam is, is AFGELEID"
+ "wagen_opmerking": "basiswagen-naam '432' staat letterlijk in het VCFC-naamveld van vppirna1.vcf; of dat een echte weergavenaam is, is AFGELEID",
+ "geluid_bron": "GDFC-string-scan (gdf_geluid.cpp): fire-geluid op 0x8F (voorloper = tail van het vorige veld), muzzle-xdf op 0x82; namen in het archief gecontroleerd (.gpw)"
 }
