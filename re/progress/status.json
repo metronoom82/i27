@@ -2,10 +2,10 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "P0.2: Godot laten RENDEREN \u2014 echte pixels, geen dummy-renderer",
-  "started_at": 1798075263.1877286,
-  "eta": 3600,
-  "gap_before": 9289.55,
+  "text": "ECHTE 1997-LOOK + RIJDEN, ZICHTBAAR IN DE COCKPIT",
+  "started_at": 1798081253.2354145,
+  "eta": 0,
+  "gap_before": 15279.6,
   "steps": [],
   "step": null,
   "reading": null,
@@ -72,6 +72,26 @@
   },
   {
    "text": "Route B achter de hand: libX11 met de hand bouwen",
+   "eta": 0
+  },
+  {
+   "text": "1. .geo-formaat 1997 ontrafelen (hoekpunten + driehoeken)",
+   "eta": 0
+  },
+  {
+   "text": "2. Echte 1997-modellen in Godot inladen",
+   "eta": 0
+  },
+  {
+   "text": "3. Originele texturen/kleuren erop",
+   "eta": 0
+  },
+  {
+   "text": "4. Wagen over het terrein laten rijden",
+   "eta": 0
+  },
+  {
+   "text": "5. Bewegend beeld zichtbaar maken in de cockpit",
    "eta": 0
   }
  ],
@@ -394,6 +414,16 @@
    "text": "P0.3 v1.5 BEWEZEN OP ZIJN WINDOWS \u2014 alles groen, niets meer nodig van de gebruiker",
    "duration": 139.1,
    "eta": 300,
+   "steps": 0,
+   "step_time": 0,
+   "gap_time": 0,
+   "nlines": 0,
+   "nactions": 0
+  },
+  {
+   "text": "P0.2: Godot laten RENDEREN \u2014 echte pixels, geen dummy-renderer",
+   "duration": 5990.0,
+   "eta": 3600,
    "steps": 0,
    "step_time": 0,
    "gap_time": 0,
@@ -3433,6 +3463,30 @@
    "text": "ONDERZOEK NAAR 'WAT DOEN WE MET DE RENDER' \u2014 GROTE VONDST IN I76.ZFS (63.800.101 bytes, 3847 bestanden, ALLEMAAL ongecomprimeerd opgeslagen, methode 0). Onze eigen ZFS-lezer (21 OK) kan elk bestand er zo uithalen. BEVONDEN: (1) 884 .pix + 884 .pak paren. De .pix is een INHOUDSOPGAVE IN TEKST bij de .pak ernaast, van de vorm 'NAAM.geo <offset> <grootte>'. Er zijn twee soorten: <naam>g = GEOMETRIE (3D-modellen) en <naam>m = MATERIAAL (texturen). (2) Elk .geo-model begint met magic 'OEG.' (GEO achterstevoren), dan een versie, dan de MODELNAAM in 12 bytes, dan twee tellingen, en dan FLOATS = 3D-coordinaten. Voorbeeld AA1_RMP1.geo: 2452 bytes, naam AA1_RMP1. (3) Elk .vqm-materiaal begint met een verwijzing naar een palet (bv AMBIENT.CBK) gevolgd door kleurdata. (4) 114 .gpw-bestanden zijn GEEN textuur maar GELUID: magic 'GAS0' met 'RIFF' erin, met namen als cgrowl, dfire, eshp1, eitank. (5) A01 gebruikt maar VIER oppervlakte-id's: id0 87,39%, id1 7,95%, id3 4,58%, id7 0,08%. CONCLUSIE: de echte 1997-modellen en texturen zijn beschikbaar en uitleesbaar \u2014 de volgende renderstap hoeft niet met verzonnen kleuren.",
    "detail": "",
    "dt": 157.72
+  },
+  {
+   "t": "03:00:53",
+   "ts": 1798081253.2354145,
+   "kind": "done",
+   "text": "P0.2: Godot laten RENDEREN \u2014 echte pixels, geen dummy-renderer (1u 39m) \u2014 [afgesloten door nieuwe actie]",
+   "detail": "",
+   "dt": 76.39
+  },
+  {
+   "t": "03:00:53",
+   "ts": 1798081253.2354145,
+   "kind": "start",
+   "text": "ECHTE 1997-LOOK + RIJDEN, ZICHTBAAR IN DE COCKPIT \u2014 pauze sinds vorige actie: 4u 14m",
+   "detail": "",
+   "dt": 0.0
+  },
+  {
+   "t": "03:04:23",
+   "ts": 1798081463.2670097,
+   "kind": "note",
+   "text": "RE-DOORBRAAK: het 1997 .geo-modelformaat is grotendeels gekraakt, bewezen over vijf modellen. BEWEZEN: offset 0 = magic 'OEG.'; offset 4 = vlag/type; offset 8 = modelnaam in 16 bytes; offset 24 = AANTAL HOEKPUNTEN (schaalt mee: klein model 3, groot model 411); offset 28 = AANTAL VLAKKEN (schaalt mee: 1 tot 264); offset 36 = de hoekpunten als drie floats per stuk (x,y,z) \u2014 bij het kleinste model (211 bytes, 3 hoekpunten) keurig een vlakke driehoek op de grond: (0,016/0/0,572), (-0,340/0/-0,572), (0,340/0/-0,572); direct daarna de NORMALEN, ook drie floats per stuk, en die zijn EXACT eenheidsvectoren \u2014 gemeten 1,000 / 1,000 / 1,000 bij alle vijf geteste modellen. Dat bewijst de structuur, want toeval kan dat niet zijn. NOG OPEN: de driehoeksindexen van de vlakken. Die staan NIET als 0,1,2 in het kleine model (gezocht als uint32 LE, uint16 LE, losse bytes en uint32 BE \u2014 geen van alle gevonden). De vlak-data begint op offset 108 met een 0 en dan het getal 3 (drie indexen per vlak), gevolgd door nog een normaal (0,-1,0) en een materiaalveld FF FF FF FF. Volgende stap: het vlakrecord verder ontrafelen, daarna het model in Godot zetten. 6881 modellen hebben deze structuur, allemaal ongecomprimeerd in I76.ZFS.",
+   "detail": "",
+   "dt": 210.03
   }
  ],
  "counters": {
@@ -3778,10 +3832,25 @@
    "v": 114,
    "max": 114,
    "ts": 1798081176.7916455
+  },
+  "Opdracht: 1997-look + rijden + in beeld in de cockpit": {
+   "v": 1,
+   "max": 4,
+   "ts": 1798081253.288641
+  },
+  ".geo-formaal 1997: header + hoekpunten + normalen BEWEZEN": {
+   "v": 3,
+   "max": 4,
+   "ts": 1798081463.131483
+  },
+  "Modellen gevonden met deze structuur": {
+   "v": 6881,
+   "max": 6881,
+   "ts": 1798081463.2055953
   }
  },
- "updated": "02:59:36",
- "updated_ts": 1798081176.8520532,
+ "updated": "03:04:23",
+ "updated_ts": 1798081463.2685893,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -5888,6 +5957,20 @@
    "kind": "note",
    "text": "ONDERZOEK NAAR 'WAT DOEN WE MET DE RENDER' \u2014 GROTE VONDST IN I76.ZFS (63.800.101 bytes, 3847 bestanden, ALLEMAAL ongecomprimeerd opgeslagen, methode 0). Onze eigen ZFS-lezer (21 OK) kan elk bestand er zo uithalen. BEVONDEN: (1) 884 .pix + 884 .pak paren. De .pix is een INHOUDSOPGAVE IN TEKST bij de .pak ernaast, van de vorm 'NAAM.geo <offset> <grootte>'. Er zijn twee soorten: <naam>g = GEOMETRIE (3D-modellen) en <naam>m = MATERIAAL (texturen). (2) Elk .geo-model begint met magic 'OEG.' (GEO achterstevoren), dan een versie, dan de MODELNAAM in 12 bytes, dan twee tellingen, en dan FLOATS = 3D-coordinaten. Voorbeeld AA1_RMP1.geo: 2452 bytes, naam AA1_RMP1. (3) Elk .vqm-materiaal begint met een verwijzing naar een palet (bv AMBIENT.CBK) gevolgd door kleurdata. (4) 114 .gpw-bestanden zijn GEEN textuur maar GELUID: magic 'GAS0' met 'RIFF' erin, met namen als cgrowl, dfire, eshp1, eitank. (5) A01 gebruikt maar VIER oppervlakte-id's: id0 87,39%, id1 7,95%, id3 4,58%, id7 0,08%. CONCLUSIE: de echte 1997-modellen en texturen zijn beschikbaar en uitleesbaar \u2014 de volgende renderstap hoeft niet met verzonnen kleuren.",
    "detail": ""
+  },
+  {
+   "ts": 1798081253.2354145,
+   "t": "03:00:53",
+   "kind": "start",
+   "text": "ECHTE 1997-LOOK + RIJDEN, ZICHTBAAR IN DE COCKPIT",
+   "detail": "pauze vooraf 4u 14m"
+  },
+  {
+   "ts": 1798081463.2670097,
+   "t": "03:04:23",
+   "kind": "note",
+   "text": "RE-DOORBRAAK: het 1997 .geo-modelformaat is grotendeels gekraakt, bewezen over vijf modellen. BEWEZEN: offset 0 = magic 'OEG.'; offset 4 = vlag/type; offset 8 = modelnaam in 16 bytes; offset 24 = AANTAL HOEKPUNTEN (schaalt mee: klein model 3, groot model 411); offset 28 = AANTAL VLAKKEN (schaalt mee: 1 tot 264); offset 36 = de hoekpunten als drie floats per stuk (x,y,z) \u2014 bij het kleinste model (211 bytes, 3 hoekpunten) keurig een vlakke driehoek op de grond: (0,016/0/0,572), (-0,340/0/-0,572), (0,340/0/-0,572); direct daarna de NORMALEN, ook drie floats per stuk, en die zijn EXACT eenheidsvectoren \u2014 gemeten 1,000 / 1,000 / 1,000 bij alle vijf geteste modellen. Dat bewijst de structuur, want toeval kan dat niet zijn. NOG OPEN: de driehoeksindexen van de vlakken. Die staan NIET als 0,1,2 in het kleine model (gezocht als uint32 LE, uint16 LE, losse bytes en uint32 BE \u2014 geen van alle gevonden). De vlak-data begint op offset 108 met een 0 en dan het getal 3 (drie indexen per vlak), gevolgd door nog een normaal (0,-1,0) en een materiaalveld FF FF FF FF. Volgende stap: het vlakrecord verder ontrafelen, daarna het model in Godot zetten. 6881 modellen hebben deze structuur, allemaal ongecomprimeerd in I76.ZFS.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -5926,33 +6009,29 @@
   }
  ],
  "beat": {
-  "seq": 462,
-  "ts": 1798081176.8588734
+  "seq": 472,
+  "ts": 1798081463.274068
  },
  "action_seq": 32,
  "next_steps": [
   {
-   "tekst": "Godot bouwen + hier laten renderen",
-   "status": "af"
-  },
-  {
-   "tekst": "Windows-.exe's die het op jouw pc doen",
-   "status": "af"
-  },
-  {
-   "tekst": "Missie A01 in beeld brengen",
-   "status": "af"
-  },
-  {
-   "tekst": "Echte 1997-texturen op het terrein",
+   "tekst": ".geo-formaat 1997 ontrafelen",
    "status": "nu"
   },
   {
-   "tekst": "Rijden \u2014 wagen over dit terrein",
+   "tekst": "Echte 1997-modellen in Godot",
    "status": "open"
   },
   {
-   "tekst": "Missie A01 van begin tot eind speelbaar",
+   "tekst": "Originele texturen en kleuren erop",
+   "status": "open"
+  },
+  {
+   "tekst": "Wagen over het terrein laten rijden",
+   "status": "open"
+  },
+  {
+   "tekst": "Bewegend beeld in de cockpit",
    "status": "open"
   }
  ]
