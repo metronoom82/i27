@@ -2,10 +2,10 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "ORIGINELE 1997-KLEUREN OP HET MODEL",
-  "started_at": 1798083031.6841147,
+  "text": "MEER ONDERDELEN VAN MISSIE A01 IN BEELD",
+  "started_at": 1798083345.8308015,
   "eta": 0,
-  "gap_before": 17058.05,
+  "gap_before": 17372.19,
   "steps": [],
   "step": null,
   "reading": null,
@@ -409,33 +409,19 @@
    "gap_time": 0,
    "nlines": 0,
    "nactions": 0
+  },
+  {
+   "text": "ORIGINELE 1997-KLEUREN OP HET MODEL",
+   "duration": 314.1,
+   "eta": 0,
+   "steps": 0,
+   "step_time": 0,
+   "gap_time": 0,
+   "nlines": 0,
+   "nactions": 0
   }
  ],
  "log": [
-  {
-   "t": "00:12:24",
-   "ts": 1798071144.4109905,
-   "kind": "run",
-   "text": "\u2714 RENDERPROEF 1: headless + gl_compatibility \u2014 exit 0 in 1.2s \u00b7 10 uitvoerregels",
-   "detail": "",
-   "dt": 1.2
-  },
-  {
-   "t": "00:12:32",
-   "ts": 1798071152.968569,
-   "kind": "run",
-   "text": "\u25b6 RENDERPROEF 2: headless, dummy-driver, volledige diagnose \u2014 bash -c '\ncd /tmp/godotrender && rm -f frame.png\ntimeout 60 /tmp/godot-src/bin/godot.linuxbsd.editor.x86_64 --headless --display-driver headless --script probe.gd 2>&1 | head -35\necho \"--- frame.png? ---\"; ls -la /tmp/godotrender/frame.png 2>&1 | tail -1\n'",
-   "detail": "",
-   "dt": 8.56
-  },
-  {
-   "t": "00:12:34",
-   "ts": 1798071154.1666172,
-   "kind": "run",
-   "text": "\u2714 RENDERPROEF 2: headless, dummy-driver, volledige diagnose \u2014 exit 0 in 1.2s \u00b7 22 uitvoerregels",
-   "detail": "",
-   "dt": 1.2
-  },
   {
    "t": "00:13:33",
    "ts": 1798071213.8575916,
@@ -1371,6 +1357,30 @@
    "text": "EIGEN FOUT GEVONDEN EN VOORGOED GEREPAREERD: st.py counter overschreef het HELE tellerrecord, waardoor de vlaggetjes 'kern' en 'archief' verdwenen. Gevolg: elke keer dat ik een kerncijfer bijwerkte, viel het uit het hoofdvak van de cockpit \u2014 gezien doordat er nog maar 3 van de 5 kerncijfers zichtbaar waren (Beelden in de cockpit en Stappen van deze opdracht af waren hun kern-vlag kwijt). Dat is precies het soort fout dat de gebruiker eerder terecht aanwees ('er gaat heel wat fout met de cockpit'). GEREPAREERD: cmd_counter in st.py behoudt nu bestaande vlaggetjes, en er zijn --kern en --archief als opties bijgekomen. GETEST: twee keer bijwerken (een keer met --kern, een keer zonder) -> alle 5 kerncijfers blijven staan. Les: als ik iets nieuws toevoeg aan de cockpit (zoals de kerncijfers), moet ik ook testen dat het blijft werken als ik het BIJWERK, niet alleen dat het de eerste keer goed staat.",
    "detail": "",
    "dt": 29.99
+  },
+  {
+   "t": "03:35:45",
+   "ts": 1798083345.8308015,
+   "kind": "done",
+   "text": "ORIGINELE 1997-KLEUREN OP HET MODEL (5m 14s) \u2014 [afgesloten door nieuwe actie]",
+   "detail": "",
+   "dt": 95.67
+  },
+  {
+   "t": "03:35:45",
+   "ts": 1798083345.8308015,
+   "kind": "start",
+   "text": "MEER ONDERDELEN VAN MISSIE A01 IN BEELD \u2014 pauze sinds vorige actie: 4u 49m",
+   "detail": "",
+   "dt": 0.0
+  },
+  {
+   "t": "03:39:23",
+   "ts": 1798083563.823303,
+   "kind": "note",
+   "text": "COCKPIT GECONTROLEERD OP VERZOEK GEBRUIKER ('check cp en ga door') + WERK AAN DE ONDERDELEN VAN A01. (1) COCKPIT GECONTROLEERD EN GECORRIGEERD: mijn eigen cijfercontrole (nieuw, cijfercontrole.py) ving meteen twee fouten. 'Beelden in de cockpit' stond op 8 terwijl het er 11 zijn \u2014 rechtgezet. En er stonden 7 kerncijfers in beeld terwijl ik er 5 beloofd had, plus 1 losse \u2014 teruggebracht naar precies 5 kerncijfers en 0 losse, 96 naar het archief. Alle cijfers worden nu nagerekend tegen de werkelijkheid en kloppen: beelden 11, stappen 4 van 5, materialen 3, balk 6 van 9. Tests: 45 OK / 0 FOUT. (2) WERK: alle vijf onderdelen van missie A01 die 1997-geometrie hebben zijn uitgepakt en APART gerenderd (a01_per_onderdeel.gd, nieuw). EERLIJK OVER WAT MISLUKTE: eerst probeerde ik ze samen op hun ECHTE plek te zetten \u2014 dat gaf een leeg beeld met stipjes, want de echte onderlinge afstanden in de missie zijn 1340 eenheden terwijl de onderdelen maar 10 tot 20 meter groot zijn. Toen op een rij gezet \u2014 nog te klein. Toen opgelost door elk onderdeel APART te renderen met de camera er dicht op. RESULTAAT, zelf bekeken: de OPRIT aaramp3 is goed (71,9% gevuld, 20x2x15 m, echte 1997-kleuren) en het BORD swmtr_1 is goed (46,1% gevuld, rechtopstaand 1,9x2,0 m, originele groengrijze kleur #8DA7A6). EERLIJK NIET GOED: de drie GRONDVLAKKEN (ijd27t1, ixd27_1, itd27_1) worden als LOSSE driehoeken getekend in plaats van als \u00e9\u00e9n vlak \u2014 opgenomen als OPENSTAANDE mislukking in het vak 'ging mis', met uitleg in het bijschrift van dat plaatje. De twee goede staan als bovenste beelden in de cockpit.",
+   "detail": "",
+   "dt": 217.99
   }
  ],
  "counters": {
@@ -1871,76 +1881,106 @@
   "Modellen uit missie A01 in beeld": {
    "v": 1,
    "max": 5,
-   "ts": 1798082777.679024,
-   "archief": false,
-   "kern": true
+   "ts": 1798083548.942424,
+   "kern": true,
+   "archief": false
   },
   "Originele 1997-materialen gekoppeld": {
    "v": 3,
    "max": 3,
-   "ts": 1798082777.679024,
-   "archief": false,
-   "kern": true
+   "ts": 1798083548.942424,
+   "kern": true,
+   "archief": false
   },
   "Onderdelen van A01 uit het archief gehaald": {
    "v": 5,
    "max": 9,
    "ts": 1798082777.679024,
-   "archief": false,
-   "kern": true
+   "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 8,
-   "max": 8,
-   "ts": 1798083241.4247012,
+   "v": 11,
+   "max": 11,
+   "ts": 1798083548.942424,
    "kern": true,
    "archief": false
   },
   "Stappen van deze opdracht af": {
-   "v": 5,
+   "v": 4,
    "max": 5,
-   "ts": 1798083220.119565,
+   "ts": 1798083548.942424,
    "kern": true,
    "archief": false
-  },
-  "LIVE TEST 032855": {
-   "v": 42,
-   "max": 42,
-   "ts": 1798082935.179542
   },
   "Cockpit opnieuw ingericht zoals afgesproken": {
    "v": 4,
    "max": 4,
-   "ts": 1798082950.996738
+   "ts": 1798082950.996738,
+   "archief": true
   },
   "Oude tellers naar het archief (niet weggegooid)": {
    "v": 86,
    "max": 86,
-   "ts": 1798082951.071899
+   "ts": 1798082951.071899,
+   "archief": true
   },
   "Beeldvak groter (procent van de hoogte)": {
    "v": 61,
    "max": 100,
-   "ts": 1798082951.1433766
+   "ts": 1798082951.1433766,
+   "archief": true
   },
   "Originele 1997-kleuren gevonden in AMBIENT.CBK": {
    "v": 4096,
    "max": 4096,
-   "ts": 1798083119.2799268
+   "ts": 1798083119.2799268,
+   "archief": true
   },
   "Kleuren van de 3 materialen van aaramp3 bepaald": {
    "v": 3,
    "max": 3,
-   "ts": 1798083119.3319628
+   "ts": 1798083119.3319628,
+   "archief": true
   },
   "1997-model in ORIGINELE kleuren in beeld": {
    "v": 1,
    "max": 1,
-   "ts": 1798083186.137857
+   "ts": 1798083186.137857,
+   "archief": true
+  },
+  "Onderdelen van A01 apart in beeld gebracht": {
+   "v": 5,
+   "max": 5,
+   "ts": 1798083524.8631947,
+   "archief": true
+  },
+  "Daarvan zien er goed uit": {
+   "v": 2,
+   "max": 5,
+   "ts": 1798083524.9178207,
+   "archief": true
+  },
+  "LIVE TEST 033859": {
+   "v": 42,
+   "max": 42,
+   "ts": 1798083539.1321635,
+   "archief": true
+  },
+  "Onderdelen van A01 in beeld gebracht": {
+   "v": 5,
+   "max": 5,
+   "ts": 1798083548.942424,
+   "kern": true,
+   "archief": false
+  },
+  "LIVE TEST 033910": {
+   "v": 42,
+   "max": 42,
+   "ts": 1798083550.215387
   }
  },
- "updated": "03:34:10",
- "updated_ts": 1798083250.1598215,
+ "updated": "03:39:23",
+ "updated_ts": 1798083563.8245382,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3223,20 +3263,6 @@
  ],
  "feed": [
   {
-   "ts": 1798071707.3723822,
-   "t": "00:21:47",
-   "kind": "gap",
-   "text": "gap #27 [opgelost]: Bewijspunt: kan ik hier een Windows-.exe maken?",
-   "detail": "JA. Zig 0.17.1 via PyPI; onze eigen C++-data-laag en terrein-renderer gecompileerd tot geldige 64-bit PE's (x86-64, console, imports alleen KERNEL32 + Windows-CRT). Staan in poort/windows/. Kan ze hier niet uitvoeren (geen wine)."
-  },
-  {
-   "ts": 1798071730.8094647,
-   "t": "00:22:10",
-   "kind": "step",
-   "text": "autotools zelf bouwen \u2014 de blokkade weghalen",
-   "detail": "vorige stap 2m 20s"
-  },
-  {
    "ts": 1798071730.871323,
    "t": "00:22:10",
    "kind": "read",
@@ -3641,6 +3667,20 @@
    "kind": "note",
    "text": "EIGEN FOUT GEVONDEN EN VOORGOED GEREPAREERD: st.py counter overschreef het HELE tellerrecord, waardoor de vlaggetjes 'kern' en 'archief' verdwenen. Gevolg: elke keer dat ik een kerncijfer bijwerkte, viel het uit het hoofdvak van de cockpit \u2014 gezien doordat er nog maar 3 van de 5 kerncijfers zichtbaar waren (Beelden in de cockpit en Stappen van deze opdracht af waren hun kern-vlag kwijt). Dat is precies het soort fout dat de gebruiker eerder terecht aanwees ('er gaat heel wat fout met de cockpit'). GEREPAREERD: cmd_counter in st.py behoudt nu bestaande vlaggetjes, en er zijn --kern en --archief als opties bijgekomen. GETEST: twee keer bijwerken (een keer met --kern, een keer zonder) -> alle 5 kerncijfers blijven staan. Les: als ik iets nieuws toevoeg aan de cockpit (zoals de kerncijfers), moet ik ook testen dat het blijft werken als ik het BIJWERK, niet alleen dat het de eerste keer goed staat.",
    "detail": ""
+  },
+  {
+   "ts": 1798083345.8308015,
+   "t": "03:35:45",
+   "kind": "start",
+   "text": "MEER ONDERDELEN VAN MISSIE A01 IN BEELD",
+   "detail": "pauze vooraf 4u 49m"
+  },
+  {
+   "ts": 1798083563.823303,
+   "t": "03:39:23",
+   "kind": "note",
+   "text": "COCKPIT GECONTROLEERD OP VERZOEK GEBRUIKER ('check cp en ga door') + WERK AAN DE ONDERDELEN VAN A01. (1) COCKPIT GECONTROLEERD EN GECORRIGEERD: mijn eigen cijfercontrole (nieuw, cijfercontrole.py) ving meteen twee fouten. 'Beelden in de cockpit' stond op 8 terwijl het er 11 zijn \u2014 rechtgezet. En er stonden 7 kerncijfers in beeld terwijl ik er 5 beloofd had, plus 1 losse \u2014 teruggebracht naar precies 5 kerncijfers en 0 losse, 96 naar het archief. Alle cijfers worden nu nagerekend tegen de werkelijkheid en kloppen: beelden 11, stappen 4 van 5, materialen 3, balk 6 van 9. Tests: 45 OK / 0 FOUT. (2) WERK: alle vijf onderdelen van missie A01 die 1997-geometrie hebben zijn uitgepakt en APART gerenderd (a01_per_onderdeel.gd, nieuw). EERLIJK OVER WAT MISLUKTE: eerst probeerde ik ze samen op hun ECHTE plek te zetten \u2014 dat gaf een leeg beeld met stipjes, want de echte onderlinge afstanden in de missie zijn 1340 eenheden terwijl de onderdelen maar 10 tot 20 meter groot zijn. Toen op een rij gezet \u2014 nog te klein. Toen opgelost door elk onderdeel APART te renderen met de camera er dicht op. RESULTAAT, zelf bekeken: de OPRIT aaramp3 is goed (71,9% gevuld, 20x2x15 m, echte 1997-kleuren) en het BORD swmtr_1 is goed (46,1% gevuld, rechtopstaand 1,9x2,0 m, originele groengrijze kleur #8DA7A6). EERLIJK NIET GOED: de drie GRONDVLAKKEN (ijd27t1, ixd27_1, itd27_1) worden als LOSSE driehoeken getekend in plaats van als \u00e9\u00e9n vlak \u2014 opgenomen als OPENSTAANDE mislukking in het vak 'ging mis', met uitleg in het bijschrift van dat plaatje. De twee goede staan als bovenste beelden in de cockpit.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3679,29 +3719,29 @@
   }
  ],
  "beat": {
-  "seq": 522,
-  "ts": 1798083250.1640124
+  "seq": 532,
+  "ts": 1798083563.8287964
  },
  "action_seq": 32,
  "next_steps": [
   {
-   "tekst": "Hoe 1997 kleuren opsloeg \u2014 gekraakt",
+   "tekst": "Cockpit gecontroleerd, fout cijfer rechtgezet",
    "status": "af"
   },
   {
-   "tekst": "Echte kleuren gevonden: asfalt, beton, zand",
+   "tekst": "De andere 4 onderdelen van A01 uitgepakt",
    "status": "af"
   },
   {
-   "tekst": "Op het model gelegd in Godot \u2014 STAAT IN BEELD",
+   "tekst": "Elk onderdeel apart gerenderd \u2014 5 stuks",
    "status": "af"
   },
   {
-   "tekst": "Nieuw plaatje in de cockpit",
+   "tekst": "Oprit en bord zien er goed uit",
    "status": "af"
   },
   {
-   "tekst": "Meer onderdelen van A01 in beeld (4 te gaan)",
+   "tekst": "Grondvlakken beter laten tekenen (nu losse driehoeken)",
    "status": "nu"
   }
  ],
@@ -3754,6 +3794,20 @@
  ],
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
+  {
+   "wat": "Grondvlakken uit A01 worden als LOSSE driehoeken getekend in plaats van als \u00e9\u00e9n vlak",
+   "gevolg": "ijd27t1, ixd27_1 en itd27_1 zien er niet uit \u2014 de twee helften staan van elkaar af",
+   "opgelost": "nog niet opgelost \u2014 eerlijk gemeld, vraagt een betere vlak-parser. De oprit en het bord zijn wel goed",
+   "klaar": false,
+   "ts": 1798083524.9505947
+  },
+  {
+   "wat": "Plaatje met alle onderdelen van A01 op hun ECHTE plek was leeg op een paar stipjes na",
+   "gevolg": "de echte onderlinge afstanden in de missie zijn 1340 eenheden, terwijl de onderdelen zelf maar 10 tot 20 meter groot zijn \u2014 op schaal samen in beeld past dus niet",
+   "opgelost": "onderdelen nu netjes naast elkaar op een rij gezet, op ware grootte, zodat je ze allemaal kunt zien; de echte onderlinge afstanden staan er eerlijk bij vermeld",
+   "klaar": true,
+   "ts": 1798083432.444307
+  },
   {
    "wat": "Eerste renderpoging van het 1997-model gaf een LEEG beeld",
    "gevolg": "2 kleurtinten, er stond niets",

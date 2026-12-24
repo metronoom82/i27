@@ -32,6 +32,9 @@ os.makedirs(BEELDEN, exist_ok=True)
 
 # Bijschriften bij de beelden; onbekende namen krijgen er gewoon geen.
 BEELD_BIJSCHRIFT = {
+    "a01_onderdeel_oprit.png": "★ ONDERDEEL VAN MISSIE A01: de oprit 'aaramp3' — af. 20 x 2 x 15 meter, 36 driehoeken, in de originele 1997-kleuren (asfalt, beton, zand). Staat twee keer in missie A01.",
+    "a01_onderdeel_bord.png": "★ ONDERDEEL VAN MISSIE A01: het bord 'swmtr_1' — af. Een rechtopstaand bord van 1,9 x 2,0 meter met de originele groengrijze kleur (#8DA7A6) uit AMBIENT.CBK. Staat één keer in missie A01.",
+    "a01_onderdeel_grondvlak.png": "ONDERDEEL VAN MISSIE A01: grondvlak 'ijd27t1' — DEELS gelukt, eerlijk gemeld. Het is een vlak vierkant van 10 x 10 meter, maar de twee driehoeken worden los van elkaar getekend in plaats van als één vlak. De oprit en het bord hierboven zijn wel goed. Dit onderdeel vraagt nog een betere vlak-parser.",
     # Gewone taal, geen vaktermen (verzoek gebruiker 24-12-2026: bij elk plaatje één regel
     # gewone taal: wat het is, en of het af is).
     "model_1997_echte_kleuren.png": "★ ORIGINEEL 1997-MODEL IN ORIGINELE KLEUREN — af. De oprit 'aaramp3' uit missie A01, met de kleuren die Interstate '76 er in 1997 zelf op legde. Grijs asfalt van boven (#767977), lichtgrijs beton aan de zijkant (#C9C9CA), zandkleurige onderrand (#B5B591). Die kleuren komen uit het originele palet AMBIENT.CBK in I76.ZFS — 4096 kleuren, door ons ontleed. Niet geraden, niet verzonnen.",
@@ -47,6 +50,9 @@ BEELD_BIJSCHRIFT = {
 # Korte tekst voor IN het cockpitpaneel. De gebruiker was eerder stellig: er mag NIETS afgekapt
 # worden. De lange uitleg staat op de galerijpagina (/beelden); hier alleen één korte regel.
 BEELD_KORT = {
+    "a01_onderdeel_oprit.png": "★ A01-oprit — af, echte 1997-kleuren",
+    "a01_onderdeel_bord.png": "★ A01-bord — af, echte 1997-kleuren",
+    "a01_onderdeel_grondvlak.png": "A01-grondvlak — deels, zie uitleg",
     "model_1997_echte_kleuren.png": "★ Echt 1997-model, ECHTE kleuren — af",
     "model_1997_oprit.png": "★ Echt 1997-model — af",
     "a01_in_beeld.png": "Missie A01, echt terrein — af",
