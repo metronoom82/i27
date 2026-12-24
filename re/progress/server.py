@@ -32,12 +32,27 @@ os.makedirs(BEELDEN, exist_ok=True)
 
 # Bijschriften bij de beelden; onbekende namen krijgen er gewoon geen.
 BEELD_BIJSCHRIFT = {
-    "a01_in_beeld.png": "Missie A01 — het echte 1997-terrein uit A01.TER. 1920 x 1920 meter, hoogte 2,7 tot 320 m, 72.962 driehoeken. Rood = impassable-vlag (bit 12), groen = gras, wit = weg. Gerenderd door Godot 4.4.1 op llvmpipe.",
-    "godot_render_bewijs.png": "Bewijs dat Godot 4.4.1 hier zelf rendert: rode doos, groene bol, grijze vloer met licht en schaduw. 1166 rode, 593 groene en 26843 grijze pixels, 0 doorzichtig. OpenGL 4.5 via OSMesa/llvmpipe, zonder X11 of EGL.",
-    "kaart_a01.png": "A01 als platte kaart, uit onze eigen C++-renderer. Dit draaide de gebruiker ook op Windows; controlesom 61EC319911244EB7, twee keer identiek aan Linux.",
-    "iso_a01.png": "A01 isometrisch, 1400 x 900. Ook op Windows gedraaid door de gebruiker; controlesom BF2FEDDCC3A3458F, twee keer identiek aan Linux.",
-    "osmesa_bewijs.png": "Het allereerste bewijs dat deze omgeving pixels kan renderen: groene en rode driehoek op blauw, 320 x 200, llvmpipe OpenGL 4.5. 13 controles groen.",
-    "model_1997_oprit.png": "★ ORIGINEEL 1997-MODEL UIT INTERSTATE '76. De oprit 'aaramp3' die echt in missie A01 staat — niet nagebouwd, de echte geometrie uit I76.ZFS. 20,0 x 2,0 x 15,0 meter, 28 hoekpunten, 8 vlakken, 36 driehoeken, drie originele materialen (AA_1RMF3, AA_1RML3, AA_1RMT3). Uitgepakt met onze eigen RE-code en gerenderd door Godot. De VORM is 100% origineel; de kleuren zijn nog van ons (eigen palet per materiaalnaam).",
+    # Gewone taal, geen vaktermen (verzoek gebruiker 24-12-2026: bij elk plaatje één regel
+    # gewone taal: wat het is, en of het af is).
+    "model_1997_oprit.png": "★ ECHT 1997-MODEL — af. Dit is de oprit uit missie A01, precies zoals hij in 1997 in het spel zat. Niet nagebouwd: de echte vorm uit het originele archief. De kleuren zijn nog van ons; die van 1997 komen hierna.",
+    "a01_in_beeld.png": "Missie A01 — af. Het echte terrein uit 1997, 1920 bij 1920 meter. Groen is gras, wit is de weg, rood is waar je niet kunt rijden.",
+    "godot_render_bewijs.png": "Bewijs dat Godot hier zelf kan tekenen — af. Een rode doos, een groene bol en een grijze vloer, met licht en schaduw.",
+    "kaart_a01.png": "Missie A01 als platte kaart — af. Deze heb je ook op Windows gedraaid, en hij was tot op de pixel gelijk aan die hier.",
+    "iso_a01.png": "Missie A01 schuin van boven — af. Ook door jou op Windows gedraaid, en tot op de pixel gelijk.",
+    "osmesa_bewijs.png": "Het allereerste bewijs dat deze omgeving plaatjes kan tekenen — af. Twee simpele driehoeken, maar het werkte.",
+    "frame2.png": "Een vroeg testplaatje van Godot — af. Hetzelfde bewijsbeeld als hierboven.",
+}
+
+# Korte tekst voor IN het cockpitpaneel. De gebruiker was eerder stellig: er mag NIETS afgekapt
+# worden. De lange uitleg staat op de galerijpagina (/beelden); hier alleen één korte regel.
+BEELD_KORT = {
+    "model_1997_oprit.png": "★ Echt 1997-model — af",
+    "a01_in_beeld.png": "Missie A01, echt terrein — af",
+    "godot_render_bewijs.png": "Godot tekent zelf — af",
+    "kaart_a01.png": "A01 als platte kaart — af",
+    "iso_a01.png": "A01 schuin van boven — af",
+    "osmesa_bewijs.png": "Eerste renderbewijs — af",
+    "frame2.png": "Vroeg testplaatje — af",
 }
 
 GALLERIJLINK = """<!doctype html>
@@ -235,6 +250,7 @@ class H(BaseHTTPRequestHandler):
                 except OSError:
                     ts, grootte = 0, 0
                 items.append({"naam": n, "bijschrift": BEELD_BIJSCHRIFT.get(n, ""),
+                              "kort": BEELD_KORT.get(n, n),
                               "ts": ts, "bytes": grootte})
             self._send(200, "application/json", json.dumps({"beelden": items}).encode())
         elif path == "/api/ping":

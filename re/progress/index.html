@@ -34,7 +34,10 @@
   main{display:grid;gap:.6vh;grid-template-columns:1.05fr 1.25fr 1.15fr;
     /* panelenvak (rij 2) krijgt bewust meer hoogte: daar staan de gerenderde screenshots en
      die moeten groot genoeg zijn om echt te kunnen zien (verzoek gebruiker 24-12-2026). */
-  grid-template-rows:minmax(0,.92fr) minmax(0,1.62fr) minmax(0,.62fr);min-height:0}
+  /* HERINRICHT 24-12-2026: het beeld krijgt de hoofdrol (verzoek gebruiker: 'wat moet er
+     zichtbaar zijn in de cockpit' -> beeld voorop). Rij 2 was 1.62fr, nu 2.15fr; de twee
+     andere rijen zijn iets krapper maar blijven leesbaar, zodat alles op één scherm past. */
+  grid-template-rows:minmax(0,.78fr) minmax(0,2.15fr) minmax(0,.6fr);min-height:0}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:.7em;padding:.6em .75em;
     display:flex;flex-direction:column;min-height:0;overflow:hidden}
   .card>h2{font-size:.72em;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);
@@ -163,6 +166,35 @@
     overflow:hidden;margin-top:.2em}
   .cnt .cb>i{display:block;height:100%;background:linear-gradient(90deg,#10b981,var(--green));transition:width .3s}
   .cnt.bezig .cb>i{background:linear-gradient(90deg,#f59e0b,var(--amber))}
+  /* kerncijfers: groter, dit is waar het om draait */
+  /* eerlijk vak: wat ging er mis */
+  .misblok{margin-top:.5em;border-top:1px solid var(--line2);padding-top:.35em}
+  .misblok h3{font-size:.72em;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);margin-bottom:.25em}
+  .misrij{display:flex;gap:.35em;align-items:baseline;font-size:.74em;line-height:1.4;margin-bottom:.15em}
+  .misrij .ms{flex:none;width:1em}
+  .misrij.opgelost .ms{color:var(--green)} .misrij.opgelost .mw{color:var(--muted)}
+  .misrij.open .ms{color:var(--red)}      .misrij.open .mw{color:#dbe6f5;font-weight:700}
+  .misrij .mo{color:var(--dim)}
+  /* de voortgangsbalk door de poort */
+  .fbalk{position:relative;height:1.15em;background:#060c17;border:1px solid var(--line2);border-radius:.4em;
+         margin:.1em 0 .45em;overflow:hidden}
+  .fbalk>i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#4ade80);transition:width .4s}
+  .fbalk>span{position:absolute;right:.4em;top:0;font-size:.72em;color:#dbe6f5;line-height:1.5;font-weight:700}
+  .fase{display:flex;gap:.4em;align-items:baseline;font-size:.78em;line-height:1.5}
+  .fase .fs{flex:none;width:1em}
+  .fase.af   .fs{color:var(--green)} .fase.af   .fn{color:var(--muted)}
+  .fase.bezig .fs{color:var(--amber)} .fase.bezig .fn{color:#dbe6f5;font-weight:700}
+  .fase.open .fs{color:var(--dim)}   .fase.open .fn{color:var(--dim)}
+  .cnt.kern{grid-column:span 1;border-left-width:4px;padding:.45em .55em}
+  .cnt.kern .cv{font-size:1.75em;letter-spacing:-.01em}
+  .cnt.kern .cl{font-size:.72em;white-space:normal;line-height:1.25}
+  /* archief: bewaard, maar standaard dichtgeklapt zodat het niet in de weg staat */
+  .arch{grid-column:1/-1;margin-top:.35em;border-top:1px solid var(--line2);padding-top:.3em}
+  .archkop{cursor:pointer;font-size:.72em;color:var(--muted);user-select:none;padding:.15em 0}
+  .archkop:hover{color:#7dd3fc}
+  .archlijst{display:none;grid-template-columns:repeat(auto-fit,minmax(7.4em,1fr));gap:.3em;margin-top:.3em}
+  .arch.open .archlijst{display:grid}
+  .arch.open .archkop{color:#7dd3fc}
   .stat{background:var(--panel2);border:1px solid var(--line2);border-radius:.4em;padding:.25em .35em;text-align:center;overflow:hidden}
   .stat .v{font-size:1.05em;font-weight:700;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .stat .v.g{color:var(--green)}.stat .v.a{color:var(--amber)}.stat .v.v{color:var(--violet)}.stat .v.r{color:var(--red)}
@@ -242,8 +274,9 @@
 
   <!-- 5: projectvoortgang -->
   <section class="card" style="grid-column:3;grid-row:2">
-    <h2>Projectvoortgang — echte stand <span class="r" id="projsum"></span></h2>
-    <div class="cats" id="cats"></div>
+    <h2>Waar we staan in de poort <span class="r" id="projsum"></span></h2>
+    <div class="fasen" id="fasen"></div>
+    <div class="cats" id="cats" style="display:none"></div>
   </section>
 
   <!-- 6: kernmetingen -->
@@ -256,6 +289,10 @@
   <section class="card" style="grid-column:2;grid-row:3">
     <h2>Wat nog ontbreekt <span class="r" id="gapsum"></span></h2>
     <div class="gaps" id="gaps"></div>
+    <div class="misblok">
+      <h3>Ging mis — en wat ik eraan deed <span class="r" id="missum"></span></h3>
+      <div class="mis" id="mis"></div>
+    </div>
   </section>
 
   <!-- 8: laatst afgerond -->
@@ -362,9 +399,11 @@ function render(){
   renderFeed(n);
   renderProcs(n);
   renderPanels(n);
+  renderFasen();
   renderProject(n);
   renderStats(n);
   renderGaps(n);
+  renderMis();
   renderDone(n);
   renderSpark(n);
 }
@@ -701,6 +740,24 @@ function renderPanelBody(body,p,n){
   }
 }
 
+function renderFasen(){
+  // Eén blik op het geheel (voorstel gebruiker 24-12-2026, 'ok let go'): waar staan we in de poort?
+  // De fasen staan in status.json onder poort_fasen, dus ik werk ze tijdens het werk live bij.
+  const el=$('fasen'); if(!el) return;
+  const fs=D.poort_fasen||[];
+  if(!fs.length){ el.innerHTML='<div class="tick">nog geen fasen vastgelegd</div>'; return; }
+  const af=fs.filter(f=>f.status==='af').length;
+  const bezig=fs.filter(f=>f.status==='bezig').length;
+  const pct=Math.round(100*af/fs.length);
+  $('projsum').textContent = af+' van '+fs.length+' af · '+pct+'%';
+  let html = `<div class="fbalk"><i style="width:${pct}%"></i><span>${pct}%</span></div>`;
+  html += fs.map(f=>{
+    const k = f.status==='af' ? 'af' : (f.status==='bezig' ? 'bezig' : 'open');
+    const sym = f.status==='af' ? '✔' : (f.status==='bezig' ? '▶' : '○');
+    return `<div class="fase ${k}"><span class="fs">${sym}</span><span class="fn" title="${esc(f.bewijs||'')}">${esc(f.naam)}</span></div>`;
+  }).join('');
+  el.innerHTML = html;
+}
 function renderProject(n){
   const cats=D.categories||[];
   if(!cats.length){ $('cats').innerHTML='<div class="tick">nog geen categorieën</div>'; $('projsum').textContent=''; return; }
@@ -719,52 +776,43 @@ function renderProject(n){
 }
 
 function renderStats(n){
-  const rw=realWork(), acts=actions();
-  const klaar=acts.filter(a=>a.ts_end!=null);
-  const mislukt=klaar.filter(a=>a.ok===false).length;
-  const duren=klaar.map(a=>a.duration).filter(d=>d!=null);
-  const gem = duren.length? duren.reduce((a,b)=>a+b,0)/duren.length : null;
-  const procs=(D.processes||[]);
-  const cs=[
-    ['handelingen',String(acts.length),''],
-    ['laatste minuut',String(recentActions(60).length),'g'],
-    ['gem. duur',gem!=null?dur(gem):'geen meting',''],
-    ['mislukt',String(mislukt),mislukt?'r':'g'],
-    ['regels gelezen',String(rw.lines),'g'],
-    ['werktijd',hms(rw.work),'a'],
-    ['pauzetijd',dur(rw.pause),'v'],
-    ['stappen',String((D.done||[]).reduce((a,d)=>a+(d.steps||0),0)+((D.current&&(D.current.steps||[]).length)||0)),''],
-    ['acties af',String((D.done||[]).length),'g'],
-    ['openstaand',String((D.gaps||[]).filter(g=>g.status!=='opgelost').length),((D.gaps||[]).filter(g=>g.status!=='opgelost').length?'a':'g')],
-    ['processen actief',String(procs.filter(p=>p.alive).length),procs.filter(p=>p.alive).length?'a':''],
-    ['panelen',String((D.panels||[]).length),'']
-  ];
-  // ---- ECHTE tellers uit status.json (D.counters). Dit ontbrak volledig: de tellers werden
-  //      wel weggeschreven maar nergens getoond -> "geen counts". Nu wel, nieuwste eerst.
+  // HERINRICHT (verzoek gebruiker 24-12-2026: 'wat moet er zichtbaar zijn in de cockpit',
+  // daarna 'ok let go'). Klacht vooraf: 88 tellers op het scherm waarvan het merendeel OUDE
+  // RE-statistiek was (bestanden_zfs, wavs_totaal, I26 C#-bestanden...) — archief, geen
+  // voortgang. Nu: alleen de KERNCIJFERS van het lopende werk staan groot in beeld; alles
+  // daarvoor gaat naar een apart, opvraagbaar blok 'eerder uitgezocht'. Niets wordt weggegooid.
   const ruw=D.counters||{};
   let cnts=Object.entries(ruw).map(([k,v])=>({naam:k,v:(v&&typeof v==='object')?v.v:v,
-      max:(v&&typeof v==='object')?(v.max||0):0, ts:(v&&typeof v==='object')?(v.ts||0):0}));
+      max:(v&&typeof v==='object')?(v.max||0):0, ts:(v&&typeof v==='object')?(v.ts||0):0,
+      archief:!!(v&&typeof v==='object'&&v.archief), kern:!!(v&&typeof v==='object'&&v.kern)}));
   cnts.sort((a,b)=>(b.ts||0)-(a.ts||0)||a.naam.localeCompare(b.naam));
-  // Vroeger stond hier slice(0,12): er waren 87 tellers, 12 zichtbaar en 75 ONZICHTBAAR en
-  // nergens op te vragen (klacht gebruiker 24-12-2026: 'ik wil het live kunnen volgen').
-  // Nu worden ze ALLEMAAL getoond, binnen het scrollbare vak hierboven. Nieuwste eerst,
-  // dus wat ik net toevoeg staat altijd bovenaan.
-  const zichtbaar=cnts;
-  const rest=cnts.length-zichtbaar.length;
-  let html=cs.map(c=>`<div class="stat"><div class="v mono ${c[2]}">${esc(c[1])}</div><div class="l">${esc(c[0])}</div></div>`).join('');
-  html+=zichtbaar.map(c=>{
+
+  const kern = cnts.filter(c=>c.kern);
+  const archief = cnts.filter(c=>c.archief);
+  const los = cnts.filter(c=>!c.kern && !c.archief);
+
+  function tegel(c, groot){
     const vol = c.max>0 && c.v>=c.max;
     const pct = c.max>0 ? Math.max(0,Math.min(100,100*c.v/c.max)) : 0;
     const klas = c.max>0 ? (vol?'vol':'bezig') : '';
-    return `<div class="cnt ${klas}" title="${esc(c.naam)}">
-      <div class="cv mono">${esc(String(c.v))}${c.max?'<small> / '+esc(String(c.max))+'</small>':''}</div>
-      <div class="cl">${esc(c.naam.replace(/_/g,' '))}</div>
+    return `<div class="cnt ${klas}${groot?' kern':''}" title="${esc(c.naam)}">
+      <div class="cv mono">${esc(String(c.v))}${c.max?'<small> van '+esc(String(c.max))+'</small>':''}</div>
+      <div class="cl">${esc(c.naam)}</div>
       ${c.max>0?'<div class="cb"><i style="width:'+pct.toFixed(1)+'%"></i></div>':''}
-    </div>`;}).join('');
-  $('stats').innerHTML=html;
-  $('statnote').textContent = cnts.length
-      ? cnts.length+' tellers · alle zichtbaar · scroll dit vak'
-      : 'alleen metingen';
+    </div>`;
+  }
+
+  let html = kern.map(c=>tegel(c,true)).join('');
+  html += los.slice(0,8).map(c=>tegel(c,false)).join('');
+  if(archief.length){
+    html += `<div class="arch blok"><div class="archkop" onclick="this.parentNode.classList.toggle('open')">`
+         + `▸ eerder uitgezocht <span class="tick">(${archief.length} oude metingen — klik om te zien)</span></div>`
+         + `<div class="archlijst">` + archief.map(c=>tegel(c,false)).join('') + `</div></div>`;
+  }
+  $('stats').innerHTML = html || '<div class="tick">nog geen cijfers</div>';
+  $('statnote').textContent = kern.length
+      ? kern.length+' kerncijfers'+(los.length?' · '+los.length+' losse':'')+' · '+archief.length+' in het archief'
+      : cnts.length+' tellers';
 }
 
 function renderGaps(n){
@@ -780,6 +828,19 @@ function renderGaps(n){
     || '<div class="tick">geen openstaande punten</div>';
 }
 
+function renderMis(){
+  // Eerlijk vak (voorstel gebruiker 24-12-2026): wat ging er mis, en wat heb ik eraan gedaan.
+  // Niets verzonnen — dit zijn de echte mislukkingen van vandaag, met de echte oplossing.
+  const el=$('mis'); if(!el) return;
+  const ms=(D.mislukt||[]).slice().sort((a,b)=>(b.ts||0)-(a.ts||0));
+  if(!ms.length){ el.innerHTML='<div class="tick">nog niets misgegaan</div>'; $('missum').textContent=''; return; }
+  const open=ms.filter(m=>!m.klaar).length;
+  $('missum').textContent = open? open+' nog niet opgelost' : 'alles opgelost';
+  el.innerHTML = ms.slice(0,6).map(m=>`<div class="misrij ${m.klaar?'opgelost':'open'}">
+      <span class="ms">${m.klaar?'✔':'✖'}</span>
+      <span class="mw">${esc(m.wat)}${m.klaar&&m.opgelost?'<span class="mo"> → '+esc(m.opgelost)+'</span>':''}</span></div>`).join('')
+    + (ms.length>6?'<div class="tick">+ '+(ms.length-6)+' oudere</div>':'');
+}
 function renderDone(n){
   const dn=(D.done||[]).slice(-7).reverse();
   $('donesum').textContent = (D.done||[]).length+' klussen';

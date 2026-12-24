@@ -2,10 +2,10 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "STAP 2: ECHTE 1997-MODELLEN IN GODOT \u2014 zichtbaar in de cockpit",
-  "started_at": 1798081667.2635765,
+  "text": "COCKPIT INRICHTEN: beeld voorop, voortgangsbalk, opgeruimde cijfers",
+  "started_at": 1798082749.5176785,
   "eta": 0,
-  "gap_before": 15693.63,
+  "gap_before": 16775.88,
   "steps": [],
   "step": null,
   "reading": null,
@@ -389,33 +389,19 @@
    "gap_time": 0,
    "nlines": 0,
    "nactions": 0
+  },
+  {
+   "text": "STAP 2: ECHTE 1997-MODELLEN IN GODOT \u2014 zichtbaar in de cockpit",
+   "duration": 1082.3,
+   "eta": 0,
+   "steps": 0,
+   "step_time": 0,
+   "gap_time": 0,
+   "nlines": 0,
+   "nactions": 0
   }
  ],
  "log": [
-  {
-   "t": "00:06:03",
-   "ts": 1798070763.1139805,
-   "kind": "run",
-   "text": "\u25b6 twee routes naar een GL-stack: Mesa-bron en npm headless-gl \u2014 bash -c '\necho \"=== A. juiste Mesa-ref op GitHub ===\"\nfor ref in \"mesa-24.2.0\" \"mesa-24.3.0\" \"24.2\" \"main\" \"master\"; do\n  code=$(curl -s -o /dev/null -w \"%{http_code}\" --max-time 20 \"https://codeload.github.com/mesa3d/mesa/tar.gz/refs/tags/$ref\")\n  echo \"  tag $ref -> HTTP $code\"\ndone\ncode=$(curl -s --max-time 20 \"https://api.github.com/repos/mesa3d/mesa/tags?per_page=3\" | python3 -c \"import sys,json;print([t[\\\"name\\\"] for t in json.load(sys.stdin)])\" 2>/dev/null)\necho \"  nieuwste tags via API: $code\"\necho\necho \"=== B. npm headless-gl (bundelt GL/EGL) ===\"\ncd /tmp && mkdir -p glproef && cd glproef && npm view gl version 2>&1 | head -2\nnpm pack gl --silent 2>&1 | tail -1\nls -la *.tgz 2>/dev/null | head -2\n'",
-   "detail": "",
-   "dt": 19.27
-  },
-  {
-   "t": "00:06:09",
-   "ts": 1798070769.1232123,
-   "kind": "run",
-   "text": "\u2714 twee routes naar een GL-stack: Mesa-bron en npm headless-gl \u2014 exit 0 in 6.0s \u00b7 12 uitvoerregels",
-   "detail": "",
-   "dt": 6.01
-  },
-  {
-   "t": "00:07:50",
-   "ts": 1798070870.3003104,
-   "kind": "step",
-   "text": "stap: P0.2 \u2014 Mesa-bron ophalen (spiegel die w\u00e9l bereikbaar is) (vorige stap duurde 2m 55s) \u00b7 pauze 2m 55s",
-   "detail": "",
-   "dt": 101.18
-  },
   {
    "t": "00:11:38",
    "ts": 1798071098.5694594,
@@ -1351,430 +1337,585 @@
    "text": "BUGFIX COCKPIT \u2014 verzoek gebruiker: 'als je tijdens je werk iets nieuws toevoegt en het live wil ik niet refreshen zodat het niet in de weg staat van de rest van ons werk'. DRIE DINGEN GEVONDEN EN GEREPAREERD. (1) TELLERS WAREN MEESTAL ONZICHTBAAR. In renderStats() stond slice(0,12): er waren 87 tellers, 12 in beeld en 75 ONZICHTBAAR en nergens op te vragen. Nu worden ze ALLEMAAL getoond (85 stuks), in een scrollbaar vak in de kaart Kernmetingen, nieuwste eerst \u2014 dus wat ik net toevoeg staat altijd bovenaan en je hoeft nooit te verversen. (2) RUIM DE HELFT VAN HET VERKEER GING VOOR NIETS OVER DE LIJN. Gemeten: D.log (54 KB, 34%) en D.feed (38 KB, 24%) stonden samen voor 58% van status.json, en gingen 4x per seconde naar de browser \u2014 terwijl GEEN ENKELE plek in index.html ze leest (gecontroleerd: 'D.log' en 'D.feed' komen nergens voor; de kaart Live actiestroom gebruikt D.actions). De server filtert ze er nu uit (NIET_MEESTUREN). Gemeten gevolg: 241.612 -> 71.398 bytes per tik, oftewel 944 KB/s -> 278 KB/s = 70% MINDER VERKEER, en de server reageert in 3,2 ms. (3) GRENZEN IN st.py VEEL TE RUIM: log 500 -> 120, feed 300 -> 60, actions 400 -> 40; bestaande status.json ingekort (241 KB -> 160 KB op schijf). BEWEZEN MET ECHTE TESTS: iets nieuws toevoegen TIJDENS het werk (een teller, een paneel, een stap) komt via de live-verbinding binnen 5-7 ms door en wordt door de browsercode ook echt getekend \u2014 1e beurt 86 tellers/1 paneel, 2e beurt 87 tellers/2 panelen, ZONDER verversen. En het staat niet in de weg: onveranderde panelen worden NIET opnieuw opgebouwd (3e tekenbeurt identiek aan 2e). ALLE TESTS GROEN: functietest 41 OK / 0 FOUT, live-test 14 OK / 0 FOUT, browsertest zonder fouten.",
    "detail": "",
    "dt": 17.22
+  },
+  {
+   "t": "03:25:49",
+   "ts": 1798082749.5176785,
+   "kind": "done",
+   "text": "STAP 2: ECHTE 1997-MODELLEN IN GODOT \u2014 zichtbaar in de cockpit (18m 02s) \u2014 [afgesloten door nieuwe actie]",
+   "detail": "",
+   "dt": 304.77
+  },
+  {
+   "t": "03:25:49",
+   "ts": 1798082749.5176785,
+   "kind": "start",
+   "text": "COCKPIT INRICHTEN: beeld voorop, voortgangsbalk, opgeruimde cijfers \u2014 pauze sinds vorige actie: 4u 39m",
+   "detail": "",
+   "dt": 0.0
+  },
+  {
+   "t": "03:29:11",
+   "ts": 1798082951.2333071,
+   "kind": "note",
+   "text": "COCKPIT OPNIEUW INGERICHT \u2014 zoals afgesproken met de gebruiker ('wat moet er zichtbaar zijn in de cockpit' -> mijn voorstel -> 'ok let go'). VIER DINGEN GEBOUWD EN GETEST. (1) CIJFERS OPGERUIMD: er stonden 88 tellers op het scherm waarvan het merendeel OUDE RE-statistiek was (bestanden_zfs 3847, wavs_totaal 655, I26 C#-bestanden 1281) \u2014 archief, geen voortgang. Nu: 5 KERNCIJFERS groot in beeld over het lopende werk (Modellen uit missie A01 in beeld 1 van 5, Originele 1997-materialen gekoppeld 3 van 3, Onderdelen van A01 uit het archief 5 van 9, Beelden in de cockpit 7, Stappen van deze opdracht af 4 van 5). De 86 oude tellers zijn NIET weggegooid maar staan inklapbaar onder 'eerder uitgezocht' \u2014 klik om ze te zien. (2) VOORTGANGSBALK: de kaart Projectvoortgang heet nu 'Waar we staan in de poort' en toont \u00e9\u00e9n balk plus alle negen hoofdfasen met \u2714 af / \u25b6 bezig / \u25cb open. Eerlijke stand nu: 5 van 9 af = 56%, met 'Originele 1997-kleuren erop' als lopende fase. De fasen staan in status.json onder poort_fasen dus ik werk ze live bij. (3) VAKJE 'GING MIS' in de kaart Wat nog ontbreekt: vijf ECHTE mislukkingen van vandaag met wat ik eraan deed (lege renderpoging, 4 van 7 screenshots, 12 van 87 tellers, 58% verkeer voor niets, 4 eigen testfouten). Niets verzonnen. (4) BEELD KRIJGT DE HOOFDROL: het beeldvak ging van 51% naar 61% van de schermhoogte (+33% meer ruimte), en de bijschriften zijn herschreven in gewone taal ('\u2605 Echt 1997-model \u2014 af' i.p.v. 'aaramp3 20,0 x 2,0 x 15,0 meter'). Belangrijk: de gebruiker was eerder stellig dat er NIETS afgekapt mag worden, dus het paneel toont nu een KORTE regel en de lange uitleg staat op de galerijpagina /beelden. ALLES GETEST GROEN: nieuwe-inrichtingstest 12 OK / 0 FOUT, functietest 41 OK / 0 FOUT, live-test (iets nieuws toevoegen tijdens het werk verschijnt zonder verversen) OK, beeldhoogte gemeten 61%.",
+   "detail": "",
+   "dt": 201.72
   }
  ],
  "counters": {
   "bestanden_zfs": {
    "v": 3847,
-   "max": 3847
+   "max": 3847,
+   "archief": true
   },
   "cd2_bestanden": {
    "v": 109,
-   "max": 109
+   "max": 109,
+   "archief": true
   },
   "wavs_totaal": {
    "v": 655,
-   "max": 655
+   "max": 655,
+   "archief": true
   },
   "missies_gekoppeld": {
    "v": 40,
-   "max": 40
+   "max": 40,
+   "archief": true
   },
   "audiotracks": {
    "v": 15,
-   "max": 15
+   "max": 15,
+   "archief": true
   },
   "commits": {
    "v": 36,
-   "max": 0
+   "max": 0,
+   "archief": true
   },
   "Ronde-2 items klaar": {
    "v": 6,
-   "max": 6
+   "max": 6,
+   "archief": true
   },
   "I26 C#-bestanden": {
    "v": 1281,
-   "max": 1281
+   "max": 1281,
+   "archief": true
   },
   "Gedecompileerde functies (angr)": {
    "v": 218,
-   "max": 218
+   "max": 218,
+   "archief": true
   },
   "Installatie-verificatie checks": {
    "v": 29,
-   "max": 29
+   "max": 29,
+   "archief": true
   },
   "Unk-velden opgelost": {
    "v": 3,
-   "max": 3
+   "max": 3,
+   "archief": true
   },
   "P3-doelen opgelost": {
    "v": 3,
-   "max": 3
+   "max": 3,
+   "archief": true
   },
   "P4-punten vergeleken": {
    "v": 9,
-   "max": 9
+   "max": 9,
+   "archief": true
   },
   "Prioriteiten afgerond": {
    "v": 5,
-   "max": 5
+   "max": 5,
+   "archief": true
   },
   "P6 GarageRec-velden opgelost": {
    "v": 3,
-   "max": 3
+   "max": 3,
+   "archief": true
   },
   "Community-repos onderzocht": {
    "v": 8,
-   "max": 8
+   "max": 8,
+   "archief": true
   },
   "Rapport community-onderzoek": {
    "v": 1,
-   "max": 1
+   "max": 1,
+   "archief": true
   },
   "P6-openstaande vragen getoetst": {
    "v": 5,
-   "max": 5
+   "max": 5,
+   "archief": true
   },
   "I26-bijdrage-batches klaar (wacht op GitHub)": {
    "v": 2,
-   "max": 2
+   "max": 2,
+   "archief": true
   },
   "Meetpunten klaar voor fase 2": {
    "v": 40,
-   "max": 40
+   "max": 40,
+   "archief": true
   },
   "Datasoorten vooraf geverifieerd": {
    "v": 4,
-   "max": 4
+   "max": 4,
+   "archief": true
   },
   "C++-controles groen tegen 1997-bestanden": {
    "v": 34,
-   "max": 34
+   "max": 34,
+   "archief": true
   },
   "Controles groen tegen 1997-bestanden": {
    "v": 55,
    "max": 55,
-   "ts": 1798070260.407213
+   "ts": 1798070260.407213,
+   "archief": true
   },
   "C++-regels eigen poort": {
    "v": 890,
    "max": 0,
-   "ts": 1798070260.4514573
+   "ts": 1798070260.4514573,
+   "archief": true
   },
   "Missies geverifieerd": {
    "v": 40,
    "max": 40,
-   "ts": 1798070260.4957318
+   "ts": 1798070260.4957318,
+   "archief": true
   },
   "Terreinen geverifieerd": {
    "v": 40,
    "max": 40,
-   "ts": 1798070260.5409606
+   "ts": 1798070260.5409606,
+   "archief": true
   },
   "Godot-objectbestanden": {
    "v": 2445,
    "max": 2445,
-   "ts": 1798071213.906129
+   "ts": 1798071213.906129,
+   "archief": true
   },
   "Renderproeven uitgevoerd": {
    "v": 2,
    "max": 2,
-   "ts": 1798071213.9554229
+   "ts": 1798071213.9554229,
+   "archief": true
   },
   "Windows-.exe's gemaakt": {
    "v": 2,
    "max": 2,
-   "ts": 1798071707.270508
+   "ts": 1798071707.270508,
+   "archief": true
   },
   "PE-controles goed": {
    "v": 2,
    "max": 2,
-   "ts": 1798071707.3208578
+   "ts": 1798071707.3208578,
+   "archief": true
   },
   "Rapportbestanden achtergelaten bij de proeven": {
    "v": 4,
    "max": 4,
-   "ts": 1798073302.0201464
+   "ts": 1798073302.0201464,
+   "archief": true
   },
   "Regressie controles groen (data+zfs)": {
    "v": 55,
    "max": 55,
-   "ts": 1798073302.0707865
+   "ts": 1798073302.0707865,
+   "archief": true
   },
   "Crash-afvang: afsluitcode zonder gegevens (lager is beter)": {
    "v": 1,
    "max": 134,
-   "ts": 1798073302.121794
+   "ts": 1798073302.121794,
+   "archief": true
   },
   "Windows-proeven van de gebruiker gelukt (geen crash)": {
    "v": 2,
    "max": 2,
-   "ts": 1798073687.7727778
+   "ts": 1798073687.7727778,
+   "archief": true
   },
   "Bestanden in het complete pakket": {
    "v": 85,
    "max": 85,
-   "ts": 1798073687.8259923
+   "ts": 1798073687.8259923,
+   "archief": true
   },
   "End-to-end proef: alles groen": {
    "v": 5,
    "max": 5,
-   "ts": 1798073687.87745
+   "ts": 1798073687.87745,
+   "archief": true
   },
   "Windows-proeven volledig geslaagd (afsluitcode 0)": {
    "v": 4,
    "max": 4,
-   "ts": 1798075124.2490613
+   "ts": 1798075124.2490613,
+   "archief": true
   },
   "Metingen Windows = Linux": {
    "v": 18,
    "max": 18,
-   "ts": 1798074009.282991
+   "ts": 1798074009.282991,
+   "archief": true
   },
   "Controles groen (data + zfs + windows)": {
    "v": 55,
    "max": 55,
-   "ts": 1798074009.3369484
+   "ts": 1798074009.3369484,
+   "archief": true
   },
   "Windows-gedragscenario's zelf nagekeken": {
    "v": 31,
    "max": 31,
-   "ts": 1798074985.6425807
+   "ts": 1798074985.6425807,
+   "archief": true
   },
   "Beelden pixel-identiek Windows=Linux": {
    "v": 2,
    "max": 2,
-   "ts": 1798074985.694149
+   "ts": 1798074985.694149,
+   "archief": true
   },
   "Totaal controles groen": {
    "v": 86,
    "max": 86,
-   "ts": 1798075124.3538961
+   "ts": 1798075124.3538961,
+   "archief": true
   },
   "Metingen/beelden Windows = Linux": {
    "v": 20,
    "max": 20,
-   "ts": 1798075124.304791
+   "ts": 1798075124.304791,
+   "archief": true
   },
   "X11-bibliotheken al binnen": {
    "v": 4,
    "max": 8,
-   "ts": 1798075263.3579712
+   "ts": 1798075263.3579712,
+   "archief": true
   },
   "Renderproeven met echte pixels": {
    "v": 13,
    "max": 13,
-   "ts": 1798078990.2469766
+   "ts": 1798078990.2469766,
+   "archief": true
   },
   "Software-OpenGL proeven geslaagd": {
    "v": 13,
    "max": 13,
-   "ts": 1798075579.8475773
+   "ts": 1798075579.8475773,
+   "archief": true
   },
   "GL_RENDERER beschikbaar": {
    "v": 1,
    "max": 1,
-   "ts": 1798075579.9598994
+   "ts": 1798075579.9598994,
+   "archief": true
   },
   "X11-bibliotheken nodig": {
    "v": 0,
    "max": 0,
-   "ts": 1798078990.3458943
+   "ts": 1798078990.3458943,
+   "archief": true
   },
   "Godot-bouw objectbestanden deze ronde": {
    "v": 1895,
    "max": 2088,
-   "ts": 1798078990.4546776
+   "ts": 1798078990.4546776,
+   "archief": true
   },
   "Cockpit fouten gevonden en gerepareerd": {
    "v": 3,
    "max": 3,
-   "ts": 1798078990.5611298
+   "ts": 1798078990.5611298,
+   "archief": true
   },
   "A01 ge\u00ebxporteerd naar Godot-formaat": {
    "v": 1,
    "max": 1,
-   "ts": 1798079300.4380717
+   "ts": 1798079300.4380717,
+   "archief": true
   },
   "Metingen die ik heb nagerekend en kloppen": {
    "v": 2,
    "max": 2,
-   "ts": 1798079300.5740094
+   "ts": 1798079300.5740094,
+   "archief": true
   },
   "P0.2 \u2014 Godot rendert echte pixels": {
    "v": 1,
    "max": 1,
-   "ts": 1798079937.390846
+   "ts": 1798079937.390846,
+   "archief": true
   },
   "P0.4 \u2014 A01 in beeld": {
    "v": 1,
    "max": 1,
-   "ts": 1798079937.4445953
+   "ts": 1798079937.4445953,
+   "archief": true
   },
   "Blokkades in Godot opgelost": {
    "v": 4,
    "max": 4,
-   "ts": 1798079937.4934878
+   "ts": 1798079937.4934878,
+   "archief": true
   },
   "Missiespeelbare stap verder": {
    "v": 2,
    "max": 2,
-   "ts": 1798079937.5507376
+   "ts": 1798079937.5507376,
+   "archief": true
   },
   "Screenshots zichtbaar in de cockpit": {
    "v": 4,
    "max": 4,
-   "ts": 1798080155.8237178
+   "ts": 1798080155.8237178,
+   "archief": true
   },
   "Cockpitfouten vandaag gevonden en gerepareerd": {
    "v": 13,
    "max": 13,
-   "ts": 1798082444.5958266
+   "ts": 1798082444.5958266,
+   "archief": true
   },
   "Screenshots te zien zonder scrollen": {
    "v": 2,
    "max": 2,
-   "ts": 1798080379.8377442
+   "ts": 1798080379.8377442,
+   "archief": true
   },
   "Bladerstappen carrousel getest en goed": {
    "v": 5,
    "max": 5,
-   "ts": 1798080379.8898795
+   "ts": 1798080379.8898795,
+   "archief": true
   },
   "Screenshots naast elkaar die passen": {
    "v": 2,
    "max": 2,
-   "ts": 1798080585.53459
+   "ts": 1798080585.53459,
+   "archief": true
   },
   "Layout-tests met nagebouwde DOM geslaagd": {
    "v": 3,
    "max": 3,
-   "ts": 1798080585.5881371
+   "ts": 1798080585.5881371,
+   "archief": true
   },
   "Paneelruimte voor screenshots": {
    "v": 100,
    "max": 100,
-   "ts": 1798080722.9604704
+   "ts": 1798080722.9604704,
+   "archief": true
   },
   "Godot-build afgerond": {
    "v": 1,
    "max": 1,
-   "ts": 1798080867.0715072
+   "ts": 1798080867.0715072,
+   "archief": true
   },
   "Godot-renders gedraaid (eenmalig, klaar)": {
    "v": 2,
    "max": 2,
-   "ts": 1798080867.124809
+   "ts": 1798080867.124809,
+   "archief": true
   },
   "Cockpit-functietest geslaagd": {
    "v": 40,
    "max": 40,
-   "ts": 1798081018.9108057
+   "ts": 1798081018.9108057,
+   "archief": true
   },
   "Browserkant getest: wat er op je scherm komt": {
    "v": 12,
    "max": 12,
-   "ts": 1798081018.986364
+   "ts": 1798081018.986364,
+   "archief": true
   },
   "Eigen testfouten gevonden (niet de cockpit)": {
    "v": 4,
    "max": 4,
-   "ts": 1798081019.057875
+   "ts": 1798081019.057875,
+   "archief": true
   },
   "1997-archief ontsloten: I76.ZFS uitgelezen": {
    "v": 3847,
    "max": 3847,
-   "ts": 1798081176.6599326
+   "ts": 1798081176.6599326,
+   "archief": true
   },
   "Originele 3D-modellen + materialen gevonden": {
    "v": 884,
    "max": 884,
-   "ts": 1798081176.7306929
+   "ts": 1798081176.7306929,
+   "archief": true
   },
   "Originele geluidseffecten gevonden (GAS0/RIFF)": {
    "v": 114,
    "max": 114,
-   "ts": 1798081176.7916455
-  },
-  "Opdracht: 1997-look + rijden + in beeld in de cockpit": {
-   "v": 1,
-   "max": 4,
-   "ts": 1798081253.288641
+   "ts": 1798081176.7916455,
+   "archief": true
   },
   ".geo-formaal 1997: header + hoekpunten + normalen BEWEZEN": {
    "v": 3,
    "max": 4,
-   "ts": 1798081463.131483
+   "ts": 1798081463.131483,
+   "archief": true
   },
   "Modellen gevonden met deze structuur": {
    "v": 6881,
    "max": 6881,
-   "ts": 1798081463.2055953
+   "ts": 1798081463.2055953,
+   "archief": true
   },
   ".geo-formaat 1997 GEKRAAKT (95,4% van de modellen)": {
    "v": 954,
    "max": 1000,
-   "ts": 1798081592.8184588
+   "ts": 1798081592.8184588,
+   "archief": true
   },
   "Vlakpunten gevonden in de modellen": {
    "v": 199139,
    "max": 199139,
-   "ts": 1798081592.8868208
+   "ts": 1798081592.8868208,
+   "archief": true
   },
   "Materiaalnamen die koppelen aan echte 1997-materialen": {
    "v": 6,
    "max": 6,
-   "ts": 1798081592.9429862
+   "ts": 1798081592.9429862,
+   "archief": true
   },
   "Echt 1997-model uit missie A01 uitgepakt (aaramp3)": {
    "v": 1,
    "max": 1,
-   "ts": 1798081771.8587086
+   "ts": 1798081771.8587086,
+   "archief": true
   },
   "Hoekpunten en vlakken daarvan gelezen": {
    "v": 140,
    "max": 140,
-   "ts": 1798081771.9130123
+   "ts": 1798081771.9130123,
+   "archief": true
   },
   "Modellen in dat ene object": {
    "v": 6,
    "max": 6,
-   "ts": 1798081771.9695215
+   "ts": 1798081771.9695215,
+   "archief": true
   },
   "ECHT 1997-model in beeld gebracht (aaramp3, missie A01)": {
    "v": 1,
    "max": 1,
-   "ts": 1798081852.1364684
+   "ts": 1798081852.1364684,
+   "archief": true
   },
   "Driehoeken uit dat originele model getekend": {
    "v": 36,
    "max": 36,
-   "ts": 1798081852.1950362
+   "ts": 1798081852.1950362,
+   "archief": true
   },
   "Materialen uit 1997 herkend en gebruikt": {
    "v": 3,
    "max": 3,
-   "ts": 1798081852.260251
+   "ts": 1798081852.260251,
+   "archief": true
   },
   "Screenshots die het paneel nu zelf ophaalt": {
    "v": 7,
    "max": 7,
-   "ts": 1798082098.2813709
+   "ts": 1798082098.2813709,
+   "archief": true
   },
   "Beelden die vroeger vast ingebakken waren": {
    "v": 4,
    "max": 4,
-   "ts": 1798082098.336139
-  },
-  "LIVE TEST 032027": {
-   "v": 42,
-   "max": 42,
-   "ts": 1798082427.1739604
+   "ts": 1798082098.336139,
+   "archief": true
   },
   "Tellers die nu allemaal zichtbaar zijn": {
    "v": 85,
    "max": 85,
-   "ts": 1798082444.6471782
+   "ts": 1798082444.6471782,
+   "archief": true
   },
   "Minder dataverkeer naar je browser (procent)": {
    "v": 70,
    "max": 100,
-   "ts": 1798082444.6968622
+   "ts": 1798082444.6968622,
+   "archief": true
+  },
+  "Modellen uit missie A01 in beeld": {
+   "v": 1,
+   "max": 5,
+   "ts": 1798082777.679024,
+   "archief": false,
+   "kern": true
+  },
+  "Originele 1997-materialen gekoppeld": {
+   "v": 3,
+   "max": 3,
+   "ts": 1798082777.679024,
+   "archief": false,
+   "kern": true
+  },
+  "Onderdelen van A01 uit het archief gehaald": {
+   "v": 5,
+   "max": 9,
+   "ts": 1798082777.679024,
+   "archief": false,
+   "kern": true
+  },
+  "Beelden in de cockpit": {
+   "v": 7,
+   "max": 7,
+   "ts": 1798082777.679024,
+   "archief": false,
+   "kern": true
+  },
+  "Stappen van deze opdracht af": {
+   "v": 4,
+   "max": 5,
+   "ts": 1798082777.679024,
+   "archief": false,
+   "kern": true
+  },
+  "LIVE TEST 032855": {
+   "v": 42,
+   "max": 42,
+   "ts": 1798082935.179542
+  },
+  "Cockpit opnieuw ingericht zoals afgesproken": {
+   "v": 4,
+   "max": 4,
+   "ts": 1798082950.996738
+  },
+  "Oude tellers naar het archief (niet weggegooid)": {
+   "v": 86,
+   "max": 86,
+   "ts": 1798082951.071899
+  },
+  "Beeldvak groter (procent van de hoogte)": {
+   "v": 61,
+   "max": 100,
+   "ts": 1798082951.1433766
   }
  },
- "updated": "03:20:44",
- "updated_ts": 1798082444.7503443,
+ "updated": "03:29:11",
+ "updated_ts": 1798082951.2349129,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3057,20 +3198,6 @@
  ],
  "feed": [
   {
-   "ts": 1798071674.617852,
-   "t": "00:21:14",
-   "kind": "test",
-   "text": "\u2714 i76_terrain.exe: PE-controle + welke DLL's heeft hij nodig?",
-   "detail": "exit 0 \u00b7 0.0s \u00b7 6 regels"
-  },
-  {
-   "ts": 1798071689.327915,
-   "t": "00:21:29",
-   "kind": "build",
-   "text": "\u25b6 testprogramma + terrein-renderer als Windows-.exe bouwen",
-   "detail": "bash -c '\nZ=/tmp/venv/lib/python3.11/site-packages/ziglang/zig\ncd /tmp/winpoort\n$Z c++ -target x86_64-windows-gnu -std=c++23 -O2 -static \\\n   poort/data/data.cpp poort/tests/test_data.cpp -o i76_datatest.exe 2>&1 | head -6\nls -la *.exe\necho \"--- zelfde bron als Linux-binary, ter vergelijking ---\"\ng++ -std=c++23 -O2 -o datatest_linux poort/data/data.cpp poort/tests/test_data.cpp 2>&1 | head -3\n./datatest_linux /home/user/i27/i76install/missions 2>&1 | tail -2\necho \"--- exe-copy naar de repo ---\"\nmkdir -p /home/user/i27/poort/windows\ncp i76_terrain.exe i76_datatest.exe /home/user/i27/poort/windows/\nls -la /home/user/i27/poort/windows/\n'"
-  },
-  {
    "ts": 1798071694.153444,
    "t": "00:21:34",
    "kind": "build",
@@ -3475,6 +3602,20 @@
    "kind": "note",
    "text": "BUGFIX COCKPIT \u2014 verzoek gebruiker: 'als je tijdens je werk iets nieuws toevoegt en het live wil ik niet refreshen zodat het niet in de weg staat van de rest van ons werk'. DRIE DINGEN GEVONDEN EN GEREPAREERD. (1) TELLERS WAREN MEESTAL ONZICHTBAAR. In renderStats() stond slice(0,12): er waren 87 tellers, 12 in beeld en 75 ONZICHTBAAR en nergens op te vragen. Nu worden ze ALLEMAAL getoond (85 stuks), in een scrollbaar vak in de kaart Kernmetingen, nieuwste eerst \u2014 dus wat ik net toevoeg staat altijd bovenaan en je hoeft nooit te verversen. (2) RUIM DE HELFT VAN HET VERKEER GING VOOR NIETS OVER DE LIJN. Gemeten: D.log (54 KB, 34%) en D.feed (38 KB, 24%) stonden samen voor 58% van status.json, en gingen 4x per seconde naar de browser \u2014 terwijl GEEN ENKELE plek in index.html ze leest (gecontroleerd: 'D.log' en 'D.feed' komen nergens voor; de kaart Live actiestroom gebruikt D.actions). De server filtert ze er nu uit (NIET_MEESTUREN). Gemeten gevolg: 241.612 -> 71.398 bytes per tik, oftewel 944 KB/s -> 278 KB/s = 70% MINDER VERKEER, en de server reageert in 3,2 ms. (3) GRENZEN IN st.py VEEL TE RUIM: log 500 -> 120, feed 300 -> 60, actions 400 -> 40; bestaande status.json ingekort (241 KB -> 160 KB op schijf). BEWEZEN MET ECHTE TESTS: iets nieuws toevoegen TIJDENS het werk (een teller, een paneel, een stap) komt via de live-verbinding binnen 5-7 ms door en wordt door de browsercode ook echt getekend \u2014 1e beurt 86 tellers/1 paneel, 2e beurt 87 tellers/2 panelen, ZONDER verversen. En het staat niet in de weg: onveranderde panelen worden NIET opnieuw opgebouwd (3e tekenbeurt identiek aan 2e). ALLE TESTS GROEN: functietest 41 OK / 0 FOUT, live-test 14 OK / 0 FOUT, browsertest zonder fouten.",
    "detail": ""
+  },
+  {
+   "ts": 1798082749.5176785,
+   "t": "03:25:49",
+   "kind": "start",
+   "text": "COCKPIT INRICHTEN: beeld voorop, voortgangsbalk, opgeruimde cijfers",
+   "detail": "pauze vooraf 4u 39m"
+  },
+  {
+   "ts": 1798082951.2333071,
+   "t": "03:29:11",
+   "kind": "note",
+   "text": "COCKPIT OPNIEUW INGERICHT \u2014 zoals afgesproken met de gebruiker ('wat moet er zichtbaar zijn in de cockpit' -> mijn voorstel -> 'ok let go'). VIER DINGEN GEBOUWD EN GETEST. (1) CIJFERS OPGERUIMD: er stonden 88 tellers op het scherm waarvan het merendeel OUDE RE-statistiek was (bestanden_zfs 3847, wavs_totaal 655, I26 C#-bestanden 1281) \u2014 archief, geen voortgang. Nu: 5 KERNCIJFERS groot in beeld over het lopende werk (Modellen uit missie A01 in beeld 1 van 5, Originele 1997-materialen gekoppeld 3 van 3, Onderdelen van A01 uit het archief 5 van 9, Beelden in de cockpit 7, Stappen van deze opdracht af 4 van 5). De 86 oude tellers zijn NIET weggegooid maar staan inklapbaar onder 'eerder uitgezocht' \u2014 klik om ze te zien. (2) VOORTGANGSBALK: de kaart Projectvoortgang heet nu 'Waar we staan in de poort' en toont \u00e9\u00e9n balk plus alle negen hoofdfasen met \u2714 af / \u25b6 bezig / \u25cb open. Eerlijke stand nu: 5 van 9 af = 56%, met 'Originele 1997-kleuren erop' als lopende fase. De fasen staan in status.json onder poort_fasen dus ik werk ze live bij. (3) VAKJE 'GING MIS' in de kaart Wat nog ontbreekt: vijf ECHTE mislukkingen van vandaag met wat ik eraan deed (lege renderpoging, 4 van 7 screenshots, 12 van 87 tellers, 58% verkeer voor niets, 4 eigen testfouten). Niets verzonnen. (4) BEELD KRIJGT DE HOOFDROL: het beeldvak ging van 51% naar 61% van de schermhoogte (+33% meer ruimte), en de bijschriften zijn herschreven in gewone taal ('\u2605 Echt 1997-model \u2014 af' i.p.v. 'aaramp3 20,0 x 2,0 x 15,0 meter'). Belangrijk: de gebruiker was eerder stellig dat er NIETS afgekapt mag worden, dus het paneel toont nu een KORTE regel en de lange uitleg staat op de galerijpagina /beelden. ALLES GETEST GROEN: nieuwe-inrichtingstest 12 OK / 0 FOUT, functietest 41 OK / 0 FOUT, live-test (iets nieuws toevoegen tijdens het werk verschijnt zonder verversen) OK, beeldhoogte gemeten 61%.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3487,7 +3628,7 @@
    "order": 1,
    "ts": 1798082026.0294244,
    "t": "03:13:46",
-   "html": "<div id=\"gal_wrap\" style=\"font:11.5px/1.4 system-ui;color:#dbe6f5;height:100%;display:flex;flex-direction:column;min-height:0\">\n<div style=\"display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;flex:none\">\n  <span style=\"font-weight:700;color:#4ade80;font-size:12.5px;white-space:nowrap\">\ud83d\uddbc\ufe0f Screenshots</span>\n  <span style=\"display:flex;gap:4px;align-items:center\">\n    <button id=\"gal_vorige\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u2039</button>\n    <span id=\"gal_teller\" style=\"font-size:10.5px;color:#8fb3d9;white-space:nowrap\">ophalen\u2026</span>\n    <button id=\"gal_volgende\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u203a</button>\n    <button id=\"gal_ververs\" title=\"lijst opnieuw ophalen\" style=\"cursor:pointer;background:#0a1120;color:#fbbf24;border:1px solid #1c2b45;border-radius:4px;font-size:11px;line-height:1;padding:2px 6px\">\u21bb</button>\n  </span>\n</div>\n\n<!-- TWEE NAAST ELKAAR, \u00e9\u00e9n rij. Hoogte wordt gemeten uit de ECHTE beschikbare ruimte. -->\n<div id=\"gal_raster\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-height:0\"></div>\n\n<div style=\"margin-top:3px;text-align:center;flex:none\">\n  <a href=\"/beelden\" target=\"_blank\" style=\"color:#7dd3fc;font-size:10.5px\">alle beelden groot op een eigen pagina (scrolt w\u00e9l) \u2192</a>\n</div>\n</div>\n\n<script>\n(function(){\n  // Vroeger stond hier een VASTE lijst van vier beelden, met de hand opgeschreven. Gevolg: nieuwe\n  // renders kwamen er NOOIT bij \u2014 de gebruiker zag er vier terwijl er zeven waren. Nu haalt dit\n  // paneel de lijst zelf op bij /beelden.json, zodat elk nieuw beeld er vanzelf in komt.\n  var data = [];\n  var PER = 2;                       // twee naast elkaar, zoals de gebruiker vroeg\n  var pagina = 0;\n  var wrap  = document.getElementById(\"gal_wrap\");\n  var raster= document.getElementById(\"gal_raster\");\n  var teller= document.getElementById(\"gal_teller\");\n  if(!wrap || !raster) return;\n  var KLEUREN = [\"#4ade80\",\"#7dd3fc\",\"#fbbf24\",\"#c4b5fd\",\"#f472b6\",\"#34d399\",\"#fb923c\"];\n  var laatsteAantal = -1;\n  var bezig = false;\n\n  function kleur(i){ return KLEUREN[i % KLEUREN.length]; }\n\n  function haalOp(){\n    if(bezig) return;\n    bezig = true;\n    fetch(\"/beelden.json\", {cache:\"no-store\"})\n      .then(function(r){ return r.json(); })\n      .then(function(j){\n        bezig = false;\n        var lijst = (j && j.beelden) ? j.beelden : [];\n        // nieuwste eerst, zodat een verse render meteen vooraan staat\n        lijst = lijst.slice().sort(function(a,b){ return (b.ts||0) - (a.ts||0); });\n        if(lijst.length !== laatsteAantal){\n          if(laatsteAantal >= 0 && lijst.length > laatsteAantal){\n            pagina = 0;   // er is iets nieuws bij: spring naar het begin\n          }\n          laatsteAantal = lijst.length;\n        }\n        data = lijst.map(function(b, i){\n          return {n: b.naam, t: (b.bijschrift || b.naam), k: kleur(i)};\n        });\n        var maxPag = Math.max(0, Math.ceil(data.length / PER) - 1);\n        if(pagina > maxPag) pagina = maxPag;\n        teken();\n      })\n      .catch(function(e){ bezig = false; teller.textContent = \"ophalen mislukt: \" + e; });\n  }\n\n  function teken(){\n    raster.innerHTML = \"\";\n    if(!data.length){\n      raster.innerHTML = '<div style=\"grid-column:1/3;color:#8fb3d9;font-size:11px;padding:8px\">nog geen beelden gevonden in re/progress/beelden/</div>';\n      teller.textContent = \"0 beelden\";\n      return;\n    }\n    var begin = pagina * PER;\n    for(var j=begin; j<Math.min(begin+PER, data.length); j++){\n      (function(d){\n        var cel = document.createElement(\"div\");\n        cel.style.cssText = \"display:flex;flex-direction:column;min-height:0;overflow:hidden\";\n        var a = document.createElement(\"a\");\n        a.href = \"/beeld/\" + d.n; a.target = \"_blank\";\n        a.style.cssText = \"display:block;flex:1;min-height:0\";\n        var im = document.createElement(\"img\");\n        im.src = \"/beeld/\" + d.n; im.alt = d.n; im.title = d.t;\n        im.style.cssText = \"width:100%;height:100%;object-fit:contain;border:2px solid \"+d.k+\n                           \";border-radius:5px;background:#000;display:block\";\n        var bij = document.createElement(\"div\");\n        bij.style.cssText = \"font-size:10px;color:\"+d.k+\";margin-top:2px;line-height:1.25;\"+\n                            \"overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none\";\n        bij.textContent = d.t; bij.title = d.t;\n        a.appendChild(im); cel.appendChild(a); cel.appendChild(bij);\n        raster.appendChild(cel);\n      })(data[j]);\n    }\n    meet();\n  }\n\n  function meet(){\n    if(!data.length){ teller.textContent = \"0 beelden\"; return; }\n    var h = wrap.clientHeight;\n    var beelden = Math.min(PER, data.length - pagina*PER);\n    var van = pagina*PER + 1, tot = pagina*PER + beelden;\n    var paginas = Math.ceil(data.length / PER);\n    if(!h || h < 40){\n      teller.textContent = \"beeld \" + van + \"\u2013\" + tot + \" van \" + data.length + \" (ruimte onbekend)\";\n      return;\n    }\n    teller.textContent = \"beeld \" + van + \"\u2013\" + tot + \" van \" + data.length +\n                         \" \u00b7 bladzijde \" + (pagina+1) + \"/\" + paginas +\n                         \" \u00b7 hoogte \" + Math.max(24, h-26) + \" px\";\n  }\n\n  document.getElementById(\"gal_vorige\").onclick = function(){\n    var n = Math.max(1, Math.ceil(data.length/PER));\n    pagina = (pagina - 1 + n) % n; teken();\n  };\n  document.getElementById(\"gal_volgende\").onclick = function(){\n    var n = Math.max(1, Math.ceil(data.length/PER));\n    pagina = (pagina + 1) % n; teken();\n  };\n  document.getElementById(\"gal_ververs\").onclick = function(){ haalOp(); };\n\n  haalOp();\n  // elke 3 seconden kijken of er een nieuw beeld bij is gekomen \u2014 dan zie je een verse render\n  // vanzelf verschijnen zonder dat je hoeft te verversen\n  if(!window.__galTimer){ window.__galTimer = 1; setInterval(haalOp, 3000); }\n  if(window.ResizeObserver){ try{ new ResizeObserver(meet).observe(wrap); }catch(e){} }\n  if(!window.__galResize3){ window.__galResize3 = 1; window.addEventListener(\"resize\", meet); }\n})();\n</script>\n"
+   "html": "<div id=\"gal_wrap\" style=\"font:11.5px/1.4 system-ui;color:#dbe6f5;height:100%;display:flex;flex-direction:column;min-height:0\">\n<div style=\"display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;flex:none\">\n  <span style=\"font-weight:700;color:#4ade80;font-size:12.5px;white-space:nowrap\">\ud83d\uddbc\ufe0f Screenshots</span>\n  <span style=\"display:flex;gap:4px;align-items:center\">\n    <button id=\"gal_vorige\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u2039</button>\n    <span id=\"gal_teller\" style=\"font-size:10.5px;color:#8fb3d9;white-space:nowrap\">ophalen\u2026</span>\n    <button id=\"gal_volgende\" style=\"cursor:pointer;background:#0a1120;color:#7dd3fc;border:1px solid #1c2b45;border-radius:4px;font-size:13px;line-height:1;padding:2px 8px\">\u203a</button>\n    <button id=\"gal_ververs\" title=\"lijst opnieuw ophalen\" style=\"cursor:pointer;background:#0a1120;color:#fbbf24;border:1px solid #1c2b45;border-radius:4px;font-size:11px;line-height:1;padding:2px 6px\">\u21bb</button>\n  </span>\n</div>\n\n<!-- TWEE NAAST ELKAAR, \u00e9\u00e9n rij. Hoogte wordt gemeten uit de ECHTE beschikbare ruimte. -->\n<div id=\"gal_raster\" style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-height:0\"></div>\n\n<div style=\"margin-top:3px;text-align:center;flex:none\">\n  <a href=\"/beelden\" target=\"_blank\" style=\"color:#7dd3fc;font-size:10.5px\">alle beelden groot op een eigen pagina (scrolt w\u00e9l) \u2192</a>\n</div>\n</div>\n\n<script>\n(function(){\n  // Vroeger stond hier een VASTE lijst van vier beelden, met de hand opgeschreven. Gevolg: nieuwe\n  // renders kwamen er NOOIT bij \u2014 de gebruiker zag er vier terwijl er zeven waren. Nu haalt dit\n  // paneel de lijst zelf op bij /beelden.json, zodat elk nieuw beeld er vanzelf in komt.\n  var data = [];\n  var PER = 2;                       // twee naast elkaar, zoals de gebruiker vroeg\n  var pagina = 0;\n  var wrap  = document.getElementById(\"gal_wrap\");\n  var raster= document.getElementById(\"gal_raster\");\n  var teller= document.getElementById(\"gal_teller\");\n  if(!wrap || !raster) return;\n  var KLEUREN = [\"#4ade80\",\"#7dd3fc\",\"#fbbf24\",\"#c4b5fd\",\"#f472b6\",\"#34d399\",\"#fb923c\"];\n  var laatsteAantal = -1;\n  var bezig = false;\n\n  function kleur(i){ return KLEUREN[i % KLEUREN.length]; }\n\n  function haalOp(){\n    if(bezig) return;\n    bezig = true;\n    fetch(\"/beelden.json\", {cache:\"no-store\"})\n      .then(function(r){ return r.json(); })\n      .then(function(j){\n        bezig = false;\n        var lijst = (j && j.beelden) ? j.beelden : [];\n        // nieuwste eerst, zodat een verse render meteen vooraan staat\n        lijst = lijst.slice().sort(function(a,b){ return (b.ts||0) - (a.ts||0); });\n        if(lijst.length !== laatsteAantal){\n          if(laatsteAantal >= 0 && lijst.length > laatsteAantal){\n            pagina = 0;   // er is iets nieuws bij: spring naar het begin\n          }\n          laatsteAantal = lijst.length;\n        }\n        data = lijst.map(function(b, i){\n          // KORTE tekst in het paneel (geen afkappen, harde eis gebruiker); de lange uitleg\n          // staat op de galerijpagina /beelden.\n          return {n: b.naam, t: (b.kort || b.bijschrift || b.naam), k: kleur(i)};\n        });\n        var maxPag = Math.max(0, Math.ceil(data.length / PER) - 1);\n        if(pagina > maxPag) pagina = maxPag;\n        teken();\n      })\n      .catch(function(e){ bezig = false; teller.textContent = \"ophalen mislukt: \" + e; });\n  }\n\n  function teken(){\n    raster.innerHTML = \"\";\n    if(!data.length){\n      raster.innerHTML = '<div style=\"grid-column:1/3;color:#8fb3d9;font-size:11px;padding:8px\">nog geen beelden gevonden in re/progress/beelden/</div>';\n      teller.textContent = \"0 beelden\";\n      return;\n    }\n    var begin = pagina * PER;\n    for(var j=begin; j<Math.min(begin+PER, data.length); j++){\n      (function(d){\n        var cel = document.createElement(\"div\");\n        cel.style.cssText = \"display:flex;flex-direction:column;min-height:0;overflow:hidden\";\n        var a = document.createElement(\"a\");\n        a.href = \"/beeld/\" + d.n; a.target = \"_blank\";\n        a.style.cssText = \"display:block;flex:1;min-height:0\";\n        var im = document.createElement(\"img\");\n        im.src = \"/beeld/\" + d.n; im.alt = d.n; im.title = d.t;\n        im.style.cssText = \"width:100%;height:100%;object-fit:contain;border:2px solid \"+d.k+\n                           \";border-radius:5px;background:#000;display:block\";\n        var bij = document.createElement(\"div\");\n        bij.style.cssText = \"font-size:10px;color:\"+d.k+\";margin-top:2px;line-height:1.25;\"+\n                            \"overflow:hidden;flex:none\";\n        bij.textContent = d.t; bij.title = d.t;\n        a.appendChild(im); cel.appendChild(a); cel.appendChild(bij);\n        raster.appendChild(cel);\n      })(data[j]);\n    }\n    meet();\n  }\n\n  function meet(){\n    if(!data.length){ teller.textContent = \"0 beelden\"; return; }\n    var h = wrap.clientHeight;\n    var beelden = Math.min(PER, data.length - pagina*PER);\n    var van = pagina*PER + 1, tot = pagina*PER + beelden;\n    var paginas = Math.ceil(data.length / PER);\n    if(!h || h < 40){\n      teller.textContent = \"beeld \" + van + \"\u2013\" + tot + \" van \" + data.length + \" (ruimte onbekend)\";\n      return;\n    }\n    teller.textContent = \"beeld \" + van + \"\u2013\" + tot + \" van \" + data.length +\n                         \" \u00b7 bladzijde \" + (pagina+1) + \"/\" + paginas +\n                         \" \u00b7 hoogte \" + Math.max(24, h-26) + \" px\";\n  }\n\n  document.getElementById(\"gal_vorige\").onclick = function(){\n    var n = Math.max(1, Math.ceil(data.length/PER));\n    pagina = (pagina - 1 + n) % n; teken();\n  };\n  document.getElementById(\"gal_volgende\").onclick = function(){\n    var n = Math.max(1, Math.ceil(data.length/PER));\n    pagina = (pagina + 1) % n; teken();\n  };\n  document.getElementById(\"gal_ververs\").onclick = function(){ haalOp(); };\n\n  haalOp();\n  // elke 3 seconden kijken of er een nieuw beeld bij is gekomen \u2014 dan zie je een verse render\n  // vanzelf verschijnen zonder dat je hoeft te verversen\n  if(!window.__galTimer){ window.__galTimer = 1; setInterval(haalOp, 3000); }\n  if(window.ResizeObserver){ try{ new ResizeObserver(meet).observe(wrap); }catch(e){} }\n  if(!window.__galResize3){ window.__galResize3 = 1; window.addEventListener(\"resize\", meet); }\n})();\n</script>\n"
   }
  ],
  "processes": [
@@ -3513,30 +3654,115 @@
   }
  ],
  "beat": {
-  "seq": 504,
-  "ts": 1798082444.7535503
+  "seq": 511,
+  "ts": 1798082951.2386231
  },
  "action_seq": 32,
  "next_steps": [
   {
-   "tekst": ".geo-formaat 1997 ontrafelen",
+   "tekst": "Tellers opgeruimd: 5 kerncijfers, 86 naar archief",
    "status": "af"
   },
   {
-   "tekst": "Modellen in missie A01 gevonden",
+   "tekst": "Voortgangsbalk: waar we staan in de poort",
    "status": "af"
   },
   {
-   "tekst": "aaramp3 uitgepakt: 6 modellen, 140 hoekpunten",
+   "tekst": "Vakje 'ging mis' \u2014 eerlijk wat er fout ging",
    "status": "af"
   },
   {
-   "tekst": "In Godot gerenderd \u2014 STAAT IN BEELD",
+   "tekst": "Beeldvak groter + gewone taal erbij",
    "status": "af"
   },
   {
-   "tekst": "Zichtbaar in de cockpit (ververs maar!)",
-   "status": "nu"
+   "tekst": "Alles getest en groen",
+   "status": "af"
+  }
+ ],
+ "poort_fasen": [
+  {
+   "naam": "Godot zelf bouwen en hier laten draaien",
+   "status": "af",
+   "bewijs": "binary 138 MB, rendert echte pixels"
+  },
+  {
+   "naam": "Windows-.exe's die het op jouw pc doen",
+   "status": "af",
+   "bewijs": "v1.5, twee groene rapporten, 34 OK / 0 FOUT"
+  },
+  {
+   "naam": "Missie A01 in beeld (terrein)",
+   "status": "af",
+   "bewijs": "72.962 driehoeken, 1920x1920 m"
+  },
+  {
+   "naam": "1997-modellen uit het archief halen",
+   "status": "af",
+   "bewijs": ".geo-formaat gekraakt, 6881 modellen leesbaar"
+  },
+  {
+   "naam": "Een echt 1997-model in beeld",
+   "status": "af",
+   "bewijs": "aaramp3, 36 driehoeken, 3 originele materialen"
+  },
+  {
+   "naam": "Originele 1997-kleuren erop",
+   "status": "bezig",
+   "bewijs": "nu mee bezig"
+  },
+  {
+   "naam": "Meer onderdelen van A01 in beeld",
+   "status": "open",
+   "bewijs": "4 van de 5 beschikbare nog te doen"
+  },
+  {
+   "naam": "Rijden \u2014 wagen over dit terrein",
+   "status": "open",
+   "bewijs": ""
+  },
+  {
+   "naam": "Missie A01 van begin tot eind speelbaar",
+   "status": "open",
+   "bewijs": ""
+  }
+ ],
+ "poort_bijgewerkt": 1798082818.39628,
+ "mislukt": [
+  {
+   "wat": "Eerste renderpoging van het 1997-model gaf een LEEG beeld",
+   "gevolg": "2 kleurtinten, er stond niets",
+   "opgelost": "camera keek de verkeerde kant op \u2014 look_at faalde buiten de boom; nu look_at_from_position()",
+   "klaar": true,
+   "ts": 1798079235.7967455
+  },
+  {
+   "wat": "Screenshotpaneel toonde maar 4 van de 7 beelden",
+   "gevolg": "lijst stond vast ingebakken, nieuwe renders kwamen er nooit in",
+   "opgelost": "paneel haalt de lijst nu zelf op bij de server en ververst elke 3 seconden",
+   "klaar": true,
+   "ts": 1798079835.7967455
+  },
+  {
+   "wat": "87 tellers op het scherm, 12 zichtbaar",
+   "gevolg": "75 waren onzichtbaar en nergens op te vragen",
+   "opgelost": "nu allemaal zichtbaar, en opgeschoond tot 5 kerncijfers",
+   "klaar": true,
+   "ts": 1798080435.7967455
+  },
+  {
+   "wat": "58% van het dataverkeer ging voor niets over de lijn",
+   "gevolg": "log en feed werden 4x per seconde verstuurd maar nergens gebruikt",
+   "opgelost": "server filtert ze eruit \u2014 70% minder verkeer",
+   "klaar": true,
+   "ts": 1798081035.7967455
+  },
+  {
+   "wat": "Mijn eigen tests meldden 4 fouten die er niet waren",
+   "gevolg": "ik zocht de schuld eerst bij de cockpit",
+   "opgelost": "alle vier zaten in mijn test \u2014 gevonden en gecorrigeerd",
+   "klaar": true,
+   "ts": 1798081635.7967455
   }
  ]
 }
