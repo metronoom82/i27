@@ -424,14 +424,6 @@
  "log": [
   {
    "t": "00:17:28",
-   "ts": 1798071448.4473698,
-   "kind": "run",
-   "text": "\u25b6 PyPI: is er een Zig-compiler als pakket? \u2014 bash -c '\nfor p in ziglang ziglang-bin zig cc; do\n  echo \"--- $p ---\"\n  curl -s --max-time 25 \"https://pypi.org/pypi/$p/json\" | python3 -c \"\nimport sys,json\ntry:\n    d=json.load(sys.stdin); i=d[\\\"info\\\"]\n    print(\\\"   versie:\\\", i[\\\"version\\\"], \\\"| samenvatting:\\\", (i.get(\\\"summary\\\") or \\\"\\\")[:60])\n    for u in d[\\\"urls\\\"][:6]:\n        print(\\\"   \\\", u[\\\"filename\\\"], round(u[\\\"size\\\"]/1e6,1), \\\"MB\\\")\nexcept Exception as e: print(\\\"    niet gevonden\\\")\n\"\ndone\n'",
-   "detail": "",
-   "dt": 0.06
-  },
-  {
-   "t": "00:17:28",
    "ts": 1798071448.9601507,
    "kind": "run",
    "text": "\u2714 PyPI: is er een Zig-compiler als pakket? \u2014 exit 0 in 0.5s \u00b7 18 uitvoerregels",
@@ -1381,6 +1373,14 @@
    "text": "OPDRACHT GEBRUIKER ('1 hou de resolutie zo en fix de rest') \u2014 RESOLUTIE BLIJFT 640x400, GEWERKT AAN DE REST. (1) TEXTUURDOORGAAK, DEELS GELUKT. Uitgezocht waarom mijn beelden eruitzien als karton in plaats van als een spel: ER ZITTEN GEEN TEXTUREN OP, alles is \u00e9\u00e9n egale kleur per vlak (gemeten: maar 1 tot 4 procent scherpe randen). Toen op zoek gegaan in I76.ZFS en GEVONDEN: een .vqm-bestand is een TEXTUUR, geen losse kleur. De kop is 24 bytes (uint32 breedte, uint32 hoogte, 12 bytes paletnaam, uint32 breedte nog eens), daarna 16-bits woorden. DE DOORGAAK: ELK WOORD IS EEN BLOK VAN 4x4 PIXELS. Bewezen bij 26 texturen klopt 'aantal woorden x 16 == breedte x hoogte' EXACT \u2014 alle 12 wieltexturen 4096=4096, AA_1RMF3 2048=2048, AA_1RML3 4000=4000, AA_1RMT1 512=512, AA_1RML1 128=128. En er zijn 40 PALETTEN met veelzeggende namen: signs1/signs2 (borden), roadmap1 t/m 7 (wegen), brickbld/woodbld/greybld/redbld (gebouwen), bridge (bruggen), nature (bomen), weapons, wheels, instrmnt, radar, xplsion1/2, en tien voertuigkleuren. Een palet begint met uint32 aantal kleuren, daarna aantal x 16 bytes waarvan de eerste 3 RGB zijn (nature.cbk 1520 kleuren, bridge.cbk 458, de meeste 4096). (2) EERLIJK WAT NOG NIET LUKT: de KLEUR PER PIXEL klopt nog niet. Het wiel kwam eruit als een moza\u00efek van felle kleuren. VIER interpretaties geprobeerd (12-bits index in palet; index/16 = kleur met index%16 als lichtniveau; bit15 = transparant; index in de bytes 3..15 van het paletrecord). Variant 2 geeft de beste grijze asfaltbanden maar het wiel klopt nog niet. Ook gevonden: bit15 in een pixelwoord zet aan bij ongeveer een derde van de woorden en geeft dan rare kleuren \u2014 die betekenis is nog niet uitgezocht. (3) Verder gerepareerd: mijn eigen PNG-schrijver deugde niet (plaatjes onleesbaar), nu stb_image_write uit de repo gebruikt. Eerlijke stand: 16 beelden, 5 kerncijfers, 0 losse, 53 + 11 tests groen, alle cijfers kloppen, en 3 openstaande mislukkingen eerlijk gemeld in 'ging mis'.",
    "detail": "",
    "dt": 961.61
+  },
+  {
+   "t": "04:52:04",
+   "ts": 1798087924.644255,
+   "kind": "note",
+   "text": "OPDRACHT GEBRUIKER: 'fix cp' \u2014 COCKPIT DOORGEMETEN EN OPGEKNAPT, MAAR GEEN ECHTE KAPOTTE FOUT GEVONDEN. EERLIJK: ik heb werkelijk alles doorgemeten en de techniek klopt. Wat ik gecontroleerd heb, met bewijs: (1) server levert alle 7 routes HTTP 200, ook /beeld/<naam> en /reeks/<naam>; (2) wat de server levert van index.html is BYTE-VOOR-BYTE gelijk aan het bestand op schijf (zelfde md5); (3) de SSE-stream /api/stream levert geldige JSON met 26 sleutels, counters en panels zitten erin; (4) de galerij in het beeldvak WERKT \u2014 nagebouwd met echte DOM-registratie en echte timers geeft hij 'beeld 1-2 van 18 \u00b7 bladzijde 1/9 \u00b7 hoogte 374 px' met 2 plaatjes in beeld; (5) het bewegingsvak werkt, reeks rijden met 15 beelden; (6) de indeling klopt \u2014 op 2560x1440 krijgt het beeldvak 790 px hoog en 1690 px breed, ruim voldoende; (7) geen syntaxfouten in de 32.498 tekens JavaScript; (8) alle tests groen: cockpit_test 53 OK, beweging_test 11 OK, cijfercontrole klopt, 18 plaatjes doorgemeten. DRIE SCHIJNFOUTEN VAN MIJN EIGEN TESTS GEVONDEN EN ONTDEKT: (a) live_browser_test.js las /tmp/pagina_volledig.html en /tmp/status_volledig.json \u2014 VEROUDERDE KOPIEEN, daardoor meldde hij 6 kerncijfers en 112 tellers terwijl het er echt 5 zijn; (b) mijn eigen nagebouwde DOM had geen classList en voerde setTimeout meteen uit, waardoor ik dacht dat het bewegingsvak en de galerij kapot waren \u2014 allebei werken ze; (c) ik mat de ruwe HTML i.p.v. wat ZICHTBAAR is, waardoor het dichtgeklapte archief (107 oude metingen) leek open te staan. WEL DRIE ECHTE VERBETERINGEN DOORGEVOERD: (1) vijf koppen ingekort ('Live actiestroom \u2014 elke losse handeling' -> 'Actiestroom', 'Lopend werk \u2014 live uitvoer' -> 'Lopend werk', 'Panelen \u2014 live uitbreidbaar' -> 'Beeld', 'Kernmetingen \u2014 niets geschat' -> 'Kernmetingen', 'Ging mis \u2014 en wat ik eraan deed' -> 'Ging mis') omdat de uitleg erachter het overzicht weghaalde; (2) de LEGE VOORTGANGSBALK gerepareerd \u2014 als er even niets liep stond er 'geen meting' met een lege balk, nu staat er 'vrij' met een volle balk en een zinnige regel; (3) 'Ging mis' toont geen lappen tekst meer \u2014 van ruim 400 tekens per regel naar ongeveer 110, met de volledige uitleg als je erop blijft hangen (title-attribuut). Server herstart, proces-id cockpit-f71d28d3. EERLIJK GEMELD AAN DE GEBRUIK: als het nog niet goed is, heb ik een aanwijzing nodig WAT hij ziet, want ik kan het van hieruit niet zien (geen browser in deze sandbox).",
+   "detail": "",
+   "dt": 725.9
   }
  ],
  "counters": {
@@ -2050,8 +2050,8 @@
    "kern": false
   }
  },
- "updated": "04:39:58",
- "updated_ts": 1798087198.7459924,
+ "updated": "04:52:04",
+ "updated_ts": 1798087924.646025,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3334,13 +3334,6 @@
  ],
  "feed": [
   {
-   "ts": 1798073284.3915231,
-   "t": "00:48:04",
-   "kind": "note",
-   "text": "GEBRUIKER HEEFT DE EXE'S ECHT GETEST OP WINDOWS: ze openden maar crashten. Oorzaak BEWEZEN en hier gereproduceerd: bwd2_parse() gooit std::runtime_error('geen BWD2-bestand') als de missiegegevens ontbreken, en die werd nergens opgevangen -> std::terminate -> abort -> afsluitcode 134. i76_terrain.exe crashte niet maar sloot meteen af (afsluitcode 1), wat als crashen voelde. GEREPAREERD in v1.1: rapport.hpp schrijft ALTIJD <programma>_rapport.txt naast de exe (elke regel geflushed, dus ook bij een crash staat alles tot de laatste stap erin) + vangt Windows-uitzonderingen/signals/std::terminate af met code+adres+betekenis; gegevens.hpp zoekt de missiebestanden zelf in 12 plekken (MISSIONS/missions/i76install, naast de exe, erboven, werkmap); PNG's gaan naar de map van de exe i.p.v. /tmp; grenzen bewaakt voor ZMAP-raster; venster wacht op Enter bij dubbelklikken. BEWEZEN OP LINUX: zonder gegevens afsluitcode 1 i.p.v. 134 + rapport achtergelaten; in nagebouwde I76-map met MISSIONS automatisch gevonden -> 34 OK/0 FOUT; terrain -> kaart_a01.png + iso_a01.png naast de exe. Regressie 34 OK/0 FOUT en 21 OK/0 FOUT ongewijzigd. Windows-exe's opnieuw gebouwd (terrain 580.096 B, datatest 548.864 B), PE gecontroleerd (x86-64, PE32+, console, imports alleen KERNEL32 + Windows-CRT, stack 16 MB \u2014 stack-overflow-verdenking WEERLEGD). Geupload naar Drive in I76 GEBOUWDE EXE en i27/POORT, oude crasjende versies weggegooid. Commit 59f6e8d.",
-   "detail": ""
-  },
-  {
    "ts": 1798073296.0204768,
    "t": "00:48:16",
    "kind": "panel",
@@ -3752,6 +3745,13 @@
    "kind": "note",
    "text": "OPDRACHT GEBRUIKER ('1 hou de resolutie zo en fix de rest') \u2014 RESOLUTIE BLIJFT 640x400, GEWERKT AAN DE REST. (1) TEXTUURDOORGAAK, DEELS GELUKT. Uitgezocht waarom mijn beelden eruitzien als karton in plaats van als een spel: ER ZITTEN GEEN TEXTUREN OP, alles is \u00e9\u00e9n egale kleur per vlak (gemeten: maar 1 tot 4 procent scherpe randen). Toen op zoek gegaan in I76.ZFS en GEVONDEN: een .vqm-bestand is een TEXTUUR, geen losse kleur. De kop is 24 bytes (uint32 breedte, uint32 hoogte, 12 bytes paletnaam, uint32 breedte nog eens), daarna 16-bits woorden. DE DOORGAAK: ELK WOORD IS EEN BLOK VAN 4x4 PIXELS. Bewezen bij 26 texturen klopt 'aantal woorden x 16 == breedte x hoogte' EXACT \u2014 alle 12 wieltexturen 4096=4096, AA_1RMF3 2048=2048, AA_1RML3 4000=4000, AA_1RMT1 512=512, AA_1RML1 128=128. En er zijn 40 PALETTEN met veelzeggende namen: signs1/signs2 (borden), roadmap1 t/m 7 (wegen), brickbld/woodbld/greybld/redbld (gebouwen), bridge (bruggen), nature (bomen), weapons, wheels, instrmnt, radar, xplsion1/2, en tien voertuigkleuren. Een palet begint met uint32 aantal kleuren, daarna aantal x 16 bytes waarvan de eerste 3 RGB zijn (nature.cbk 1520 kleuren, bridge.cbk 458, de meeste 4096). (2) EERLIJK WAT NOG NIET LUKT: de KLEUR PER PIXEL klopt nog niet. Het wiel kwam eruit als een moza\u00efek van felle kleuren. VIER interpretaties geprobeerd (12-bits index in palet; index/16 = kleur met index%16 als lichtniveau; bit15 = transparant; index in de bytes 3..15 van het paletrecord). Variant 2 geeft de beste grijze asfaltbanden maar het wiel klopt nog niet. Ook gevonden: bit15 in een pixelwoord zet aan bij ongeveer een derde van de woorden en geeft dan rare kleuren \u2014 die betekenis is nog niet uitgezocht. (3) Verder gerepareerd: mijn eigen PNG-schrijver deugde niet (plaatjes onleesbaar), nu stb_image_write uit de repo gebruikt. Eerlijke stand: 16 beelden, 5 kerncijfers, 0 losse, 53 + 11 tests groen, alle cijfers kloppen, en 3 openstaande mislukkingen eerlijk gemeld in 'ging mis'.",
    "detail": ""
+  },
+  {
+   "ts": 1798087924.644255,
+   "t": "04:52:04",
+   "kind": "note",
+   "text": "OPDRACHT GEBRUIKER: 'fix cp' \u2014 COCKPIT DOORGEMETEN EN OPGEKNAPT, MAAR GEEN ECHTE KAPOTTE FOUT GEVONDEN. EERLIJK: ik heb werkelijk alles doorgemeten en de techniek klopt. Wat ik gecontroleerd heb, met bewijs: (1) server levert alle 7 routes HTTP 200, ook /beeld/<naam> en /reeks/<naam>; (2) wat de server levert van index.html is BYTE-VOOR-BYTE gelijk aan het bestand op schijf (zelfde md5); (3) de SSE-stream /api/stream levert geldige JSON met 26 sleutels, counters en panels zitten erin; (4) de galerij in het beeldvak WERKT \u2014 nagebouwd met echte DOM-registratie en echte timers geeft hij 'beeld 1-2 van 18 \u00b7 bladzijde 1/9 \u00b7 hoogte 374 px' met 2 plaatjes in beeld; (5) het bewegingsvak werkt, reeks rijden met 15 beelden; (6) de indeling klopt \u2014 op 2560x1440 krijgt het beeldvak 790 px hoog en 1690 px breed, ruim voldoende; (7) geen syntaxfouten in de 32.498 tekens JavaScript; (8) alle tests groen: cockpit_test 53 OK, beweging_test 11 OK, cijfercontrole klopt, 18 plaatjes doorgemeten. DRIE SCHIJNFOUTEN VAN MIJN EIGEN TESTS GEVONDEN EN ONTDEKT: (a) live_browser_test.js las /tmp/pagina_volledig.html en /tmp/status_volledig.json \u2014 VEROUDERDE KOPIEEN, daardoor meldde hij 6 kerncijfers en 112 tellers terwijl het er echt 5 zijn; (b) mijn eigen nagebouwde DOM had geen classList en voerde setTimeout meteen uit, waardoor ik dacht dat het bewegingsvak en de galerij kapot waren \u2014 allebei werken ze; (c) ik mat de ruwe HTML i.p.v. wat ZICHTBAAR is, waardoor het dichtgeklapte archief (107 oude metingen) leek open te staan. WEL DRIE ECHTE VERBETERINGEN DOORGEVOERD: (1) vijf koppen ingekort ('Live actiestroom \u2014 elke losse handeling' -> 'Actiestroom', 'Lopend werk \u2014 live uitvoer' -> 'Lopend werk', 'Panelen \u2014 live uitbreidbaar' -> 'Beeld', 'Kernmetingen \u2014 niets geschat' -> 'Kernmetingen', 'Ging mis \u2014 en wat ik eraan deed' -> 'Ging mis') omdat de uitleg erachter het overzicht weghaalde; (2) de LEGE VOORTGANGSBALK gerepareerd \u2014 als er even niets liep stond er 'geen meting' met een lege balk, nu staat er 'vrij' met een volle balk en een zinnige regel; (3) 'Ging mis' toont geen lappen tekst meer \u2014 van ruim 400 tekens per regel naar ongeveer 110, met de volledige uitleg als je erop blijft hangen (title-attribuut). Server herstart, proces-id cockpit-f71d28d3. EERLIJK GEMELD AAN DE GEBRUIK: als het nog niet goed is, heb ik een aanwijzing nodig WAT hij ziet, want ik kan het van hieruit niet zien (geen browser in deze sandbox).",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3790,8 +3790,8 @@
   }
  ],
  "beat": {
-  "seq": 572,
-  "ts": 1798087198.7510166
+  "seq": 577,
+  "ts": 1798087924.6517866
  },
  "action_seq": 32,
  "next_steps": [

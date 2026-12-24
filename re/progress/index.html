@@ -271,20 +271,20 @@
 
   <!-- 2: live actiestroom -->
   <section class="card" style="grid-column:2;grid-row:1">
-    <h2>Live actiestroom — elke losse handeling <span class="r" id="feedrate"></span></h2>
+    <h2>Actiestroom <span class="r" id="feedrate"></span></h2>
     <div class="feed" id="feed"></div>
     <div class="feedsum mono" id="feedsum"></div>
   </section>
 
   <!-- 3: lopend werk -->
   <section class="card" style="grid-column:3;grid-row:1">
-    <h2>Lopend werk — live uitvoer <span class="r" id="procsum"></span></h2>
+    <h2>Lopend werk <span class="r" id="procsum"></span></h2>
     <div class="scroll" id="procs"></div>
   </section>
 
   <!-- 4: panelen -->
   <section class="card" style="grid-column:1 / span 2;grid-row:2">
-    <h2>Panelen — live uitbreidbaar <span class="r" id="panelnote"></span></h2>
+    <h2>Beeld <span class="r" id="panelnote"></span></h2>
     <div id="rijdbeweging">
       <div id="rbkop"><span class="rbpunt"></span><span id="rbnaam">bewegend beeld</span>
         <span id="rbstand">bezig met ophalen…</span></div>
@@ -304,7 +304,7 @@
 
   <!-- 6: kernmetingen -->
   <section class="card" style="grid-column:1;grid-row:3">
-    <h2>Kernmetingen — niets geschat <span class="r" id="statnote"></span></h2>
+    <h2>Kernmetingen <span class="r" id="statnote"></span></h2>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -313,7 +313,7 @@
     <h2>Wat nog ontbreekt <span class="r" id="gapsum"></span></h2>
     <div class="gaps" id="gaps"></div>
     <div class="misblok">
-      <h3>Ging mis — en wat ik eraan deed <span class="r" id="missum"></span></h3>
+      <h3>Ging mis <span class="r" id="missum"></span></h3>
       <div class="mis" id="mis"></div>
     </div>
   </section>
@@ -452,8 +452,8 @@ function renderNow(n){
     const last=(D.done||[]).slice(-1)[0];
     $('nowtimer').textContent = last ? dur(n-(D.last_end_ts||n)) : '0:00';
     $('nowsince').textContent = D.last_end_ts ? 'stil '+dur(n-D.last_end_ts) : '';
-    $('progfill').style.width='0%'; $('progpct').textContent='geen meting'; $('progfill').className='';
-    $('proglabel').textContent = last ? 'laatste klus duurde '+dur(last.duration)+' (echt gemeten)' : 'nog niets gemeten';
+    $('progfill').style.width='100%'; $('progpct').textContent='vrij'; $('progfill').className='';
+    $('proglabel').textContent = last ? 'klaar — laatste klus duurde '+dur(last.duration) : 'klaar — ik begin zo aan de volgende klus';
     $('stepbox').style.display='none';
     $('nowkv').innerHTML = chipsKV([['laatste handeling', lastActionAge(n)], ['wachtend', (D.queue||[]).length+'']] );
     return;
@@ -929,9 +929,15 @@ function renderMis(){
   if(!ms.length){ el.innerHTML='<div class="tick">nog niets misgegaan</div>'; $('missum').textContent=''; return; }
   const open=ms.filter(m=>!m.klaar).length;
   $('missum').textContent = open? open+' nog niet opgelost' : 'alles opgelost';
-  el.innerHTML = ms.slice(0,6).map(m=>`<div class="misrij ${m.klaar?'opgelost':'open'}">
+  // KORT in beeld, volledige tekst als tooltip. De gebruiker klaagde eerder over lappen tekst;
+  // wat misging staat nu in een regel, de uitleg krijg je door erop te blijven hangen.
+  function kort(t, n){ t=String(t||''); return t.length<=n ? t : t.slice(0,n-1).replace(/\s+\S*$/,'')+'…'; }
+  el.innerHTML = ms.slice(0,6).map(m=>{
+    const heel = (m.wat||'') + (m.opgelost ? ' — ' + m.opgelost : '');
+    const staart = m.klaar&&m.opgelost ? ' <span class="mo">→ '+esc(kort(m.opgelost,72))+'</span>' : '';
+    return `<div class="misrij ${m.klaar?'opgelost':'open'}" title="${esc(heel)}">
       <span class="ms">${m.klaar?'✔':'✖'}</span>
-      <span class="mw">${esc(m.wat)}${m.klaar&&m.opgelost?'<span class="mo"> → '+esc(m.opgelost)+'</span>':''}</span></div>`).join('')
+      <span class="mw">${esc(kort(m.wat,78))}${staart}</span></div>`;}).join('')
     + (ms.length>6?'<div class="tick">+ '+(ms.length-6)+' oudere</div>':'');
 }
 function renderDone(n){
