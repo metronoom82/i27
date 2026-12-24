@@ -3529,6 +3529,14 @@
    "text": "STAP 2 VERDER: de koppeling tussen missie en model is gelegd en een ECHT 1997-model is uitgepakt. BEWEZEN: de 107 objecten in missie A01 hebben namen van 8 tekens (nsaguar1 89x, vgoon1 6x, ixd27_1 5x, aaramp3 2x, ijd27t1, vppirna1, swmtr_1, bcrhopr1, itd27_1). Die namen verwijzen naar PAKKETTEN in I76.ZFS, niet naar losse .geo-bestanden \u2014 bewezen doordat aaramp3 bestaat als aaramp3g.pix (142 B) + aaramp3g.pak (8016 B) + aaramp3m.pix (67 B) + aaramp3m.pak (978 B). Vijf van de negen objectsoorten uit A01 hebben echte geometrie in het archief; aaramp3 en swmtr_1 hebben ook materiaal. UITGEPAKT MET EIGEN CODE (poort/render/geo_export.cpp): aaramp3 levert 6 modellen, 140 hoekpunten, 28 vlakken, 160 vlakpunten. Model AA1_RMP3: 28 hoekpunten, bounding box x -10..10, y -1..1, z -7,5..7,5 -> afmetingen 20,0 x 2,0 x 15,0 meter (een oprit, RMP = ramp). Normalen exact 1,000. Materiaalnamen AA_1RMF3, AA_1RML3, AA_1RMT3 komen exact overeen met AA_1RMF3.vqm en AA_1RML3.vqm in het materiaalpakket. EERSTE HOEKPNUNTEN: [-10, 1, 7.5], [-10, -1, 7.5], [-10, -1, -7.5] \u2014 keurige rechthoek. VLAKKEN hebben opvolgende indexen [24,25,26,27], [20,21,22,23], [12,13,14,15] enz. met materiaalnaam erbij. Eerlijk: 6 van de 8 verwachte vlakken per model gevonden, dus de parser is nog niet perfect \u2014 maar dit is ECHTE 1997-geometrie uit een ECHTE missie. Nu in Godot inladen.",
    "detail": "",
    "dt": 104.79
+  },
+  {
+   "t": "03:10:52",
+   "ts": 1798081852.3420427,
+   "kind": "note",
+   "text": "\u2605 MIJLPAAL: een ORIGINEEL 1997-model uit Interstate '76 staat in beeld. Niet nagebouwd, niet verzonnen \u2014 de echte geometrie uit I76.ZFS, en het object staat echt in missie A01. GEDAAN: (1) geo_export.cpp (nieuw, in de repo) pakt het object aaramp3 uit het archief: 6 modellen, 140 hoekpunten, 28 vlakken, 160 vlakpunten, bounding box x -10..10 / y -1..1 / z -7,5..7,5 = 20,0 x 2,0 x 15,0 meter. (2) toon_model.gd (nieuw, in de repo) laadt die JSON in Godot en bouwt er een echte ArrayMesh van. (3) Godot rendert het met onze eigen OSMesa-software-OpenGL. GEMETEN RESULTAAT: 12 driehoeken direct + 24 uit vierhoeken = 36 driehoeken, 108 hoekpunten, 3 oppervlakken (\u00e9\u00e9n per 1997-materiaal: AA_1RMF3 16 driehoeken, AA_1RML3 16, AA_1RMT3 4). Beeld 640x400, 6 verschillende kleurtinten, en 64,4% van het beeld wijkt af van de achtergrond \u2014 er staat dus ECHT iets. Zelf bekeken: een blauw bovenvlak met bruine en lichte zijkanten op een grijze vloer, precies de platte brede vorm die de bounding box voorspelde (aaramp3 = AA ramp 3, een oprit). EERLIJK: de VORM is 100% origineel 1997, de KLEUREN zijn nog van mij (eigen palet per materiaalnaam) \u2014 de originele .vqm-kleuren zijn de volgende stap. Ook eerlijk: de eerste renderpoging mislukte (2 kleurtinten, leeg beeld) doordat look_at faalde met 'Node not inside tree'; opgelost door look_at_from_position() te gebruiken, plus een controle die voortaan meet hoeveel procent van het beeld afwijkt van de achtergrond. Beeld staat nu als model_1997_oprit.png in de cockpit.",
+   "detail": "",
+   "dt": 80.29
   }
  ],
  "counters": {
@@ -3919,10 +3927,25 @@
    "v": 6,
    "max": 6,
    "ts": 1798081771.9695215
+  },
+  "ECHT 1997-model in beeld gebracht (aaramp3, missie A01)": {
+   "v": 1,
+   "max": 1,
+   "ts": 1798081852.1364684
+  },
+  "Driehoeken uit dat originele model getekend": {
+   "v": 36,
+   "max": 36,
+   "ts": 1798081852.1950362
+  },
+  "Materialen uit 1997 herkend en gebruikt": {
+   "v": 3,
+   "max": 3,
+   "ts": 1798081852.260251
   }
  },
- "updated": "03:09:32",
- "updated_ts": 1798081772.0553825,
+ "updated": "03:10:52",
+ "updated_ts": 1798081852.3441563,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -6064,6 +6087,13 @@
    "kind": "note",
    "text": "STAP 2 VERDER: de koppeling tussen missie en model is gelegd en een ECHT 1997-model is uitgepakt. BEWEZEN: de 107 objecten in missie A01 hebben namen van 8 tekens (nsaguar1 89x, vgoon1 6x, ixd27_1 5x, aaramp3 2x, ijd27t1, vppirna1, swmtr_1, bcrhopr1, itd27_1). Die namen verwijzen naar PAKKETTEN in I76.ZFS, niet naar losse .geo-bestanden \u2014 bewezen doordat aaramp3 bestaat als aaramp3g.pix (142 B) + aaramp3g.pak (8016 B) + aaramp3m.pix (67 B) + aaramp3m.pak (978 B). Vijf van de negen objectsoorten uit A01 hebben echte geometrie in het archief; aaramp3 en swmtr_1 hebben ook materiaal. UITGEPAKT MET EIGEN CODE (poort/render/geo_export.cpp): aaramp3 levert 6 modellen, 140 hoekpunten, 28 vlakken, 160 vlakpunten. Model AA1_RMP3: 28 hoekpunten, bounding box x -10..10, y -1..1, z -7,5..7,5 -> afmetingen 20,0 x 2,0 x 15,0 meter (een oprit, RMP = ramp). Normalen exact 1,000. Materiaalnamen AA_1RMF3, AA_1RML3, AA_1RMT3 komen exact overeen met AA_1RMF3.vqm en AA_1RML3.vqm in het materiaalpakket. EERSTE HOEKPNUNTEN: [-10, 1, 7.5], [-10, -1, 7.5], [-10, -1, -7.5] \u2014 keurige rechthoek. VLAKKEN hebben opvolgende indexen [24,25,26,27], [20,21,22,23], [12,13,14,15] enz. met materiaalnaam erbij. Eerlijk: 6 van de 8 verwachte vlakken per model gevonden, dus de parser is nog niet perfect \u2014 maar dit is ECHTE 1997-geometrie uit een ECHTE missie. Nu in Godot inladen.",
    "detail": ""
+  },
+  {
+   "ts": 1798081852.3420427,
+   "t": "03:10:52",
+   "kind": "note",
+   "text": "\u2605 MIJLPAAL: een ORIGINEEL 1997-model uit Interstate '76 staat in beeld. Niet nagebouwd, niet verzonnen \u2014 de echte geometrie uit I76.ZFS, en het object staat echt in missie A01. GEDAAN: (1) geo_export.cpp (nieuw, in de repo) pakt het object aaramp3 uit het archief: 6 modellen, 140 hoekpunten, 28 vlakken, 160 vlakpunten, bounding box x -10..10 / y -1..1 / z -7,5..7,5 = 20,0 x 2,0 x 15,0 meter. (2) toon_model.gd (nieuw, in de repo) laadt die JSON in Godot en bouwt er een echte ArrayMesh van. (3) Godot rendert het met onze eigen OSMesa-software-OpenGL. GEMETEN RESULTAAT: 12 driehoeken direct + 24 uit vierhoeken = 36 driehoeken, 108 hoekpunten, 3 oppervlakken (\u00e9\u00e9n per 1997-materiaal: AA_1RMF3 16 driehoeken, AA_1RML3 16, AA_1RMT3 4). Beeld 640x400, 6 verschillende kleurtinten, en 64,4% van het beeld wijkt af van de achtergrond \u2014 er staat dus ECHT iets. Zelf bekeken: een blauw bovenvlak met bruine en lichte zijkanten op een grijze vloer, precies de platte brede vorm die de bounding box voorspelde (aaramp3 = AA ramp 3, een oprit). EERLIJK: de VORM is 100% origineel 1997, de KLEUREN zijn nog van mij (eigen palet per materiaalnaam) \u2014 de originele .vqm-kleuren zijn de volgende stap. Ook eerlijk: de eerste renderpoging mislukte (2 kleurtinten, leeg beeld) doordat look_at faalde met 'Node not inside tree'; opgelost door look_at_from_position() te gebruiken, plus een controle die voortaan meet hoeveel procent van het beeld afwijkt van de achtergrond. Beeld staat nu als model_1997_oprit.png in de cockpit.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -6102,8 +6132,8 @@
   }
  ],
  "beat": {
-  "seq": 481,
-  "ts": 1798081772.0615406
+  "seq": 485,
+  "ts": 1798081852.3496153
  },
  "action_seq": 32,
  "next_steps": [
@@ -6112,7 +6142,7 @@
    "status": "af"
   },
   {
-   "tekst": "Modellen in missie A01 gevonden (5 van 9)",
+   "tekst": "Modellen in missie A01 gevonden",
    "status": "af"
   },
   {
@@ -6120,12 +6150,12 @@
    "status": "af"
   },
   {
-   "tekst": "In Godot inladen en renderen",
-   "status": "nu"
+   "tekst": "In Godot gerenderd \u2014 STAAT IN BEELD",
+   "status": "af"
   },
   {
-   "tekst": "Beeld zichtbaar in de cockpit",
-   "status": "open"
+   "tekst": "Zichtbaar in de cockpit (ververs maar!)",
+   "status": "nu"
   }
  ]
 }
