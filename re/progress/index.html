@@ -127,6 +127,14 @@
   #panels{display:grid;gap:.4em;grid-template-columns:repeat(2,minmax(0,1fr));
     grid-auto-rows:minmax(0,1fr);align-content:stretch;min-height:0;overflow:hidden}
   #panels img{max-height:9em;object-fit:contain}
+  /* De beweging kreeg eerder dezelfde 9em als de stilstaande plaatjes — daardoor zag de gebruiker
+     een postzegel in plaats van een rijdende auto. Een animated GIF is BEWEGING en krijgt
+     daarom de ruimte die het bewegingsvak ook heeft (harde eis 24-12-2026: "ik wil beweging zien
+     anders verveel ik me"). */
+  #panels img[src$=".gif"], #panels img[src*=".gif"]{max-height:min(42vh,380px);width:auto;
+    border:2px solid #34d399;border-radius:.4em;background:#050a13}
+  #panels .pnl.heeft-beweging{max-height:none;grid-column:span 2}
+  #panels .pnl.heeft-beweging .body{max-height:none}
   #panels .pnl{max-height:20em}
   .pnl{background:var(--panel2);border:1px solid var(--line2);border-radius:.5em;padding:.35em .5em;
     min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;height:100%}
@@ -606,6 +614,10 @@ function renderProcs(n){
    Nu onthouden we per paneel een vingerafdruk van de inhoud; alleen wat ECHT veranderd is wordt
    opnieuw getekend. De rest blijft gewoon staan, inclusief zijn toestand. */
 const PANELVINGERS = {};
+function heeftBeweging(p){
+  const h=(p&&p.html)||'';
+  return h.indexOf('.gif')>=0;
+}
 function vingerafdruk(p){
   try{ return JSON.stringify([p.title,p.type,p.span,p.order,p.data,p.html]); }
   catch(e){ return String(Math.random()); }
@@ -711,7 +723,7 @@ function renderPanels(n){
       el.dataset.pid = p.id;
       host.appendChild(el);
     }
-    el.className='pnl'+((p.span||1)>1?' span2':'');
+    el.className='pnl'+((p.span||1)>1?' span2':'')+(heeftBeweging(p)?' heeft-beweging':'');
     el.innerHTML = `<h3>${esc(p.title)}<span class="pts">${esc(p.t||'')}</span></h3><div class="body"></div>`;
     const body=el.querySelector('.body');
     try{ renderPanelBody(body,p,n); }
