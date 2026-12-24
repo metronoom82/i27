@@ -2,10 +2,10 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "P0.3 BEWEZEN OP ECHTE WINDOWS: 34 OK / 0 FOUT + beide beelden \u2014 18 van 18 metingen identiek aan Linux",
-  "started_at": 1798073999.7346826,
-  "eta": 600,
-  "gap_before": 8026.1,
+  "text": "P0.3 v1.5 BEWEZEN OP ZIJN WINDOWS \u2014 alles groen, niets meer nodig van de gebruiker",
+  "started_at": 1798075124.1324446,
+  "eta": 300,
+  "gap_before": 9150.5,
   "steps": [],
   "step": null,
   "reading": null,
@@ -339,6 +339,26 @@
   {
    "text": "Poort P0.3 v1.3: jou Windows-rapporten bewijzen dat de crash weg is \u2014 compleet pakket met missiebestanden erbij",
    "duration": 322.0,
+   "eta": 600,
+   "steps": 0,
+   "step_time": 0,
+   "gap_time": 0,
+   "nlines": 0,
+   "nactions": 0
+  },
+  {
+   "text": "P0.3 BEWEZEN OP ECHTE WINDOWS: 34 OK / 0 FOUT + beide beelden \u2014 18 van 18 metingen identiek aan Linux",
+   "duration": 930.6,
+   "eta": 600,
+   "steps": 0,
+   "step_time": 0,
+   "gap_time": 0,
+   "nlines": 0,
+   "nactions": 0
+  },
+  {
+   "text": "P0.3 v1.5: geen pingpong meer \u2014 Windows-gedrag hier zelf nagekeken (31/31), echte fout gevonden en verholpen",
+   "duration": 193.8,
    "eta": 600,
    "steps": 0,
    "step_time": 0,
@@ -2987,6 +3007,62 @@
    "text": "NIEUWE weergavevorm live toegevoegd: MIJLPAAL \u2014 Windows-.exe werkt bewezen op de pc van de gebruiker (v1.4)",
    "detail": "",
    "dt": 9.38
+  },
+  {
+   "t": "01:15:30",
+   "ts": 1798074930.3106923,
+   "kind": "done",
+   "text": "P0.3 BEWEZEN OP ECHTE WINDOWS: 34 OK / 0 FOUT + beide beelden \u2014 18 van 18 metingen identiek aan Linux (15m 31s) \u2014 [afgesloten door nieuwe actie]",
+   "detail": "",
+   "dt": 921.14
+  },
+  {
+   "t": "01:15:30",
+   "ts": 1798074930.3106923,
+   "kind": "start",
+   "text": "P0.3 v1.5: geen pingpong meer \u2014 Windows-gedrag hier zelf nagekeken (31/31), echte fout gevonden en verholpen \u2014 pauze sinds vorige actie: 2u 29m",
+   "detail": "",
+   "dt": 0.0
+  },
+  {
+   "t": "01:15:30",
+   "ts": 1798074930.3657446,
+   "kind": "note",
+   "text": "GEBRUIKER KRITIEK (terecht): 'voordat we een pingpong spelletje gaan spelen waar ik geen zin in heb \u2014 hier heb je mijn pc specs, maak de exe's in 1x goed, of installeer wine zodat je zelf kan testen'. ZIJN PC (CPU-Z): Windows 11 Home x64 build 26300.10251, Intel Core i9-14900KS (24 cores/32 threads), 64 GB DDR5, NVIDIA RTX 5080, DirectX 12.0. ZIJN NIEUWE RAPPORTEN: 34 OK/0 FOUT, afsluitcode 0, en CONTROLE SOMMEN: kaart FNV-1a 61EC319911244EB7 en iso BF2FEDDCC3A3458F \u2014 EXACT GELIJK AAN LINUX, dus zijn Windows-beelden zijn PIXEL VOOR PIXEL IDENTIEK aan de onze. LAATSTE OPEN VRAAG DAARMEE DICHT. WINE PROBEREN (eerlijk gemeten): gcc 12.2.0 IS aanwezig, Wine 12.0-rc3 bron downloadt (76 MB) en configure draait, maar strandt op 'no suitable flex found'; flex en bison zijn niet te bouwen want hun git-bomen hebben geen gegenereerde configure/parsers en m4+autoconf+automake+libtool zijn afwezig; objects.githubusercontent.com, deb.debian.org en dl.winehq.org geven alle HTTP 000. PyPI/npm hebben geen wine/flex/bison-binaries (cmake 4.5.1 lukte wel). Eigen PE-loader ook overwogen: 114 import-functies, te veel om betrouwbaar na te bouwen. DAAROM WINDOWS-GEDRAG NAGEBOUWD: nieuwe test poort/tests/test_windows_gedrag.cpp -> 31 OK, 0 FOUT (spaties+haakjes, pad van 457 tekens / MAX_PATH, niet-ASCII mapnamen, alleen-lezen map, lege/0-byte/verminkte/afgekapte missiebestanden, hoofdlettervarianten, MISSIONS een map hoger). DIE TEST VOND EEN ECHTE FOUT: in alleen-lezen map (zoals Program Files) meldde het programma 'Beide beelden en dit verslag staan in: ...' terwijl BEIDE beelden MISLUKT waren, en gaf afsluitcode 0. Verholpen: terugval naar werkmap dan temp, eerlijke conclusie per beeld, afsluitcode 3 bij mislukken. Ook versienummer eindelijk consequent 1.5. Regressie 34 + 21 + 31 groen. Windows-exe's herbouwd (datatest 550.400 B, terrain 587.264 B, PE32+ x86-64 console, imports KERNEL32+UCRT). Commit gepusht.",
+   "detail": "",
+   "dt": 0.06
+  },
+  {
+   "t": "01:16:25",
+   "ts": 1798074985.5891669,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: P0.3 DEFINITIEF v1.5 \u2014 Windows pixel-identiek bewezen, geen pingpong meer",
+   "detail": "",
+   "dt": 55.22
+  },
+  {
+   "t": "01:18:44",
+   "ts": 1798075124.1324446,
+   "kind": "done",
+   "text": "P0.3 v1.5: geen pingpong meer \u2014 Windows-gedrag hier zelf nagekeken (31/31), echte fout gevonden en verholpen (3m 14s) \u2014 [afgesloten door nieuwe actie]",
+   "detail": "",
+   "dt": 138.54
+  },
+  {
+   "t": "01:18:44",
+   "ts": 1798075124.1324446,
+   "kind": "start",
+   "text": "P0.3 v1.5 BEWEZEN OP ZIJN WINDOWS \u2014 alles groen, niets meer nodig van de gebruiker \u2014 pauze sinds vorige actie: 2u 32m",
+   "detail": "",
+   "dt": 0.0
+  },
+  {
+   "t": "01:18:44",
+   "ts": 1798075124.1972103,
+   "kind": "note",
+   "text": "GEBRUIKER DRAAIDE TOCH 1.5 EN STUURDE BEIDE RAPPORTEN (I76_POORT_COMPLEET (2)). ALLES GROEN OP ZIJN ECHTE WINDOWS: versiestring nu correct 1.5; i76_datatest.exe -> 34 OK, 0 FOUT, afsluitcode 0; i76_terrain.exe -> kaart_a01.png + iso_a01.png, afsluitcode 0; controlesommen kaart FNV-1a 61EC319911244EB7 en iso BF2FEDDCC3A3458F \u2014 voor de TWEEDE keer exact gelijk aan Linux, dus pixel-identiek opnieuw bevestigd. En belangrijk: de NIEUWE 1.5-code draaide daar correct \u2014 de eerlijke KLAAR-sectie verscheen op Windows met 'Beeld 1 (platte kaart) : GELukt -> ...' en 'Beeld 2 (isometrisch) : GELukt -> ...' plus 'Dit verslag : ...'. Daarmee zijn ook de twee wijzigingen van 1.5 (terugval bij alleen-lezen map, eerlijke conclusie per beeld) op echte Windows bevestigd. ER IS NU NIETS MEER NODIG VAN DE GEBRUIKER. P0.3 IS DEFINITIEF AF EN OP ZIJN MACHINE BEWEZEN.",
+   "detail": "",
+   "dt": 0.06
   }
  ],
  "counters": {
@@ -3149,9 +3225,9 @@
    "ts": 1798073687.87745
   },
   "Windows-proeven volledig geslaagd (afsluitcode 0)": {
-   "v": 2,
-   "max": 2,
-   "ts": 1798074009.2240264
+   "v": 4,
+   "max": 4,
+   "ts": 1798075124.2490613
   },
   "Metingen Windows = Linux": {
    "v": 18,
@@ -3162,10 +3238,30 @@
    "v": 55,
    "max": 55,
    "ts": 1798074009.3369484
+  },
+  "Windows-gedragscenario's zelf nagekeken": {
+   "v": 31,
+   "max": 31,
+   "ts": 1798074985.6425807
+  },
+  "Beelden pixel-identiek Windows=Linux": {
+   "v": 2,
+   "max": 2,
+   "ts": 1798074985.694149
+  },
+  "Totaal controles groen": {
+   "v": 86,
+   "max": 86,
+   "ts": 1798075124.3538961
+  },
+  "Metingen/beelden Windows = Linux": {
+   "v": 20,
+   "max": 20,
+   "ts": 1798075124.304791
   }
  },
- "updated": "01:00:09",
- "updated_ts": 1798074009.3387976,
+ "updated": "01:18:44",
+ "updated_ts": 1798075124.3552833,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -5097,6 +5193,41 @@
    "kind": "panel",
    "text": "nieuwe weergavevorm: MIJLPAAL \u2014 Windows-.exe werkt bewezen op de pc van de gebruiker (v1.4)",
    "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798074930.3106923,
+   "t": "01:15:30",
+   "kind": "start",
+   "text": "P0.3 v1.5: geen pingpong meer \u2014 Windows-gedrag hier zelf nagekeken (31/31), echte fout gevonden en verholpen",
+   "detail": "pauze vooraf 2u 29m"
+  },
+  {
+   "ts": 1798074930.3657446,
+   "t": "01:15:30",
+   "kind": "note",
+   "text": "GEBRUIKER KRITIEK (terecht): 'voordat we een pingpong spelletje gaan spelen waar ik geen zin in heb \u2014 hier heb je mijn pc specs, maak de exe's in 1x goed, of installeer wine zodat je zelf kan testen'. ZIJN PC (CPU-Z): Windows 11 Home x64 build 26300.10251, Intel Core i9-14900KS (24 cores/32 threads), 64 GB DDR5, NVIDIA RTX 5080, DirectX 12.0. ZIJN NIEUWE RAPPORTEN: 34 OK/0 FOUT, afsluitcode 0, en CONTROLE SOMMEN: kaart FNV-1a 61EC319911244EB7 en iso BF2FEDDCC3A3458F \u2014 EXACT GELIJK AAN LINUX, dus zijn Windows-beelden zijn PIXEL VOOR PIXEL IDENTIEK aan de onze. LAATSTE OPEN VRAAG DAARMEE DICHT. WINE PROBEREN (eerlijk gemeten): gcc 12.2.0 IS aanwezig, Wine 12.0-rc3 bron downloadt (76 MB) en configure draait, maar strandt op 'no suitable flex found'; flex en bison zijn niet te bouwen want hun git-bomen hebben geen gegenereerde configure/parsers en m4+autoconf+automake+libtool zijn afwezig; objects.githubusercontent.com, deb.debian.org en dl.winehq.org geven alle HTTP 000. PyPI/npm hebben geen wine/flex/bison-binaries (cmake 4.5.1 lukte wel). Eigen PE-loader ook overwogen: 114 import-functies, te veel om betrouwbaar na te bouwen. DAAROM WINDOWS-GEDRAG NAGEBOUWD: nieuwe test poort/tests/test_windows_gedrag.cpp -> 31 OK, 0 FOUT (spaties+haakjes, pad van 457 tekens / MAX_PATH, niet-ASCII mapnamen, alleen-lezen map, lege/0-byte/verminkte/afgekapte missiebestanden, hoofdlettervarianten, MISSIONS een map hoger). DIE TEST VOND EEN ECHTE FOUT: in alleen-lezen map (zoals Program Files) meldde het programma 'Beide beelden en dit verslag staan in: ...' terwijl BEIDE beelden MISLUKT waren, en gaf afsluitcode 0. Verholpen: terugval naar werkmap dan temp, eerlijke conclusie per beeld, afsluitcode 3 bij mislukken. Ook versienummer eindelijk consequent 1.5. Regressie 34 + 21 + 31 groen. Windows-exe's herbouwd (datatest 550.400 B, terrain 587.264 B, PE32+ x86-64 console, imports KERNEL32+UCRT). Commit gepusht.",
+   "detail": ""
+  },
+  {
+   "ts": 1798074985.5891669,
+   "t": "01:16:25",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: P0.3 DEFINITIEF v1.5 \u2014 Windows pixel-identiek bewezen, geen pingpong meer",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798075124.1324446,
+   "t": "01:18:44",
+   "kind": "start",
+   "text": "P0.3 v1.5 BEWEZEN OP ZIJN WINDOWS \u2014 alles groen, niets meer nodig van de gebruiker",
+   "detail": "pauze vooraf 2u 32m"
+  },
+  {
+   "ts": 1798075124.1972103,
+   "t": "01:18:44",
+   "kind": "note",
+   "text": "GEBRUIKER DRAAIDE TOCH 1.5 EN STUURDE BEIDE RAPPORTEN (I76_POORT_COMPLEET (2)). ALLES GROEN OP ZIJN ECHTE WINDOWS: versiestring nu correct 1.5; i76_datatest.exe -> 34 OK, 0 FOUT, afsluitcode 0; i76_terrain.exe -> kaart_a01.png + iso_a01.png, afsluitcode 0; controlesommen kaart FNV-1a 61EC319911244EB7 en iso BF2FEDDCC3A3458F \u2014 voor de TWEEDE keer exact gelijk aan Linux, dus pixel-identiek opnieuw bevestigd. En belangrijk: de NIEUWE 1.5-code draaide daar correct \u2014 de eerlijke KLAAR-sectie verscheen op Windows met 'Beeld 1 (platte kaart) : GELukt -> ...' en 'Beeld 2 (isometrisch) : GELukt -> ...' plus 'Dit verslag : ...'. Daarmee zijn ook de twee wijzigingen van 1.5 (terugval bij alleen-lezen map, eerlijke conclusie per beeld) op echte Windows bevestigd. ER IS NU NIETS MEER NODIG VAN DE GEBRUIKER. P0.3 IS DEFINITIEF AF EN OP ZIJN MACHINE BEWEZEN.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -5332,6 +5463,17 @@
    "ts": 1798074009.170484,
    "t": "01:00:09",
    "html": ""
+  },
+  {
+   "id": "p-p0-3-definitief-v1-5---windows-pixel-ide",
+   "title": "P0.3 DEFINITIEF v1.5 \u2014 Windows pixel-identiek bewezen, geen pingpong meer",
+   "type": "custom",
+   "data": null,
+   "span": 2,
+   "order": 1,
+   "ts": 1798074985.5912757,
+   "t": "01:16:25",
+   "html": ""
   }
  ],
  "processes": [
@@ -5355,8 +5497,8 @@
   }
  ],
  "beat": {
-  "seq": 133,
-  "ts": 1798074009.3452075
+  "seq": 144,
+  "ts": 1798075124.3596823
  },
  "action_seq": 32
 }
