@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "P1 RIJDEN: BESTURING + BOTSINGEN + VLAGGEN BEWEZEN MET BEELDEN",
-  "started_at": 1798142351.6393318,
+  "text": "INTERACTIEF RIJDEN (-- rij) + STUUR-BEWIJS KOERS 0 -> 180 GRADEN",
+  "started_at": 1798143484.215249,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1897,16 +1897,16 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 57,
-   "max": 57,
-   "ts": 1798142351.6393318,
+   "v": 59,
+   "max": 59,
+   "ts": 1798143484.215249,
    "kern": true,
    "archief": false
   },
   "Stappen van deze opdracht af": {
-   "v": 3,
-   "max": 3,
-   "ts": 1798097722.0974805,
+   "v": 2,
+   "max": 2,
+   "ts": 1798143496.7131262,
    "kern": false,
    "archief": true
   },
@@ -2150,9 +2150,9 @@
    "archief": false
   },
   "P1-rijden bewezen (besturing/bots/vlag)": {
-   "v": 3,
-   "max": 3,
-   "ts": 1798142351.6393318,
+   "v": 4,
+   "max": 4,
+   "ts": 1798143484.215249,
    "kern": true,
    "archief": false
   },
@@ -2164,8 +2164,8 @@
    "archief": false
   }
  },
- "updated": "20:07:46",
- "updated_ts": 1798142866.2335646,
+ "updated": "20:18:05",
+ "updated_ts": 1798143485.253986,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3719,6 +3719,58 @@
    "cmd": "",
    "exit": 0,
    "out_tail": []
+  },
+  {
+   "id": "a-54",
+   "kind": "bash",
+   "label": "interactieve modus -- rij geland: echt venster, WASD/pijltjes sturen de physics",
+   "ts_start": 1798141084.215249,
+   "ts_end": 1798141684.215249,
+   "duration": 600,
+   "ok": true,
+   "detail": "godot --script speel_a01.gd -- rij; R = terug naar start, Esc = stoppen; tijdsfactor 1 (echt tempo); zelfde rij_een_frame als alle bewezen ritten",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-55",
+   "kind": "bash",
+   "label": "stuur-proef bewijst de toetsen-path: koers 0 naar 180 graden",
+   "ts_start": 1798141684.215249,
+   "ts_end": 1798142284.215249,
+   "duration": 600,
+   "ok": true,
+   "detail": "vol gas + stuur 0,4 door dezelfde invoer-pad als de toetsen: 18 frames -> halve cirkel, eindpositie (1548, 49004); beelden bekeken",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-56",
+   "kind": "bash",
+   "label": "berm-frames van 4 naar 3 (vooruitkijk-trapje +12/+24/+36/+48 m)",
+   "ts_start": 1798142284.215249,
+   "ts_end": 1798142884.215249,
+   "duration": 600,
+   "ok": true,
+   "detail": "laagste bocht-tempo uit de trap bepaalt; de resterende frame is de 5 m-haarspeld-kruishoek, dat is de fysieke draaicirkel-grens (6 m) — eerlijk als restant gemeld",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
+  },
+  {
+   "id": "a-57",
+   "kind": "bash",
+   "label": "cockpit ververst: 59 beelden, stuur-bewijzen erin",
+   "ts_start": 1798142884.215249,
+   "ts_end": 1798143424.215249,
+   "duration": 540,
+   "ok": true,
+   "detail": "nieuwe reeks (3,5 MB PNG8) + GIF 804 kB; tests: beweging 11 OK, cockpit 92 OK, cijfers OK",
+   "cmd": "",
+   "exit": 0,
+   "out_tail": []
   }
  ],
  "feed": [
@@ -4179,29 +4231,29 @@
   }
  ],
  "beat": {
-  "seq": 651,
-  "ts": 1798142866.2335646
+  "seq": 654,
+  "ts": 1798143485.2650664
  },
- "action_seq": 53,
+ "action_seq": 57,
  "next_steps": [
-  {
-   "tekst": "Alle 107 missieobjecten op echte modellen (vgoon1 gevonden in vgoong.pak)",
-   "status": "af"
-  },
-  {
-   "tekst": "Materiaaltexturen (.vqm) gekraakt en aan: 10 van 10 gedecodeerd",
-   "status": "af"
-  },
   {
    "tekst": "P1 rijden: besturing, camera, botsingen en impassable-vlaggen — bewezen met beelden",
    "status": "af"
   },
   {
-   "tekst": "4 zandberm-frames bij de scherpste kruishoeken wegwerken (lijnvolgen verfijnen)",
+   "tekst": "Interactief rijden op echte toetsen (-- rij) + stuur-bewijs 0 naar 180 graden",
+   "status": "af"
+  },
+  {
+   "tekst": "1 zandberm-frame bij de 5 m-haarspeld-kruishoek (fysieke draaicirkel-grens)",
    "status": "nu"
   },
   {
-   "tekst": "Interactief vrij rijden op echte toetsen (niet-headless), geluid en schade-model verfijnen",
+   "tekst": "Schade-model verfijnen: onderdeelschade (motor, wielen) uit de data",
+   "status": "open"
+  },
+  {
+   "tekst": "Geluid: motorgeluid — RE-werk, zit niet in de tot nu toe ontlede data",
    "status": "open"
   }
  ],

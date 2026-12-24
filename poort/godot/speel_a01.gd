@@ -81,7 +81,14 @@ func _init():
 	bouw_camera()
 	print("  startpositie: x=%.0f z=%.0f (ECHT op de weg, oppervlakte-id %d — gemeten uit de data)" % [wagen_x, wagen_z, oppervlak_op(wagen_x, wagen_z)])
 	print("  doel: de rotonde op x=%.0f z=%.0f" % [DOEL_X, DOEL_Z])
-	print("  besturing: pijltjestoetsen of WASD — maar dit script rijdt zelf een reeks")
+	print("  besturing: pijltjestoetsen of WASD")
+	# TWEE MODI. Standaard (headless): de scripted rit + proefritten, alles naar PNG.
+	# Met "-- rij" (of "-- interactief"): een echt VENSTER met echte toetsen — dan rijdt
+	# JIJ. Op de gebruikers-machine: godot --script speel_a01.gd -- rij
+	var args = OS.get_cmdline_user_args()
+	if args.has("rij") or args.has("interactief"):
+		await rij_interactief()
+		return
 	# eerst een paar frames laten renderen, anders is het eerste beeld zwart (bekende fout)
 	for i in range(6):
 		rij_een_frame(0, false)
@@ -104,6 +111,10 @@ func _init():
 	var vlag_begin = vlag_aanrijdingen
 	await proef_rit("vlag", 1541.0, 49235.5, -1.34, 12, 10.0, 1.0)
 	print("=== proef VLAG: %d keer geblokkeerd door impassable-bit ===" % (vlag_aanrijdingen - vlag_begin))
+	# 3) STUREN: vol gas + stuur 0,4 vanaf de startlijn — de auto trekt op en trekt een
+	# echte bocht (bewijs dat de besturing-invoer de physics stuurt, zoals jouw toetsen dat doen)
+	await proef_rit("stuur", 1512.0, 49020.0, 0.0, 18, 10.0, 1.0, 0.4)
+	print("=== proef STUUR: eindpositie x=%.0f z=%.0f, koers %.0f graden (start koers 0) ===" % [wagen_x, wagen_z, rad_to_deg(wagen_hoek)])
 	quit()
 
 func lees_alles():
@@ -532,14 +543,14 @@ func bouw_blok(ouder, hx, hy, hz, kleuridx):
 	b.mesh = bm; b.material_override = mat; b.position.y = hy*0.5
 	ouder.add_child(b)
 
-func proef_rit(naam, sx, sz, hoek, aantal, factor, gasvast):
+func proef_rit(naam, sx, sz, hoek, aantal, factor, gasvast, stuurvast = 0.0):
 	# P1 proefrit: zelfde rij-fysiek, vaste invoer (gas, geen sturen), Echt tempo-mogelijkheid.
 	# Bewijst besturing + botsingen + vlaggen met beelden.
 	proef_naam = naam
 	proef_frame = 0
 	proef_invoer = []
 	for i in range(aantal):
-		proef_invoer.append([gasvast, 0.0, 0.0])
+		proef_invoer.append([gasvast, 0.0, stuurvast])
 	wagen_x = sx; wagen_z = sz; wagen_hoek = hoek
 	snelheid = 0.0; schade = 0.0; afstand_afgelegd = 0.0
 	missie_geslaagd = false; missie_gestart = false
@@ -558,6 +569,32 @@ func proef_rit(naam, sx, sz, hoek, aantal, factor, gasvast):
 	tijdsfactor = oude_factor
 	proef_naam = ""
 	proef_invoer = []
+
+func rij_interactief():
+	# INTERACTIEF RIJDEN (de "speelbaar"-stap): jouw toetsen sturen dezelfde echte
+	# physics als de autopiloot en de proeven. Alleen met een venster: headless heeft
+	# geen Input. WASD of pijltjes, R = terug naar de start, Esc = stoppen.
+	tijdsfactor = 1.0   # Echt tempo: stap = snelheid per frame op 60 Hz
+	proef_invoer = []   # geen scripted invoer: de toetsen sturen
+	print("  INTERACTIEF: WASD of pijltjes = rijden, R = terug naar start, Esc = stoppen")
+	var n = 0
+	while true:
+		await process_frame
+		if Input.is_key_pressed(KEY_ESCAPE):
+			print("  interactief gestopt na %d frames: %.0f m, schade %.0f" % [n, afstand_afgelegd, schade])
+			break
+		if Input.is_key_pressed(KEY_R):
+			wagen_x = 1512.0; wagen_z = 49020.0; wagen_hoek = 0.0
+			snelheid = 0.0; schade = 0.0; afstand_afgelegd = 0.0
+			route_afstand = 0.0; autopilot_seg = 0
+			bots_vast = false
+			melding = "terug op de startpositie"
+		rij_een_frame(n, true, false)
+		if n % 30 == 0:
+			print("  rij-frame %d: x=%.0f z=%.0f id=%d snelheid %.1f m/s schade %.0f  %s" %
+				[n, wagen_x, wagen_z, oppervlak_op(wagen_x, wagen_z), snelheid, schade, melding])
+		n += 1
+	quit()
 
 func bouw_wagen_eenvoudig():
 	# terugval als het echte model niet geladen kan worden
@@ -863,13 +900,14 @@ func besturing_input() -> Dictionary:
 		var i = min(proef_frame, proef_invoer.size()-1)
 		return {"gas": float(proef_invoer[i][0]), "rem": float(proef_invoer[i][1]), "stuur": float(proef_invoer[i][2])}
 	if DisplayServer.get_name() != "headless":
+		# ECHTE BESTURING: pijltjes OF WASD, rechtstreeks op de echte physics
 		var gas = 0.0
-		if Input.is_action_pressed("ui_up"): gas = 1.0
+		if Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_W): gas = 1.0
 		var rem = 0.0
-		if Input.is_action_pressed("ui_down"): rem = 1.0
+		if Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_S): rem = 1.0
 		var stuur = 0.0
-		if Input.is_action_pressed("ui_left"): stuur -= 1.0
-		if Input.is_action_pressed("ui_right"): stuur += 1.0
+		if Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_A): stuur -= 1.0
+		if Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_D): stuur += 1.0
 		return {"gas": gas, "rem": rem, "stuur": stuur}
 	# autopiloot: kijk vooruit op de route en stuur ernaartoe (zuivere achtervolging)
 	if missie_geslaagd:
@@ -884,15 +922,24 @@ func besturing_input() -> Dictionary:
 		var r_bocht = 999.0
 		if kromming > 0.05: r_bocht = 12.0 / kromming
 		var v_max = clampf(0.85 * 1.35 * r_bocht, 7.0, 27.0)
-		var kromming2 = draai_vooruit(route_afstand + 20.0, 12.0)
-		var r2 = 999.0
-		if kromming2 > 0.05: r2 = 12.0 / kromming2
-		var v_aankomst = clampf(0.85 * 1.35 * r2, 7.0, 27.0)
+		# VOORUITKIJK-TRAPJE: kromming gemeten op +12/+24/+36/+48 m langs de route, elk
+		# over een 12 m-venster. Eén venster miste de haarspeld (die over ~18 m loopt):
+		# de auto reed met 18 m/s de bocht in en sleepte 2 frames door de berm. Nu bepaalt
+		# het SCHERPSTE venster het tempo, waar het ook langs de route ligt.
+		var v_aankomst = 27.0
+		for af in [12.0, 24.0, 36.0, 48.0]:
+			var k2 = draai_vooruit(route_afstand + af, 12.0)
+			var r2 = 999.0
+			if k2 > 0.05: r2 = 12.0 / k2
+			v_aankomst = minf(v_aankomst, clampf(0.85 * 1.35 * r2, 4.5, 27.0))
 		# projecteer de auto op de route: echte voortgang + laterale afstand in één keer
 		var proj = projecteer_route()
 		route_afstand = proj[0]
 		var lat = proj[1]
-		var lookahead = clampf(snelheid*0.9, 8.0, 20.0)
+		# bij scherpe bochten korter kijken (6..14 m): het doelhouders-punt komt dan in de
+		# bocht te liggen in plaats van er voorbij, en de auto slipt minder breed naar buiten
+		var lookahead = clampf(snelheid*0.9, 6.0, 20.0)
+		if kromming > 0.5: lookahead = clampf(snelheid*0.7, 6.0, 12.0)
 		var tgt = punt_op_route(route_afstand + lookahead)
 		var gewenste_hoek = atan2(tgt[0] - wagen_x, tgt[1] - wagen_z)
 		var fout = gewenste_hoek - wagen_hoek
@@ -910,7 +957,10 @@ func besturing_input() -> Dictionary:
 		var lat_fout = lat - offset
 		var stuur = clampf(fout*1.1 - lat_fout*0.18, -1.0, 1.0)
 		if snelheid > maxf(v_max, v_aankomst) + 3.0:
-			return {"gas": 0.0, "rem": 0.5, "stuur": stuur}
+			# harder remmen in het bochtgebied zelf (0,8): de trap-vensters zien de bocht
+			# soms laat en dan is een milde rem niet genoeg
+			var remkracht = 0.5 if maxf(v_max, v_aankomst) > 12.0 else 0.8
+			return {"gas": 0.0, "rem": remkracht, "stuur": stuur}
 		var gas = 1.0 if abs(fout) < 0.18 else 0.6
 		return {"gas": gas, "rem": 0.0, "stuur": stuur}
 	return {"gas": 1.0, "rem": 0.0, "stuur": 0.0}
@@ -924,7 +974,7 @@ func camera_volgt():
 	camera.position = Vector3(wagen_x, h + 4.2, wagen_z) + terug
 	camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0, h + 1.6, wagen_z + cos(wagen_hoek)*30.0), Vector3.UP)
 
-func rij_een_frame(frame, beweeg = true):
+func rij_een_frame(frame, beweeg = true, praten = true):
 	if not beweeg:
 		# warm-up: alleen renderen en de camera op de wagen zetten, NIET rijden
 		# (de oude warm-up liet de wagen al 40 meter rijden voordat de opnames begonnen)
@@ -1031,5 +1081,6 @@ func rij_een_frame(frame, beweeg = true):
 		melding = "MISSIE GESLAAGD — je hebt de rotonde bereikt. Afgelegd %.0f m, schade %.0f" % [afstand_afgelegd, schade]
 	elif schade >= 100.0:
 		melding = "MISSIE MISLUKT — total loss. \"Wow. Let that be a lesson to you: Learn to drive right.\""
-	print("  %sframe %2d: x=%.0f z=%.0f  id=%d grip=%.2f  snelheid %.1f m/s  doel op %.0f m  %s" %
-		[proef_naam if proef_naam != "" else "", frame+1, wagen_x, wagen_z, id, grip, snelheid, afstand_tot_doel, melding])
+	if praten:
+		print("  %sframe %2d: x=%.0f z=%.0f  id=%d grip=%.2f  snelheid %.1f m/s  doel op %.0f m  %s" %
+			[proef_naam if proef_naam != "" else "", frame+1, wagen_x, wagen_z, id, grip, snelheid, afstand_tot_doel, melding])
