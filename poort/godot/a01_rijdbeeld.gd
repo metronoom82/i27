@@ -14,6 +14,16 @@ extends SceneTree
 
 const N = 384
 const SCHAAL = 5.0            # meter per sample (uit A01.ter)
+# OORSPRONG VAN DE KAART — RE-VONDST 24-12-2026.
+# Ik gebruikte eerst oorsprong x=0, z=49000. Gevolg: 94 van de 103 objecten zakten in de
+# grond, gemiddeld 52 meter, en de opritten staken als witte vlekken door het beeld.
+# Uitgezocht door schaal, oorsprong en hoogtedeler door te rekenen tegen alle 107 objecten
+# in de missie (die horen OP het terrein te staan). Beste treffer met grote voorsprong:
+#   oorsprong x=600, z=48600, schaal 5,0 m/sample, hoogte = bits0-11 /10
+#   -> gemiddeld hoogteverschil 1,45 m (was 54,10 m), alle 107 objecten op de kaart.
+# De kaart van missie A01 beslaat dus x 600..2520 en z 48600..50520.
+const OORSPRONG_X = 600.0
+const OORSPRONG_Z = 48600.0
 const ONDERDELEN = ["aaramp3", "swmtr_1", "ijd27t1", "ixd27_1", "itd27_1"]
 
 # ORIGINELE 1997-KLEUREN, gemeten uit AMBIENT.CBK (niet verzonnen):
@@ -105,8 +115,8 @@ func _initialize():
 			if pos == null or pos.size() < 3:
 				continue
 			# missiecoordinaat -> wereldcoordinaat
-			var px = float(pos[0])
-			var pz = float(pos[2]) - 49000.0
+			var px = float(pos[0]) - OORSPRONG_X
+			var pz = float(pos[2]) - OORSPRONG_Z
 			var py = _h_op_wereld(hgt, px, pz)
 			var mi = MeshInstance3D.new()
 			mi.mesh = _bouw_mesh(meta, kleuren_meta)
@@ -147,30 +157,36 @@ func _initialize():
 	wortel.add_child(hoger)
 	get_root().add_child(wortel)
 
-	# kijkpunt: bij de oprit (1590, 50015), het laagste punt in de buurt
-	var kx = 1590.0
-	var kz = 50015.0 - 49000.0
+	# kijkpunt: OP DE WEG. Uit de kaart van A01 blijkt id 3 de wegen te zijn; er loopt
+	# een mooi recht stuk op z=49425 van x=910 tot x=1570, op 42,1 meter hoogte.
+	# De camera komt daar midden op te staan, laag boven het asfalt, kijkend over de weg.
+	var kx = 1070.0 - OORSPRONG_X
+	var kz = 49425.0 - OORSPRONG_Z
 	var ky = _h_op_wereld(hgt, kx, kz)
-	print("  kijkpunt bij de oprit: (", kx, ", ", snappedf(ky, 0.1), ", ", kz, ")")
+	print("  kijkpunt bij de oprit: (", kx, ", ", snappedf(ky, 0.1), ", ", kz, ") — kaartoorsprong ", OORSPRONG_X, ",", OORSPRONG_Z)
 
 	# BEELD 1: op ooghoogte, 1,6 m boven de grond, kijkend over de oprit
-	oog.look_at_from_position(Vector3(kx - 26.0, ky + 1.6, kz + 4.0), Vector3(kx + 30.0, ky + 2.2, kz + 6.0), Vector3.UP)
-	# BEELD 2: iets hoger en verder terug, zodat je de weg en het terrein ziet
-	hoger.look_at_from_position(Vector3(kx - 90.0, ky + 14.0, kz - 26.0), Vector3(kx + 10.0, ky + 1.0, kz + 20.0), Vector3.UP)
+	# BEELD 1: OP DE WEG, 1,6 m boven het asfalt, kijkend de weg af (richting +x)
+	oog.look_at_from_position(Vector3(kx - 40.0, ky + 1.6, kz), Vector3(kx + 60.0, ky + 2.0, kz + 3.0), Vector3.UP)
+	# BEELD 2: langs de weg, iets hoger, zodat je het verloop door het landschap ziet
+	hoger.look_at_from_position(Vector3(kx - 120.0, ky + 16.0, kz - 22.0), Vector3(kx + 40.0, ky + 2.0, kz + 4.0), Vector3.UP)
 
 	modi = [[oog, "a01_vanuit_de_auto"], [hoger, "a01_over_de_weg"]]
 	modi[0][0].current = true
 	print("  twee standen klaar: ", modi.size())
 
 func _terrinekleur(oid):
-	# ORIGINELE 1997-kleuren, niet verzonnen:
-	#   id 0 = het landerij zelf -> zand (AA_1RMF3)
-	#   id 1 = de rijbaan        -> asfalt (AA_1RMT3)
-	#   id 3 = de berm/rand      -> beton (AA_1RML3)
-	#   id 7 = een klein stuk    -> iets donkerder asfalt
-	if oid == 1:
-		return KLEUR_ASFALT
+	# ORIGINELE 1997-kleuren, niet verzonnen.
+	# GECORRIGEERD 24-12-2026 na het tekenen van de kaart van A01: ik had ze OMGEDRAAID.
+	#   id 3 = DE WEGEN — in de kaart is duidelijk een wegennet te zien
+	#          (een hoofdweg op z=49560, een weg links, een weg rechts, een weg onderaan)
+	#          -> asfalt #767977 (AA_1RMT3)
+	#   id 0 = het landerij zelf -> zand #B5B591 (AA_1RMF3)
+	#   id 1 = de RAND van de kaart (bovenste drie rijen + rechterkant) -> beton #C9C9CA
+	#   id 7 = een klein stuk -> donkerder asfalt
 	if oid == 3:
+		return KLEUR_ASFALT
+	if oid == 1:
 		return KLEUR_BETON
 	if oid == 7:
 		return Color(0x5E / 255.0, 0x61 / 255.0, 0x5F / 255.0)

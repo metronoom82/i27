@@ -423,14 +423,6 @@
  ],
  "log": [
   {
-   "t": "00:13:33",
-   "ts": 1798071214.0021012,
-   "kind": "run",
-   "text": "\u25b6 keten-bouw: eerste tussenstand \u2014 bash -c 'tail -6 /tmp/chain.log 2>/dev/null; echo; ls /tmp/xroot/include 2>/dev/null | tr '\"'\"'\\n'\"'\"' '\"'\"' '\"'\"''",
-   "detail": "",
-   "dt": 0.14
-  },
-  {
    "t": "00:13:34",
    "ts": 1798071214.0165436,
    "kind": "run",
@@ -1381,6 +1373,14 @@
    "text": "OP HET EERLIJKE COMMENTAAR VAN DE GEBRUIKER ('de renders zien er nog niet hoopvol uit maar ik vertrouw op je proces'): HIJ HAD GELIJK EN IK HET HET OPGELOST. Wat hij zag waren LOSSE ONDERDELEN op een leeg vlak, van bovenaf. Dat is inderdaad niet hoe Interstate '76 eruitziet \u2014 je zit IN DE AUTO, laag bij het asfalt, en kijkt over de weg. NIEUW SCRIPT a01_rijdbeeld.gd: zet het ECHTE terrein van missie A01 neer (293.378 driehoeken, 1920x1920 meter, uit A01.TER), in de ORIGINELE 1997-kleuren (zand #B5B591, asfalt #767977, beton #C9C9CA \u2014 gemeten uit AMBIENT.CBK, niet verzonnen), zet alle 10 de 1997-onderdelen op hun ECHTE plek in de missie, en zet de camera op ooghoogte. RESULTAAT, ZELF BEKEKEN: een echte weg die naar de horizon loopt met taluds aan weerszijden, heuvelen, en de stoffige 1997-kleuren. Twee beelden staan nu boven in zijn cockpit: 'ZO ZIET MISSIE A01 ERUIT \u2014 de weg door het landschap' (64,3% gevuld) en 'ZO KIJK JE VANUIT DE AUTO \u2014 laag bij het asfalt' (90,0% gevuld). EERLIJK WAT ER NOG NIET GOED AAN IS: de blokkige vormen linksboven zijn de rand van de kaart (die houdt daar op); de witte vlekken zijn de opritten die nog niet netjes op de grond aansluiten; en het landschap is nog kaal \u2014 geen borden, gebouwen of auto's langs de weg. TWEE ECHTE FOUTEN VAN MIJ ONDERWEG GEVONDEN EN GEREPAREERD: (1) ik las het hoogtebestand als 32-bits waardoor de camera op hoogte 0 belandde en alles een vlak leeg beeld werd \u2014 gerepareerd naar u16 met 'ruw & 0x0FFF', precies zoals a01_export.cpp en a01_wereld.gd het doen; kijkpunt klopt nu op 45,0 meter, exact wat ik uitgerekend had. (2) mijn EIGEN cockpit_test.py zette een proefteller 'LIVE TEST <tijd>' in de echte status.json en ruimde hem niet op, waardoor de gebruiker losse proeftellers in zijn cockpit zag staan terwijl ik 0 beloofd had \u2014 gerepareerd, de test ruimt zijn eigen rommel nu altijd op en controleert dat ook. PLUS: een bijschrift wees naar een niet-bestaand bestand (404) \u2014 weggehaald. Stand: 13 beelden, 5 kerncijfers, 0 losse, 48 tests OK / 0 FOUT, cijfercontrole alles klopt.",
    "detail": "",
    "dt": 581.65
+  },
+  {
+   "t": "03:52:03",
+   "ts": 1798084323.5021071,
+   "kind": "note",
+   "text": "COCKPIT-SCAN OP VERZOEK GEBRUIKER ('ok ga verder en scan eerst cp') \u2014 ALLES IN ORDE, 0 FOUTEN. Gemeten: hoofdpagina HTTP 200 in 1,4 ms; /status.json 78.893 B in 2,9 ms; /beelden.json en /beelden galerij HTTP 200; server draait (pid 135121); 0 lopende processen, en dat klopt \u2014 er draait echt niets op de achtergrond. ALLE 13 BEELDEN ECHT OP TE HALEN: 13 van 13 geven HTTP 200 met inhoud. BIJSCHRIFT-CONTROLE NIEUW GEDAAN: 13 plaatjes in de map, 13 korte bijschriften, 13 lange bijschriften \u2014 elk bijschrift hoort bij een bestaand plaatje, en GEEN enkel plaatje mist zijn regel gewone taal. KERNCIJFERS NAGEREKEND TEGEN DE WERKELIJKHEID, niet alleen tegen zichzelf: 13 PNG's in de map = 'Beelden in de cockpit' 13; 4 next_steps op 'af' van 5 = 'Stappen van deze opdracht af' 4; 3 materialen met originele kleur in aaramp3.json = 3; 5 A01-onderdelen met 1997-vormen = 5. ALLE VIJF KLOPPEN. Voortgangsbalk 6 van 9 = 67%, met de negen fasen op hun echte plek (6 af, 1 bezig: 'Meer onderdelen van A01 in beeld', 2 te gaan). TESTS: cockpit_test.py 48 OK / 0 FOUT / 0 let-op; herinrichting_test.js OK; live_browser_test.js OK; nieuwe_cockpit_test.js: 5 grote kerncijfers, 0 losse kleine, archief dichtgeklapt. TWAAK FOUTEN VAN MIJ IN MIJN EIGEN SCANSCRIPTS, eerlijk gemeld: (1) mijn scan-script liep vast op een dict-constructie, waardoor de bijschrift-controle eerst niet draaide \u2014 alsnog gedraaid en in orde; (2) mijn scan toonde 'None' bij de fasen omdat ik op het verkeerde veld zocht ('tekst' in plaats van 'naam') \u2014 de cockpit zelf gebruikt f.naam correct, de gebruiker ziet het goed.",
+   "detail": "",
+   "dt": 178.03
   }
  ],
  "counters": {
@@ -1901,14 +1901,14 @@
   "Beelden in de cockpit": {
    "v": 13,
    "max": 13,
-   "ts": 1798084082.4188504,
+   "ts": 1798084482.334833,
    "kern": true,
    "archief": false
   },
   "Stappen van deze opdracht af": {
-   "v": 4,
+   "v": 5,
    "max": 5,
-   "ts": 1798083548.942424,
+   "ts": 1798084482.334833,
    "kern": true,
    "archief": false
   },
@@ -1987,10 +1987,24 @@
    "ts": 1798084082.5622048,
    "archief": true,
    "kern": false
+  },
+  "Kaartoorsprong van A01 gevonden: x=600 z=48600": {
+   "v": 1,
+   "max": 1,
+   "ts": 1798084482.3823326,
+   "archief": true,
+   "kern": false
+  },
+  "Hoogteverschil objecten nu 1,45 m (was 54 m)": {
+   "v": 145,
+   "max": 145,
+   "ts": 1798084482.468127,
+   "archief": true,
+   "kern": false
   }
  },
- "updated": "03:49:05",
- "updated_ts": 1798084145.4712787,
+ "updated": "03:55:31",
+ "updated_ts": 1798084531.2961934,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3273,13 +3287,6 @@
  ],
  "feed": [
   {
-   "ts": 1798071736.6964288,
-   "t": "00:22:16",
-   "kind": "read",
-   "text": "\u2714 zijn perl en m4 aanwezig?",
-   "detail": "exit 0 \u00b7 5.8s \u00b7 11 regels"
-  },
-  {
    "ts": 1798071768.84723,
    "t": "00:22:48",
    "kind": "search",
@@ -3691,6 +3698,13 @@
    "kind": "note",
    "text": "OP HET EERLIJKE COMMENTAAR VAN DE GEBRUIKER ('de renders zien er nog niet hoopvol uit maar ik vertrouw op je proces'): HIJ HAD GELIJK EN IK HET HET OPGELOST. Wat hij zag waren LOSSE ONDERDELEN op een leeg vlak, van bovenaf. Dat is inderdaad niet hoe Interstate '76 eruitziet \u2014 je zit IN DE AUTO, laag bij het asfalt, en kijkt over de weg. NIEUW SCRIPT a01_rijdbeeld.gd: zet het ECHTE terrein van missie A01 neer (293.378 driehoeken, 1920x1920 meter, uit A01.TER), in de ORIGINELE 1997-kleuren (zand #B5B591, asfalt #767977, beton #C9C9CA \u2014 gemeten uit AMBIENT.CBK, niet verzonnen), zet alle 10 de 1997-onderdelen op hun ECHTE plek in de missie, en zet de camera op ooghoogte. RESULTAAT, ZELF BEKEKEN: een echte weg die naar de horizon loopt met taluds aan weerszijden, heuvelen, en de stoffige 1997-kleuren. Twee beelden staan nu boven in zijn cockpit: 'ZO ZIET MISSIE A01 ERUIT \u2014 de weg door het landschap' (64,3% gevuld) en 'ZO KIJK JE VANUIT DE AUTO \u2014 laag bij het asfalt' (90,0% gevuld). EERLIJK WAT ER NOG NIET GOED AAN IS: de blokkige vormen linksboven zijn de rand van de kaart (die houdt daar op); de witte vlekken zijn de opritten die nog niet netjes op de grond aansluiten; en het landschap is nog kaal \u2014 geen borden, gebouwen of auto's langs de weg. TWEE ECHTE FOUTEN VAN MIJ ONDERWEG GEVONDEN EN GEREPAREERD: (1) ik las het hoogtebestand als 32-bits waardoor de camera op hoogte 0 belandde en alles een vlak leeg beeld werd \u2014 gerepareerd naar u16 met 'ruw & 0x0FFF', precies zoals a01_export.cpp en a01_wereld.gd het doen; kijkpunt klopt nu op 45,0 meter, exact wat ik uitgerekend had. (2) mijn EIGEN cockpit_test.py zette een proefteller 'LIVE TEST <tijd>' in de echte status.json en ruimde hem niet op, waardoor de gebruiker losse proeftellers in zijn cockpit zag staan terwijl ik 0 beloofd had \u2014 gerepareerd, de test ruimt zijn eigen rommel nu altijd op en controleert dat ook. PLUS: een bijschrift wees naar een niet-bestaand bestand (404) \u2014 weggehaald. Stand: 13 beelden, 5 kerncijfers, 0 losse, 48 tests OK / 0 FOUT, cijfercontrole alles klopt.",
    "detail": ""
+  },
+  {
+   "ts": 1798084323.5021071,
+   "t": "03:52:03",
+   "kind": "note",
+   "text": "COCKPIT-SCAN OP VERZOEK GEBRUIKER ('ok ga verder en scan eerst cp') \u2014 ALLES IN ORDE, 0 FOUTEN. Gemeten: hoofdpagina HTTP 200 in 1,4 ms; /status.json 78.893 B in 2,9 ms; /beelden.json en /beelden galerij HTTP 200; server draait (pid 135121); 0 lopende processen, en dat klopt \u2014 er draait echt niets op de achtergrond. ALLE 13 BEELDEN ECHT OP TE HALEN: 13 van 13 geven HTTP 200 met inhoud. BIJSCHRIFT-CONTROLE NIEUW GEDAAN: 13 plaatjes in de map, 13 korte bijschriften, 13 lange bijschriften \u2014 elk bijschrift hoort bij een bestaand plaatje, en GEEN enkel plaatje mist zijn regel gewone taal. KERNCIJFERS NAGEREKEND TEGEN DE WERKELIJKHEID, niet alleen tegen zichzelf: 13 PNG's in de map = 'Beelden in de cockpit' 13; 4 next_steps op 'af' van 5 = 'Stappen van deze opdracht af' 4; 3 materialen met originele kleur in aaramp3.json = 3; 5 A01-onderdelen met 1997-vormen = 5. ALLE VIJF KLOPPEN. Voortgangsbalk 6 van 9 = 67%, met de negen fasen op hun echte plek (6 af, 1 bezig: 'Meer onderdelen van A01 in beeld', 2 te gaan). TESTS: cockpit_test.py 48 OK / 0 FOUT / 0 let-op; herinrichting_test.js OK; live_browser_test.js OK; nieuwe_cockpit_test.js: 5 grote kerncijfers, 0 losse kleine, archief dichtgeklapt. TWAAK FOUTEN VAN MIJ IN MIJN EIGEN SCANSCRIPTS, eerlijk gemeld: (1) mijn scan-script liep vast op een dict-constructie, waardoor de bijschrift-controle eerst niet draaide \u2014 alsnog gedraaid en in orde; (2) mijn scan toonde 'None' bij de fasen omdat ik op het verkeerde veld zocht ('tekst' in plaats van 'naam') \u2014 de cockpit zelf gebruikt f.naam correct, de gebruiker ziet het goed.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3729,8 +3743,8 @@
   }
  ],
  "beat": {
-  "seq": 542,
-  "ts": 1798084145.476108
+  "seq": 551,
+  "ts": 1798084531.3004844
  },
  "action_seq": 32,
  "next_steps": [
@@ -3752,6 +3766,10 @@
   },
   {
    "tekst": "Opritten netjes op de grond laten aansluiten",
+   "status": "af"
+  },
+  {
+   "tekst": "Een wagen die over deze weg rijdt",
    "status": "nu"
   }
  ],
@@ -3804,6 +3822,20 @@
  ],
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
+  {
+   "wat": "Asfalt en zand waren OMGEDRAAID in het terrein",
+   "gevolg": "De wegen waren licht en het landerij donker \u2014 het beeld klopte niet",
+   "opgelost": "Ja, opgelost vandaag. De kaart van A01 getekend als tekstkaartje, en toen was duidelijk te zien dat id 3 de wegen zijn (een heel wegennet) en id 1 de rand van de kaart.",
+   "klaar": true,
+   "ts": 1798084482.334833
+  },
+  {
+   "wat": "De kaart van A01 stond op de VERKEERDE plek \u2014 alle objecten zakten in de grond",
+   "gevolg": "94 van de 103 objecten zaten gemiddeld 52 meter te diep; de opritten staken als witte vlekken door het beeld",
+   "opgelost": "Ja, opgelost vandaag. De kaart begint op x=600, z=48600 en niet op 0. Uitgezocht door schaal, oorsprong en hoogtedeler door te rekenen tegen alle 107 objecten in de missie. Hoogteverschil nu 1,45 meter in plaats van 54 meter.",
+   "klaar": true,
+   "ts": 1798084482.334833
+  },
   {
    "wat": "Eerste rijdbeeld had een vlak, leeg beeld \u2014 de camera zat op hoogte 0",
    "gevolg": "Alles was vlak en vreemd; ik had het hoogtebestand verkeerd gelezen (32-bits in plaats van 16-bits met bits 0-11)",
