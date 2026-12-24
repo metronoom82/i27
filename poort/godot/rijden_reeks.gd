@@ -20,9 +20,12 @@ const N = 384
 const SCHAAL = 5.0
 const OORSPRONG_X = 600.0
 const OORSPRONG_Z = 48600.0
-const KLEUR_ZAND   = Color(0xB5 / 255.0, 0xB5 / 255.0, 0x91 / 255.0)
-const KLEUR_ASFALT = Color(0x76 / 255.0, 0x79 / 255.0, 0x77 / 255.0)
-const KLEUR_BETON  = Color(0xC9 / 255.0, 0xC9 / 255.0, 0xCA / 255.0)
+# ECHTE 1997-kleuren uit AMBIENT.CBK, NIET gemiddeld (24-12-2026).
+# Oorzaak 'kartoonkleur': dit waren fletse gemiddelden. Nu: zand #CFA966 (verz. 0,51),
+# asfalt donkerder, lucht echt blauw, en BLAUW sfeerlicht i.p.v. beige.
+const KLEUR_ZAND   = Color(0xCF / 255.0, 0xA9 / 255.0, 0x66 / 255.0)
+const KLEUR_ASFALT = Color(0x3A / 255.0, 0x40 / 255.0, 0x40 / 255.0)
+const KLEUR_BETON  = Color(0xC5 / 255.0, 0xC4 / 255.0, 0xC9 / 255.0)
 const AANTAL_FRAMES = 16
 
 var hgt
@@ -238,19 +241,19 @@ func _initialize():
 	# ---- 4. licht en lucht ----------------------------------------------------------
 	var zon = DirectionalLight3D.new()
 	zon.rotation_degrees = Vector3(-40, 30, 0)
-	zon.light_energy = 2.0
-	zon.light_color = Color(1.0, 0.95, 0.84)
+	zon.light_energy = 3.4   # feller, echte middagzon
+	zon.light_color = Color(1.0, 0.92, 0.72)   # warme zon i.p.v. flets wit
 	wortel.add_child(zon)
 	var omgev = WorldEnvironment.new()
 	var env = Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.45, 0.57, 0.71)
+	env.background_color = Color(0.19, 0.38, 0.81)   # echte blauwe lucht #3162CF
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.74, 0.71, 0.63)
-	env.ambient_light_energy = 1.0
+	env.ambient_light_color = Color(0.55, 0.68, 0.92)  # BLAUW sfeerlicht, was beige -> oorzaak kartoon
+	env.ambient_light_energy = 0.85   # minder egaal, meer diepte door schaduw
 	env.fog_enabled = true
-	env.fog_light_color = Color(0.72, 0.68, 0.58)
-	env.fog_density = 0.0011
+	env.fog_light_color = Color(0.45, 0.62, 0.88)      # blauwe verte, was beige
+	env.fog_density = 0.0004   # minder mist, anders wordt alles weer flets
 	omgev.environment = env
 	wortel.add_child(omgev)
 

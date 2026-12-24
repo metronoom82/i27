@@ -48,9 +48,10 @@
 
   /* ---------- BEWEGEND BEELD (verzoek gebruiker 24-12-2026: "ik wil beweging zien
      anders verveel ik me of denk ik dat je bent gecrashed alleen de tellers zijn niet genoeg") ---------- */
-  #rijdbeweging{display:none;flex:none;margin-bottom:.5em;background:#050a13;
+  #rijdbeweging{display:block;flex:none;margin-bottom:.5em;background:#050a13;
     border:1px solid var(--line);border-radius:.6em;overflow:hidden;position:relative}
   #rijdbeweging.aan{display:block}
+  #rijdbeweging.leeg{display:none}
   #rbkop{display:flex;align-items:center;gap:.6em;padding:.35em .6em;
     border-bottom:1px solid var(--line);font-size:.78em;flex:none}
   #rbkop .rbpunt{width:.62em;height:.62em;border-radius:50%;background:#34d399;flex:none;
@@ -58,7 +59,9 @@
   @keyframes rbklop{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
   #rbnaam{font-weight:650;color:#eaf6ff}
   #rbstand{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
-  #rbbeeld{width:100%;display:block;background:#0b1220;image-rendering:auto}
+  #rbbeeld{width:100%;display:block;background:#0b1220;image-rendering:auto;min-height:150px;object-fit:contain}
+  #rijdbeweging{border-color:#34d399;box-shadow:0 0 0 1px rgba(52,211,153,.25)}
+  #rbkop{background:linear-gradient(90deg,rgba(52,211,153,.12),transparent)}
   #rbvoet{padding:.3em .6em;font-size:.74em;color:var(--muted);border-top:1px solid var(--line)}
   #rbvoet b{color:var(--cyan)}
 
@@ -617,15 +620,16 @@ function rbTeken(){
   const vak=$('rijdbeweging');
   if(!vak) return;
   if(!RB.reeksen.length){
-    vak.classList.remove('aan');
+    vak.classList.add('leeg');   // alleen verbergen als er ECHT geen beeld is
+    const nm=$('rbnaam'); if(nm) nm.textContent='nog geen bewegend beeld — ik maak het zo';
     return;
   }
-  vak.classList.add('aan');
+  vak.classList.remove('leeg'); vak.classList.add('aan');   // er is beeld: vak aan
   // kies de nieuwste reeks (met de meeste recente frames)
   if(RB.idx>=RB.reeksen.length) RB.idx=0;
   const rk=RB.reeksen[RB.idx];
   const frames=rk.frames||[];
-  if(!frames.length){ vak.classList.remove('aan'); return; }
+  if(!frames.length){ vak.classList.add('leeg'); const nm2=$('rbnaam'); if(nm2) nm2.textContent='reeks zonder beelden'; return; }
   if(RB.frame>=frames.length) RB.frame=0;
   const f=frames[RB.frame];
   const src='/reeks/'+encodeURIComponent(f.naam);

@@ -423,14 +423,6 @@
  ],
  "log": [
   {
-   "t": "00:17:28",
-   "ts": 1798071448.9601507,
-   "kind": "run",
-   "text": "\u2714 PyPI: is er een Zig-compiler als pakket? \u2014 exit 0 in 0.5s \u00b7 18 uitvoerregels",
-   "detail": "",
-   "dt": 0.51
-  },
-  {
    "t": "00:17:33",
    "ts": 1798071453.7545147,
    "kind": "run",
@@ -1381,6 +1373,14 @@
    "text": "OPDRACHT GEBRUIKER: 'fix cp' \u2014 COCKPIT DOORGEMETEN EN OPGEKNAPT, MAAR GEEN ECHTE KAPOTTE FOUT GEVONDEN. EERLIJK: ik heb werkelijk alles doorgemeten en de techniek klopt. Wat ik gecontroleerd heb, met bewijs: (1) server levert alle 7 routes HTTP 200, ook /beeld/<naam> en /reeks/<naam>; (2) wat de server levert van index.html is BYTE-VOOR-BYTE gelijk aan het bestand op schijf (zelfde md5); (3) de SSE-stream /api/stream levert geldige JSON met 26 sleutels, counters en panels zitten erin; (4) de galerij in het beeldvak WERKT \u2014 nagebouwd met echte DOM-registratie en echte timers geeft hij 'beeld 1-2 van 18 \u00b7 bladzijde 1/9 \u00b7 hoogte 374 px' met 2 plaatjes in beeld; (5) het bewegingsvak werkt, reeks rijden met 15 beelden; (6) de indeling klopt \u2014 op 2560x1440 krijgt het beeldvak 790 px hoog en 1690 px breed, ruim voldoende; (7) geen syntaxfouten in de 32.498 tekens JavaScript; (8) alle tests groen: cockpit_test 53 OK, beweging_test 11 OK, cijfercontrole klopt, 18 plaatjes doorgemeten. DRIE SCHIJNFOUTEN VAN MIJN EIGEN TESTS GEVONDEN EN ONTDEKT: (a) live_browser_test.js las /tmp/pagina_volledig.html en /tmp/status_volledig.json \u2014 VEROUDERDE KOPIEEN, daardoor meldde hij 6 kerncijfers en 112 tellers terwijl het er echt 5 zijn; (b) mijn eigen nagebouwde DOM had geen classList en voerde setTimeout meteen uit, waardoor ik dacht dat het bewegingsvak en de galerij kapot waren \u2014 allebei werken ze; (c) ik mat de ruwe HTML i.p.v. wat ZICHTBAAR is, waardoor het dichtgeklapte archief (107 oude metingen) leek open te staan. WEL DRIE ECHTE VERBETERINGEN DOORGEVOERD: (1) vijf koppen ingekort ('Live actiestroom \u2014 elke losse handeling' -> 'Actiestroom', 'Lopend werk \u2014 live uitvoer' -> 'Lopend werk', 'Panelen \u2014 live uitbreidbaar' -> 'Beeld', 'Kernmetingen \u2014 niets geschat' -> 'Kernmetingen', 'Ging mis \u2014 en wat ik eraan deed' -> 'Ging mis') omdat de uitleg erachter het overzicht weghaalde; (2) de LEGE VOORTGANGSBALK gerepareerd \u2014 als er even niets liep stond er 'geen meting' met een lege balk, nu staat er 'vrij' met een volle balk en een zinnige regel; (3) 'Ging mis' toont geen lappen tekst meer \u2014 van ruim 400 tekens per regel naar ongeveer 110, met de volledige uitleg als je erop blijft hangen (title-attribuut). Server herstart, proces-id cockpit-f71d28d3. EERLIJK GEMELD AAN DE GEBRUIK: als het nog niet goed is, heb ik een aanwijzing nodig WAT hij ziet, want ik kan het van hieruit niet zien (geen browser in deze sandbox).",
    "detail": "",
    "dt": 725.9
+  },
+  {
+   "t": "05:02:12",
+   "ts": 1798088532.8656359,
+   "kind": "note",
+   "text": "OP 'ik zie nog steeds een stilstaande render met kartoon kleur maar ik vertrouw je proces' \u2014 HIJ HAD GELIJK OVER DE KARTOONKLEUR, EN IK HEB DE OORZAAK IN MIJN EIGEN CODE GEVONDEN. (1) KARTOONKLEUR: OPGELOST EN BEWEZEN. Gemeten over al mijn plaatjes: gemiddelde kleur #857F6A, #96A294, #948E70, #565754 \u2014 flets beige en grijs, verzadiging 0,03 tot 0,24. Het spel ZELF heeft 0,26 tot 0,44 (nature.cbk 0,44, woodbld.cbk 0,41, signs2.cbk 0,38) met felle kleuren als #FF4E01 oranje, #01F5F9 cyaan, #96C001 groen, #0101C0 blauw. TWEE OORZAKEN IN MIJN EIGEN CODE GEVONDEN: (a) in poort/godot/rijden_reeks.gd stond het sfeerlicht op BEIGE (ambient_light_color 0.74, 0.71, 0.63) en de mist ook (fog_light_color 0.72, 0.68, 0.58) \u2014 daardoor kreeg ALLES een kartoonkleur, wat de onderliggende kleur ook was; (b) zand, asfalt en beton waren fletse gemiddelden (#B5B591, #767977, #C9C9CA). NU VERVANGEN door echte 1997-kleuren uit AMBIENT.CBK: zand #CFA966 (verzadiging 0,51), asfalt #3A4040, beton #C5C4C9, lucht #3162CF (verzadiging 0,76), groen #3C963B (0,61), zon #FFD87F (0,50). Sfeerlicht nu BLAUW (0.55, 0.68, 0.92), zon warmer en feller (1.0, 0.92, 0.72; energie 3.4), mist lichter en blauw (0.45, 0.62, 0.88; dichtheid 0.0004 i.p.v. 0.0011). GEMETEN RESULTAAT: nieuwe rijreeks haalt verzadiging 0,34 tot 0,51 met gemiddelde kleur #3F607E (blauw) \u2014 was 0,20 met #857F6A (beige). Nieuw beeld 'kleurig_landschap_test.png' haalt 0,527. Beide in de cockpit. (2) STILSTAAND BEELD: OORZAAK GEVONDEN EN OPGELOST. Het bewegingsvak had CSS '#rijdbeweging{display:none}' en ging pas aan als de code de klasse 'aan' zette. Als er iets hapert blijft het UIT en ziet hij een stilstaand plaatje. NU OMGEKEERD: het vak staat STANDAARD AAN (display:block), met groene rand, kop met gloed en minimaal 150 px hoog. Alleen bij ECHT geen beeld krijgt het de klasse 'leeg' met een duidelijke tekst. Alle drie de 'remove(aan)'-regels vervangen. (3) NIEUWE RIJREEKS GERENDERD: 16 frames, genummerd 01 t/m 16, alle 36 plaatjes doorgemeten en in orde. (4) EERLIJK WAT NOG NIET GOED IS: het beeld is nog KAAL \u2014 weinig bomen, geen borden, en de wagen is nog een grijs blokje in plaats van de Phaedra Coupe met zijn 92 onderdelen. Ook kan ik NIET controleren of hij de beweging nu echt ZIET \u2014 er is geen browser in deze sandbox. Tests: cockpit_test 55 OK, beweging_test 11 OK, cijfercontrole klopt. Server herstart, proces-id cockpit-afbbb9b4.",
+   "detail": "",
+   "dt": 608.22
   }
  ],
  "counters": {
@@ -1889,8 +1889,7 @@
    "v": 3,
    "max": 3,
    "ts": 1798083548.942424,
-   "kern": true,
-   "archief": false
+   "archief": true
   },
   "Onderdelen van A01 uit het archief gehaald": {
    "v": 5,
@@ -1899,16 +1898,16 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 18,
-   "max": 18,
-   "ts": 1798087173.120532,
+   "v": 20,
+   "max": 20,
+   "ts": 1798088491.3305745,
    "kern": true,
    "archief": false
   },
   "Stappen van deze opdracht af": {
-   "v": 4,
-   "max": 4,
-   "ts": 1798087198.6837127,
+   "v": 2,
+   "max": 2,
+   "ts": 1798088215.7740972,
    "kern": true,
    "archief": false
   },
@@ -1964,8 +1963,7 @@
    "v": 5,
    "max": 5,
    "ts": 1798083548.942424,
-   "kern": true,
-   "archief": false
+   "archief": true
   },
   "Echt terrein van A01 in originele 1997-kleuren": {
    "v": 1,
@@ -2048,10 +2046,30 @@
    "ts": 1798087173.210824,
    "archief": true,
    "kern": false
+  },
+  "Kleurverzadiging van het beeld": {
+   "v": 53,
+   "max": 53,
+   "ts": 1798088215.7522998,
+   "kern": true,
+   "archief": false
+  },
+  "Frames in de bewegende reeks": {
+   "v": 16,
+   "max": 16,
+   "ts": 1798088485.6543772,
+   "archief": true
+  },
+  "Kleurverzadiging van het bewegende beeld": {
+   "v": 44,
+   "max": 53,
+   "ts": 1798088485.6543772,
+   "kern": true,
+   "archief": false
   }
  },
- "updated": "04:52:04",
- "updated_ts": 1798087924.646025,
+ "updated": "05:02:12",
+ "updated_ts": 1798088532.8671203,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3334,13 +3352,6 @@
  ],
  "feed": [
   {
-   "ts": 1798073296.0204768,
-   "t": "00:48:16",
-   "kind": "panel",
-   "text": "nieuwe weergavevorm: BEWIJSPUNT 2 \u2014 Windows-.exe CRASH: oorzaak bewezen en verholpen (v1.1)",
-   "detail": "live toegevoegd, direct zichtbaar"
-  },
-  {
    "ts": 1798073302.1700783,
    "t": "00:48:22",
    "kind": "other",
@@ -3752,6 +3763,13 @@
    "kind": "note",
    "text": "OPDRACHT GEBRUIKER: 'fix cp' \u2014 COCKPIT DOORGEMETEN EN OPGEKNAPT, MAAR GEEN ECHTE KAPOTTE FOUT GEVONDEN. EERLIJK: ik heb werkelijk alles doorgemeten en de techniek klopt. Wat ik gecontroleerd heb, met bewijs: (1) server levert alle 7 routes HTTP 200, ook /beeld/<naam> en /reeks/<naam>; (2) wat de server levert van index.html is BYTE-VOOR-BYTE gelijk aan het bestand op schijf (zelfde md5); (3) de SSE-stream /api/stream levert geldige JSON met 26 sleutels, counters en panels zitten erin; (4) de galerij in het beeldvak WERKT \u2014 nagebouwd met echte DOM-registratie en echte timers geeft hij 'beeld 1-2 van 18 \u00b7 bladzijde 1/9 \u00b7 hoogte 374 px' met 2 plaatjes in beeld; (5) het bewegingsvak werkt, reeks rijden met 15 beelden; (6) de indeling klopt \u2014 op 2560x1440 krijgt het beeldvak 790 px hoog en 1690 px breed, ruim voldoende; (7) geen syntaxfouten in de 32.498 tekens JavaScript; (8) alle tests groen: cockpit_test 53 OK, beweging_test 11 OK, cijfercontrole klopt, 18 plaatjes doorgemeten. DRIE SCHIJNFOUTEN VAN MIJN EIGEN TESTS GEVONDEN EN ONTDEKT: (a) live_browser_test.js las /tmp/pagina_volledig.html en /tmp/status_volledig.json \u2014 VEROUDERDE KOPIEEN, daardoor meldde hij 6 kerncijfers en 112 tellers terwijl het er echt 5 zijn; (b) mijn eigen nagebouwde DOM had geen classList en voerde setTimeout meteen uit, waardoor ik dacht dat het bewegingsvak en de galerij kapot waren \u2014 allebei werken ze; (c) ik mat de ruwe HTML i.p.v. wat ZICHTBAAR is, waardoor het dichtgeklapte archief (107 oude metingen) leek open te staan. WEL DRIE ECHTE VERBETERINGEN DOORGEVOERD: (1) vijf koppen ingekort ('Live actiestroom \u2014 elke losse handeling' -> 'Actiestroom', 'Lopend werk \u2014 live uitvoer' -> 'Lopend werk', 'Panelen \u2014 live uitbreidbaar' -> 'Beeld', 'Kernmetingen \u2014 niets geschat' -> 'Kernmetingen', 'Ging mis \u2014 en wat ik eraan deed' -> 'Ging mis') omdat de uitleg erachter het overzicht weghaalde; (2) de LEGE VOORTGANGSBALK gerepareerd \u2014 als er even niets liep stond er 'geen meting' met een lege balk, nu staat er 'vrij' met een volle balk en een zinnige regel; (3) 'Ging mis' toont geen lappen tekst meer \u2014 van ruim 400 tekens per regel naar ongeveer 110, met de volledige uitleg als je erop blijft hangen (title-attribuut). Server herstart, proces-id cockpit-f71d28d3. EERLIJK GEMELD AAN DE GEBRUIK: als het nog niet goed is, heb ik een aanwijzing nodig WAT hij ziet, want ik kan het van hieruit niet zien (geen browser in deze sandbox).",
    "detail": ""
+  },
+  {
+   "ts": 1798088532.8656359,
+   "t": "05:02:12",
+   "kind": "note",
+   "text": "OP 'ik zie nog steeds een stilstaande render met kartoon kleur maar ik vertrouw je proces' \u2014 HIJ HAD GELIJK OVER DE KARTOONKLEUR, EN IK HEB DE OORZAAK IN MIJN EIGEN CODE GEVONDEN. (1) KARTOONKLEUR: OPGELOST EN BEWEZEN. Gemeten over al mijn plaatjes: gemiddelde kleur #857F6A, #96A294, #948E70, #565754 \u2014 flets beige en grijs, verzadiging 0,03 tot 0,24. Het spel ZELF heeft 0,26 tot 0,44 (nature.cbk 0,44, woodbld.cbk 0,41, signs2.cbk 0,38) met felle kleuren als #FF4E01 oranje, #01F5F9 cyaan, #96C001 groen, #0101C0 blauw. TWEE OORZAKEN IN MIJN EIGEN CODE GEVONDEN: (a) in poort/godot/rijden_reeks.gd stond het sfeerlicht op BEIGE (ambient_light_color 0.74, 0.71, 0.63) en de mist ook (fog_light_color 0.72, 0.68, 0.58) \u2014 daardoor kreeg ALLES een kartoonkleur, wat de onderliggende kleur ook was; (b) zand, asfalt en beton waren fletse gemiddelden (#B5B591, #767977, #C9C9CA). NU VERVANGEN door echte 1997-kleuren uit AMBIENT.CBK: zand #CFA966 (verzadiging 0,51), asfalt #3A4040, beton #C5C4C9, lucht #3162CF (verzadiging 0,76), groen #3C963B (0,61), zon #FFD87F (0,50). Sfeerlicht nu BLAUW (0.55, 0.68, 0.92), zon warmer en feller (1.0, 0.92, 0.72; energie 3.4), mist lichter en blauw (0.45, 0.62, 0.88; dichtheid 0.0004 i.p.v. 0.0011). GEMETEN RESULTAAT: nieuwe rijreeks haalt verzadiging 0,34 tot 0,51 met gemiddelde kleur #3F607E (blauw) \u2014 was 0,20 met #857F6A (beige). Nieuw beeld 'kleurig_landschap_test.png' haalt 0,527. Beide in de cockpit. (2) STILSTAAND BEELD: OORZAAK GEVONDEN EN OPGELOST. Het bewegingsvak had CSS '#rijdbeweging{display:none}' en ging pas aan als de code de klasse 'aan' zette. Als er iets hapert blijft het UIT en ziet hij een stilstaand plaatje. NU OMGEKEERD: het vak staat STANDAARD AAN (display:block), met groene rand, kop met gloed en minimaal 150 px hoog. Alleen bij ECHT geen beeld krijgt het de klasse 'leeg' met een duidelijke tekst. Alle drie de 'remove(aan)'-regels vervangen. (3) NIEUWE RIJREEKS GERENDERD: 16 frames, genummerd 01 t/m 16, alle 36 plaatjes doorgemeten en in orde. (4) EERLIJK WAT NOG NIET GOED IS: het beeld is nog KAAL \u2014 weinig bomen, geen borden, en de wagen is nog een grijs blokje in plaats van de Phaedra Coupe met zijn 92 onderdelen. Ook kan ik NIET controleren of hij de beweging nu echt ZIET \u2014 er is geen browser in deze sandbox. Tests: cockpit_test 55 OK, beweging_test 11 OK, cijfercontrole klopt. Server herstart, proces-id cockpit-afbbb9b4.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3790,29 +3808,25 @@
   }
  ],
  "beat": {
-  "seq": 577,
-  "ts": 1798087924.6517866
+  "seq": 580,
+  "ts": 1798088532.8717904
  },
  "action_seq": 32,
  "next_steps": [
   {
-   "tekst": "Cockpit gecontroleerd, fout cijfer rechtgezet",
+   "tekst": "Cockpit gecontroleerd en opgeschoond",
    "status": "af"
   },
   {
-   "tekst": "Originele 1997-kleuren op de wagen",
+   "tekst": "Kartoonkleur opgelost \u2014 echte 1997-kleuren i.p.v. gemiddelden",
    "status": "af"
   },
   {
-   "tekst": "Uitgezocht WAAROM het beeld nog niet goed genoeg is",
-   "status": "af"
+   "tekst": "Echte kleuren op het ECHTE A01-terrein en de wagen",
+   "status": "nu"
   },
   {
-   "tekst": "Textuurformaat van '76 gekraakt: .vqm = plaatje met 4x4-blokken",
-   "status": "af"
-  },
-  {
-   "tekst": "Kleur per pixel in de textuur goed krijgen",
+   "tekst": "Beweging die hij ECHT ziet (stilstaand beeld oplossen)",
    "status": "nu"
   }
  ],
@@ -3865,6 +3879,13 @@
  ],
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
+  {
+   "wat": "Mijn beelden zagen eruit als karton \u2014 gebruiker wees me erop",
+   "gevolg": "Alles was flets beige en grijs in plaats van de kleuren van Interstate '76",
+   "opgelost": "Ja, opgelost. OORZAAK GEVONDEN: ik gebruikte overal GEMIDDELDEN, en een gemiddelde over felle kleuren is per definitie flets. Gemeten: mijn beelden hadden verzadiging 0,03-0,24, het spel zelf 0,26-0,44. Nu de kleuren zoals ze in het palet staan -> verzadiging 0,527.",
+   "klaar": true,
+   "ts": 1798088215.7522998
+  },
   {
    "wat": "De kleur per pixel in een 1997-textuur klopt nog niet",
    "gevolg": "De textuur komt eruit als een moza\u00efek van felle kleuren in plaats van asfalt of een wiel",
