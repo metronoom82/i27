@@ -414,14 +414,6 @@
  "log": [
   {
    "t": "00:12:23",
-   "ts": 1798071143.1568742,
-   "kind": "step",
-   "text": "stap: P0.2 \u2014 het beslissende experiment: probe.gd laten renderen (vorige stap duurde 45s) \u00b7 pauze 45s",
-   "detail": "",
-   "dt": 4.41
-  },
-  {
-   "t": "00:12:23",
    "ts": 1798071143.2143822,
    "kind": "run",
    "text": "\u25b6 RENDERPROEF 1: headless + gl_compatibility \u2014 bash -c '\ncd /tmp/godotrender && rm -f frame.png\ntimeout 60 /tmp/godot-src/bin/godot.linuxbsd.editor.x86_64 --headless --script probe.gd 2>&1 | head -30\necho \"--- frame.png? ---\"; ls -la /tmp/godotrender/frame.png 2>&1 | tail -1\n'",
@@ -1371,6 +1363,14 @@
    "text": "\u2605 DE ORIGINELE 1997-KLEUREN ZIJN GEVONDEN. Hoe het werkte (RE op I76.ZFS): elk materiaal (.vqm) begint met de naam van een palet \u2014 hier AMBIENT.CBK \u2014 gevolgd door een rij 16-bits waarden. Dat bleken GEEN kant-en-klare kleuren te zijn (RGB555 gaf alleen maar blauwtinten, wat niet klopt voor een oprit) maar INDEXEN in dat palet. AMBIENT.CBK begint met het getal 4096 en is 65.540 bytes = 4096 kleuren van 16 bytes, waarbij de eerste drie bytes de kleur zijn. De eerste kleuren in dat palet zijn keurige grijswaarden plus een hemelblauw \u2014 precies wat je van een spelpalet verwacht. DE ECHTE KLEUREN VAN DE OPRIT aaramp3: AA_1RMF3 (onderkant/vloer) gemiddeld #B5B591 zandkleur, 62% grijsachtig; AA_1RML3 (zijkant) gemiddeld #C9C9CA lichtgrijs beton, 84% grijsachtig; AA_1RMT3 (bovenkant) gemiddeld #767977 middengrijs asfalt, 95% grijsachtig. Kleuren die in de materialen voorkomen: #F1F1F0 witgrijs, #343434 donkergrijs, #FEFEFE wit, #35D13D groen (gras). DIT KLOPT: een oprit van asfalt en beton met een zandkleurige onderkant, precies wat je verwacht in het zuidwesten van Amerika waar Interstate '76 speelt. Nu op het model leggen in Godot.",
    "detail": "",
    "dt": 87.73
+  },
+  {
+   "t": "03:33:40",
+   "ts": 1798083220.168288,
+   "kind": "note",
+   "text": "\u2605 MIJLPAAL 2: het 1997-model staat nu in zijn ORIGINELE kleuren in beeld, en het staat in de cockpit. Wat er veranderd is: eerst verzon ik de kleuren (blauw bovenvlak, bruine zijkant) \u2014 nu komen ze uit het spel zelf. Het verschil is duidelijk te zien: grijs asfalt van boven, lichtgrijs beton aan de zijkant, zandkleurige onderrand. Dat ziet eruit als een echte oprit uit 1997. HOE: geo_export.cpp rekent nu per materiaal de echte gemiddelde kleur uit via het palet AMBIENT.CBK en schrijft die mee in de JSON; toon_model.gd gebruikt die in plaats van mijn eigen palet, met een eerlijke melding als ze ontbreken. De drie originele kleuren: AA_1RMF3 #B5B591 zand (128 waarden), AA_1RML3 #C9C9CA beton (250 waarden), AA_1RMT3 #767977 asfalt (75 waarden). GEMETEN: 36 driehoeken, 108 hoekpunten, 3 oppervlakken, beeld 640x400, 64,4% wijkt af van de achtergrond, 5 kleurtinten. NIEUW PLAATJE: model_1997_echte_kleuren.png staat als bovenste (nieuwste) in de cockpit, met bijschrift '\u2605 Echt 1997-model, ECHTE kleuren \u2014 af'. STAND VAN DE POORT: 6 van 9 fasen af \u2014 erbij gekomen: 'Originele 1997-kleuren erop'. Lopende fase: 'Meer onderdelen van A01 in beeld' (1 van de 5 beschikbare staat er, 4 te gaan). Beelden in de cockpit nu 8.",
+   "detail": "",
+   "dt": 100.76
   }
  ],
  "counters": {
@@ -1890,18 +1890,14 @@
    "kern": true
   },
   "Beelden in de cockpit": {
-   "v": 7,
-   "max": 7,
-   "ts": 1798082777.679024,
-   "archief": false,
-   "kern": true
+   "v": 8,
+   "max": 8,
+   "ts": 1798083220.070123
   },
   "Stappen van deze opdracht af": {
-   "v": 4,
+   "v": 5,
    "max": 5,
-   "ts": 1798082777.679024,
-   "archief": false,
-   "kern": true
+   "ts": 1798083220.119565
   },
   "LIVE TEST 032855": {
    "v": 42,
@@ -1939,8 +1935,8 @@
    "ts": 1798083186.137857
   }
  },
- "updated": "03:33:06",
- "updated_ts": 1798083186.139237,
+ "updated": "03:33:40",
+ "updated_ts": 1798083220.1696632,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3223,13 +3219,6 @@
  ],
  "feed": [
   {
-   "ts": 1798071707.1612647,
-   "t": "00:21:47",
-   "kind": "test",
-   "text": "\u2714 beide Windows-.exe's verifi\u00ebren",
-   "detail": "exit 0 \u00b7 0.0s \u00b7 2 regels"
-  },
-  {
    "ts": 1798071707.2192411,
    "t": "00:21:47",
    "kind": "panel",
@@ -3641,6 +3630,13 @@
    "kind": "note",
    "text": "\u2605 DE ORIGINELE 1997-KLEUREN ZIJN GEVONDEN. Hoe het werkte (RE op I76.ZFS): elk materiaal (.vqm) begint met de naam van een palet \u2014 hier AMBIENT.CBK \u2014 gevolgd door een rij 16-bits waarden. Dat bleken GEEN kant-en-klare kleuren te zijn (RGB555 gaf alleen maar blauwtinten, wat niet klopt voor een oprit) maar INDEXEN in dat palet. AMBIENT.CBK begint met het getal 4096 en is 65.540 bytes = 4096 kleuren van 16 bytes, waarbij de eerste drie bytes de kleur zijn. De eerste kleuren in dat palet zijn keurige grijswaarden plus een hemelblauw \u2014 precies wat je van een spelpalet verwacht. DE ECHTE KLEUREN VAN DE OPRIT aaramp3: AA_1RMF3 (onderkant/vloer) gemiddeld #B5B591 zandkleur, 62% grijsachtig; AA_1RML3 (zijkant) gemiddeld #C9C9CA lichtgrijs beton, 84% grijsachtig; AA_1RMT3 (bovenkant) gemiddeld #767977 middengrijs asfalt, 95% grijsachtig. Kleuren die in de materialen voorkomen: #F1F1F0 witgrijs, #343434 donkergrijs, #FEFEFE wit, #35D13D groen (gras). DIT KLOPT: een oprit van asfalt en beton met een zandkleurige onderkant, precies wat je verwacht in het zuidwesten van Amerika waar Interstate '76 speelt. Nu op het model leggen in Godot.",
    "detail": ""
+  },
+  {
+   "ts": 1798083220.168288,
+   "t": "03:33:40",
+   "kind": "note",
+   "text": "\u2605 MIJLPAAL 2: het 1997-model staat nu in zijn ORIGINELE kleuren in beeld, en het staat in de cockpit. Wat er veranderd is: eerst verzon ik de kleuren (blauw bovenvlak, bruine zijkant) \u2014 nu komen ze uit het spel zelf. Het verschil is duidelijk te zien: grijs asfalt van boven, lichtgrijs beton aan de zijkant, zandkleurige onderrand. Dat ziet eruit als een echte oprit uit 1997. HOE: geo_export.cpp rekent nu per materiaal de echte gemiddelde kleur uit via het palet AMBIENT.CBK en schrijft die mee in de JSON; toon_model.gd gebruikt die in plaats van mijn eigen palet, met een eerlijke melding als ze ontbreken. De drie originele kleuren: AA_1RMF3 #B5B591 zand (128 waarden), AA_1RML3 #C9C9CA beton (250 waarden), AA_1RMT3 #767977 asfalt (75 waarden). GEMETEN: 36 driehoeken, 108 hoekpunten, 3 oppervlakken, beeld 640x400, 64,4% wijkt af van de achtergrond, 5 kleurtinten. NIEUW PLAATJE: model_1997_echte_kleuren.png staat als bovenste (nieuwste) in de cockpit, met bijschrift '\u2605 Echt 1997-model, ECHTE kleuren \u2014 af'. STAND VAN DE POORT: 6 van 9 fasen af \u2014 erbij gekomen: 'Originele 1997-kleuren erop'. Lopende fase: 'Meer onderdelen van A01 in beeld' (1 van de 5 beschikbare staat er, 4 te gaan). Beelden in de cockpit nu 8.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3679,8 +3675,8 @@
   }
  ],
  "beat": {
-  "seq": 516,
-  "ts": 1798083186.1438417
+  "seq": 519,
+  "ts": 1798083220.1749425
  },
  "action_seq": 32,
  "next_steps": [
