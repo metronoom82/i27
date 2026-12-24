@@ -424,14 +424,6 @@
  "log": [
   {
    "t": "00:17:28",
-   "ts": 1798071448.3330443,
-   "kind": "start",
-   "text": "Poort P0.3: bewijzen dat ik hier een Windows-.exe kan maken \u2014 pauze sinds vorige actie: 1u 31m",
-   "detail": "",
-   "dt": 0.0
-  },
-  {
-   "t": "00:17:28",
    "ts": 1798071448.3840048,
    "kind": "step",
    "text": "stap: route 1: Zig-compiler via PyPI (kruiscompileert naar Windows)",
@@ -1381,6 +1373,14 @@
    "text": "OP VERZOEK GEBRUIKER ('check eerst de screenshots en vertel me of het klopt') \u2014 ALLE 29 PLAATJES ZELF BEKEKEN EN DOORGEMETEN. EERLIJK ANTWOORD: NEE, HET KLOPTE NIET HELEMAAL. VIER DINGEN GEVONDEN EN GEREPAREERD. (1) HET EERSTE BEELD VAN DE BEWEGENDE REEKS WAS KAPOT: rijden_00.png, een grijs vlak met een rare streep, 5,0% gevuld en 4 tinten \u2014 en juist DAT was het eerste beeld dat de gebruiker zag bewegen. Weggehaald en de rest opnieuw genummerd; de reeks begint nu met rijden_01.png (62,9% gevuld, 16 tinten) en telt 15 beelden, allemaal in orde. (2) 'a01_vanuit_de_auto.png' KLOPTE NIET: het bijschrift beloofde 'zoals je in de auto zitten', maar het beeld liet zien dat de camera NAAST de weg staat \u2014 je kijkt tegen een zandheuvel aan met de weg rechts in beeld. Bijschrift eerlijk gemaakt: 'camera staat NAAST de weg, niet erop \u2026 dit is dus nog niet het beeld in de auto zitten'. (3) 'wagen_phaedra_coupe.png': het bijschrift zei 'ECHTE 1997-WAGEN' en de VORM klopt ook, maar de auto is EENKLEURIG donkergrijs terwijl de originele 1997-kleuren zilvergrijs zijn (#9596A0/#929CA2). Bijschrift eerlijk gemaakt: 'vorm klopt, kleuren nog niet \u2026 dit plaatje bewijst dus de vorm, niet de kleur'. (4) MIJN EIGEN BEELDCONTROLE WAS TE STRENG: osmesa_bewijs.png werd 'KAPOT \u2014 egaal vlak' genoemd terwijl het een groene en rode driehoek op blauw HOORT te zijn, het eerste renderbewijs met bewust drie kleuren. Gerepareerd: alleen nog 'kapot' bij echt bijna leeg, en 3 tot 4 tinten met veel contrast heet nu 'eenvoudig bewijsplaatje, in orde'. NIEUW CONTROLEMIDDEL /tmp/beeldcontrole.py leest PNG zonder externe bibliotheek en meet per plaatje: afmetingen, % gevuld, aantal kleurtinten, helderheid en een oordeel. ALLE 29 PLAATJES NU OPNIEUW GEMETEN EN IN ORDE. Tests: beweging_test.js 11 OK / 0 FOUT (beeld 1 van 15 -> beeld 9 van 15, 9 verschillende beelden), cockpit_test.py 49 OK / 0 FOUT / 0 let-op, cijfercontrole alle cijfers kloppen, 5 kerncijfers, 0 losse.",
    "detail": "",
    "dt": 243.88
+  },
+  {
+   "t": "04:23:57",
+   "ts": 1798086237.1325057,
+   "kind": "note",
+   "text": "OPDRACHT GEBRUIKER ('ok ga door') \u2014 DE DRIE OPENSTAANDE FOUTEN AANGEPAKT. (1) ORIGINELE 1997-KLEUREN OP DE WAGEN \u2014 GELUKT. Nieuw programma /tmp/kleuren_uit_pakket.cpp haalt de kleuren uit een willekeurig materiaalpakket (zelfde bewezen methode als geo_export: .pix = index, .pak = .vqm-bestanden, AMBIENT.CBK = palet). Opgehaald uit coupe1m (30), coupe2m (30), coupe3m (31) en coupec (6): SAMEN 97 unieke materialen met originele 1997-kleur, allemaal uit AMBIENT.CBK. De doorbraak voor het toepassen: de vlakken in de .geo-modellen dragen vaak GEEN materiaalnaam (868 van de 1009), maar de ONDERDEELNAMEN verraden welk materiaal erbij hoort \u2014 FC11BDYB hoort bij fc11bdy1/2/3, FC11ENGN bij FC11EN_1, FC11PIPR bij FC11PP_1. De codes zijn identiek (fc11 + bdy). De wagen bestaat in DRIE originele kleurvarianten: zwart #1F2017, donkergrijs #4D4D4C, lichtblauw-wit #C8C7F1; plus fellere kleuren in de materialen (blauw #4E75C6, paarsblauw #4F38D6, groen #5EBA7F). Gemeten: 18.098 pixels verschillen per variant. EERLIJK: het beeld is nog vrij egaal, en dat KLOPT \u2014 801 van de 1009 vlakken zijn de carrosserie in zilvergrijs #9596A0, de originele kleur van deze wagen. (2) WIELEN \u2014 DEELS, EERLIJK GEMELD. De ECHTE wielposities gevonden: in vfcoupe.vdf zit een WLOC-chunk van 336 bytes met vier posities x=+/-0,5972 (halve spoorbreedte), y=+0,3244, z=+/-1,3776 (wielbasis) \u2014 klopt precies bij de auto (1,88 m breed, 3,83 m lang). De wielen zelf uit wauto_0g.pix+pak (16 modellen). DRIE ECHTE FOUTEN ONDERWEG, allemaal gevonden door het beeld zelf te bekijken: (a) wielen zweefden los rond de auto \u2014 ik haalde het midden van het wielmodel eraf terwijl y=0 in dat model het ASPUNT is; (b) daarna zaten ze deels \u00edn de auto \u2014 whmin.y op een array in plaats van whmin[1]; (c) en toen was het beeld zelfs HELEMAAL LEEG (0,0%) doordat 'minv[i] = ...' op een Vector3 er in GDScript een array van maakt \u2014 gerepareerd met aparte mina/maxa-lijsten. STAND EERLIJK: de wielen zitten nu onderaan de auto in plaats van eromheen te zweven, maar ze zijn nog niet als echte wielen te zien. Blijft openstaan. VERDER ONTDEKT in de onderdeelnamen van de wagen: een COMPLETE INRICHTING \u2014 FC51DASH (dashboard), FC51SEAT (stoel), FC51SWHL (stuurwiel), FC51MIRI (spiegel), FC51GUNL/FC51GUNR (wapens links en rechts), FC51HLGT/BLGT/TLGT (koplamp, achterlicht, toplicht), en vijf versies van de carrosserie (FC11/21/31/41/51). STAND COCKPIT: 16 beelden, 5 kerncijfers, 0 losse, 51 + 11 tests groen, alle plaatjes doorgemeten en in orde, alle cijfers kloppen.",
+   "detail": "",
+   "dt": 604.31
   }
  ],
  "counters": {
@@ -1899,16 +1899,16 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 14,
-   "max": 14,
-   "ts": 1798085103.4055774,
+   "v": 16,
+   "max": 16,
+   "ts": 1798086197.1232476,
    "kern": true,
    "archief": false
   },
   "Stappen van deze opdracht af": {
-   "v": 6,
-   "max": 6,
-   "ts": 1798085354.2270858,
+   "v": 5,
+   "max": 5,
+   "ts": 1798086222.5866413,
    "kern": true,
    "archief": false
   },
@@ -2015,10 +2015,23 @@
    "ts": 1798085103.502501,
    "archief": true,
    "kern": false
+  },
+  "Originele 1997-kleuren van de wagen gevonden": {
+   "v": 97,
+   "max": 97,
+   "ts": 1798086039.6854403,
+   "archief": true
+  },
+  "Materialen met originele 1997-kleur van de wagen": {
+   "v": 97,
+   "max": 97,
+   "ts": 1798086039.727421,
+   "archief": true,
+   "kern": false
   }
  },
- "updated": "04:13:52",
- "updated_ts": 1798085632.8212152,
+ "updated": "04:23:57",
+ "updated_ts": 1798086237.1342628,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3301,13 +3314,6 @@
  ],
  "feed": [
   {
-   "ts": 1798071813.6292913,
-   "t": "00:23:33",
-   "kind": "note",
-   "text": "P0.3 BEWEZEN: twee echte 64-bit Windows-.exe's gemaakt met Zig 0.17.1 via PyPI. Onze eigen C++-data-laag en terrein-renderer. Imports alleen KERNEL32 + Windows-CRT, dus niets te installeren. Eerlijk voorbehoud: hier niet uitvoerbaar (geen wine).",
-   "detail": ""
-  },
-  {
    "ts": 1798073284.3393047,
    "t": "00:48:04",
    "kind": "start",
@@ -3719,6 +3725,13 @@
    "kind": "note",
    "text": "OP VERZOEK GEBRUIKER ('check eerst de screenshots en vertel me of het klopt') \u2014 ALLE 29 PLAATJES ZELF BEKEKEN EN DOORGEMETEN. EERLIJK ANTWOORD: NEE, HET KLOPTE NIET HELEMAAL. VIER DINGEN GEVONDEN EN GEREPAREERD. (1) HET EERSTE BEELD VAN DE BEWEGENDE REEKS WAS KAPOT: rijden_00.png, een grijs vlak met een rare streep, 5,0% gevuld en 4 tinten \u2014 en juist DAT was het eerste beeld dat de gebruiker zag bewegen. Weggehaald en de rest opnieuw genummerd; de reeks begint nu met rijden_01.png (62,9% gevuld, 16 tinten) en telt 15 beelden, allemaal in orde. (2) 'a01_vanuit_de_auto.png' KLOPTE NIET: het bijschrift beloofde 'zoals je in de auto zitten', maar het beeld liet zien dat de camera NAAST de weg staat \u2014 je kijkt tegen een zandheuvel aan met de weg rechts in beeld. Bijschrift eerlijk gemaakt: 'camera staat NAAST de weg, niet erop \u2026 dit is dus nog niet het beeld in de auto zitten'. (3) 'wagen_phaedra_coupe.png': het bijschrift zei 'ECHTE 1997-WAGEN' en de VORM klopt ook, maar de auto is EENKLEURIG donkergrijs terwijl de originele 1997-kleuren zilvergrijs zijn (#9596A0/#929CA2). Bijschrift eerlijk gemaakt: 'vorm klopt, kleuren nog niet \u2026 dit plaatje bewijst dus de vorm, niet de kleur'. (4) MIJN EIGEN BEELDCONTROLE WAS TE STRENG: osmesa_bewijs.png werd 'KAPOT \u2014 egaal vlak' genoemd terwijl het een groene en rode driehoek op blauw HOORT te zijn, het eerste renderbewijs met bewust drie kleuren. Gerepareerd: alleen nog 'kapot' bij echt bijna leeg, en 3 tot 4 tinten met veel contrast heet nu 'eenvoudig bewijsplaatje, in orde'. NIEUW CONTROLEMIDDEL /tmp/beeldcontrole.py leest PNG zonder externe bibliotheek en meet per plaatje: afmetingen, % gevuld, aantal kleurtinten, helderheid en een oordeel. ALLE 29 PLAATJES NU OPNIEUW GEMETEN EN IN ORDE. Tests: beweging_test.js 11 OK / 0 FOUT (beeld 1 van 15 -> beeld 9 van 15, 9 verschillende beelden), cockpit_test.py 49 OK / 0 FOUT / 0 let-op, cijfercontrole alle cijfers kloppen, 5 kerncijfers, 0 losse.",
    "detail": ""
+  },
+  {
+   "ts": 1798086237.1325057,
+   "t": "04:23:57",
+   "kind": "note",
+   "text": "OPDRACHT GEBRUIKER ('ok ga door') \u2014 DE DRIE OPENSTAANDE FOUTEN AANGEPAKT. (1) ORIGINELE 1997-KLEUREN OP DE WAGEN \u2014 GELUKT. Nieuw programma /tmp/kleuren_uit_pakket.cpp haalt de kleuren uit een willekeurig materiaalpakket (zelfde bewezen methode als geo_export: .pix = index, .pak = .vqm-bestanden, AMBIENT.CBK = palet). Opgehaald uit coupe1m (30), coupe2m (30), coupe3m (31) en coupec (6): SAMEN 97 unieke materialen met originele 1997-kleur, allemaal uit AMBIENT.CBK. De doorbraak voor het toepassen: de vlakken in de .geo-modellen dragen vaak GEEN materiaalnaam (868 van de 1009), maar de ONDERDEELNAMEN verraden welk materiaal erbij hoort \u2014 FC11BDYB hoort bij fc11bdy1/2/3, FC11ENGN bij FC11EN_1, FC11PIPR bij FC11PP_1. De codes zijn identiek (fc11 + bdy). De wagen bestaat in DRIE originele kleurvarianten: zwart #1F2017, donkergrijs #4D4D4C, lichtblauw-wit #C8C7F1; plus fellere kleuren in de materialen (blauw #4E75C6, paarsblauw #4F38D6, groen #5EBA7F). Gemeten: 18.098 pixels verschillen per variant. EERLIJK: het beeld is nog vrij egaal, en dat KLOPT \u2014 801 van de 1009 vlakken zijn de carrosserie in zilvergrijs #9596A0, de originele kleur van deze wagen. (2) WIELEN \u2014 DEELS, EERLIJK GEMELD. De ECHTE wielposities gevonden: in vfcoupe.vdf zit een WLOC-chunk van 336 bytes met vier posities x=+/-0,5972 (halve spoorbreedte), y=+0,3244, z=+/-1,3776 (wielbasis) \u2014 klopt precies bij de auto (1,88 m breed, 3,83 m lang). De wielen zelf uit wauto_0g.pix+pak (16 modellen). DRIE ECHTE FOUTEN ONDERWEG, allemaal gevonden door het beeld zelf te bekijken: (a) wielen zweefden los rond de auto \u2014 ik haalde het midden van het wielmodel eraf terwijl y=0 in dat model het ASPUNT is; (b) daarna zaten ze deels \u00edn de auto \u2014 whmin.y op een array in plaats van whmin[1]; (c) en toen was het beeld zelfs HELEMAAL LEEG (0,0%) doordat 'minv[i] = ...' op een Vector3 er in GDScript een array van maakt \u2014 gerepareerd met aparte mina/maxa-lijsten. STAND EERLIJK: de wielen zitten nu onderaan de auto in plaats van eromheen te zweven, maar ze zijn nog niet als echte wielen te zien. Blijft openstaan. VERDER ONTDEKT in de onderdeelnamen van de wagen: een COMPLETE INRICHTING \u2014 FC51DASH (dashboard), FC51SEAT (stoel), FC51SWHL (stuurwiel), FC51MIRI (spiegel), FC51GUNL/FC51GUNR (wapens links en rechts), FC51HLGT/BLGT/TLGT (koplamp, achterlicht, toplicht), en vijf versies van de carrosserie (FC11/21/31/41/51). STAND COCKPIT: 16 beelden, 5 kerncijfers, 0 losse, 51 + 11 tests groen, alle plaatjes doorgemeten en in orde, alle cijfers kloppen.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -3757,8 +3770,8 @@
   }
  ],
  "beat": {
-  "seq": 561,
-  "ts": 1798085632.825249
+  "seq": 567,
+  "ts": 1798086237.1408575
  },
  "action_seq": 32,
  "next_steps": [
@@ -3775,16 +3788,16 @@
    "status": "af"
   },
   {
-   "tekst": "Vanuit de auto kijken, laag bij het asfalt",
+   "tekst": "Echte 1997-wagen gevonden: Phaedra Coupe",
    "status": "af"
   },
   {
-   "tekst": "Opritten netjes op de grond laten aansluiten",
+   "tekst": "Originele 1997-kleuren op de wagen",
    "status": "af"
   },
   {
-   "tekst": "Een wagen die over deze weg rijdt",
-   "status": "af"
+   "tekst": "Wielen onder de wagen \u2014 posities kloppen, beeld nog niet",
+   "status": "bezig"
   }
  ],
  "poort_fasen": [
@@ -3836,6 +3849,13 @@
  ],
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
+  {
+   "wat": "De wielen van de wagen zweefden los rond de auto en zaten daarna deels erin",
+   "gevolg": "Drie renders op rij klopten niet \u2014 pas na het repareren van drie echte fouten zaten ze onderaan",
+   "opgelost": "Deels. Opgelost: (1) midden van het wielmodel eraf halen terwijl y=0 het aspunt is; (2) whmin.y op een array i.p.v. whmin[1]; (3) minv[i] op een Vector3 maakt er in GDScript een array van, waardoor het beeld zelfs even HELEMAAL LEEG was. Nog NIET opgelost: de wielen zijn nog niet als echte wielen te zien.",
+   "klaar": false,
+   "ts": 1798086197.1232476
+  },
   {
    "wat": "Asfalt en zand waren OMGEDRAAID in het terrein",
    "gevolg": "De wegen waren licht en het landerij donker \u2014 het beeld klopte niet",
