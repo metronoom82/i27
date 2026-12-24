@@ -38,7 +38,7 @@ namespace rapport {
 inline FILE*       f        = nullptr;
 inline std::string  pad;                       // volledig pad van het rapportbestand
 inline std::string  programma;                 // "i76_datatest" (zonder .exe)
-inline std::string  versie = "1.3";
+inline std::string  versie = "1.4";
 inline bool         venster_open = false;      // waar als we op Enter moeten wachten
 
 // ---------------------------------------------------------------- paden

@@ -70,6 +70,33 @@ struct Beeld {
     }
 };
 
+// Schrijf een beeld, en lukt dat niet in de map van het programma (bijv. een alleen-lezen map
+// zoals C:\Program Files op Windows), probeer dan de werkmap en daarna de temp-map.
+// Eerlijke aanleiding: onze eigen testbank vond op 24-12-2026 dat het programma in een
+// alleen-lezen map "Beide beelden en dit verslag staan in: ..." meldde terwijl BEIDE beelden
+// mislukt waren, en ook nog afsluitcode 0 gaf. Dat is opgelost.
+template <typename B>
+static bool schrijf_met_terugval(const B& b, const std::string& voorkeur, const std::string& naam,
+                                 std::string& gebruikt) {
+    std::vector<std::string> mappen;
+    mappen.push_back(voorkeur);
+    std::string w = rapport::werk_map();
+    if (w != voorkeur) mappen.push_back(w);
+    std::string t = rapport::temp_map();
+    if (t != voorkeur && t != w) mappen.push_back(t);
+    for (const auto& m : mappen) {
+        if (m.empty()) continue;
+        std::string pad = m + rapport::scheider() + naam;
+        if (b.schrijf(pad)) {
+            gebruikt = pad;
+            if (m != voorkeur) rapport::beide("  (let op: " + voorkeur + " is niet beschrijfbaar, ik heb het beeld hier gezet)");
+            return true;
+        }
+    }
+    gebruikt = voorkeur + rapport::scheider() + naam;
+    return false;
+}
+
 int main(int argc, char** argv) {
     // ---- ALLEREERSTE: rapport openen ----
     rapport::open(argc > 0 && argv[0] ? argv[0] : "i76_terrain", argc, argv);
@@ -202,6 +229,9 @@ int main(int argc, char** argv) {
                        " tienden van een meter (" + std::to_string(hmin / 10.0).substr(0, 6) + ".." +
                        std::to_string(hmax / 10.0).substr(0, 6) + " m)");
 
+        bool beeld1_ok = false, beeld2_ok = false;
+        std::string beeld1_pad, beeld2_pad;
+
         // ---------- beeld 1: plat kaartbeeld (1 sample = 1 pixel) ----------
         rapport::kop("STAP 4 — beeld 1: platte kaart");
         {
@@ -216,9 +246,11 @@ int main(int argc, char** argv) {
                 if (Terrein::impassable(s)) { r = 220; g = 60; bl = 60; }                        // debug: impassable
                 b.zet(x, z, r, g, bl);
             }
-            std::string pad = uitmap + rapport::scheider() + "kaart_" + missie + ".png";
-            bool ok = b.schrijf(pad);
-            rapport::beide(std::string(ok ? "geschreven: " : "MISLUKT: ") + pad);
+            std::string naam = "kaart_" + missie + ".png";
+            std::string gebruikt;
+            bool ok = schrijf_met_terugval(b, uitmap, naam, gebruikt);
+            if (ok) { beeld1_ok = true; beeld1_pad = gebruikt; }
+            rapport::beide(std::string(ok ? "geschreven: " : "MISLUKT: ") + gebruikt);
             rapport::beide("  controlesom beeld 1 (kaart): " + b.controlesom());
         }
 
@@ -265,14 +297,27 @@ int main(int argc, char** argv) {
                 int px = int(W * 0.5 + (o.pos[0] - 1600) * 0.25), py = int(H * 0.22 + 380 + (o.pos[2] - 1600) * 0.25);
                 for (int dy = -2; dy <= 2; ++dy) for (int dx = -2; dx <= 2; ++dx) b.zet(px + dx, py + dy, 220, 120, 220);
             }
-            std::string pad = uitmap + rapport::scheider() + "iso_" + missie + ".png";
-            bool ok = b.schrijf(pad);
-            rapport::beide(std::string(ok ? "geschreven: " : "MISLUKT: ") + pad);
+            std::string naam = "iso_" + missie + ".png";
+            std::string gebruikt;
+            bool ok = schrijf_met_terugval(b, uitmap, naam, gebruikt);
+            if (ok) { beeld2_ok = true; beeld2_pad = gebruikt; }
+            rapport::beide(std::string(ok ? "geschreven: " : "MISLUKT: ") + gebruikt);
             rapport::beide("  controlesom beeld 2 (iso):   " + b.controlesom());
         }
 
         rapport::kop("KLAAR");
-        rapport::beide("Beide beelden en dit verslag staan in: " + uitmap);
+        rapport::beide("Beeld 1 (platte kaart) : " + std::string(beeld1_ok ? "GELukt -> " + beeld1_pad : "MISLUKT"));
+        rapport::beide("Beeld 2 (isometrisch)  : " + std::string(beeld2_ok ? "GELukt -> " + beeld2_pad : "MISLUKT"));
+        rapport::beide("Dit verslag            : " + (rapport::pad.empty() ? std::string("(kon niet geschreven worden)") : rapport::pad));
+        if (!beeld1_ok || !beeld2_ok) {
+            rapport::beide("");
+            rapport::beide("LET OP: niet alle beelden konden geschreven worden. Dit is GEEN crash.");
+            rapport::beide("Waarschijnlijk is de map waarin dit programma staat niet beschrijfbaar.");
+            rapport::beide("Zet dit programma in een gewone map (bijv. Downloads of Documenten) en");
+            rapport::beide("probeer het opnieuw — dan komen de beelden er gewoon naast te staan.");
+            rapport::sluit(3, dubbelklik);
+            return 3;
+        }
         rapport::sluit(0, dubbelklik);
         return 0;
 

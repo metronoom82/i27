@@ -2,10 +2,10 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "Poort P0.3 v1.3: jou Windows-rapporten bewijzen dat de crash weg is \u2014 compleet pakket met missiebestanden erbij",
-  "started_at": 1798073677.7370992,
+  "text": "P0.3 BEWEZEN OP ECHTE WINDOWS: 34 OK / 0 FOUT + beide beelden \u2014 18 van 18 metingen identiek aan Linux",
+  "started_at": 1798073999.7346826,
   "eta": 600,
-  "gap_before": 7704.1,
+  "gap_before": 8026.1,
   "steps": [],
   "step": null,
   "reading": null,
@@ -335,6 +335,16 @@
    "gap_time": 0,
    "nlines": 0,
    "nactions": 1
+  },
+  {
+   "text": "Poort P0.3 v1.3: jou Windows-rapporten bewijzen dat de crash weg is \u2014 compleet pakket met missiebestanden erbij",
+   "duration": 322.0,
+   "eta": 600,
+   "steps": 0,
+   "step_time": 0,
+   "gap_time": 0,
+   "nlines": 0,
+   "nactions": 0
   }
  ],
  "log": [
@@ -2945,6 +2955,38 @@
    "text": "NIEUWE weergavevorm live toegevoegd: BEWIJSPUNT 2 \u2014 Windows-.exe: door jou getest, crash weg bewezen, compleet pakket (v1.3)",
    "detail": "",
    "dt": 9.89
+  },
+  {
+   "t": "00:59:59",
+   "ts": 1798073999.7346826,
+   "kind": "done",
+   "text": "Poort P0.3 v1.3: jou Windows-rapporten bewijzen dat de crash weg is \u2014 compleet pakket met missiebestanden erbij (5m 22s) \u2014 [afgesloten door nieuwe actie]",
+   "detail": "",
+   "dt": 312.03
+  },
+  {
+   "t": "00:59:59",
+   "ts": 1798073999.7346826,
+   "kind": "start",
+   "text": "P0.3 BEWEZEN OP ECHTE WINDOWS: 34 OK / 0 FOUT + beide beelden \u2014 18 van 18 metingen identiek aan Linux \u2014 pauze sinds vorige actie: 2u 13m",
+   "detail": "",
+   "dt": 0.0
+  },
+  {
+   "t": "00:59:59",
+   "ts": 1798073999.7887928,
+   "kind": "note",
+   "text": "MIJLPAAL \u2014 GEBRUIKER HEEFT HET PAKKET GEDRAAID OP ZIJN ECHTE WINDOWS (D:\\codingz\\interstate 26\\I76_POORT_COMPLEET\\I76_POORT\\) EN STUURDE BEIDE RAPPORTEN. UITSLAG: i76_datatest.exe -> 34 OK, 0 FOUT, afsluitcode 0. i76_terrain.exe -> kaart_a01.png + iso_a01.png geschreven, afsluitcode 0. MISSIONS automatisch gevonden. Niets geinstalleerd. EERSTE VOLLEDIGE BEWIJS OP ECHTE WINDOWS. KRITIEKE CONTROLE GEDAAN: 18 van 18 metingen uit zijn Windows-rapport zijn IDENTIEK aan dezelfde code hier op Linux (WREV 8, layout_shift 13, hour 15, far_clip 600, samples 147456, hoogte 27/3200, ring 1536/1536, binnengebied 145924 en 20199, 40 missies, 55358/55358 = 100,0000%, terrein 9 tiles, bbox r76-78 c1-3 -> 384x384, hoogtebereik 27..3200, UITKOMST 34 OK/0 FOUT). Dat bewijst twee dingen tegelijk: onze RE van de 1997-formaten klopt, en onze C++ is platformonafhankelijk. v1.4 GEBOUWD: FNV-1a-controlesom per beeld in het rapport (kaart 384x384 442368 B = 61EC319911244EB7, iso 1400x900 3780000 B = BF2FEDDCC3A3458F) zodat pixel-voor-pixel Windows vs Linux vergeleken kan worden zonder bestanden op te sturen; versienummer gecorrigeerd (rapport zei 1.1, was 1.3). Windows-exe's opnieuw gebouwd (terrain 583.168 B, datatest 550.400 B), PE gecontroleerd (x86-64 PE32+ console), regressie 34 + 21 groen, end-to-end proef in verse map 34 OK/0 FOUT. Drive-map I76 GEBOUWDE EXE vervangen door 1.4. Commit gepusht.",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "01:00:09",
+   "ts": 1798074009.16902,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: MIJLPAAL \u2014 Windows-.exe werkt bewezen op de pc van de gebruiker (v1.4)",
+   "detail": "",
+   "dt": 9.38
   }
  ],
  "counters": {
@@ -3105,10 +3147,25 @@
    "v": 5,
    "max": 5,
    "ts": 1798073687.87745
+  },
+  "Windows-proeven volledig geslaagd (afsluitcode 0)": {
+   "v": 2,
+   "max": 2,
+   "ts": 1798074009.2240264
+  },
+  "Metingen Windows = Linux": {
+   "v": 18,
+   "max": 18,
+   "ts": 1798074009.282991
+  },
+  "Controles groen (data + zfs + windows)": {
+   "v": 55,
+   "max": 55,
+   "ts": 1798074009.3369484
   }
  },
- "updated": "00:54:47",
- "updated_ts": 1798073687.8789783,
+ "updated": "01:00:09",
+ "updated_ts": 1798074009.3387976,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -5019,6 +5076,27 @@
    "kind": "panel",
    "text": "nieuwe weergavevorm: BEWIJSPUNT 2 \u2014 Windows-.exe: door jou getest, crash weg bewezen, compleet pakket (v1.3)",
    "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798073999.7346826,
+   "t": "00:59:59",
+   "kind": "start",
+   "text": "P0.3 BEWEZEN OP ECHTE WINDOWS: 34 OK / 0 FOUT + beide beelden \u2014 18 van 18 metingen identiek aan Linux",
+   "detail": "pauze vooraf 2u 13m"
+  },
+  {
+   "ts": 1798073999.7887928,
+   "t": "00:59:59",
+   "kind": "note",
+   "text": "MIJLPAAL \u2014 GEBRUIKER HEEFT HET PAKKET GEDRAAID OP ZIJN ECHTE WINDOWS (D:\\codingz\\interstate 26\\I76_POORT_COMPLEET\\I76_POORT\\) EN STUURDE BEIDE RAPPORTEN. UITSLAG: i76_datatest.exe -> 34 OK, 0 FOUT, afsluitcode 0. i76_terrain.exe -> kaart_a01.png + iso_a01.png geschreven, afsluitcode 0. MISSIONS automatisch gevonden. Niets geinstalleerd. EERSTE VOLLEDIGE BEWIJS OP ECHTE WINDOWS. KRITIEKE CONTROLE GEDAAN: 18 van 18 metingen uit zijn Windows-rapport zijn IDENTIEK aan dezelfde code hier op Linux (WREV 8, layout_shift 13, hour 15, far_clip 600, samples 147456, hoogte 27/3200, ring 1536/1536, binnengebied 145924 en 20199, 40 missies, 55358/55358 = 100,0000%, terrein 9 tiles, bbox r76-78 c1-3 -> 384x384, hoogtebereik 27..3200, UITKOMST 34 OK/0 FOUT). Dat bewijst twee dingen tegelijk: onze RE van de 1997-formaten klopt, en onze C++ is platformonafhankelijk. v1.4 GEBOUWD: FNV-1a-controlesom per beeld in het rapport (kaart 384x384 442368 B = 61EC319911244EB7, iso 1400x900 3780000 B = BF2FEDDCC3A3458F) zodat pixel-voor-pixel Windows vs Linux vergeleken kan worden zonder bestanden op te sturen; versienummer gecorrigeerd (rapport zei 1.1, was 1.3). Windows-exe's opnieuw gebouwd (terrain 583.168 B, datatest 550.400 B), PE gecontroleerd (x86-64 PE32+ console), regressie 34 + 21 groen, end-to-end proef in verse map 34 OK/0 FOUT. Drive-map I76 GEBOUWDE EXE vervangen door 1.4. Commit gepusht.",
+   "detail": ""
+  },
+  {
+   "ts": 1798074009.16902,
+   "t": "01:00:09",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: MIJLPAAL \u2014 Windows-.exe werkt bewezen op de pc van de gebruiker (v1.4)",
+   "detail": "live toegevoegd, direct zichtbaar"
   }
  ],
  "panels": [
@@ -5243,6 +5321,17 @@
    "ts": 1798073687.7059946,
    "t": "00:54:47",
    "html": ""
+  },
+  {
+   "id": "p-mijlpaal---windows--exe-werkt-bewezen-op",
+   "title": "MIJLPAAL \u2014 Windows-.exe werkt bewezen op de pc van de gebruiker (v1.4)",
+   "type": "custom",
+   "data": null,
+   "span": 2,
+   "order": 1,
+   "ts": 1798074009.170484,
+   "t": "01:00:09",
+   "html": ""
   }
  ],
  "processes": [
@@ -5266,8 +5355,8 @@
   }
  ],
  "beat": {
-  "seq": 127,
-  "ts": 1798073687.8845158
+  "seq": 133,
+  "ts": 1798074009.3452075
  },
  "action_seq": 32
 }
