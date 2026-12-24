@@ -3241,6 +3241,86 @@
    "text": "COCKPIT GEREPAREERD (3 echte fouten van mij, door de gebruiker gemeld): (1) OVERLAPPENDE PANELEN \u2014 er stonden 16 panelen in een te klein vak met bijna allemaal order 1 of 2 en overflow:hidden, waardoor ze over elkaar heen schoven en afgekapt werden. Nu opgeruimd naar 6 panelen, elk met een eigen uniek ordernummer (1 t/m 6) in een vast 2-koloms raster, plus extra hoogte voor het panelenvak. (2) GEEN COUNTS \u2014 dit was een echte bug: renderStats() toonde 12 eigen berekende waarden maar de 47 tellers die ik via st.py counter in status.json schreef werden NERGENS op het scherm getoond. Nu worden ze w\u00e9l getoond als tegels met balk, nieuwste eerst, 12 in beeld met vermelding '+N oudere'. (3) GEEN BUILD-VOORTGANG \u2014 het proces wees naar /tmp/godot-build.log (de oude, stilstaande build) in plaats van /tmp/godot-build3.log (de lopende). Daardoor stond er 'regels 0'. Nu leest de server het juiste bestand uit. DAARNAST TOEGEVOEGD: een LIVE BUILD-PANEEL (type build) dat rechtstreeks uit de procesgegevens leest en 4x per seconde ververst, met echte voortgangsbalk, percentage, objecten/van, per-minuut-tempo, resterende tijd en 14 verse logregels. PLUS een losse bewaker (/tmp/build_watch.py) die elke 5 seconden de echte buildcijfers in de cockpit zet, zodat het scherm nooit meer stilstaat, ook niet als de agent even niets doet.",
    "detail": "",
    "dt": 74.93
+  },
+  {
+   "t": "02:28:20",
+   "ts": 1798079300.68605,
+   "kind": "note",
+   "text": "ONDERTUSSEN (P0.4-voorbereiding, licht werk terwijl de Godot-build draait): A01 omgezet naar een kant-en-klare Godot-wereld. Nieuw programma poort/render/a01_export.cpp leest A01.MSN + A01.TER met onze eigen, op Windows bewezen data-laag en schrijft 4 bestanden weg die GDScript rechtstreeks kan inlezen: a01_wereld.json + a01_hoogte.bin (294912 B) + a01_oppervlak.bin (147456 B) + a01_vlag.bin (147456 B). UITKOMST: WREV 8, uur 15, far_clip 600, 107 objecten; ZMAP 9 gevulde cellen (kol 1-3, rij 76-78) -> 384x384 samples = 1920x1920 meter; hoogtebereik 27..3200 tienden van een meter (2,7..320 m). VERSCHIL UITGEZOCHT EN VERKLAARD: mijn export meldde 14,74% onbegaan terwijl de gebruiker op Windows 13,84% mat. Nagerekend en het is GEEN fout: 13,84% = alleen het binnengebied zonder de rand (20199/145924), 14,74% = de hele kaart inclusief de rand (21731/147456) en die rand is 100% impassable. Mijn export reproduceert beide onderliggende getallen EXACT: 145924+1532=147456 en 20199+1532=21731 (de test telt de ring met 4 dubbeltelde hoeken als 1536, uniek zijn het er 1532). De test draait nog steeds 34 OK / 0 FOUT.",
+   "detail": "",
+   "dt": 310.04
+  },
+  {
+   "t": "02:38:57",
+   "ts": 1798079937.027635,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: P0.2 + P0.4 BEWEZEN \u2014 Godot rendert, en missie A01 staat in beeld",
+   "detail": "",
+   "dt": 636.34
+  },
+  {
+   "t": "02:38:57",
+   "ts": 1798079937.0807798,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-p0-2-doorbraak---echte-pixels-gerenderd-",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "02:38:57",
+   "ts": 1798079937.1353517,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-build-live",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "02:38:57",
+   "ts": 1798079937.188825,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-poort-p0---controles-groen",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "02:38:57",
+   "ts": 1798079937.2413814,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-1997-data---bewezen-cijfers",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "02:38:57",
+   "ts": 1798079937.290755,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-open-bewijspunten-poort",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "02:38:57",
+   "ts": 1798079937.339949,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-volgende-poortstappen--echte-volgorde-",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "02:38:57",
+   "ts": 1798079937.6079092,
+   "kind": "note",
+   "text": "P0.2 EN P0.4 ALLEBEWIJS BEWEZEN. (1) GODOT RENDERT: de eigen build meldt 'OpenGL API 4.5 (Compatibility Profile) Mesa 23.1.4 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 17.0.6, 256 bits)' en tekende een rode doos, groene bol en grijze vloer met licht en schaduw. 1166 rode + 593 groene + 26843 grijze pixels, 0 doorzichtig. Bewijsbeeld: poort/render/voorbeeld/godot_render_bewijs.png. (2) A01 STAAT IN BEELD: het echte terrein uit A01.TER, 384x384 samples = 1920x1920 meter, hoogte 2,7..320 meter, 72962 driehoeken, 158 kleurtinten. Groen=gras, rood=impassable-vlag (bit 12, precies onze RE-ontdekking nu zichtbaar), wit=weg. Bewijsbeeld: poort/render/voorbeeld/a01_in_beeld.png. VIJF BLOKKADES OPGELOST: (a) Godot gebouwd zonder opengl3=yes -> GLES3_ENABLED ontbrak; (b) geen GL-context zonder X11/EGL -> libOSMesa.so.8 uit PyPI-wheel lavavu-osmesa 1.9.10, alles via dlopen, ldd toont alleen libm+libc; (c) window_get_size() gaf leeg -> viewport bleef 64x64; (d) window_can_draw() false + can_any_window_draw() false + WINDOW_MODE_MINIMIZED -> nooit een frame getekend; (e) mijn eigen a01_export kapte de JSON af op 4096 bytes -> Unterminated string. EERLIJK: kleuren zijn nog mijn eigen palet, niet de originele 1997-texturen; en getekend met stap 2 (halve resolutie) vandaar de kartelrandjes.",
+   "detail": "",
+   "dt": 0.27
+  },
+  {
+   "t": "02:39:11",
+   "ts": 1798079951.5050929,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: Volgende stappen",
+   "detail": "",
+   "dt": 13.9
   }
  ],
  "counters": {
@@ -3471,10 +3551,40 @@
    "v": 3,
    "max": 3,
    "ts": 1798078990.5611298
+  },
+  "A01 ge\u00ebxporteerd naar Godot-formaat": {
+   "v": 1,
+   "max": 1,
+   "ts": 1798079300.4380717
+  },
+  "Metingen die ik heb nagerekend en kloppen": {
+   "v": 2,
+   "max": 2,
+   "ts": 1798079300.5740094
+  },
+  "P0.2 \u2014 Godot rendert echte pixels": {
+   "v": 1,
+   "max": 1,
+   "ts": 1798079937.390846
+  },
+  "P0.4 \u2014 A01 in beeld": {
+   "v": 1,
+   "max": 1,
+   "ts": 1798079937.4445953
+  },
+  "Blokkades in Godot opgelost": {
+   "v": 4,
+   "max": 4,
+   "ts": 1798079937.4934878
+  },
+  "Missiespeelbare stap verder": {
+   "v": 2,
+   "max": 2,
+   "ts": 1798079937.5507376
   }
  },
- "updated": "02:23:17",
- "updated_ts": 1798078997.564241,
+ "updated": "02:39:11",
+ "updated_ts": 1798079951.5066023,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -5483,138 +5593,58 @@
    "kind": "note",
    "text": "COCKPIT GEREPAREERD (3 echte fouten van mij, door de gebruiker gemeld): (1) OVERLAPPENDE PANELEN \u2014 er stonden 16 panelen in een te klein vak met bijna allemaal order 1 of 2 en overflow:hidden, waardoor ze over elkaar heen schoven en afgekapt werden. Nu opgeruimd naar 6 panelen, elk met een eigen uniek ordernummer (1 t/m 6) in een vast 2-koloms raster, plus extra hoogte voor het panelenvak. (2) GEEN COUNTS \u2014 dit was een echte bug: renderStats() toonde 12 eigen berekende waarden maar de 47 tellers die ik via st.py counter in status.json schreef werden NERGENS op het scherm getoond. Nu worden ze w\u00e9l getoond als tegels met balk, nieuwste eerst, 12 in beeld met vermelding '+N oudere'. (3) GEEN BUILD-VOORTGANG \u2014 het proces wees naar /tmp/godot-build.log (de oude, stilstaande build) in plaats van /tmp/godot-build3.log (de lopende). Daardoor stond er 'regels 0'. Nu leest de server het juiste bestand uit. DAARNAST TOEGEVOEGD: een LIVE BUILD-PANEEL (type build) dat rechtstreeks uit de procesgegevens leest en 4x per seconde ververst, met echte voortgangsbalk, percentage, objecten/van, per-minuut-tempo, resterende tijd en 14 verse logregels. PLUS een losse bewaker (/tmp/build_watch.py) die elke 5 seconden de echte buildcijfers in de cockpit zet, zodat het scherm nooit meer stilstaat, ook niet als de agent even niets doet.",
    "detail": ""
+  },
+  {
+   "ts": 1798079300.68605,
+   "t": "02:28:20",
+   "kind": "note",
+   "text": "ONDERTUSSEN (P0.4-voorbereiding, licht werk terwijl de Godot-build draait): A01 omgezet naar een kant-en-klare Godot-wereld. Nieuw programma poort/render/a01_export.cpp leest A01.MSN + A01.TER met onze eigen, op Windows bewezen data-laag en schrijft 4 bestanden weg die GDScript rechtstreeks kan inlezen: a01_wereld.json + a01_hoogte.bin (294912 B) + a01_oppervlak.bin (147456 B) + a01_vlag.bin (147456 B). UITKOMST: WREV 8, uur 15, far_clip 600, 107 objecten; ZMAP 9 gevulde cellen (kol 1-3, rij 76-78) -> 384x384 samples = 1920x1920 meter; hoogtebereik 27..3200 tienden van een meter (2,7..320 m). VERSCHIL UITGEZOCHT EN VERKLAARD: mijn export meldde 14,74% onbegaan terwijl de gebruiker op Windows 13,84% mat. Nagerekend en het is GEEN fout: 13,84% = alleen het binnengebied zonder de rand (20199/145924), 14,74% = de hele kaart inclusief de rand (21731/147456) en die rand is 100% impassable. Mijn export reproduceert beide onderliggende getallen EXACT: 145924+1532=147456 en 20199+1532=21731 (de test telt de ring met 4 dubbeltelde hoeken als 1536, uniek zijn het er 1532). De test draait nog steeds 34 OK / 0 FOUT.",
+   "detail": ""
+  },
+  {
+   "ts": 1798079937.027635,
+   "t": "02:38:57",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: P0.2 + P0.4 BEWEZEN \u2014 Godot rendert, en missie A01 staat in beeld",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798079937.6079092,
+   "t": "02:38:57",
+   "kind": "note",
+   "text": "P0.2 EN P0.4 ALLEBEWIJS BEWEZEN. (1) GODOT RENDERT: de eigen build meldt 'OpenGL API 4.5 (Compatibility Profile) Mesa 23.1.4 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 17.0.6, 256 bits)' en tekende een rode doos, groene bol en grijze vloer met licht en schaduw. 1166 rode + 593 groene + 26843 grijze pixels, 0 doorzichtig. Bewijsbeeld: poort/render/voorbeeld/godot_render_bewijs.png. (2) A01 STAAT IN BEELD: het echte terrein uit A01.TER, 384x384 samples = 1920x1920 meter, hoogte 2,7..320 meter, 72962 driehoeken, 158 kleurtinten. Groen=gras, rood=impassable-vlag (bit 12, precies onze RE-ontdekking nu zichtbaar), wit=weg. Bewijsbeeld: poort/render/voorbeeld/a01_in_beeld.png. VIJF BLOKKADES OPGELOST: (a) Godot gebouwd zonder opengl3=yes -> GLES3_ENABLED ontbrak; (b) geen GL-context zonder X11/EGL -> libOSMesa.so.8 uit PyPI-wheel lavavu-osmesa 1.9.10, alles via dlopen, ldd toont alleen libm+libc; (c) window_get_size() gaf leeg -> viewport bleef 64x64; (d) window_can_draw() false + can_any_window_draw() false + WINDOW_MODE_MINIMIZED -> nooit een frame getekend; (e) mijn eigen a01_export kapte de JSON af op 4096 bytes -> Unterminated string. EERLIJK: kleuren zijn nog mijn eigen palet, niet de originele 1997-texturen; en getekend met stap 2 (halve resolutie) vandaar de kartelrandjes.",
+   "detail": ""
+  },
+  {
+   "ts": 1798079951.5050929,
+   "t": "02:39:11",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: Volgende stappen",
+   "detail": "live toegevoegd, direct zichtbaar"
   }
  ],
  "panels": [
   {
-   "id": "p-poort-p0---controles-groen",
-   "title": "Poort P0 \u2014 controles groen",
-   "type": "bars",
-   "data": [
-    {
-     "name": "data-laag (missie+terrein)",
-     "done": 34,
-     "total": 34
-    },
-    {
-     "name": "ZFS-archief",
-     "done": 21,
-     "total": 21
-    },
-    {
-     "name": "Godot-build",
-     "done": 1505,
-     "total": 2088
-    }
-   ],
-   "span": 1,
-   "order": 3,
-   "ts": 1798069972.089396,
-   "t": "23:52:52"
-  },
-  {
-   "id": "p-1997-data---bewezen-cijfers",
-   "title": "1997-data \u2014 bewezen cijfers",
-   "type": "kv",
-   "data": {
-    "missies WREV 8": "40 / 40",
-    "far_clip 600": "40 / 40",
-    "ring impassable": "55.358 / 55.358 = 100%",
-    "binnengebied impassable": "1.124.274 / 14.318.737 = 7,85%",
-    "A01 hoogtebereik": "27 .. 3200 (tienden m)",
-    "ZFS entries ongecomprimeerd": "3847 / 3847"
-   },
-   "span": 1,
-   "order": 4,
-   "ts": 1798070260.694296,
-   "t": "23:57:40"
-  },
-  {
-   "id": "p-open-bewijspunten-poort",
-   "title": "Open bewijspunten poort",
-   "type": "checklist",
-   "data": [
-    {
-     "text": "Kan Godot hier pixels renderen?",
-     "status": "bezig"
-    },
-    {
-     "text": "Kan ik hier een Windows-.exe maken?",
-     "status": "open"
-    },
-    {
-     "text": "Data-laag reproduceert 1997-bestanden",
-     "done": true
-    },
-    {
-     "text": "Terrein renderen uit echte bestanden",
-     "done": true
-    },
-    {
-     "text": "Alles zelf draaien in deze omgeving",
-     "done": true
-    }
-   ],
-   "span": 1,
-   "order": 5,
-   "ts": 1798070260.7426975,
-   "t": "23:57:40"
-  },
-  {
-   "id": "p-volgende-poortstappen--echte-volgorde-",
-   "title": "Volgende poortstappen (echte volgorde)",
-   "type": "timeline",
-   "data": [
-    {
-     "t": "nu",
-     "text": "P0.1 Godot-build afmaken \u2014 loopt, 2097 objecten"
-    },
-    {
-     "t": "daarna",
-     "text": "P0.2 bewijzen dat Godot hier pixels kan renderen"
-    },
-    {
-     "t": "daarna",
-     "text": "P0.3 bewijzen dat ik hier een Windows-.exe kan maken"
-    },
-    {
-     "t": "daarna",
-     "text": "P0.4 A01 in beeld in de engine"
-    },
-    {
-     "t": "dan",
-     "text": "P1 rijden \u2192 P2 vechten \u2192 P3 missie A01 af"
-    },
-    {
-     "t": "dan",
-     "text": "P4 modern gemak + 4K \u2192 P5 oplevering"
-    }
-   ],
-   "span": 1,
-   "order": 6,
-   "ts": 1798070589.9005675,
-   "t": "00:03:09"
-  },
-  {
-   "id": "p-p0-2-doorbraak---echte-pixels-gerenderd-",
-   "title": "P0.2 DOORBRAAK \u2014 echte pixels gerenderd (llvmpipe OpenGL 4.5)",
+   "id": "p-p0-2---p0-4-bewezen---godot-rendert--en-",
+   "title": "P0.2 + P0.4 BEWEZEN \u2014 Godot rendert, en missie A01 staat in beeld",
    "type": "custom",
    "data": null,
    "span": 2,
    "order": 1,
-   "ts": 1798075579.7209308,
-   "t": "01:26:19",
+   "ts": 1798079937.0291307,
+   "t": "02:38:57",
    "html": ""
   },
   {
-   "id": "p-build-live",
-   "title": "P0.2 \u2014 GODOT-BUILD LIVE (ververst 4\u00d7 per seconde)",
-   "type": "build",
+   "id": "p-volgende-stappen",
+   "title": "Volgende stappen",
+   "type": "custom",
    "data": null,
-   "span": 2,
+   "span": 1,
    "order": 2,
-   "ts": 1798078915.725782,
-   "t": "02:21:55"
+   "ts": 1798079951.5065777,
+   "t": "02:39:11",
+   "html": ""
   }
  ],
  "processes": [
@@ -5624,26 +5654,26 @@
    "cmd": "scons platform=linuxbsd target=editor x11=no vulkan=no -j2",
    "log": "/tmp/godot-build3.log",
    "started_ts": 1798069988.9910727,
-   "alive": true,
-   "ended_ts": null,
+   "alive": false,
+   "ended_ts": 1798079320.7846704,
    "exit": null,
    "metrics": {
-    "objecten": 1907,
+    "objecten": 958,
     "van": 2088,
-    "totaal_op_schijf": 2235,
-    "compilers": 2,
-    "logregels": 803,
+    "totaal_op_schijf": 2463,
+    "compilers": 0,
+    "logregels": 1045,
     "per_minuut": 0.0,
     "resteert_s": 0
    },
    "out_tail": [],
    "log_bytes": 0,
-   "ts": 1798078997.562744
+   "ts": 1798079950.312806
   }
  ],
  "beat": {
-  "seq": 190,
-  "ts": 1798078997.577818
+  "seq": 385,
+  "ts": 1798079951.5124261
  },
  "action_seq": 32
 }
