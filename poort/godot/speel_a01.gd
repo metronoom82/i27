@@ -45,6 +45,8 @@ var object_json_cache = {}
 var object_textuur_cache = {}
 var object_sjabloon_cache = {}
 var object_kleur_cache = {}
+var auto_tex_data = {}                # auto_tex.json: materialen + TMT-toewijzing
+var auto_tex_cache = {}               # gerenderde autotexturen
 var lichtniveau = 8   # GEMETEN beste balans: textuur 2,09, warme zandkleur (was 4, veel te licht en flets)
 
 var wereld: Node3D
@@ -157,6 +159,12 @@ func lees_alles():
 		for b in vlag:
 			if b == 1: nteller += 1
 		print("  P1: %d impassable-vlag-cellen en %d bots-kisten uit de echte modellen geladen" % [nteller, bots_kisten.size()])
+	# auto-texturen (piranha + goon) met de TMT-toewijzing uit de 23 TMT-tabellen
+	var af2 = FileAccess.open("res://auto_tex.json", FileAccess.READ)
+	if af2:
+		auto_tex_data = JSON.parse_string(af2.get_as_text()); af2.close()
+		print("  auto-texturen: %d vqm geladen, toewijzing voor %d Piranha- en %d GO-onderdelen" %
+			[auto_tex_data["materialen"].size(), auto_tex_data["toewijzing"].size(), auto_tex_data["toewijzing_vgoon1"].size()])
 	for o in d["oppervlakten"]:
 		oppervlakten.append({"grip": float(o["grip"]), "rolling": float(o["rolling"]),
 			"bump": float(o["bump"]), "schade": int(o["schade"])})
@@ -228,6 +236,49 @@ func object_kleur(r, g, b):
 		c = rgb_naar_verlicht(r, g, b)
 	object_kleur_cache[k] = c
 	return c
+
+func auto_tex(naam):
+	# autotextuur uit auto_tex.json -> ImageTexture via het level-palet; ZELFDE bewezen
+	# dither-decodering als object_textuur (CBK-item = 4x4 patroon van paletindices).
+	# De toewijzing noemt "pp11ftf1.vqm", de materialen-sleutels staan zonder suffix.
+	if naam == "": return null
+	if naam.length() > 4 and naam.substr(naam.length()-4) == ".vqm":
+		naam = naam.substr(0, naam.length()-4)
+	if auto_tex_cache.has(naam): return auto_tex_cache[naam]
+	if not auto_tex_data.has("materialen") or not auto_tex_data["materialen"].has(naam): return null
+	var m = auto_tex_data["materialen"][naam]
+	var w = int(m["w"]); var h = int(m["h"])
+	var pw = int(ceil(w / 4.0)) * 4
+	var ph = int(ceil(h / 4.0)) * 4
+	var idxs = m["indices"]
+	var img = Image.create(pw, ph, false, Image.FORMAT_RGB8)
+	var i = 0
+	for y in range(ph):
+		for x in range(pw):
+			img.set_pixel(x, y, kleur(int(idxs[i])))
+			i += 1
+	var tex = ImageTexture.create_from_image(img)
+	auto_tex_cache[naam] = tex
+	return tex
+
+func auto_mat(onderdeel, code):
+	# tex-code ("V1 FT FT") -> vqm via de echte TMT-tabellen -> materiaal met albedo-texture.
+	# GEEN vertexkleur op getextureerde vlakken: de dither-shading zit al IN de textuur
+	# (twee keer schaduw was de oude fout van het terrein).
+	if not auto_tex_data.has("toewijzing"): return null
+	var toew = null
+	if auto_tex_data["toewijzing"].has(onderdeel):
+		toew = auto_tex_data["toewijzing"][onderdeel]
+	elif auto_tex_data.has("toewijzing_vgoon1") and auto_tex_data["toewijzing_vgoon1"].has(onderdeel):
+		toew = auto_tex_data["toewijzing_vgoon1"][onderdeel]
+	if toew == null or not toew.has(code): return null
+	var tex = auto_tex(str(toew[code]))
+	if tex == null: return null
+	var smat = StandardMaterial3D.new()
+	smat.albedo_texture = tex
+	smat.roughness = 0.55; smat.metallic = 0.1
+	smat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return smat
 
 func object_textuur(matnaam, matinfo):
 	# GEKRAAKT en met beeld bewezen (24-12): elk .vqm-woord wijst een 4x4-blok aan in het
@@ -626,7 +677,9 @@ func piranha_lijf_in(ouder) -> float:
 		if not bool(o["heeft_positie"]): continue
 		var pos = o["positie"]
 		var px = float(pos[0]); var py = float(pos[1]); var pz = float(pos[2])
-		var verts = PackedVector3Array(); var norms = PackedVector3Array(); var kl = PackedColorArray()
+		# vlakken groeperen per TEXTUUR (via de echte TMT-toewijzing); zonder textuur ->
+		# de oude per-vlak RGB-kleuren
+		var groepen = {}
 		for vk in vlakken:
 			var rgb = vk["rgb"]
 			var r = int(rgb[0]); var g = int(rgb[1]); var b = int(rgb[2])
@@ -635,7 +688,15 @@ func piranha_lijf_in(ouder) -> float:
 				c = kleur_verlicht(253, lichtniveau)
 			else:
 				c = rgb_naar_verlicht(r, g, b)
-			var ps = []
+			var code = str(vk["tex"]) if vk.has("tex") else str(vk.get("mat", ""))
+			var smat = auto_mat(str(o["naam"]), code)
+			var gnaam = "_"
+			if smat != null: gnaam = code
+			if not groepen.has(gnaam):
+				groepen[gnaam] = {"verts": PackedVector3Array(), "norms": PackedVector3Array(),
+					"kl": PackedColorArray(), "uvs": PackedVector2Array()}
+			var gr2 = groepen[gnaam]
+			var ps = []; var uvs2 = []
 			var goed = true
 			for hh in vk["punten"]:
 				var i = int(hh["idx"])
@@ -645,6 +706,7 @@ func piranha_lijf_in(ouder) -> float:
 				var y = float(p[1]) + py
 				var z = float(p[2]) + pz
 				ps.append(Vector3(x, y, z))
+				uvs2.append(Vector2(float(hh["u"]), float(hh["v"])))
 				if y < laagste:
 					laagste = y
 			if not goed or ps.size() < 3: continue
@@ -654,19 +716,38 @@ func piranha_lijf_in(ouder) -> float:
 			else:
 				n = Vector3.UP
 			for k in range(1, ps.size()-1):
-				verts.append(ps[0]); verts.append(ps[k]); verts.append(ps[k+1])
-				norms.append(n); norms.append(n); norms.append(n)
-				kl.append(c); kl.append(c); kl.append(c)
-		if verts.size() == 0: continue
-		var arrays = []; arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = verts; arrays[Mesh.ARRAY_NORMAL] = norms; arrays[Mesh.ARRAY_COLOR] = kl
-		var mesh = ArrayMesh.new(); mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+				gr2["verts"].append(ps[0]); gr2["verts"].append(ps[k]); gr2["verts"].append(ps[k+1])
+				gr2["norms"].append(n); gr2["norms"].append(n); gr2["norms"].append(n)
+				gr2["kl"].append(c); gr2["kl"].append(c); gr2["kl"].append(c)
+				gr2["uvs"].append(uvs2[0]); gr2["uvs"].append(uvs2[k]); gr2["uvs"].append(uvs2[k+1])
+		if groepen.is_empty(): continue
+		var mesh = ArrayMesh.new()
+		var surf = 0
+		for gnaam in groepen:
+			var gr2 = groepen[gnaam]
+			if gr2["verts"].size() == 0: continue
+			var arrays = []; arrays.resize(Mesh.ARRAY_MAX)
+			arrays[Mesh.ARRAY_VERTEX] = gr2["verts"]; arrays[Mesh.ARRAY_NORMAL] = gr2["norms"]
+			arrays[Mesh.ARRAY_COLOR] = gr2["kl"]; arrays[Mesh.ARRAY_TEX_UV] = gr2["uvs"]
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			if gnaam != "_":
+				# getextureerd: albedo-texture uit de echte .vqm, geen vertexkleur
+				var smat2 = auto_mat(str(o["naam"]), gnaam)
+				if smat2 != null: mesh.surface_set_material(surf, smat2)
+				else:
+					var smat3 = StandardMaterial3D.new()
+					smat3.vertex_color_use_as_albedo = true
+					smat3.roughness = 0.5; smat3.metallic = 0.15
+					smat3.cull_mode = BaseMaterial3D.CULL_DISABLED
+					mesh.surface_set_material(surf, smat3)
+			else:
+				var smat4 = StandardMaterial3D.new()
+				smat4.vertex_color_use_as_albedo = true
+				smat4.roughness = 0.5; smat4.metallic = 0.15
+				smat4.cull_mode = BaseMaterial3D.CULL_DISABLED
+				mesh.surface_set_material(surf, smat4)
+			surf += 1
 		var mi = MeshInstance3D.new(); mi.mesh = mesh
-		var smat = StandardMaterial3D.new()
-		smat.vertex_color_use_as_albedo = true
-		smat.roughness = 0.5; smat.metallic = 0.15
-		smat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		mi.material_override = smat
 		ouder.add_child(mi)
 		n_onderdelen += 1
 	print("  echte Piranha gebouwd: %d onderdelen op echte plek, laagste punt %.3f m" % [n_onderdelen, laagste])
@@ -689,7 +770,8 @@ func vgoon_lijf_in(ouder) -> float:
 		if not bool(o["heeft_positie"]): continue
 		var pos = o["positie"]
 		var px = float(pos[0]); var py = float(pos[1]); var pz = float(pos[2])
-		var verts = PackedVector3Array(); var norms = PackedVector3Array(); var kl = PackedColorArray()
+		# zelfde textuur-groepering als de Piranha; punten-sleutel is "pt" met [idx,u,v]
+		var groepen = {}
 		for vk in vlakken:
 			var rgb = vk["rgb"]
 			var r = int(rgb[0]); var g = int(rgb[1]); var b = int(rgb[2])
@@ -698,7 +780,15 @@ func vgoon_lijf_in(ouder) -> float:
 				c = kleur_verlicht(253, lichtniveau)
 			else:
 				c = rgb_naar_verlicht(r, g, b)
-			var ps = []
+			var code = str(vk.get("mat", ""))
+			var smat = auto_mat(str(o["naam"]), code)
+			var gnaam = "_"
+			if smat != null: gnaam = code
+			if not groepen.has(gnaam):
+				groepen[gnaam] = {"verts": PackedVector3Array(), "norms": PackedVector3Array(),
+					"kl": PackedColorArray(), "uvs": PackedVector2Array()}
+			var gr2 = groepen[gnaam]
+			var ps = []; var uvs2 = []
 			var goed = true
 			for hh in vk["pt"]:
 				var i = int(hh[0])
@@ -708,6 +798,7 @@ func vgoon_lijf_in(ouder) -> float:
 				var y = float(q[1]) + py
 				var z = float(q[2]) + pz
 				ps.append(Vector3(x, y, z))
+				uvs2.append(Vector2(float(hh[1]), float(hh[2])))
 				if y < laagste:
 					laagste = y
 			if not goed or ps.size() < 3: continue
@@ -717,19 +808,32 @@ func vgoon_lijf_in(ouder) -> float:
 			else:
 				n = Vector3.UP
 			for k in range(1, ps.size()-1):
-				verts.append(ps[0]); verts.append(ps[k]); verts.append(ps[k+1])
-				norms.append(n); norms.append(n); norms.append(n)
-				kl.append(c); kl.append(c); kl.append(c)
-		if verts.size() == 0: continue
-		var arrays = []; arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = verts; arrays[Mesh.ARRAY_NORMAL] = norms; arrays[Mesh.ARRAY_COLOR] = kl
-		var mesh = ArrayMesh.new(); mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+				gr2["verts"].append(ps[0]); gr2["verts"].append(ps[k]); gr2["verts"].append(ps[k+1])
+				gr2["norms"].append(n); gr2["norms"].append(n); gr2["norms"].append(n)
+				gr2["kl"].append(c); gr2["kl"].append(c); gr2["kl"].append(c)
+				gr2["uvs"].append(uvs2[0]); gr2["uvs"].append(uvs2[k]); gr2["uvs"].append(uvs2[k+1])
+		if groepen.is_empty(): continue
+		var mesh = ArrayMesh.new()
+		var surf = 0
+		for gnaam in groepen:
+			var gr2 = groepen[gnaam]
+			if gr2["verts"].size() == 0: continue
+			var arrays = []; arrays.resize(Mesh.ARRAY_MAX)
+			arrays[Mesh.ARRAY_VERTEX] = gr2["verts"]; arrays[Mesh.ARRAY_NORMAL] = gr2["norms"]
+			arrays[Mesh.ARRAY_COLOR] = gr2["kl"]; arrays[Mesh.ARRAY_TEX_UV] = gr2["uvs"]
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			var smat4 = StandardMaterial3D.new()
+			smat4.vertex_color_use_as_albedo = true
+			smat4.roughness = 0.5; smat4.metallic = 0.15
+			smat4.cull_mode = BaseMaterial3D.CULL_DISABLED
+			if gnaam != "_":
+				var smat2 = auto_mat(str(o["naam"]), gnaam)
+				if smat2 != null: mesh.surface_set_material(surf, smat2)
+				else: mesh.surface_set_material(surf, smat4)
+			else:
+				mesh.surface_set_material(surf, smat4)
+			surf += 1
 		var mi = MeshInstance3D.new(); mi.mesh = mesh
-		var smat = StandardMaterial3D.new()
-		smat.vertex_color_use_as_albedo = true
-		smat.roughness = 0.5; smat.metallic = 0.15
-		smat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		mi.material_override = smat
 		ouder.add_child(mi)
 		n_onderdelen += 1
 	print("  echte geparkeerde auto gebouwd: %d onderdelen op echte plek, laagste punt %.3f m" % [n_onderdelen, laagste])
