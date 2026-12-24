@@ -32,7 +32,7 @@
 
   /* ---------- hoofdindeling: alles past op één scherm ---------- */
   main{display:grid;gap:.6vh;grid-template-columns:1.05fr 1.25fr 1.15fr;
-    grid-template-rows:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.82fr);min-height:0}
+    grid-template-rows:minmax(0,1.02fr) minmax(0,1.28fr) minmax(0,.72fr);min-height:0}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:.7em;padding:.6em .75em;
     display:flex;flex-direction:column;min-height:0;overflow:hidden}
   .card>h2{font-size:.72em;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);
@@ -81,15 +81,36 @@
   .proc .pn{font-weight:650;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .proc .pd{margin-left:auto;color:var(--amber);white-space:nowrap}
   .pout{font-size:.78em;color:#9fb3d0;background:#060c17;border:1px solid var(--line2);border-radius:.35em;
-    padding:.3em .4em;margin-top:.3em;white-space:pre;overflow:hidden;max-height:6.2em;line-height:1.32}
+    padding:.3em .4em;margin-top:.3em;white-space:pre;overflow:hidden;max-height:9.5em;line-height:1.32}
   .pout .ln{color:#7f97b8}.pout .ln:last-child{color:#dbeafe}
   .pmet{display:flex;gap:.4em;flex-wrap:wrap;margin-top:.3em}
+  .pb{margin-top:.35em}
+  .pb .pbtop{display:flex;justify-content:space-between;font-size:.82em;color:var(--muted);margin-bottom:.15em}
+  .pb .pbtop b{color:var(--cyan)}
+  .pb .pbtop b.ok{color:var(--green)}
+  .cyn{color:var(--cyan)}
   .mchip{background:#0e1a2e;border:1px solid var(--line2);border-radius:.35em;padding:.1em .4em;font-size:.78em;color:var(--muted)}
   .mchip b{color:var(--cyan)}
 
   /* panelen (uitbreidbaar) */
-  #panels{display:grid;gap:.4em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));align-content:start;min-height:0;overflow:hidden}
-  .pnl{background:var(--panel2);border:1px solid var(--line2);border-radius:.5em;padding:.4em .5em;min-width:0;overflow:hidden}
+  /* VAST raster: 2 kolommen, elke paneel een eigen plek, NOOIT overlappend.
+     Vroeger stond hier auto-fit met 16 panelen in een te klein vak -> overlap en afgekapte tekst. */
+  #panels{display:grid;gap:.4em;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:minmax(0,max-content);align-content:start;min-height:0;overflow:hidden}
+  .pnl{background:var(--panel2);border:1px solid var(--line2);border-radius:.5em;padding:.35em .5em;
+    min-width:0;overflow:hidden;display:flex;flex-direction:column}
+  .pnl h3{display:flex;justify-content:space-between;gap:.4em;font-size:.82em;font-weight:700;
+    color:#cfe3ff;margin-bottom:.25em;flex:none}
+  .pnl h3 .pts{font-weight:400;color:var(--dim);font-size:.85em;white-space:nowrap}
+  .pnl .body{min-height:0;overflow:hidden;font-size:.82em}
+  .pnl .kvlist{display:grid;grid-template-columns:auto 1fr;gap:.05em .5em;font-size:.9em}
+  .pnl .kvlist .k{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pnl .kvlist .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pnl .progline{display:flex;justify-content:space-between;gap:.4em;font-size:.88em}
+  .pnl .chk{display:flex;gap:.4em;align-items:baseline;font-size:.88em}
+  .pnl .bx{flex:none}
+  .pnl .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.4em,1fr));gap:.2em}
+  .pnl .stat .v{font-size:.9em}.pnl .stat .l{font-size:.6em}
   .pnl h3{font-size:.78em;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3em;
     display:flex;gap:.4em;align-items:baseline}
   .pnl h3 .pts{margin-left:auto;color:var(--dim);font-weight:400;letter-spacing:0;text-transform:none;font-size:.9em}
@@ -118,7 +139,21 @@
   .bar2{height:.42em;background:#060c17;border:1px solid var(--line2);border-radius:.3em;overflow:hidden;margin-top:.12em}
   .bar2>i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,var(--cyan));transition:width .3s linear}
   .bar2>i.full{background:linear-gradient(90deg,#10b981,var(--green))}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2em,1fr));gap:.3em;min-height:0;overflow:hidden}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4em,1fr));gap:.3em;min-height:0;overflow:hidden;align-content:start}
+  /* echte counters uit status.json — deze ontbraken volledig op het scherm */
+  .cnt{background:var(--panel2);border:1px solid var(--line2);border-left:3px solid var(--cyan);
+    border-radius:.4em;padding:.22em .4em;overflow:hidden}
+  .cnt.vol{border-left-color:var(--green)}
+  .cnt.bezig{border-left-color:var(--amber)}
+  .cnt .cv{font-size:1.15em;font-weight:700;color:var(--cyan);line-height:1.1}
+  .cnt.vol .cv{color:var(--green)}
+  .cnt .cv small{font-size:.62em;color:var(--dim);font-weight:400}
+  .cnt .cl{font-size:.64em;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cnt .cb{height:.28em;background:#060c17;border:1px solid var(--line2);border-radius:.3em;
+    overflow:hidden;margin-top:.2em}
+  .cnt .cb>i{display:block;height:100%;background:linear-gradient(90deg,#10b981,var(--green));transition:width .3s}
+  .cnt.bezig .cb>i{background:linear-gradient(90deg,#f59e0b,var(--amber))}
   .stat{background:var(--panel2);border:1px solid var(--line2);border-radius:.4em;padding:.25em .35em;text-align:center;overflow:hidden}
   .stat .v{font-size:1.05em;font-weight:700;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .stat .v.g{color:var(--green)}.stat .v.a{color:var(--amber)}.stat .v.v{color:var(--violet)}.stat .v.r{color:var(--red)}
@@ -429,7 +464,23 @@ function renderProcs(n){
     const duur = (p.ended_ts||n) - (p.started_ts||n);
     const groei = p.log_groei||0;
     const leeft = p.log_leeft;
-    const regels=(p.out_tail||[]).slice(-6);
+    const regels=(p.out_tail||[]).slice(-12);
+    // Echte voortgangsbalk: als een proces 'objecten' en 'van' meegeeft (zoals de Godot-build),
+    // tonen we die als balk met percentage. Zo is in één oogopslag te zien hoe ver iets is.
+    let balk='';
+    const M=p.metrics||{};
+    if(M && typeof M==='object'){
+      const gedaan = M.objecten!=null?M.objecten:(M.gedaan!=null?M.gedaan:null);
+      const totaal = M.van!=null?M.van:(M.totaal!=null?M.totaal:null);
+      if(gedaan!=null && totaal){
+        const pct=Math.max(0,Math.min(100,100*gedaan/totaal));
+        const snel=(M.per_minuut!=null)?(' · '+M.per_minuut+'/min'):'';
+        const resteert=(M.resteert_s!=null && M.resteert_s>0)?(' · nog ±'+hms(M.resteert_s)):'';
+        balk=`<div class="pb"><div class="pbtop"><span>voortgang</span>
+            <span class="mono"><b>${esc(String(gedaan))}</b> / ${esc(String(totaal))} &nbsp;<b class="${pct>=100?'ok':'cyn'}">${pct.toFixed(1)}%</b>${esc(snel+resteert)}</span></div>
+            <div class="bar"><i style="width:${pct.toFixed(1)}%"></i><span class="pct mono">${pct.toFixed(1)}%</span></div></div>`;
+      }
+    }
     const met = p.metrics && typeof p.metrics==='object'
       ? Object.entries(p.metrics).map(([k,v])=>`<span class="mchip">${esc(k.replace(/_/g,' '))} <b>${esc(typeof v==='object'?JSON.stringify(v):v)}</b></span>`).join('')
       : '';
@@ -437,6 +488,7 @@ function renderProcs(n){
       <div class="ph"><span class="pn">${p.alive?'●':'○'} ${esc(p.name)}</span>
         <span class="pd mono">${dur(duur)}${p.alive?'':(p.exit!=null?' · exit '+p.exit:' · klaar')}</span></div>
       ${p.cmd?`<div class="tick mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.cmd)}</div>`:''}
+      ${balk}
       <div class="pmet">
         ${met}
         ${p.log?`<span class="mchip">log <b>${(p.log_bytes||0).toLocaleString('nl-NL')} B</b>${groei>0?' <span class="ok">+'+groei+' B/s</span>':' <span class="tick">0 B/s</span>'}</span>`:''}
@@ -514,6 +566,28 @@ function renderPanelBody(body,p,n){
     case 'counters': {
       const items=Array.isArray(d)?d:Object.entries(d||{}).map(([k,v])=>({name:k,v:(v&&v.v!=null)?v.v:v,max:(v&&v.max)||0}));
       body.innerHTML='<div class="stats">'+items.map(it=>`<div class="stat"><div class="v mono">${esc(it.v)}${it.max?'<span style="font-size:.7em;color:var(--dim)">/'+esc(it.max)+'</span>':''}</div><div class="l">${esc(String(it.name).replace(/_/g,' '))}</div></div>`).join('')+'</div>';
+      break;
+    }
+    case 'build': {
+      // LIVE bouwoverzicht: leest rechtstreeks uit D.processes, dus ververst 4x per seconde
+      // vanzelf mee. Geen enkele st.py-aanroep nodig -> het scherm staat nooit stil.
+      const ps=(D.processes||[]);
+      const p=ps.find(x=>x.alive)||ps[0];
+      if(!p){ body.innerHTML='<div class="tick">geen bouw actief</div>'; break; }
+      const M=p.metrics||{};
+      const gedaan = M.objecten!=null?M.objecten:null;
+      const totaal = M.van!=null?M.van:null;
+      const pct = (gedaan!=null&&totaal)?Math.max(0,Math.min(100,100*gedaan/totaal)):0;
+      const regels=(p.out_tail||[]).slice(-14);
+      const duur=(p.ended_ts||n)-(p.started_ts||n);
+      body.innerHTML=`
+        <div class="pb"><div class="pbtop"><span>${p.alive?'● BEZIG':'○ KLAAR'} — ${esc(p.name)}</span>
+          <span class="mono">${esc(dur(duur))}${p.log_groei>0?' · <b class="ok">+'+p.log_groei+' B/s</b>':''}</span></div>
+          ${(gedaan!=null&&totaal)?`<div class="bar"><i style="width:${pct.toFixed(1)}%"></i><span class="pct mono">${pct.toFixed(1)}%</span></div>
+          <div class="tick mono" style="margin-top:.15em">${esc(String(gedaan))} van ${esc(String(totaal))} objectbestanden
+          ${M.per_minuut!=null?' · '+esc(String(M.per_minuut))+'/min':''}${M.resteert_s!=null&&M.resteert_s>0?' · nog ±'+esc(hms(M.resteert_s)):''}</div>`:''}
+        </div>
+        <div class="pout mono" style="max-height:7.5em">${regels.map(r=>'<div class="ln">'+esc(r)+'</div>').join('')}</div>`;
       break;
     }
     case 'log': {
@@ -600,8 +674,28 @@ function renderStats(n){
     ['processen actief',String(procs.filter(p=>p.alive).length),procs.filter(p=>p.alive).length?'a':''],
     ['panelen',String((D.panels||[]).length),'']
   ];
-  $('stats').innerHTML=cs.map(c=>`<div class="stat"><div class="v mono ${c[2]}">${esc(c[1])}</div><div class="l">${esc(c[0])}</div></div>`).join('');
-  $('statnote').textContent='alleen metingen';
+  // ---- ECHTE tellers uit status.json (D.counters). Dit ontbrak volledig: de tellers werden
+  //      wel weggeschreven maar nergens getoond -> "geen counts". Nu wel, nieuwste eerst.
+  const ruw=D.counters||{};
+  let cnts=Object.entries(ruw).map(([k,v])=>({naam:k,v:(v&&typeof v==='object')?v.v:v,
+      max:(v&&typeof v==='object')?(v.max||0):0, ts:(v&&typeof v==='object')?(v.ts||0):0}));
+  cnts.sort((a,b)=>(b.ts||0)-(a.ts||0)||a.naam.localeCompare(b.naam));
+  const zichtbaar=cnts.slice(0,12);
+  const rest=cnts.length-zichtbaar.length;
+  let html=cs.map(c=>`<div class="stat"><div class="v mono ${c[2]}">${esc(c[1])}</div><div class="l">${esc(c[0])}</div></div>`).join('');
+  html+=zichtbaar.map(c=>{
+    const vol = c.max>0 && c.v>=c.max;
+    const pct = c.max>0 ? Math.max(0,Math.min(100,100*c.v/c.max)) : 0;
+    const klas = c.max>0 ? (vol?'vol':'bezig') : '';
+    return `<div class="cnt ${klas}" title="${esc(c.naam)}">
+      <div class="cv mono">${esc(String(c.v))}${c.max?'<small> / '+esc(String(c.max))+'</small>':''}</div>
+      <div class="cl">${esc(c.naam.replace(/_/g,' '))}</div>
+      ${c.max>0?'<div class="cb"><i style="width:'+pct.toFixed(1)+'%"></i></div>':''}
+    </div>`;}).join('');
+  $('stats').innerHTML=html;
+  $('statnote').textContent = cnts.length
+      ? cnts.length+' tellers · '+zichtbaar.length+' in beeld'+(rest>0?' · +'+rest+' oudere':'')
+      : 'alleen metingen';
 }
 
 function renderGaps(n){

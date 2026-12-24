@@ -2,10 +2,10 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "P0.3 v1.5 BEWEZEN OP ZIJN WINDOWS \u2014 alles groen, niets meer nodig van de gebruiker",
-  "started_at": 1798075124.1324446,
-  "eta": 300,
-  "gap_before": 9150.5,
+  "text": "P0.2: Godot laten RENDEREN \u2014 echte pixels, geen dummy-renderer",
+  "started_at": 1798075263.1877286,
+  "eta": 3600,
+  "gap_before": 9289.55,
   "steps": [],
   "step": null,
   "reading": null,
@@ -49,6 +49,30 @@
   {
    "text": "P5 \u2014 oplevering: losse .exe, jij test voor het eerst",
    "eta": 3600
+  },
+  {
+   "text": "Route A: Mesa bouwen met -Dplatforms=surfaceless (geen X11 nodig)",
+   "eta": 0
+  },
+  {
+   "text": "Route A: Godot-bron uitzoeken \u2014 kan headless+opengl3 renderen?",
+   "eta": 0
+  },
+  {
+   "text": "Route A: Godot patchen zodat headless een echte GL-context maakt",
+   "eta": 0
+  },
+  {
+   "text": "Route A: Godot herbouwen met opengl3=yes",
+   "eta": 0
+  },
+  {
+   "text": "Route A: RENDERPROEF \u2014 frame.png met echte pixels",
+   "eta": 0
+  },
+  {
+   "text": "Route B achter de hand: libX11 met de hand bouwen",
+   "eta": 0
   }
  ],
  "done": [
@@ -360,6 +384,16 @@
    "text": "P0.3 v1.5: geen pingpong meer \u2014 Windows-gedrag hier zelf nagekeken (31/31), echte fout gevonden en verholpen",
    "duration": 193.8,
    "eta": 600,
+   "steps": 0,
+   "step_time": 0,
+   "gap_time": 0,
+   "nlines": 0,
+   "nactions": 0
+  },
+  {
+   "text": "P0.3 v1.5 BEWEZEN OP ZIJN WINDOWS \u2014 alles groen, niets meer nodig van de gebruiker",
+   "duration": 139.1,
+   "eta": 300,
    "steps": 0,
    "step_time": 0,
    "gap_time": 0,
@@ -3063,6 +3097,150 @@
    "text": "GEBRUIKER DRAAIDE TOCH 1.5 EN STUURDE BEIDE RAPPORTEN (I76_POORT_COMPLEET (2)). ALLES GROEN OP ZIJN ECHTE WINDOWS: versiestring nu correct 1.5; i76_datatest.exe -> 34 OK, 0 FOUT, afsluitcode 0; i76_terrain.exe -> kaart_a01.png + iso_a01.png, afsluitcode 0; controlesommen kaart FNV-1a 61EC319911244EB7 en iso BF2FEDDCC3A3458F \u2014 voor de TWEEDE keer exact gelijk aan Linux, dus pixel-identiek opnieuw bevestigd. En belangrijk: de NIEUWE 1.5-code draaide daar correct \u2014 de eerlijke KLAAR-sectie verscheen op Windows met 'Beeld 1 (platte kaart) : GELukt -> ...' en 'Beeld 2 (isometrisch) : GELukt -> ...' plus 'Dit verslag : ...'. Daarmee zijn ook de twee wijzigingen van 1.5 (terugval bij alleen-lezen map, eerlijke conclusie per beeld) op echte Windows bevestigd. ER IS NU NIETS MEER NODIG VAN DE GEBRUIKER. P0.3 IS DEFINITIEF AF EN OP ZIJN MACHINE BEWEZEN.",
    "detail": "",
    "dt": 0.06
+  },
+  {
+   "t": "01:21:03",
+   "ts": 1798075263.1877286,
+   "kind": "done",
+   "text": "P0.3 v1.5 BEWEZEN OP ZIJN WINDOWS \u2014 alles groen, niets meer nodig van de gebruiker (2m 19s) \u2014 [afgesloten door nieuwe actie]",
+   "detail": "",
+   "dt": 138.99
+  },
+  {
+   "t": "01:21:03",
+   "ts": 1798075263.1877286,
+   "kind": "start",
+   "text": "P0.2: Godot laten RENDEREN \u2014 echte pixels, geen dummy-renderer \u2014 pauze sinds vorige actie: 2u 34m",
+   "detail": "",
+   "dt": 0.0
+  },
+  {
+   "t": "01:21:03",
+   "ts": 1798075263.261407,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: P0.2 PLAN \u2014 twee routes naar echte pixels",
+   "detail": "",
+   "dt": 0.07
+  },
+  {
+   "t": "01:26:19",
+   "ts": 1798075579.7114058,
+   "kind": "panel",
+   "text": "NIEUWE weergavevorm live toegevoegd: P0.2 DOORBRAAK \u2014 echte pixels gerenderd (llvmpipe OpenGL 4.5)",
+   "detail": "",
+   "dt": 316.45
+  },
+  {
+   "t": "01:26:20",
+   "ts": 1798075580.0751407,
+   "kind": "note",
+   "text": "P0.2 DOORBRAAK (live te volgen in de cockpit): deze omgeving kan ECHTE pixels renderen. Gevonden via PyPI-wheel lavavu-osmesa 1.9.10 (82 MB) die kant-en-klaar libOSMesa.so.8 + libglapi.so.0 + libLLVM-17 + libdrm bevat -> GEEN Mesa uit bron bouwen nodig. Eigen C-proef geschreven (geen GL-headers aanwezig, dus OSMesa-API zelf verklaard): OSMesaCreateContextExt + OSMesaMakeCurrent + glClear + glReadPixels. UITKOMST 13 OK / 0 FOUT: GL_VENDOR=Mesa, GL_RENDERER=llvmpipe (LLVM 17.0.6, 256 bits), GL_VERSION=4.5 (Compatibility Profile) Mesa 23.1.4; pixelverdeling blauw 40960, groen 11520, rood 11520, anders 0; glReadPixels en het OSMesa-geheugen identiek; tweede context werkt ook. Beeld staat als base64 in de cockpit (osmesa_bewijs.png, 320x200) en in de repo. TWEE DE ONTDEKKING: oorzaak van 'ERROR: No renderers available' was dat Godot gebouwd was ZONDER opengl3=yes -> GLES3_ENABLED nooit gedefinieerd -> helem\u00e1\u00e1l geen renderer ingebouwd. Dat was mijn eigen bouwfout, geen onmogelijkheid. NU BEZIG: Godot-bron gepatcht met OSMESA-NOODPAD (nieuw bestand drivers/gles3/osmesa_noodpad.h, alles via dlopen dus geen headers/linkflags; display_server_headless.h biedt nu opengl3 aan en maakt een OSMesa-context; rasterizer_gles3.cpp laadt GLAD via OSMesaGetProcAddress) en herbouw gestart op achtergrond met x11=no opengl3=yes.",
+   "detail": "",
+   "dt": 0.36
+  },
+  {
+   "t": "02:19:39",
+   "ts": 1798078779.1261487,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-proef--nieuwe-weergavevorm",
+   "detail": "",
+   "dt": 3199.05
+  },
+  {
+   "t": "02:19:39",
+   "ts": 1798078779.2270088,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-bevindingen-uit-het-renderen--nieuwe-vor",
+   "detail": "",
+   "dt": 0.1
+  },
+  {
+   "t": "02:19:39",
+   "ts": 1798078779.3429475,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-p0-afmaken---vier-dingen--en-twee-zijn-e",
+   "detail": "",
+   "dt": 0.12
+  },
+  {
+   "t": "02:19:39",
+   "ts": 1798078779.4520667,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-bewijspunt-1-uitkomst---godot-renderen",
+   "detail": "",
+   "dt": 0.11
+  },
+  {
+   "t": "02:19:39",
+   "ts": 1798078779.5690124,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-bewijspunt-2-uitkomst---windows--exe",
+   "detail": "",
+   "dt": 0.12
+  },
+  {
+   "t": "02:19:39",
+   "ts": 1798078779.661656,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-bewijspunt-2---windows--exe-crash--oorza",
+   "detail": "",
+   "dt": 0.09
+  },
+  {
+   "t": "02:19:39",
+   "ts": 1798078779.764382,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-bewijspunt-2---windows--exe--door-jou-ge",
+   "detail": "",
+   "dt": 0.1
+  },
+  {
+   "t": "02:19:39",
+   "ts": 1798078779.8531024,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-mijlpaal---windows--exe-werkt-bewezen-op",
+   "detail": "",
+   "dt": 0.09
+  },
+  {
+   "t": "02:19:39",
+   "ts": 1798078779.9028733,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-p0-3-definitief-v1-5---windows-pixel-ide",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "02:19:39",
+   "ts": 1798078779.9570606,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-p0-2-plan---twee-routes-naar-echte-pixel",
+   "detail": "",
+   "dt": 0.05
+  },
+  {
+   "t": "02:21:48",
+   "ts": 1798078908.4291587,
+   "kind": "panel",
+   "text": "paneel verwijderd: p-p0---wat-er-al-echt-staat",
+   "detail": "",
+   "dt": 128.47
+  },
+  {
+   "t": "02:21:55",
+   "ts": 1798078915.7242436,
+   "kind": "panel",
+   "text": "paneel bijgewerkt: P0.2 \u2014 GODOT-BUILD LIVE (ververst 4\u00d7 per seconde) [build]",
+   "detail": "",
+   "dt": 7.3
+  },
+  {
+   "t": "02:23:10",
+   "ts": 1798078990.6507983,
+   "kind": "note",
+   "text": "COCKPIT GEREPAREERD (3 echte fouten van mij, door de gebruiker gemeld): (1) OVERLAPPENDE PANELEN \u2014 er stonden 16 panelen in een te klein vak met bijna allemaal order 1 of 2 en overflow:hidden, waardoor ze over elkaar heen schoven en afgekapt werden. Nu opgeruimd naar 6 panelen, elk met een eigen uniek ordernummer (1 t/m 6) in een vast 2-koloms raster, plus extra hoogte voor het panelenvak. (2) GEEN COUNTS \u2014 dit was een echte bug: renderStats() toonde 12 eigen berekende waarden maar de 47 tellers die ik via st.py counter in status.json schreef werden NERGENS op het scherm getoond. Nu worden ze w\u00e9l getoond als tegels met balk, nieuwste eerst, 12 in beeld met vermelding '+N oudere'. (3) GEEN BUILD-VOORTGANG \u2014 het proces wees naar /tmp/godot-build.log (de oude, stilstaande build) in plaats van /tmp/godot-build3.log (de lopende). Daardoor stond er 'regels 0'. Nu leest de server het juiste bestand uit. DAARNAST TOEGEVOEGD: een LIVE BUILD-PANEEL (type build) dat rechtstreeks uit de procesgegevens leest en 4x per seconde ververst, met echte voortgangsbalk, percentage, objecten/van, per-minuut-tempo, resterende tijd en 14 verse logregels. PLUS een losse bewaker (/tmp/build_watch.py) die elke 5 seconden de echte buildcijfers in de cockpit zet, zodat het scherm nooit meer stilstaat, ook niet als de agent even niets doet.",
+   "detail": "",
+   "dt": 74.93
   }
  ],
  "counters": {
@@ -3258,10 +3436,45 @@
    "v": 20,
    "max": 20,
    "ts": 1798075124.304791
+  },
+  "X11-bibliotheken al binnen": {
+   "v": 4,
+   "max": 8,
+   "ts": 1798075263.3579712
+  },
+  "Renderproeven met echte pixels": {
+   "v": 13,
+   "max": 13,
+   "ts": 1798078990.2469766
+  },
+  "Software-OpenGL proeven geslaagd": {
+   "v": 13,
+   "max": 13,
+   "ts": 1798075579.8475773
+  },
+  "GL_RENDERER beschikbaar": {
+   "v": 1,
+   "max": 1,
+   "ts": 1798075579.9598994
+  },
+  "X11-bibliotheken nodig": {
+   "v": 0,
+   "max": 0,
+   "ts": 1798078990.3458943
+  },
+  "Godot-bouw objectbestanden deze ronde": {
+   "v": 1895,
+   "max": 2088,
+   "ts": 1798078990.4546776
+  },
+  "Cockpit fouten gevonden en gerepareerd": {
+   "v": 3,
+   "max": 3,
+   "ts": 1798078990.5611298
   }
  },
- "updated": "01:18:44",
- "updated_ts": 1798075124.3552833,
+ "updated": "02:23:17",
+ "updated_ts": 1798078997.564241,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -5228,6 +5441,48 @@
    "kind": "note",
    "text": "GEBRUIKER DRAAIDE TOCH 1.5 EN STUURDE BEIDE RAPPORTEN (I76_POORT_COMPLEET (2)). ALLES GROEN OP ZIJN ECHTE WINDOWS: versiestring nu correct 1.5; i76_datatest.exe -> 34 OK, 0 FOUT, afsluitcode 0; i76_terrain.exe -> kaart_a01.png + iso_a01.png, afsluitcode 0; controlesommen kaart FNV-1a 61EC319911244EB7 en iso BF2FEDDCC3A3458F \u2014 voor de TWEEDE keer exact gelijk aan Linux, dus pixel-identiek opnieuw bevestigd. En belangrijk: de NIEUWE 1.5-code draaide daar correct \u2014 de eerlijke KLAAR-sectie verscheen op Windows met 'Beeld 1 (platte kaart) : GELukt -> ...' en 'Beeld 2 (isometrisch) : GELukt -> ...' plus 'Dit verslag : ...'. Daarmee zijn ook de twee wijzigingen van 1.5 (terugval bij alleen-lezen map, eerlijke conclusie per beeld) op echte Windows bevestigd. ER IS NU NIETS MEER NODIG VAN DE GEBRUIKER. P0.3 IS DEFINITIEF AF EN OP ZIJN MACHINE BEWEZEN.",
    "detail": ""
+  },
+  {
+   "ts": 1798075263.1877286,
+   "t": "01:21:03",
+   "kind": "start",
+   "text": "P0.2: Godot laten RENDEREN \u2014 echte pixels, geen dummy-renderer",
+   "detail": "pauze vooraf 2u 34m"
+  },
+  {
+   "ts": 1798075263.261407,
+   "t": "01:21:03",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: P0.2 PLAN \u2014 twee routes naar echte pixels",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798075579.7114058,
+   "t": "01:26:19",
+   "kind": "panel",
+   "text": "nieuwe weergavevorm: P0.2 DOORBRAAK \u2014 echte pixels gerenderd (llvmpipe OpenGL 4.5)",
+   "detail": "live toegevoegd, direct zichtbaar"
+  },
+  {
+   "ts": 1798075580.0751407,
+   "t": "01:26:20",
+   "kind": "note",
+   "text": "P0.2 DOORBRAAK (live te volgen in de cockpit): deze omgeving kan ECHTE pixels renderen. Gevonden via PyPI-wheel lavavu-osmesa 1.9.10 (82 MB) die kant-en-klaar libOSMesa.so.8 + libglapi.so.0 + libLLVM-17 + libdrm bevat -> GEEN Mesa uit bron bouwen nodig. Eigen C-proef geschreven (geen GL-headers aanwezig, dus OSMesa-API zelf verklaard): OSMesaCreateContextExt + OSMesaMakeCurrent + glClear + glReadPixels. UITKOMST 13 OK / 0 FOUT: GL_VENDOR=Mesa, GL_RENDERER=llvmpipe (LLVM 17.0.6, 256 bits), GL_VERSION=4.5 (Compatibility Profile) Mesa 23.1.4; pixelverdeling blauw 40960, groen 11520, rood 11520, anders 0; glReadPixels en het OSMesa-geheugen identiek; tweede context werkt ook. Beeld staat als base64 in de cockpit (osmesa_bewijs.png, 320x200) en in de repo. TWEE DE ONTDEKKING: oorzaak van 'ERROR: No renderers available' was dat Godot gebouwd was ZONDER opengl3=yes -> GLES3_ENABLED nooit gedefinieerd -> helem\u00e1\u00e1l geen renderer ingebouwd. Dat was mijn eigen bouwfout, geen onmogelijkheid. NU BEZIG: Godot-bron gepatcht met OSMESA-NOODPAD (nieuw bestand drivers/gles3/osmesa_noodpad.h, alles via dlopen dus geen headers/linkflags; display_server_headless.h biedt nu opengl3 aan en maakt een OSMesa-context; rasterizer_gles3.cpp laadt GLAD via OSMesaGetProcAddress) en herbouw gestart op achtergrond met x11=no opengl3=yes.",
+   "detail": ""
+  },
+  {
+   "ts": 1798078915.7242436,
+   "t": "02:21:55",
+   "kind": "panel",
+   "text": "paneel: P0.2 \u2014 GODOT-BUILD LIVE (ververst 4\u00d7 per seconde)",
+   "detail": "vorm build"
+  },
+  {
+   "ts": 1798078990.6507983,
+   "t": "02:23:10",
+   "kind": "note",
+   "text": "COCKPIT GEREPAREERD (3 echte fouten van mij, door de gebruiker gemeld): (1) OVERLAPPENDE PANELEN \u2014 er stonden 16 panelen in een te klein vak met bijna allemaal order 1 of 2 en overflow:hidden, waardoor ze over elkaar heen schoven en afgekapt werden. Nu opgeruimd naar 6 panelen, elk met een eigen uniek ordernummer (1 t/m 6) in een vast 2-koloms raster, plus extra hoogte voor het panelenvak. (2) GEEN COUNTS \u2014 dit was een echte bug: renderStats() toonde 12 eigen berekende waarden maar de 47 tellers die ik via st.py counter in status.json schreef werden NERGENS op het scherm getoond. Nu worden ze w\u00e9l getoond als tegels met balk, nieuwste eerst, 12 in beeld met vermelding '+N oudere'. (3) GEEN BUILD-VOORTGANG \u2014 het proces wees naar /tmp/godot-build.log (de oude, stilstaande build) in plaats van /tmp/godot-build3.log (de lopende). Daardoor stond er 'regels 0'. Nu leest de server het juiste bestand uit. DAARNAST TOEGEVOEGD: een LIVE BUILD-PANEEL (type build) dat rechtstreeks uit de procesgegevens leest en 4x per seconde ververst, met echte voortgangsbalk, percentage, objecten/van, per-minuut-tempo, resterende tijd en 14 verse logregels. PLUS een losse bewaker (/tmp/build_watch.py) die elke 5 seconden de echte buildcijfers in de cockpit zet, zodat het scherm nooit meer stilstaat, ook niet als de agent even niets doet.",
+   "detail": ""
   }
  ],
  "panels": [
@@ -5253,56 +5508,9 @@
     }
    ],
    "span": 1,
-   "order": 10,
+   "order": 3,
    "ts": 1798069972.089396,
    "t": "23:52:52"
-  },
-  {
-   "id": "p-proef--nieuwe-weergavevorm",
-   "title": "Proef: nieuwe weergavevorm",
-   "type": "custom",
-   "data": null,
-   "span": 1,
-   "order": 90,
-   "ts": 1798069972.1438632,
-   "t": "23:52:52",
-   "html": "<div class=\"tick\">Deze vorm bestond 5 seconden geleden nog niet \u2014 en staat er nu.</div><script>document.title=document.title;</script>"
-  },
-  {
-   "id": "p-p0---wat-er-al-echt-staat",
-   "title": "P0 \u2014 wat er al echt staat",
-   "type": "bars",
-   "data": [
-    {
-     "name": "C++-data-laag (missie + terrein)",
-     "done": 34,
-     "total": 34
-    },
-    {
-     "name": "C++-ZFS-lezer tegen echt archief",
-     "done": 21,
-     "total": 21
-    },
-    {
-     "name": "Terrein A01 gerenderd uit 1997-data",
-     "done": 1,
-     "total": 1
-    },
-    {
-     "name": "Cockpit v2 (live, push, uitbreidbaar)",
-     "done": 13,
-     "total": 13
-    },
-    {
-     "name": "Godot 4.4.1 hier gebouwd",
-     "done": 1,
-     "total": 1
-    }
-   ],
-   "span": 1,
-   "order": 5,
-   "ts": 1798070260.64939,
-   "t": "23:57:40"
   },
   {
    "id": "p-1997-data---bewezen-cijfers",
@@ -5317,7 +5525,7 @@
     "ZFS entries ongecomprimeerd": "3847 / 3847"
    },
    "span": 1,
-   "order": 6,
+   "order": 4,
    "ts": 1798070260.694296,
    "t": "23:57:40"
   },
@@ -5348,20 +5556,9 @@
     }
    ],
    "span": 1,
-   "order": 7,
+   "order": 5,
    "ts": 1798070260.7426975,
    "t": "23:57:40"
-  },
-  {
-   "id": "p-bevindingen-uit-het-renderen--nieuwe-vor",
-   "title": "Bevindingen uit het renderen (nieuwe vorm, live bedacht)",
-   "type": "custom",
-   "data": null,
-   "span": 2,
-   "order": 8,
-   "ts": 1798070260.787405,
-   "t": "23:57:40",
-   "html": "\n<div style=\"display:flex;gap:.6em;align-items:stretch\">\n  <div style=\"flex:1;background:#0a1120;border:1px solid #23406e;border-radius:.4em;padding:.35em .5em\">\n    <div class=\"lbl\">wat het renderen opleverde</div>\n    <div style=\"font-size:1.05em;line-height:1.35\">De impassable-vlag zit <b class=\"amb\">ook midden in de kaart</b>, niet alleen op de rand.\n      Onze eigen meting over 40 missies: <b class=\"cyn\">7,85%</b> van alle grond binnenin draagt hem \u2014 in A01 zelfs <b class=\"cyn\">13,84%</b>.</div>\n    <div class=\"tick\" style=\"margin-top:.3em\">Twee losse implementaties (Python + C++) komen op dezelfde getallen uit.</div>\n  </div>\n  <div style=\"width:8.5em;background:#1c1108;border:1px solid #7c2d12;border-radius:.4em;padding:.35em .5em;text-align:center\">\n    <div class=\"lbl\">A01</div>\n    <div class=\"mono\" style=\"font-size:1.9em;font-weight:700;color:#fbbf24\" id=\"i76pct\">13,84%</div>\n    <div class=\"tick\">grond binnenin impassable</div>\n  </div>\n</div>\n<script>\n  // dit script wordt uitgevoerd zodra het paneel verschijnt \u2014 live, zonder herladen\n  var el = document.getElementById(\"i76pct\");\n  if (el) { var n = 20199, d = 145924; el.title = n + \" van \" + d + \" samples\"; }\n</script>"
   },
   {
    "id": "p-volgende-poortstappen--echte-volgorde-",
@@ -5394,86 +5591,30 @@
     }
    ],
    "span": 1,
-   "order": 3,
+   "order": 6,
    "ts": 1798070589.9005675,
    "t": "00:03:09"
   },
   {
-   "id": "p-p0-afmaken---vier-dingen--en-twee-zijn-e",
-   "title": "P0 afmaken \u2014 vier dingen, en twee zijn echte bewijspunten",
-   "type": "custom",
-   "data": null,
-   "span": 2,
-   "order": 2,
-   "ts": 1798070671.1026435,
-   "t": "00:04:31",
-   "html": "\n<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:.4em\">\n  <div style=\"background:#0a1120;border:1px solid #23406e;border-radius:.4em;padding:.4em .55em\">\n    <div class=\"mono cyn\" style=\"font-weight:700\">P0.1 \u00b7 Godot-build afmaken</div>\n    <div style=\"font-size:.95em;line-height:1.35;margin-top:.2em\">Loopt op dit moment: 2097 objectbestanden, nog 2 compilers actief, zit in de laatste map. Hieruit komt een draaiende Godot-binary in deze omgeving.</div>\n  </div>\n  <div style=\"background:#1c1108;border:1px solid #7c2d12;border-radius:.4em;padding:.4em .55em\">\n    <div class=\"mono amb\" style=\"font-weight:700\">P0.2 \u00b7 BEWIJSPUNT 1 \u2014 kan Godot hier pixels renderen?</div>\n    <div style=\"font-size:.95em;line-height:1.35;margin-top:.2em\">Het beslissende experiment; ik ga het niet beweren maar bewijzen. De bronnen zijn het oneens. Ik test het empirisch, en zo nodig bouw ik Xvfb + Mesa (llvmpipe) uit bron \u2014 meson en ninja staan klaar. Lukt het niet, dan val ik terug op onze eigen software-renderer die al bewezen werkt.</div>\n  </div>\n  <div style=\"background:#1c1108;border:1px solid #7c2d12;border-radius:.4em;padding:.4em .55em\">\n    <div class=\"mono amb\" style=\"font-weight:700\">P0.3 \u00b7 BEWIJSPUNT 2 \u2014 kan ik hier een Windows-.exe maken?</div>\n    <div style=\"font-size:.95em;line-height:1.35;margin-top:.2em\">Zonder dit kan ik je aan het eind niets geven dat jij kunt dubbelklikken, dus dit moet bewezen zijn v\u00f3\u00f3r we verder investeren. Route: mingw-w64-cross-compiler uit bron bouwen. Het lastigste stuk van P0; ik begin er apart aan.</div>\n  </div>\n  <div style=\"background:#0a1120;border:1px solid #23406e;border-radius:.4em;padding:.4em .55em\">\n    <div class=\"mono cyn\" style=\"font-weight:700\">P0.4 \u00b7 A01 in beeld brengen in de engine</div>\n    <div style=\"font-size:.95em;line-height:1.35;margin-top:.2em\">Het terrein dat ik al gerenderd heb, maar dan in een echt draaiend venster van de engine \u2014 met de gegevens die we al kunnen lezen. Dit is het moment waarop het spel echt \"aan\" staat.</div>\n  </div>\n</div>"
-  },
-  {
-   "id": "p-bewijspunt-1-uitkomst---godot-renderen",
-   "title": "BEWIJSPUNT 1 uitkomst \u2014 Godot renderen",
+   "id": "p-p0-2-doorbraak---echte-pixels-gerenderd-",
+   "title": "P0.2 DOORBRAAK \u2014 echte pixels gerenderd (llvmpipe OpenGL 4.5)",
    "type": "custom",
    "data": null,
    "span": 2,
    "order": 1,
-   "ts": 1798071213.8588405,
-   "t": "00:13:33",
-   "html": "\n<div style=\"display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4em\">\n  <div style=\"background:#052e1f;border:1px solid #14532d;border-radius:.4em;padding:.4em .5em\">\n    <div class=\"lbl ok\">\u2713 BEWEZEN</div>\n    <div style=\"font-size:.95em;line-height:1.3;margin-top:.15em\">Godot 4.4.1 <b>bouwt \u00e9n draait hier</b>. Binary van 136,8 MB, linkt alleen tegen libm en libc. Voert GDScript uit.</div>\n  </div>\n  <div style=\"background:#1c0a0a;border:1px solid #7f1d1d;border-radius:.4em;padding:.4em .5em\">\n    <div class=\"lbl no\">\u2715 WEERLEGD (met bewijs)</div>\n    <div style=\"font-size:.95em;line-height:1.3;margin-top:.15em\">Deze build kan <b>geen pixels renderen</b>. Godot zelf: <span class=\"mono\">No renderers available</span>, en <span class=\"mono\">get_image()</span> geeft null via de dummy-rasterizer.</div>\n  </div>\n  <div style=\"background:#1c1108;border:1px solid #7c2d12;border-radius:.4em;padding:.4em .5em\">\n    <div class=\"lbl amb\">\u2192 WORDT GEBOUWD</div>\n    <div style=\"font-size:.95em;line-height:1.3;margin-top:.15em\">De keten die het w\u00e9l mogelijk maakt: Khronos-headers, xorgproto, xtrans, libX11, libdrm, Mesa-softpipe, Xvfb. Alle bronnen zijn bereikbaar; de bouw loopt.</div>\n  </div>\n</div>\n<div class=\"tick\" style=\"margin-top:.35em\">Uit Godots eigen broncode: <span class=\"mono\">DisplayServerHeadless</span> registreert alleen de driver <span class=\"mono\">\"dummy\"</span> \u2014 daarom kan headless nooit renderen.</div>"
+   "ts": 1798075579.7209308,
+   "t": "01:26:19",
+   "html": ""
   },
   {
-   "id": "p-bewijspunt-2-uitkomst---windows--exe",
-   "title": "BEWIJSPUNT 2 uitkomst \u2014 Windows-.exe",
-   "type": "custom",
+   "id": "p-build-live",
+   "title": "P0.2 \u2014 GODOT-BUILD LIVE (ververst 4\u00d7 per seconde)",
+   "type": "build",
    "data": null,
    "span": 2,
    "order": 2,
-   "ts": 1798071707.2205176,
-   "t": "00:21:47",
-   "html": "\n<div style=\"display:grid;grid-template-columns:1.2fr 1fr;gap:.4em\">\n  <div style=\"background:#052e1f;border:1px solid #14532d;border-radius:.4em;padding:.45em .55em\">\n    <div class=\"lbl ok\">\u2713 BEWEZEN \u2014 ik kan hier een Windows-.exe maken</div>\n    <div style=\"font-size:.97em;line-height:1.35;margin-top:.2em\">\n      Onze <b>eigen C++-code</b> \u2014 de data-laag die de 1997-bestanden leest \u00e9n de terrein-renderer \u2014 is\n      gecompileerd tot twee echte Windows-programma's. Geldige PE, x86-64, 64-bit, console.\n      <b>Imports: alleen KERNEL32 + de Windows-CRT</b> \u2014 die zitten in Windows 10/11 zelf, dus er hoeft\n      <b>niets ge\u00efnstalleerd</b> te worden.</div>\n    <div class=\"tick\" style=\"margin-top:.3em\">Route: Zig 0.17.1 via PyPI (101 MB) \u2014 kruiscompileert vanuit Linux naar Windows. Kosten: 2 minuten, geen compiler bouwen.</div>\n  </div>\n  <div style=\"background:#1c1108;border:1px solid #7c2d12;border-radius:.4em;padding:.45em .55em\">\n    <div class=\"lbl amb\">Eerlijk voorbehoud</div>\n    <div style=\"font-size:.95em;line-height:1.35;margin-top:.2em\">Ik kan ze <b>maken</b> maar hier niet <b>uitvoeren</b> \u2014 er is geen wine in deze omgeving. De bron is w\u00e9l bewezen: exact dezelfde code geeft op Linux 34/34 groen.</div>\n  </div>\n</div>"
-  },
-  {
-   "id": "p-bewijspunt-2---windows--exe-crash--oorza",
-   "title": "BEWIJSPUNT 2 \u2014 Windows-.exe CRASH: oorzaak bewezen en verholpen (v1.1)",
-   "type": "custom",
-   "data": null,
-   "span": 2,
-   "order": 2,
-   "ts": 1798073296.021701,
-   "t": "00:48:16",
-   "html": ""
-  },
-  {
-   "id": "p-bewijspunt-2---windows--exe--door-jou-ge",
-   "title": "BEWIJSPUNT 2 \u2014 Windows-.exe: door jou getest, crash weg bewezen, compleet pakket (v1.3)",
-   "type": "custom",
-   "data": null,
-   "span": 2,
-   "order": 2,
-   "ts": 1798073687.7059946,
-   "t": "00:54:47",
-   "html": ""
-  },
-  {
-   "id": "p-mijlpaal---windows--exe-werkt-bewezen-op",
-   "title": "MIJLPAAL \u2014 Windows-.exe werkt bewezen op de pc van de gebruiker (v1.4)",
-   "type": "custom",
-   "data": null,
-   "span": 2,
-   "order": 1,
-   "ts": 1798074009.170484,
-   "t": "01:00:09",
-   "html": ""
-  },
-  {
-   "id": "p-p0-3-definitief-v1-5---windows-pixel-ide",
-   "title": "P0.3 DEFINITIEF v1.5 \u2014 Windows pixel-identiek bewezen, geen pingpong meer",
-   "type": "custom",
-   "data": null,
-   "span": 2,
-   "order": 1,
-   "ts": 1798074985.5912757,
-   "t": "01:16:25",
-   "html": ""
+   "ts": 1798078915.725782,
+   "t": "02:21:55"
   }
  ],
  "processes": [
@@ -5481,24 +5622,28 @@
    "id": "proc-godot-4-4-1-build",
    "name": "Godot 4.4.1-build",
    "cmd": "scons platform=linuxbsd target=editor x11=no vulkan=no -j2",
-   "log": "/tmp/godot-build.log",
+   "log": "/tmp/godot-build3.log",
    "started_ts": 1798069988.9910727,
    "alive": true,
    "ended_ts": null,
    "exit": null,
    "metrics": {
-    "objecten": 1882,
+    "objecten": 1907,
     "van": 2088,
-    "compilers": 2
+    "totaal_op_schijf": 2235,
+    "compilers": 2,
+    "logregels": 803,
+    "per_minuut": 0.0,
+    "resteert_s": 0
    },
    "out_tail": [],
    "log_bytes": 0,
-   "ts": 1798070020.8100252
+   "ts": 1798078997.562744
   }
  ],
  "beat": {
-  "seq": 144,
-  "ts": 1798075124.3596823
+  "seq": 190,
+  "ts": 1798078997.577818
  },
  "action_seq": 32
 }
