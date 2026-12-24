@@ -16,6 +16,10 @@ const OORSPRONG_X = 600.0
 const OORSPRONG_Z = 48600.0
 
 var palet = []          # 256 echte kleuren uit t08.ACT
+var licht = PackedByteArray()   # t08.LUM: de ECHTE lichttabel, 32 niveaus x 256 kleuren
+var grond_idx = PackedByteArray()
+var lucht_idx = PackedByteArray()
+var lichtniveau = 4   # 0 = volop licht, 31 = donkerst; 7 is de identiteit
 var opp = PackedByteArray()
 var hgt = PackedByteArray()
 var objecten = []
@@ -42,6 +46,11 @@ func _init():
 	quit()
 
 func lees_alles():
+	# ---- DE ECHTE BELICHTING uit t08.LUM (stap 8) ----
+	licht = FileAccess.get_file_as_bytes("res://a01_licht.bin")
+	grond_idx = FileAccess.get_file_as_bytes("res://a01_grond_idx.bin")
+	lucht_idx = FileAccess.get_file_as_bytes("res://a01_lucht_idx.bin")
+	print("  BELICHTING: t08.LUM %d bytes = %d lichtniveaus x 256 kleuren (echte data)" % [licht.size(), licht.size()/256])
 	var f = FileAccess.open("res://a01_palet.json", FileAccess.READ)
 	var j = JSON.parse_string(f.get_as_text()); f.close()
 	for k in j["kleuren"]:
@@ -58,6 +67,15 @@ func lees_alles():
 func kleur(idx):
 	if idx >= 0 and idx < palet.size(): return palet[idx]
 	return Color(0.5,0.5,0.5)
+
+func kleur_verlicht(idx, niveau):
+	# DE ECHTE BELICHTING: t08.LUM[niveau*256 + kleur] geeft de verlichte paletindex.
+	# Bewezen op 2026-12-24: 32 niveaus, niveau 0 = volop licht (helderheid 192,6),
+	# niveau 31 = donkerst (40,4), niveau 7 = identiteit. Gemeten op zand, groen, blauw en grijs.
+	if licht.size() < 65536: return kleur(idx)
+	var n = clampi(niveau, 0, 31)
+	var j = licht[n*256 + (idx & 0xFF)]
+	return kleur(j)
 
 func hoogte(i, j):
 	var o = (j*N + i)*2
@@ -76,14 +94,14 @@ func bouw_wereld():
 			var h00 = hoogte(i,j); var h10 = hoogte(i+1,j); var h01 = hoogte(i,j+1); var h11 = hoogte(i+1,j+1)
 			var c
 			if id == 3:
-				c = kleur(20)            # donker asfalt uit de grijsschaal van het level
+				c = kleur_verlicht(20, lichtniveau)    # asfalt, verlicht met de ECHTE lichttabel
 			elif id == 1:
-				c = kleur(230)           # betonrand, lichtgrijs
+				c = kleur_verlicht(230, lichtniveau)   # betonrand
 			elif id == 7:
-				c = kleur(44)            # de gele punten op de kruispunten
+				c = kleur_verlicht(44, lichtniveau)    # de gele punten op de kruispunten
 			else:
 				var tint = 180 + (int(h00*3.0) % 7)
-				c = kleur(tint)         # landerij: zandreeks uit het echte palet
+				c = kleur_verlicht(tint, lichtniveau) # landerij: zandreeks, ECHT verlicht
 			var n = Vector3.UP
 			punten.append(Vector3(x0,h00,z0)); normalen.append(n); kleuren.append(c)
 			punten.append(Vector3(x1,h10,z0)); normalen.append(n); kleuren.append(c)
@@ -94,12 +112,12 @@ func bouw_wereld():
 	var mat = StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true
 	mat.roughness = 1.0; mat.metallic = 0.0
 	# ---- DE ECHTE GRONDTEXTUUR uit tt081sd_.MAP over het land ----
-	var grond = laad_kaart("res://a01_grond.bin")
+	var grond = grond_idx
 	if grond.size() >= 128*128:
 		var img2 = Image.create(128,128,false,Image.FORMAT_RGB8)
 		for y in range(128):
 			for x in range(128):
-				var c2 = kleur(grond[y*128+x])
+				var c2 = kleur_verlicht(grond[y*128+x], lichtniveau)  # ECHT verlichte grond
 				img2.set_pixel(x,y,Color(c2.r,c2.g,c2.b))
 		img2.generate_mipmaps()
 		mat.albedo_texture = ImageTexture.create_from_image(img2)
@@ -118,12 +136,12 @@ func bouw_wereld():
 	print("  terrein: %d hoekpunten, kleuren uit het echte level-palet" % punten.size())
 
 	# ---- DE ECHTE LUCHT uit nk_1cld2.map ----
-	var lucht = laad_kaart("res://a01_lucht.bin")
+	var lucht = lucht_idx
 	if lucht.size() >= 128*128:
 		var img = Image.create(128,128,false,Image.FORMAT_RGB8)
 		for y in range(128):
 			for x in range(128):
-				var c = kleur(lucht[y*128+x])
+				var c = kleur_verlicht(lucht[y*128+x], 0)  # lucht op vol licht (niveau 0)
 				img.set_pixel(x,y,Color(c.r,c.g,c.b))
 		img.generate_mipmaps()
 		var env = WorldEnvironment.new(); env.environment = Environment.new()
@@ -163,20 +181,20 @@ func bouw_objecten():
 			bouw_cactus(node, 1.644/0.718*1.6, 1.6)
 		elif naam.begins_with("bcrhopr"):
 			# ECHTE maten uit bcrhopr1.sdf, SGEO-chunk: poten 5,0 x 4,5 x 5,0 m, bak 5,0 x 13,0 x 5,0 m
-			bouw_graansilo(node, kleur(232))
+			bouw_graansilo(node, kleur_verlicht(232, lichtniveau))
 		elif naam.begins_with("vgoon") or naam.begins_with("vppirna"):
-			bouw_wagen(node, kleur(60 + soort_tel[naam]))
+			bouw_wagen(node, kleur_verlicht(60 + soort_tel[naam], lichtniveau))
 		elif naam.begins_with("aaramp"):
-			bouw_blok(node, 14.0, 6.0, 14.0, kleur(230))
+			bouw_blok(node, 14.0, 6.0, 14.0, kleur_verlicht(230, lichtniveau))
 		else:
-			bouw_blok(node, 18.0, 22.0, 18.0, kleur(190))
+			bouw_blok(node, 18.0, 22.0, 18.0, kleur_verlicht(190, lichtniveau))
 		wereld.add_child(node)
 	print("  objecten: %d geplaatst op hun echte plek, %d soorten" % [objecten.size(), soort_tel.size()])
 
 func bouw_cactus(ouder, hoog, breed):
 	# ECHTE saguaro: stam + twee armen, zoals de onderdelen NS1_TRK1, NS1_ARL1, NS1_ARR1
 	# die in nsaguar1.sdf staan. De verhoudingen komen uit de SGEO-chunk.
-	var mat = StandardMaterial3D.new(); mat.albedo_color = kleur(52); mat.roughness = 0.95
+	var mat = StandardMaterial3D.new(); mat.albedo_color = kleur_verlicht(52, lichtniveau); mat.roughness = 0.95
 	var stam = MeshInstance3D.new(); var cm = CylinderMesh.new()
 	cm.top_radius = breed*0.30; cm.bottom_radius = breed*0.34; cm.height = hoog
 	stam.mesh = cm; stam.material_override = mat; stam.position.y = hoog*0.5

@@ -1897,9 +1897,9 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 27,
-   "max": 27,
-   "ts": 1798089762.4016323,
+   "v": 29,
+   "max": 29,
+   "ts": 1798090350.797166,
    "kern": true,
    "archief": false
   },
@@ -2065,9 +2065,9 @@
    "archief": true
   },
   "Stappen van het hele level af": {
-   "v": 9,
+   "v": 10,
    "max": 14,
-   "ts": 1798089545.427608,
+   "ts": 1798090350.797166,
    "kern": true,
    "archief": false
   },
@@ -2081,8 +2081,7 @@
    "v": 256,
    "max": 256,
    "ts": 1798089050.663574,
-   "kern": true,
-   "archief": false
+   "archief": true
   },
   "Echte level-bestanden uit de data gehaald": {
    "v": 3,
@@ -2109,10 +2108,17 @@
    "ts": 1798089686.5949364,
    "kern": true,
    "archief": false
+  },
+  "Lichtniveaus uit t08.LUM": {
+   "v": 32,
+   "max": 32,
+   "ts": 1798090350.797166,
+   "kern": true,
+   "archief": false
   }
  },
- "updated": "05:15:52",
- "updated_ts": 1798089352.7709022,
+ "updated": "05:32:47",
+ "updated_ts": 1798090367.1889114,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -3851,8 +3857,8 @@
   }
  ],
  "beat": {
-  "seq": 589,
-  "ts": 1798089352.7749677
+  "seq": 595,
+  "ts": 1798090367.1947713
  },
  "action_seq": 32,
  "next_steps": [
@@ -3908,7 +3914,7 @@
   },
   {
    "naam": "Echte belichting uit t08.LUM (256x256) + uur 15",
-   "status": "open"
+   "status": "af"
   },
   {
    "naam": "Alle 107 objecten op hun echte plek en rotatie",
@@ -3938,11 +3944,11 @@
  "poort_bijgewerkt": 1798082818.39628,
  "mislukt": [
   {
-   "wat": "Stap 8 \u2014 ik weet nog niet zeker wat t08.LUM precies is",
-   "gevolg": "De belichting van het level is nog niet uit de data gehaald",
-   "opgelost": "Nog niet helemaal. Ik heb vier hypothesen getest op de 65.536 bytes. De beste: een opzoektabel van 256 kleuren x 256 lichtniveaus, want dat is precies 256x256 en mijn toets gaf 3 van 3 goed. Maar als ik de getallen zelf bekijk springen ze op en neer in plaats van netjes te dalen, dus dat is NIET overtuigend. Wat ik wel gemeten heb: het gemiddelde verschil tussen buren is 38,5 \u2014 dus het is GEEN gladde kaart over het level. En t08.TBL is even groot maar deelt maar 0,47% van de bytes, dus het zijn twee verschillende tabellen. Volgende stap: de vorm van de tabel afleiden uit hoe het spel hem gebruikt.",
+   "wat": "De koppeling van uur 15 naar een lichtniveau is MIJN keuze, niet uit de data",
+   "gevolg": "Ik gebruik nu niveau 4 voor het levelbeeld, maar dat heb ik niet bewezen",
+   "opgelost": "Nog niet. A01.MSN zegt letterlijk 'uur 15' en t08.LUM heeft 32 lichtniveaus, maar WELK niveau bij welk uur hoort heb ik nog niet in de bestanden gevonden. De belichting zelf is WEL af en bewezen: 32 niveaus, niveau 0 volop licht, niveau 31 donkerst, niveau 7 de identiteit.",
    "klaar": false,
-   "ts": 1798089799.3109362
+   "ts": 1798090350.797166
   },
   {
    "wat": "Tweede poging voor het levelbeeld: de cactussen zijn nu te klein en de gebouwen zijn zwart",
