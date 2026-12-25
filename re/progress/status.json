@@ -2,7 +2,7 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "TELLER-NAALDEN STAAN (30 frames rpm/sped, pivot gemeten) \u2014 VOLGENDE: REST DEFECTEN TOT EERSTE MISSIE VOLLEDIG",
+  "text": "MISSIE-CYCLE VOLLEDIG IN BEELD (GESLAAGD/MISLUKT) \u2014 VOLGENDE: KLEINE DASH-SPRITES (kompas/gear) + REST DEFECTEN",
   "started_at": 1798160219.1915903,
   "eta": 0,
   "gap_before": 0,
@@ -1897,8 +1897,8 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 363,
-   "max": 363,
+   "v": 367,
+   "max": 367,
    "ts": 1798160219.1915903,
    "kern": true,
    "archief": false
@@ -2302,6 +2302,11 @@
   "Naald-frames in het HUD (rpm + snelheid)": {
    "v": 2,
    "max": 2,
+   "archief": false
+  },
+  "Win/lose-melding in beeld (GESLAAGD/MISLUKT)": {
+   "v": 1,
+   "max": 1,
    "archief": false
   }
  },

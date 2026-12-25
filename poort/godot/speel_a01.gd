@@ -62,6 +62,7 @@ var afstand_afgelegd = 0.0
 var missie_geslaagd = false
 var missie_gestart = false
 var melding = ""
+var melding_label = null          # win/lose-melding in beeld (stap missie-status)
 # ===== P1 RIJDEN: besturing, botsingen en impassable-vlaggen =====
 var vlag = PackedByteArray()      # 384x384 bit 12 uit A01.TER: 1 = impassable (a01_vlag.bin)
 var bots_kisten = []              # {naam,x0,x1,z0,z1} uit a01_bots.json (geplaatste modellen)
@@ -591,6 +592,12 @@ func bouw_wereld():
 	vizier_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	vizier_rect.visible = false
 	hud.add_child(vizier_rect)
+	# win/lose-melding (stap 11/14-logica print de tekst; hier komt hij in beeld)
+	melding_label = Label.new()
+	melding_label.position = Vector2(180.0, 186.0)
+	melding_label.add_theme_font_size_override("font_size", 16)
+	melding_label.add_theme_color_override("font_color", Color(1.0, 1.0, 0.4))
+	hud.add_child(melding_label)
 	# ---- CAB-OVERLAY: het echte 1997-cockpit-interieur (zswls101.pak, VPIT.CBK,
 	# t08.act): ZDASH101 = 640x134 dashboard ONDERin het scherm, ZSWLS101-136 = 36
 	# stuur-standen (VQM-gramma BEWEZEN: 0x8xxx = transparant, anders 4x4-CBK-patroon).
@@ -1871,6 +1878,10 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 			fr = clampi(fr, 101, 136)
 			var t2 = cab_stuur_tex("zswls%d" % fr)
 			if t2: cab_stuur_rect.texture = t2
+	if melding_label:
+		# alleen de WIN/LOSE-status in beeld (de rij-statusregels blijven console)
+		melding_label.text = ("MISSIE GESLAAGD — de rotonde is bereikt!" if missie_geslaagd
+			else ("MISSIE MISLUKT — total loss. %s" % failure_tekst if schade >= 100.0 else ""))
 		# de teller-naalden: 30 frames (101-130) van 0 naar vol; rpm = motor_rpm
 		# (850..7000 uit de EXE-RE-formule), snelheid = snelheid (0..40 m/s)
 		if naald_rpm_rect:

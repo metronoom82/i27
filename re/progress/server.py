@@ -88,6 +88,9 @@ BEELD_BIJSCHRIFT = {
       "cab_naalden_8_standen.png": "★ DE TELLER-NAALDEN: 30 frames per teller (ZRPMS101-130 rood, ZSPED101-130) uit zrpms101/zsped101.pak met het EIGEN INSTRMNT.CBK-palet.",
       "cab_naalden_silo_4_stap50.png": "★ NAALDEN OP DE SILO'S: de as-pivot (33,10 uit de 30 frames) op de gemeten silo-as — de rode naald leest op de dash.",
       "hud_cab_naalden_stap50.png": "★ HET VOLLEDIGE COCKPIT: dash + stuur + 2 naalden, radar/wapens/systeem/diodes op hun 1997-plekken, vizier cab-only.",
+
+      "missie_geslaagd_in_beeld_stap50.png": "★ MISSIE GESLAAGD IN BEELD: bij afstand < 45 m van de rotonde (de echte missie-grens) verschijnt het win-bericht; total loss toont de failure-tekst.",
+      "missie_rijden_gewoon_stap50.png": "★ DE GEWOONE RIT: HUD op de 1997-plekken, wagen met 4 wielen op de weg — de eerste missie draait end-to-end.",
       "cab_dash38_band.png": "★ DE DASH-BAND 2x: de 2 ronde silo's + gele waarschuwing-lampjes + tekstblok — ZDASH101-inhoud is de top-38 rijen.",
 
       "auto_met_wielen_achtervolging_stap50.png": "★ STAP 50 DE HELE AUTO: de 4 ECHTE wielen zitten onder de Piranha — geo's uit wauto_1g.pak (WA11 heel + WA1A plat), mounts uit de WLOC-chunk van vppirnha.vdf, as op 0.328 m (13in Stock uit de WDFC).",
