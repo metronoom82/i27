@@ -2,7 +2,7 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "HUD-LAYOUT 1997 (radar l-boven, wapens m-boven, syst r-boven, diodes r-onder) \u2014 VOLGENDE: REST DEFECTEN TOT MISSIE VOLLEDIG",
+  "text": "TELLER-NAALDEN STAAN (30 frames rpm/sped, pivot gemeten) \u2014 VOLGENDE: REST DEFECTEN TOT EERSTE MISSIE VOLLEDIG",
   "started_at": 1798160219.1915903,
   "eta": 0,
   "gap_before": 0,
@@ -1897,8 +1897,8 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 352,
-   "max": 352,
+   "v": 363,
+   "max": 363,
    "ts": 1798160219.1915903,
    "kern": true,
    "archief": false
@@ -2292,6 +2292,16 @@
   "HUD-layout naar de echte 1997-cockpit": {
    "v": 5,
    "max": 5,
+   "archief": false
+  },
+  "Teller-naalden gedecodeerd (30 rpm + 30 sped)": {
+   "v": 60,
+   "max": 60,
+   "archief": false
+  },
+  "Naald-frames in het HUD (rpm + snelheid)": {
+   "v": 2,
+   "max": 2,
    "archief": false
   }
  },

@@ -108,6 +108,10 @@ var cab_tex_data = {}              # cab_tex.json: zdash101 + 36 stuur-standen (
 var cab_dash_rect = null           # het dashboard-overlay (onderin, alleen cab-view)
 var cab_stuur_rect = null          # het stuurwiel-overlay (36 frames uit ZSWLS101-136)
 var cab_stuur_cache = {}           # frame-naam -> ImageTexture
+var naald_data = {}               # naald_tex.json: 30 rpm + 30 snelheid-naald-frames
+var naald_rpm_rect = null          # toerenteller-naald (overlay op de dash)
+var naald_spd_rect = null          # snelheids-naald
+var naald_cache = {}              # frame-naam -> ImageTexture
 var cab_stuur_201 = 0.0            # glad gestuurd frame-getal (101..136 = -175..+175 graden)# ===== ECHTE WIELEN (stap 50: "fix de hele auto") =====
 var wiel_af_data = {}              # wielen_af.json: 4 wiel-geo's uit wauto_1g.pak + WLOC-montage
 var wiel_tex_data = {}             # wiel_tex.json: WA11LS01/WA1ALS01 (VQM -> WHEELS.CBK)
@@ -610,6 +614,27 @@ func bouw_wereld():
 	cab_stuur_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	cab_stuur_rect.visible = false
 	hud.add_child(cab_stuur_rect)
+	# de 2 TELLER-NAALDEN (zrpms101/zsped101, 30 frames, INSTRMNT.CBK): overlay
+	# op de dash-silo 375,355 (AFGELEID uit de echte screenshot-positie)
+	naald_rpm_rect = TextureRect.new()
+	# positie: de naald-silo in de dash-band (gemeten uit de echte screenshot,
+	# schaal 800->640: tellers op x 248/336, y 353); de inhoud zit in de top
+	# ~35 rijen van het 80x80-frame
+	# silo-centrums gemeten in de ZDASH101-band: rpm (230,390), sped (385,390);
+	# frame 80x80 gecentreerd daar (AFGELEID van de gemeten band)
+	# naald-pivot gemeten uit de 30 frames: frame-(33,10) = de as; de silo-as
+	# zit op scherm (230,390)/(385,390) (AFGELEID band-meting) -> rect hier
+	naald_rpm_rect.position = Vector2(197.0, 380.0)
+	naald_rpm_rect.size = Vector2(80.0, 80.0)
+	naald_rpm_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	naald_rpm_rect.visible = false
+	hud.add_child(naald_rpm_rect)
+	naald_spd_rect = TextureRect.new()
+	naald_spd_rect.position = Vector2(352.0, 380.0)
+	naald_spd_rect.size = Vector2(80.0, 80.0)
+	naald_spd_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	naald_spd_rect.visible = false
+	hud.add_child(naald_spd_rect)
 	# systeem-paneel-elementen (zsye.map): labels-blok + 4 wiel-bogen (2x2)
 	syst_labels = TextureRect.new()
 	syst_labels.texture = hud_textuur("res://ui/systeem/label_0.png")
@@ -1072,6 +1097,29 @@ func cab_stuur_tex(naam):
 	cab_stuur_cache[naam] = tex
 	return tex
 
+func naald_tex(naam):
+	# teller-naald-frame (zrpmsNNN/zspedNNN) uit naald_tex.json; -1 = transparant
+	if naald_cache.has(naam): return naald_cache[naam]
+	if naald_data.is_empty() or not naald_data.has("frames"): return null
+	if not naald_data["frames"].has(naam): return null
+	var m = naald_data["frames"][naam]
+	var w = int(m["w"]); var h = int(m["h"])
+	var idxs = m["indices"]
+	var img = Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var i = 0
+	for y in range(h):
+		for x in range(w):
+			var ix = int(idxs[i])
+			if ix >= 0:
+				var c = kleur(ix)
+				img.set_pixel(x, y, Color(c.r, c.g, c.b, 1.0))
+			else:
+				img.set_pixel(x, y, Color(0,0,0,0))
+			i += 1
+	var tex = ImageTexture.create_from_image(img)
+	naald_cache[naam] = tex
+	return tex
+
 func wiel_mesh_uit(sleutel):
 	# bouwt 1 ArrayMesh voor een wiel-geo uit wielen_af.json ("heel_L/R", "plat_L/R").
 	# De hoekpunten worden gecentraliseerd op het wiel-MIDDELPUNT (x_midden, y_midden):
@@ -1167,6 +1215,10 @@ func wiel_bouw(ouder):
 			print("  FOUT: wielen_af.json niet gevonden — geen wielen")
 			return
 		wiel_af_data = JSON.parse_string(f.get_as_text()); f.close()
+		var f4 = FileAccess.open("res://naald_tex.json", FileAccess.READ)
+		if f4:
+			naald_data = JSON.parse_string(f4.get_as_text())
+			if naald_data == null or not naald_data.has("frames"): naald_data = {}
 		var f3 = FileAccess.open("res://cab_tex.json", FileAccess.READ)
 		if f3:
 			cab_tex_data = JSON.parse_string(f3.get_as_text())
@@ -1819,6 +1871,20 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 			fr = clampi(fr, 101, 136)
 			var t2 = cab_stuur_tex("zswls%d" % fr)
 			if t2: cab_stuur_rect.texture = t2
+		# de teller-naalden: 30 frames (101-130) van 0 naar vol; rpm = motor_rpm
+		# (850..7000 uit de EXE-RE-formule), snelheid = snelheid (0..40 m/s)
+		if naald_rpm_rect:
+			naald_rpm_rect.visible = cab_view
+			if cab_view:
+				var rf2 = clampi(101 + int(round((motor_rpm - 850.0) / 6150.0 * 29.0)), 101, 130)
+				var rt2 = naald_tex("zrpms%d" % rf2)
+				if rt2: naald_rpm_rect.texture = rt2
+		if naald_spd_rect:
+			naald_spd_rect.visible = cab_view
+			if cab_view:
+				var sf2 = clampi(101 + int(round(snelheid / 40.0 * 29.0)), 101, 130)
+				var st2 = naald_tex("zsped%d" % sf2)
+				if st2: naald_spd_rect.texture = st2
 	if hud and radar_rect:
 		var rf = (frame / 12) % 30
 		radar_rect.texture = hud_textuur("res://ui/radar/radar_%02d.png" % rf)

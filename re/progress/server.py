@@ -85,6 +85,11 @@ BEELD_BIJSCHRIFT = {
       "hud_layout_1997_stap50.png": "★ HUD-LAYOUT ALS DE ECHTE COCKPIT: radar linksboven, wapen-strips middenboven, systeem-paneel rechtsboven (positie-bewijs uit 3 originele screenshots).",
       "hud_cab_layout_stap50.png": "★ CAB-VIEW MET VOLLEDIGE LAYOUT: dash + stuur onderin, radar/wapens/systeem op hun 1997-plekken, vizier in het midden.",
 
+      "cab_naalden_8_standen.png": "★ DE TELLER-NAALDEN: 30 frames per teller (ZRPMS101-130 rood, ZSPED101-130) uit zrpms101/zsped101.pak met het EIGEN INSTRMNT.CBK-palet.",
+      "cab_naalden_silo_4_stap50.png": "★ NAALDEN OP DE SILO'S: de as-pivot (33,10 uit de 30 frames) op de gemeten silo-as — de rode naald leest op de dash.",
+      "hud_cab_naalden_stap50.png": "★ HET VOLLEDIGE COCKPIT: dash + stuur + 2 naalden, radar/wapens/systeem/diodes op hun 1997-plekken, vizier cab-only.",
+      "cab_dash38_band.png": "★ DE DASH-BAND 2x: de 2 ronde silo's + gele waarschuwing-lampjes + tekstblok — ZDASH101-inhoud is de top-38 rijen.",
+
       "auto_met_wielen_achtervolging_stap50.png": "★ STAP 50 DE HELE AUTO: de 4 ECHTE wielen zitten onder de Piranha — geo's uit wauto_1g.pak (WA11 heel + WA1A plat), mounts uit de WLOC-chunk van vppirnha.vdf, as op 0.328 m (13in Stock uit de WDFC).",
       "wiel_vl_heel_boven_plat_onder.png": "★ WIEL-PROEF: boven = het VL heel (WA11), onder = hetzelfde wiel als plat (WA1A, het lekke band-model) — wiel-HP 0 uit de WDFC verwisselt de mesh.",
       "wiel_plat_diff_stap50.png": "★ VERSCHIL-BEELD heel vs plat: precies het VL-wiel wisselt van mesh (WA11->WA1A), de rest van het beeld is pixel-identiek.",
