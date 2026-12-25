@@ -98,6 +98,11 @@ var failure_tekst = ""             # de echte failure-tekst uit a01.npt
 var hud_tex = {}                   # cache: png-pad -> ImageTexture (load() heeft de import-magie niet in een los script)
 var syst_labels = null             # zsye.map: het WHEEL/BRAKES/TIRE/ENGINE-blok (conditie-kleur)
 var syst_bogen = []                # zsye.map: 4 wiel-bogen, kleur per wiel-conditie
+var wapen_data = []                # ui/wapen/wapens.json: echte namen + ammo (GDFC@0x4C, AFGELEID)
+var wapen_naam_labels = []         # de naam-Labels op de rode balken
+var wapen_ammo_labels = []         # de 4-cijferige ammo-Labels (cijfer-wiel-stijl)
+var wapen_strips = []              # de 5 TextureRects
+var cab_view = false               # camera IN de auto (cab-view) i.p.v. achtervolgen
 
 func _init():
 	print("=== MISSIE A01 SPEELBAAR — alles uit de data ===")
@@ -115,6 +120,8 @@ func _init():
 	if args.has("rij") or args.has("interactief"):
 		await rij_interactief()
 		return
+	if args.has("cab"):
+		cab_view = true
 	# eerst een paar frames laten renderen, anders is het eerste beeld zwart (bekende fout)
 	for i in range(6):
 		rij_een_frame(0, false)
@@ -154,6 +161,11 @@ func _init():
 	if vuur_speler:
 		var bg2 = AudioStreamWAV.load_from_file("res://geluid/vvch2.wav")
 		if bg2: vuur_speler.stream = bg2
+	# 5) CAB: korte rit met de camera IN de auto — het dashboard (radar, wapen-paneel,
+	# systeem-paneel, vizier) leest als het echte 1997-cockpit
+	cab_view = true
+	await proef_rit("cab", 1512.0, 49020.0, 0.0, 10, 10.0, 1.0)
+	print("=== proef CAB: %d beelden vanuit de auto (stoel op h+1,15, blik op de weg) ===" % 10)
 	quit()
 
 func lees_alles():
@@ -239,6 +251,9 @@ func lees_alles():
 			if regel != "": objectives.append(regel)
 		failure_tekst = deelm[1].strip_edges()
 		print("  a01.npt: %d objectives, failure-tekst %d tekens" % [objectives.size(), failure_tekst.length()])
+	# de wapen-slots uit zwpe.map (namen + start-ammo, AFGELEID uit GDFC@0x4C)
+	var wj = JSON.parse_string(FileAccess.get_file_as_string("res://ui/wapen/wapens.json"))
+	if wj != null: wapen_data = wj
 	# de ECHTE missietekst uit a01.npt, letterlijk
 	f = FileAccess.open("res://a01_missietekst.txt", FileAccess.READ)
 	if f:
@@ -557,6 +572,33 @@ func bouw_wereld():
 		br.set_meta("wiel", i3)
 		hud.add_child(br)
 		syst_bogen.append(br)
+	# wapen-paneel (zwpe.map): 5 strips a 24 px, gespiegeld (leesbaar) gesneden;
+	# namen en ammo als Labels bovenop de geschraperde balk
+	for i4 in range(5):
+		var wr = TextureRect.new()
+		wr.texture = hud_textuur("res://ui/wapen/wapen_%d.png" % i4)
+		wr.position = Vector2(8.0, 206.0 + i4 * 25.0)
+		wr.size = Vector2(120.0, 16.0)
+		wr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		hud.add_child(wr)
+		wapen_strips.append(wr)
+		var nl = Label.new()
+		nl.position = Vector2(30.0, 208.0 + i4 * 25.0)
+		nl.add_theme_font_size_override("font_size", 10)
+		nl.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
+		hud.add_child(nl)
+		wapen_naam_labels.append(nl)
+		var al = Label.new()
+		al.position = Vector2(90.0, 208.0 + i4 * 25.0)
+		al.add_theme_font_size_override("font_size", 10)
+		al.add_theme_color_override("font_color", Color(0.95, 0.92, 0.85))
+		hud.add_child(al)
+		wapen_ammo_labels.append(al)
+		# meteen vullen (de missie-rit loopt vóór de proef-ritten)
+		if wapen_data.size() > 0:
+			var d6 = wapen_data[i4] if i4 < wapen_data.size() else {"naam": "", "ammo": null}
+			nl.text = str(d6.get("naam", ""))
+			al.text = "%04d" % int(d6.get("ammo", 0)) if d6.get("ammo") != null else "    "
 	var punten = PackedVector3Array(); var normalen = PackedVector3Array(); var kleuren = PackedColorArray()
 	# DE UV-COORDINATEN ONTBRAKEN. Zonder ARRAY_TEX_UV weet Godot niet hoe de echte
 	# zandtextuur tt081sd_.MAP over het land herhaald moet worden. Gemeten gevolg: een bruine
@@ -767,6 +809,12 @@ func proef_rit(naam, sx, sz, hoek, aantal, factor, gasvast, stuurvast = 0.0):
 	snelheid = 0.0; afstand_afgelegd = 0.0
 	for z in range(pantser.size()): pantser[z] = pantser_max / pantser.size()
 	wiel_hp = [wiel_max, wiel_max, wiel_max, wiel_max]
+	# wapen-paneel vullen (namen + ammo uit wapens.json, strip 4 = lege slot)
+	if wapen_data.size() > 0 and wapen_strips.size() > 0:
+		for i5 in range(5):
+			var d5 = wapen_data[i5] if i5 < wapen_data.size() else {"naam": "", "ammo": null}
+			wapen_naam_labels[i5].text = str(d5.get("naam", ""))
+			wapen_ammo_labels[i5].text = "%04d" % int(d5.get("ammo", 0)) if d5.get("ammo") != null else "    "
 	missie_geslaagd = false; missie_gestart = false
 	route_afstand = 0.0; autopilot_seg = 0
 	bots_vast = false
@@ -1251,9 +1299,20 @@ func besturing_input() -> Dictionary:
 
 func camera_volgt():
 	# camera: laag achter de wagen, zoals in '76 (gedeeld door rit en proefritten)
+	# met cab_view: IN de auto, op de bestuurdersstoel (stuur + dashboard eronder)
 	var ii = clampi(int((wagen_x-OORSPRONG_X)/SCHAAL), 0, N-1)
 	var jj = clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL), 0, N-1)
 	var h = hoogte(ii,jj)
+	if cab_view:
+		# de carrosserie verbergen (de camera zit er anders in, inside-out);
+		# de echte cab-view tekent een cockpit-overlay vóór de wereld
+		wagen.visible = false
+		var stoel = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 0.6
+		camera.position = Vector3(wagen_x, h + 1.15, wagen_z) + stoel
+		camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0,
+			h + 0.55, wagen_z + cos(wagen_hoek)*30.0))
+		return
+	if not wagen.visible: wagen.visible = true
 	var terug = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 13.0
 	camera.position = Vector3(wagen_x, h + 4.2, wagen_z) + terug
 	camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0, h + 1.6, wagen_z + cos(wagen_hoek)*30.0), Vector3.UP)
@@ -1314,6 +1373,12 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 		var ii = clampi(int((wagen_x-OORSPRONG_X)/SCHAAL), 0, N-1)
 		var jj = clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL), 0, N-1)
 		var h = hoogte(ii,jj)
+		if cab_view:
+			var stoel2 = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 0.6
+			camera.position = Vector3(wagen_x, h + 1.15, wagen_z) + stoel2
+			camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0,
+				h + 0.55, wagen_z + cos(wagen_hoek)*30.0))
+			return
 		var terug = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 13.0
 		camera.position = Vector3(wagen_x, h + 4.2, wagen_z) + terug
 		camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0, h + 1.6, wagen_z + cos(wagen_hoek)*30.0), Vector3.UP)
