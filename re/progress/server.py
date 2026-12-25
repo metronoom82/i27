@@ -82,6 +82,9 @@ BEELD_BIJSCHRIFT = {
       "cab_orientatie_varianten.png": "★ FOUTE-SPOOR-ARCHIEF: 4 oriëntatie-varianten zonder transparantie — alle ruis, dus 0x8xxx is geen blok-id.",
       "wiel_vqm_rle_test.png": "★ RLE-HYPOSE FOUT: '0x8xxx = rest-van-rij' geeft strepen — niet de echte grammatica (die is: blok per woord, 0x8xxx skip).",
 
+      "hud_layout_1997_stap50.png": "★ HUD-LAYOUT ALS DE ECHTE COCKPIT: radar linksboven, wapen-strips middenboven, systeem-paneel rechtsboven (positie-bewijs uit 3 originele screenshots).",
+      "hud_cab_layout_stap50.png": "★ CAB-VIEW MET VOLLEDIGE LAYOUT: dash + stuur onderin, radar/wapens/systeem op hun 1997-plekken, vizier in het midden.",
+
       "auto_met_wielen_achtervolging_stap50.png": "★ STAP 50 DE HELE AUTO: de 4 ECHTE wielen zitten onder de Piranha — geo's uit wauto_1g.pak (WA11 heel + WA1A plat), mounts uit de WLOC-chunk van vppirnha.vdf, as op 0.328 m (13in Stock uit de WDFC).",
       "wiel_vl_heel_boven_plat_onder.png": "★ WIEL-PROEF: boven = het VL heel (WA11), onder = hetzelfde wiel als plat (WA1A, het lekke band-model) — wiel-HP 0 uit de WDFC verwisselt de mesh.",
       "wiel_plat_diff_stap50.png": "★ VERSCHIL-BEELD heel vs plat: precies het VL-wiel wisselt van mesh (WA11->WA1A), de rest van het beeld is pixel-identiek.",

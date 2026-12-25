@@ -561,7 +561,9 @@ func bouw_wereld():
 	root.add_child(hud)
 	radar_rect = TextureRect.new()
 	radar_rect.texture = hud_textuur("res://ui/radar/radar_00.png")
-	radar_rect.position = Vector2(640.0-174.0-6.0, 400.0-120.0-4.0)
+	# POSITIE uit de echte 1997-screenshots: de radar hangt LINKSBOVEN, niet
+	# rechtsonder (oude layout was een eerste-opperving zonder beeldreferentie)
+	radar_rect.position = Vector2(6.0, 6.0)
 	radar_rect.size = Vector2(174.0, 120.0)
 	radar_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	hud.add_child(radar_rect)
@@ -570,7 +572,7 @@ func bouw_wereld():
 	for i2 in range(5):
 		var dr = TextureRect.new()
 		dr.texture = hud_textuur("res://ui/diode_groen.png")
-		dr.position = Vector2(8.0, 400.0-100.0-8.0 + i2*22.0)
+		dr.position = Vector2(640.0-18.0-6.0, 400.0-100.0-8.0 + i2*22.0)
 		dr.size = Vector2(18.0, 18.0)
 		dr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		dr.set_meta("zone", i2)
@@ -611,14 +613,14 @@ func bouw_wereld():
 	# systeem-paneel-elementen (zsye.map): labels-blok + 4 wiel-bogen (2x2)
 	syst_labels = TextureRect.new()
 	syst_labels.texture = hud_textuur("res://ui/systeem/label_0.png")
-	syst_labels.position = Vector2(8.0, 148.0)
+	syst_labels.position = Vector2(505.0, 62.0)
 	syst_labels.size = Vector2(61.0, 52.0)
 	syst_labels.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	hud.add_child(syst_labels)
 	for i3 in range(4):
 		var br = TextureRect.new()
 		br.texture = hud_textuur("res://ui/systeem/boog_1.png")
-		br.position = Vector2(76.0 + (i3 % 2) * 17.0, 148.0 + (i3 / 2) * 39.0)
+		br.position = Vector2(575.0 + (i3 % 2) * 17.0, 12.0 + (i3 / 2) * 39.0)
 		br.size = Vector2(12.0, 36.0)
 		br.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		br.set_meta("wiel", i3)
@@ -629,19 +631,19 @@ func bouw_wereld():
 	for i4 in range(5):
 		var wr = TextureRect.new()
 		wr.texture = hud_textuur("res://ui/wapen/wapen_%d.png" % i4)
-		wr.position = Vector2(8.0, 206.0 + i4 * 25.0)
+		wr.position = Vector2(178.0, 4.0 + i4 * 25.0)
 		wr.size = Vector2(120.0, 16.0)
 		wr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		hud.add_child(wr)
 		wapen_strips.append(wr)
 		var nl = Label.new()
-		nl.position = Vector2(30.0, 208.0 + i4 * 25.0)
+		nl.position = Vector2(200.0, 6.0 + i4 * 25.0)
 		nl.add_theme_font_size_override("font_size", 10)
 		nl.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
 		hud.add_child(nl)
 		wapen_naam_labels.append(nl)
 		var al = Label.new()
-		al.position = Vector2(90.0, 208.0 + i4 * 25.0)
+		al.position = Vector2(260.0, 6.0 + i4 * 25.0)
 		al.add_theme_font_size_override("font_size", 10)
 		al.add_theme_color_override("font_color", Color(0.95, 0.92, 0.85))
 		hud.add_child(al)
@@ -1677,7 +1679,7 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	if hud and frame == 0 and objectives.size() > 0:
 		var ol = Label.new()
 		ol.text = "\n".join(objectives)
-		ol.position = Vector2(8.0, 8.0)
+		ol.position = Vector2(178.0, 132.0)
 		ol.add_theme_color_override("font_color", Color(0.2, 1.0, 0.2))
 		ol.add_theme_font_size_override("font_size", 14)
 		hud.add_child(ol)
