@@ -104,7 +104,11 @@ var wapen_ammo_labels = []         # de 4-cijferige ammo-Labels (cijfer-wiel-sti
 var wapen_strips = []              # de 5 TextureRects
 var cab_view = false               # camera IN de auto (cab-view) i.p.v. achtervolgen
 var vizier_rect = null             # het vizier (alleen zichtbaar in cab-view)
-# ===== ECHTE WIELEN (stap 50: "fix de hele auto") =====
+var cab_tex_data = {}              # cab_tex.json: zdash101 + 36 stuur-standen (VQM)
+var cab_dash_rect = null           # het dashboard-overlay (onderin, alleen cab-view)
+var cab_stuur_rect = null          # het stuurwiel-overlay (36 frames uit ZSWLS101-136)
+var cab_stuur_cache = {}           # frame-naam -> ImageTexture
+var cab_stuur_201 = 0.0            # glad gestuurd frame-getal (101..136 = -175..+175 graden)# ===== ECHTE WIELEN (stap 50: "fix de hele auto") =====
 var wiel_af_data = {}              # wielen_af.json: 4 wiel-geo's uit wauto_1g.pak + WLOC-montage
 var wiel_tex_data = {}             # wiel_tex.json: WA11LS01/WA1ALS01 (VQM -> WHEELS.CBK)
 var wiel_tex_cache = {}            # gerenderde wieltexturen
@@ -581,6 +585,29 @@ func bouw_wereld():
 	vizier_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	vizier_rect.visible = false
 	hud.add_child(vizier_rect)
+	# ---- CAB-OVERLAY: het echte 1997-cockpit-interieur (zswls101.pak, VPIT.CBK,
+	# t08.act): ZDASH101 = 640x134 dashboard ONDERin het scherm, ZSWLS101-136 = 36
+	# stuur-standen (VQM-gramma BEWEZEN: 0x8xxx = transparant, anders 4x4-CBK-patroon).
+	# -1 in de indices = transparante pixel.
+	cab_dash_rect = TextureRect.new()
+	cab_dash_rect.texture = cab_stuur_tex("zdash101")
+	# ZDASH101: inhoud zit in de BOVENSTE ~38 rijen van de 134 (rest = transparant in
+	# de data); de band moet de ONDERKANT van het scherm vullen -> y = 400-38, de
+	# transparante staart valt buiten het beeld.
+	cab_dash_rect.position = Vector2(0.0, 400.0-38.0)
+	cab_dash_rect.size = Vector2(640.0, 134.0)
+	cab_dash_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	cab_dash_rect.visible = false
+	hud.add_child(cab_dash_rect)
+	cab_stuur_rect = TextureRect.new()
+	cab_stuur_rect.texture = cab_stuur_tex("zswls101")
+	# stuur gecentreerd (zoals het echte cockpit-beeld), inhoud = bovenste ~30 rijen:
+	# de wiel-boog steekt boven de dash-band uit
+	cab_stuur_rect.position = Vector2((640.0-380.0)/2.0, 400.0-38.0-30.0)
+	cab_stuur_rect.size = Vector2(380.0, 120.0)
+	cab_stuur_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	cab_stuur_rect.visible = false
+	hud.add_child(cab_stuur_rect)
 	# systeem-paneel-elementen (zsye.map): labels-blok + 4 wiel-bogen (2x2)
 	syst_labels = TextureRect.new()
 	syst_labels.texture = hud_textuur("res://ui/systeem/label_0.png")
@@ -1020,6 +1047,29 @@ func wiel_tex_naam(naam):
 	wiel_tex_cache[naam] = tex
 	return tex
 
+func cab_stuur_tex(naam):
+	# cab-overlay-frame (zdash101/zswlsNNN) uit cab_tex.json -> ImageTexture; -1 = transparant
+	if cab_stuur_cache.has(naam): return cab_stuur_cache[naam]
+	if cab_tex_data.is_empty() or not cab_tex_data.has("frames"): return null
+	if not cab_tex_data["frames"].has(naam): return null
+	var m = cab_tex_data["frames"][naam]
+	var w = int(m["w"]); var h = int(m["h"])
+	var idxs = m["indices"]
+	var img = Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var i = 0
+	for y in range(h):
+		for x in range(w):
+			var ix = int(idxs[i])
+			if ix >= 0:
+				var c = kleur(ix)
+				img.set_pixel(x, y, Color(c.r, c.g, c.b, 1.0))
+			else:
+				img.set_pixel(x, y, Color(0,0,0,0))
+			i += 1
+	var tex = ImageTexture.create_from_image(img)
+	cab_stuur_cache[naam] = tex
+	return tex
+
 func wiel_mesh_uit(sleutel):
 	# bouwt 1 ArrayMesh voor een wiel-geo uit wielen_af.json ("heel_L/R", "plat_L/R").
 	# De hoekpunten worden gecentraliseerd op het wiel-MIDDELPUNT (x_midden, y_midden):
@@ -1115,6 +1165,12 @@ func wiel_bouw(ouder):
 			print("  FOUT: wielen_af.json niet gevonden — geen wielen")
 			return
 		wiel_af_data = JSON.parse_string(f.get_as_text()); f.close()
+		var f3 = FileAccess.open("res://cab_tex.json", FileAccess.READ)
+		if f3:
+			cab_tex_data = JSON.parse_string(f3.get_as_text())
+			if cab_tex_data == null or not cab_tex_data.has("frames"):
+				cab_tex_data = {}
+				print("  FOUT: cab_tex.json niet geldig — geen cab-overlay")
 		var f2 = FileAccess.open("res://wiel_tex.json", FileAccess.READ)
 		if f2 == null:
 			print("  FOUT: wiel_tex.json niet gevonden — geen wielen")
@@ -1748,6 +1804,19 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	# frame 30 is het lege frame voor "off") + diodes op het pantser (AFGELEID spelregel)
 	if vizier_rect:
 		vizier_rect.visible = cab_view
+	# cab-overlay: dashboard + stuurwiel (36 standen, ZSWLS101-136 = -175..+175 graden;
+	# wiel_stuur is in radialen, max 0.45 rad = 25.8 graden → frame = 118 + stuur/25.8*18)
+	if cab_dash_rect:
+		cab_dash_rect.visible = cab_view
+		if cab_view and cab_dash_rect.texture == null:
+			cab_dash_rect.texture = cab_stuur_tex("zdash101")
+	if cab_stuur_rect:
+		cab_stuur_rect.visible = cab_view
+		if cab_view:
+			var fr = int(round(118.0 + wiel_stuur / 0.45 * 18.0))
+			fr = clampi(fr, 101, 136)
+			var t2 = cab_stuur_tex("zswls%d" % fr)
+			if t2: cab_stuur_rect.texture = t2
 	if hud and radar_rect:
 		var rf = (frame / 12) % 30
 		radar_rect.texture = hud_textuur("res://ui/radar/radar_%02d.png" % rf)

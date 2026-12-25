@@ -2,7 +2,7 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "STAP 50 AF: AUTO VOLLEDIG (wielen+cab+camera) \u2014 VOLGENDE: STUURWIEL/INTERIEUR PP51DASH IN CAB-VIEW",
+  "text": "CAB-INTERIEUR STAAT (dash + stuur 36 standen) \u2014 VOLGENDE: KOMPAS/RADR/SYS6/SPC6-SPRITES OP DE DASH",
   "started_at": 1798160219.1915903,
   "eta": 0,
   "gap_before": 0,
@@ -1897,8 +1897,8 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 332,
-   "max": 328,
+   "v": 350,
+   "max": 350,
    "ts": 1798160219.1915903,
    "kern": true,
    "archief": false
@@ -2267,6 +2267,26 @@
   "Camera-proeven (chase 10,5/3,1 + vizier cab-only)": {
    "v": 2,
    "max": 2,
+   "archief": false
+  },
+  "CAB-interieur frames gedecodeerd (dash + stuur)": {
+   "v": 37,
+   "max": 37,
+   "archief": false
+  },
+  "Stuur-standen uit ZSWLS101-136": {
+   "v": 36,
+   "max": 36,
+   "archief": false
+  },
+  "VQM-gramma bewezen (0x8xxx = transparant)": {
+   "v": 1,
+   "max": 1,
+   "archief": false
+  },
+  "Cab-overlay in beeld (dash + stuur)": {
+   "v": 1,
+   "max": 1,
    "archief": false
   }
  },

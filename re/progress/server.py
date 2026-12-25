@@ -74,6 +74,13 @@ BEELD_BIJSCHRIFT = {
     "hud_wapenpaneel.png": "★ HET WAPEN-PANEEL (ZWPE.MAP) STAAT IN HET HUD: 5 slots uit de 182x120-atlas (kolom-major, rijen verticaal geflipt = blit-flip), geschrapt van 'Empty'-tekst en cijfer-wielen, met echte namen ('Oil Slick', '30cal MG', 'FireRite Rkt') en de 4-cijferige ammo-teller (GDFC@0x4C = 200, AFGELEID). Slot 4 blijft het originele 'EMPTY 0000'.",
     "hud_cab_view.png": "★ DE CAB-VIEW: -- cab zet de camera IN de auto (bestuurdersstoel op h+1,15, blik over de weg). De carrosserie wordt verborgen (de camera zat inside-out in de mesh); het dashboard leest nu als het echte 1997-cockpit: wapen-paneel links, vizier midden, radar rechtsonder.",
     "hud_cab_view_bocht.png": "★ CAB-VIEW IN DE BOCHT: de camera draait met de wagen mee (hoek volgt de echte wagencoers).",
+      "cab_dashboard_in_beeld_stap50.png": "★ HET DASHBOARD IN HET SPEL: ZDASH101 (640x134, inhoud in de top-38 rijen) als overlay onderin — 2 ronde tellers, gele waarschuwingslampjes.",
+      "hud_cab_interieur_stap50.png": "★ CAB-VIEW MET HET ECHTE INTERIEUR: dash-band onderin + stuurboog gecentreerd (ZSWLS101) — vergelijk de echte 1997-screenshot.",
+      "cab_stuurwiel_frame101.png": "★ STUURFRAME 101 (middenstand): de bovenboog + pook rechts; 36 frames ZSWLS101-136 = alle stuurstanden uit het pak.",
+      "cab_dash_en_stuur_kraak.png": "★ DE VQM-KRAAK: dash-crop (tellers + lampjes) boven het stuur-frame — 0x8xxx-woorden = TRANSPARANT is de sleutel.",
+      "cab_overlay_t08.png": "★ PALET-PROEF: dezelfde VQM's met t08.act — de 0x8xxx-woorden gaven witte dither-strepen (verkeerde lezing).",
+      "cab_orientatie_varianten.png": "★ FOUTE-SPOOR-ARCHIEF: 4 oriëntatie-varianten zonder transparantie — alle ruis, dus 0x8xxx is geen blok-id.",
+      "wiel_vqm_rle_test.png": "★ RLE-HYPOSE FOUT: '0x8xxx = rest-van-rij' geeft strepen — niet de echte grammatica (die is: blok per woord, 0x8xxx skip).",
 
       "auto_met_wielen_achtervolging_stap50.png": "★ STAP 50 DE HELE AUTO: de 4 ECHTE wielen zitten onder de Piranha — geo's uit wauto_1g.pak (WA11 heel + WA1A plat), mounts uit de WLOC-chunk van vppirnha.vdf, as op 0.328 m (13in Stock uit de WDFC).",
       "wiel_vl_heel_boven_plat_onder.png": "★ WIEL-PROEF: boven = het VL heel (WA11), onder = hetzelfde wiel als plat (WA1A, het lekke band-model) — wiel-HP 0 uit de WDFC verwisselt de mesh.",
