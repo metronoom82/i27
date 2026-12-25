@@ -103,6 +103,16 @@ var wapen_naam_labels = []         # de naam-Labels op de rode balken
 var wapen_ammo_labels = []         # de 4-cijferige ammo-Labels (cijfer-wiel-stijl)
 var wapen_strips = []              # de 5 TextureRects
 var cab_view = false               # camera IN de auto (cab-view) i.p.v. achtervolgen
+var vizier_rect = null             # het vizier (alleen zichtbaar in cab-view)
+# ===== ECHTE WIELEN (stap 50: "fix de hele auto") =====
+var wiel_af_data = {}              # wielen_af.json: 4 wiel-geo's uit wauto_1g.pak + WLOC-montage
+var wiel_tex_data = {}             # wiel_tex.json: WA11LS01/WA1ALS01 (VQM -> WHEELS.CBK)
+var wiel_tex_cache = {}            # gerenderde wieltexturen
+var wiel_meshes = []               # [{heel, plat, gestuurd}] in de volgorde VL,VR,AL,AR (= wiel_hp)
+var wiel_rot = 0.0                 # gecumuleerde wiel-rotatie in rad
+var wiel_stuur = 0.0               # huidige stuuruitslag voor de voorwielen (rad)
+var wiel_camera_dichtbij = false   # proef-camera laag naast het VL-wiel
+const WIEL_R = 0.328               # wiel-radius: "13in Stock" (WDFC wauto_1a.wdf, RWL1/LWL1-matrix 0.328; bewezen)
 
 func _init():
 	print("=== MISSIE A01 SPEELBAAR — alles uit de data ===")
@@ -166,6 +176,19 @@ func _init():
 	cab_view = true
 	await proef_rit("cab", 1512.0, 49020.0, 0.0, 10, 10.0, 1.0)
 	print("=== proef CAB: %d beelden vanuit de auto (stoel op h+1,15, blik op de weg) ===" % 10)
+	# 6) PLAT: het VL kapot (wiel-HP 0 uit de WDFC) — het echte platte wiel-geo (WA1A
+	# uit wauto_1g.pak) hangt lager en draait niet meer mee
+	cab_view = false
+	await proef_rit("plat", 1512.0, 49020.0, 0.0, 8, 10.0, 1.0)
+	print("=== proef PLAT: VL kapot -> WA1A-plat-wiel in beeld ===")
+	# 7) WIELDICHT: de camera laag en dichtbij (2,5 m) zodat de wielen goed leesbaar
+	# zijn (heel in de eerste 4, daarna het VL plat)
+	wiel_camera_dichtbij = true
+	await proef_rit("wieldicht", 1512.0, 49020.0, 0.0, 4, 10.0, 0.0)   # stil: wiel leesbaar
+	wiel_hp[0] = 0
+	await proef_rit("wieldicht_plat", 1512.0, 49020.0, 0.0, 4, 10.0, 0.0)
+	wiel_camera_dichtbij = false
+	print("=== proef WIELDICHT: 4+4 beelden van dichtbij (heel, dan VL plat) ===")
 	quit()
 
 func lees_alles():
@@ -549,13 +572,15 @@ func bouw_wereld():
 		dr.set_meta("zone", i2)
 		hud.add_child(dr)
 		diode_rects.append(dr)
-	# vizier (zretc_6.map, 100x100) in het midden
-	var viz = TextureRect.new()
-	viz.texture = hud_textuur("res://ui/vizier.png")
-	viz.position = Vector2(320.0-50.0, 200.0-50.0)
-	viz.size = Vector2(100.0, 100.0)
-	viz.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	hud.add_child(viz)
+	# vizier (zretc_6.map, 100x100) in het midden — ALLEEN cab-view: bij achtervolging
+	# hing de cirkel los in het beeld boven de wagen (geen vizier in de 1997-chase-cam)
+	vizier_rect = TextureRect.new()
+	vizier_rect.texture = hud_textuur("res://ui/vizier.png")
+	vizier_rect.position = Vector2(320.0-50.0, 200.0-50.0)
+	vizier_rect.size = Vector2(100.0, 100.0)
+	vizier_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	vizier_rect.visible = false
+	hud.add_child(vizier_rect)
 	# systeem-paneel-elementen (zsye.map): labels-blok + 4 wiel-bogen (2x2)
 	syst_labels = TextureRect.new()
 	syst_labels.texture = hud_textuur("res://ui/systeem/label_0.png")
@@ -741,6 +766,7 @@ func bouw_wereld():
 			# de geparkeerde Piranha uit de missie: zelfde echte model als de spelerswagen
 			var pn = Node3D.new()
 			var lag = piranha_lijf_in(pn)
+			var pw2 = wiel_bouw(pn)   # geparkeerde Piranha: eigen wielen, niet geregistreerd
 			pn.position = Vector3(float(p[0]), float(p[1]) - lag, float(p[2]))
 			pn.basis = Basis(Vector3(r[0], r[3], r[6]), Vector3(r[1], r[4], r[7]), Vector3(r[2], r[5], r[8]))
 			wereld.add_child(pn)
@@ -809,6 +835,7 @@ func proef_rit(naam, sx, sz, hoek, aantal, factor, gasvast, stuurvast = 0.0):
 	snelheid = 0.0; afstand_afgelegd = 0.0
 	for z in range(pantser.size()): pantser[z] = pantser_max / pantser.size()
 	wiel_hp = [wiel_max, wiel_max, wiel_max, wiel_max]
+	if proef_naam.ends_with("plat"): wiel_hp[0] = 0   # proef PLAT / wieldicht_plat: VL kapot (HP 0)
 	# wapen-paneel vullen (namen + ammo uit wapens.json, strip 4 = lege slot)
 	if wapen_data.size() > 0 and wapen_strips.size() > 0:
 		for i5 in range(5):
@@ -888,6 +915,11 @@ func piranha_lijf_in(ouder) -> float:
 		var hp = o["hoekpunten"]; var vlakken = o["vlakken"]
 		if hp.size() == 0 or vlakken.size() == 0: continue
 		if not bool(o["heeft_positie"]): continue
+		# ALLEEN de PP11-set = de ONBESCHADIGDE carrosserie. De vdf bevat ook de
+		# schade-varianten PP12/PP13/PP14 (de TMT-kolommen 2-4: dezelfde panelen met
+		# brand/kras-textures); PP14BDYM hangt tot y=0.006 en bedekte de wielen, en de
+		# vw14-textures gaven de glitch-vlekken op de flank. Schade-swap = latere stap.
+		if not str(o["naam"]).begins_with("PP11"): continue
 		var pos = o["positie"]
 		var px = float(pos[0]); var py = float(pos[1]); var pz = float(pos[2])
 		# vlakken groeperen per TEXTUUR (via de echte TMT-toewijzing); zonder textuur ->
@@ -966,7 +998,164 @@ func piranha_lijf_in(ouder) -> float:
 	print("  echte Piranha gebouwd: %d onderdelen op echte plek, laagste punt %.3f m" % [n_onderdelen, laagste])
 	return laagste
 
+func wiel_tex_naam(naam):
+	# wiel-textuur uit wiel_tex.json (WA11LS01 / WA1ALS01 via WHEELS.CBK) — zelfde bewezen
+	# decodeer-pad als auto_tex: VQM 24-B-kop, woorden -> 4x4-CBK-patronen van paletindices.
+	if naam == "": return null
+	if wiel_tex_cache.has(naam): return wiel_tex_cache[naam]
+	if wiel_tex_data.is_empty() or not wiel_tex_data.has("materialen"): return null
+	if not wiel_tex_data["materialen"].has(naam): return null
+	var m = wiel_tex_data["materialen"][naam]
+	var w = int(m["w"]); var h = int(m["h"])
+	var pw = int(ceil(w / 4.0)) * 4
+	var ph = int(ceil(h / 4.0)) * 4
+	var idxs = m["indices"]
+	var img = Image.create(pw, ph, false, Image.FORMAT_RGB8)
+	var i = 0
+	for y in range(ph):
+		for x in range(pw):
+			img.set_pixel(x, y, kleur(int(idxs[i])))
+			i += 1
+	var tex = ImageTexture.create_from_image(img)
+	wiel_tex_cache[naam] = tex
+	return tex
+
+func wiel_mesh_uit(sleutel):
+	# bouwt 1 ArrayMesh voor een wiel-geo uit wielen_af.json ("heel_L/R", "plat_L/R").
+	# De hoekpunten worden gecentraliseerd op het wiel-MIDDELPUNT (x_midden, y_midden):
+	# rotatie om de node-oorsprong draait dan om de echte wiel-as. Geeft een dict terug
+	# met de mesh en de gemeten midden/onderrand-waarden voor de montage.
+	# BEWEZEN uit de geo's: het WA11LS01-loopvlak/velg zit aan de BINNENkant (|x|=0.636,
+	# dichtst bij de as) in BEIDE geo's. De engine toont de velg aan de buitenkant.
+	# Daarom: de L-kant gebruikt de R-geo met x gespiegeld (en andersom), zodat de
+	# getextureerde flank naar buiten wijst zoals in het echte 1997-spel.
+	var s1 = 1.0
+	if sleutel.ends_with("_L"):
+		var rk = sleutel.replace("_L", "_R")
+		if wiel_af_data["modellen"].has(rk): sleutel = rk
+		s1 = -1.0
+	if wiel_af_data.is_empty() or not wiel_af_data.has("modellen"): return null
+	if not wiel_af_data["modellen"].has(sleutel): return null
+	var m = wiel_af_data["modellen"][sleutel]
+	var hp = m["hoekpunten"]
+	var nv = hp.size() / 3
+	var xmin = 1e9; var xmax = -1e9; var ymin = 1e9; var ymax = -1e9
+	for i in range(nv):
+		var x = float(hp[i*3]); var y = float(hp[i*3+1])
+		xmin = minf(xmin, x); xmax = maxf(xmax, x)
+		ymin = minf(ymin, y); ymax = maxf(ymax, y)
+	var xm = (xmin + xmax) * 0.5
+	var ym = (ymin + ymax) * 0.5
+	var groepen = {}
+	for vk in m["vlakken"]:
+		var rgb = vk["rgb"]
+		var r = int(rgb[0]); var g = int(rgb[1]); var b = int(rgb[2])
+		var code = str(vk["tex"])
+		var gnaam = code if code != "" else "_"
+		if not groepen.has(gnaam):
+			groepen[gnaam] = {"verts": PackedVector3Array(), "norms": PackedVector3Array(),
+				"kl": PackedColorArray(), "uvs": PackedVector2Array()}
+		var gr = groepen[gnaam]
+		var ps = []; var uvs = []
+		var goed = true
+		for hh in vk["punten"]:
+			var i = int(hh["idx"])
+			if i < 0 or i >= nv: goed = false; break
+			var x = -s1 * (float(hp[i*3]) - xm)
+			var y = float(hp[i*3+1]) - ym
+			var z = float(hp[i*3+2])
+			ps.append(Vector3(x, y, z))
+			uvs.append(Vector2(float(hh["u"]), float(hh["v"])))
+		if not goed or ps.size() < 3: continue
+		var n = (ps[2]-ps[0]).cross(ps[1]-ps[0])
+		if n.length() > 0.00001:
+			n = n.normalized()
+		else:
+			n = Vector3.RIGHT
+		var c
+		if gnaam == "_":
+			if r == 0 and g == 0 and b == 0: c = kleur_verlicht(253, lichtniveau)
+			else: c = rgb_naar_verlicht(r, g, b)
+		else:
+			c = Color(1, 1, 1, 1)   # de textuur draagt de kleur
+		for k in range(1, ps.size()-1):
+			gr["verts"].append(ps[0]); gr["verts"].append(ps[k]); gr["verts"].append(ps[k+1])
+			gr["norms"].append(n); gr["norms"].append(n); gr["norms"].append(n)
+			gr["kl"].append(c); gr["kl"].append(c); gr["kl"].append(c)
+			gr["uvs"].append(uvs[0]); gr["uvs"].append(uvs[k]); gr["uvs"].append(uvs[k+1])
+	var mesh = ArrayMesh.new()
+	var surf = 0
+	for gnaam in groepen:
+		var gr = groepen[gnaam]
+		if gr["verts"].size() == 0: continue
+		var arrays = []; arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = gr["verts"]; arrays[Mesh.ARRAY_NORMAL] = gr["norms"]
+		arrays[Mesh.ARRAY_COLOR] = gr["kl"]; arrays[Mesh.ARRAY_TEX_UV] = gr["uvs"]
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var smat = StandardMaterial3D.new()
+		if gnaam != "_":
+			smat.albedo_texture = wiel_tex_naam(gnaam.to_lower())
+			smat.roughness = 0.85; smat.metallic = 0.0
+		else:
+			smat.vertex_color_use_as_albedo = true
+			smat.roughness = 0.5; smat.metallic = 0.15
+		smat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mesh.surface_set_material(surf, smat)
+		surf += 1
+	return {"mesh": mesh, "x_midden": xm, "y_midden": ym, "y_min": ymin}
+
+func wiel_bouw(ouder):
+	# de 4 ECHTE wielen onder een wagen-node: geo's uit wauto_1g.pak (WA11RWL1/WA11LWL1
+	# heel, WA1ARWL1/WA1ALWL1 plat = het lekke band-model), montage uit de WLOC-chunk van
+	# vppirnha.vdf. De geo's hangen van y=0 tot y=-0.656 (as-midden -0.328 = -WIEL_R);
+	# gecentraliseerd komt de as op mount-y (0.328) en de onderrand op de grond.
+	if wiel_af_data.is_empty():
+		var f = FileAccess.open("res://wielen_af.json", FileAccess.READ)
+		if f == null:
+			print("  FOUT: wielen_af.json niet gevonden — geen wielen")
+			return
+		wiel_af_data = JSON.parse_string(f.get_as_text()); f.close()
+		var f2 = FileAccess.open("res://wiel_tex.json", FileAccess.READ)
+		if f2 == null:
+			print("  FOUT: wiel_tex.json niet gevonden — geen wielen")
+			wiel_af_data = {}
+			return
+		wiel_tex_data = JSON.parse_string(f2.get_as_text()); f2.close()
+	if wiel_af_data == null or wiel_tex_data == null: return
+	if not wiel_af_data.has("montage"): return []
+	var lijst = []
+	for mo in wiel_af_data["montage"]:
+		var kant = str(mo["kant"])
+		var heel = wiel_mesh_uit("heel_" + kant)
+		if heel == null: continue
+		var mh = MeshInstance3D.new(); mh.mesh = heel["mesh"]
+		# heel: de wiel-as op world-hoogte grond + 0.06 (weg-mesh) + WIEL_R (0.328).
+		# De wagen-node zelf zit op h+0.06-wagen_lag (lag = laagste carrosserie-punt
+		# 0.260), dus lokaal: 0.06 - wagen_lag + WIEL_R = 0.068 boven de node.
+		# mesh-0 = de wiel-AS (hoekpunten gecentraliseerd op het midden). Gewenste
+		# world-as = grond + 0.06 + WIEL_R; node zit op grond+0.06-wagen_lag:
+		# lokaal = wagen_lag + WIEL_R = 0.588 (AFGELEID)
+		mh.position = Vector3(float(mo["mount"][0]), wagen_lag + WIEL_R, float(mo["mount"][2]))
+		ouder.add_child(mh)
+		var mp = null
+		var plat = wiel_mesh_uit("plat_" + kant)
+		if plat != null:
+			mp = MeshInstance3D.new(); mp.mesh = plat["mesh"]
+			# plat: de onderrand OP de weg (het band lekt leeg; de as zakt met de band)
+			# plat: mesh-0 = de onderrand (y_min gecentraliseerd). Onderrand op de weg:
+			# lokaal = wagen_lag - 0.06... de weg zit 0.06 boven de grond, node op
+			# grond+0.06-lag: lokaal-onderrand = lag - 0.06? Nee: onderrand world =
+			# grond+0.06 = node + lag → lokaal = lag... maar 0.06 zit AL in de node.
+			# Eenvoudig: lokaal = wagen_lag (onderrand op de weg-mesh).
+			mp.position = Vector3(float(mo["mount"][0]), wagen_lag, float(mo["mount"][2]))
+			mp.visible = false
+			ouder.add_child(mp)
+		lijst.append({"heel": mh, "plat": mp, "gestuurd": bool(mo["gestuurd"])})
+	print("  4 echte wielen gebouwd (WA11 heel + WA1A plat, WLOC-mounts)")
+	return lijst
+
 func vgoon_lijf_in(ouder) -> float:
+
 	# bouwt de ECHTE geparkeerde auto (vgoon_af.json: GO11-variant 1 uit vgoong.pak,
 	# onderdeelposities uit vgoon.vdf) in `ouder`; geeft het laagste punt terug.
 	# Gebruikt voor de 6 vgoon1-objecten in de missie.
@@ -1079,8 +1268,13 @@ func bouw_wagen():
 	var sch = MeshInstance3D.new()
 	var pm2 = PlaneMesh.new(); pm2.size = Vector2(2.25, 5.1)
 	sch.mesh = pm2; sch.material_override = smat2
-	sch.position = Vector3(0, wagen_lag + 0.09, 0)
+	# schaduw vlak BOVEN de grond (y=0.02): met de echte wielen eronder (lag 0.260) hing
+	# de plaat op lag+0.09=0.35 MIDDEN in de wielen en tekende de donkere vlek erover.
+	sch.position = Vector3(0, 0.02, 0)
 	wagen.add_child(sch)
+	# ECHTE WIELEN (stap 50): 4x WA11-geo + plat-fallback, mounts uit de WLOC-chunk.
+	# De lijst is ALLEEN de spelerswagen: de per-frame wiel-update roteert met wiel_hp.
+	wiel_meshes = wiel_bouw(wagen)
 
 func bouw_camera():
 	camera = Camera3D.new()
@@ -1303,6 +1497,15 @@ func camera_volgt():
 	var ii = clampi(int((wagen_x-OORSPRONG_X)/SCHAAL), 0, N-1)
 	var jj = clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL), 0, N-1)
 	var h = hoogte(ii,jj)
+	if wiel_camera_dichtbij:
+		# proefbewijs: laag naast het voorlinkse wiel (2,5 m terug, 1,9 m opzij, 0,9 m hoog)
+		if not wagen.visible: wagen.visible = true
+		var zi = Vector3(sin(wagen_hoek), 0, cos(wagen_hoek))
+		var xi = Vector3(cos(wagen_hoek), 0, -sin(wagen_hoek))
+		var vl = Vector3(wagen_x, h + 0.30, wagen_z) - xi * 0.74 + zi * 1.36
+		camera.position = vl - zi * 2.2 - xi * 3.1 + Vector3(0, 0.55, 0)
+		camera.look_at_from_position(camera.position, vl)
+		return
 	if cab_view:
 		# de carrosserie verbergen (de camera zit er anders in, inside-out);
 		# de echte cab-view tekent een cockpit-overlay vóór de wereld
@@ -1313,9 +1516,12 @@ func camera_volgt():
 			h + 0.55, wagen_z + cos(wagen_hoek)*30.0))
 		return
 	if not wagen.visible: wagen.visible = true
-	var terug = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 13.0
-	camera.position = Vector3(wagen_x, h + 4.2, wagen_z) + terug
-	camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0, h + 1.6, wagen_z + cos(wagen_hoek)*30.0), Vector3.UP)
+	# 1997-chase-cam: 10,5 m terug op 3,1 m hoog (gemeten uit de echte in-game screenshots:
+	# daar beslaat de wagen ±150 px van 640 breed; op 13 m/4,2 m was hij te klein en hing
+	# de horizon te hoog)
+	var terug = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 10.5
+	camera.position = Vector3(wagen_x, h + 3.1, wagen_z) + terug
+	camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0, h + 1.5, wagen_z + cos(wagen_hoek)*30.0), Vector3.UP)
 
 func pantser_totaal() -> int:
 	var t = 0
@@ -1373,14 +1579,21 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 		var ii = clampi(int((wagen_x-OORSPRONG_X)/SCHAAL), 0, N-1)
 		var jj = clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL), 0, N-1)
 		var h = hoogte(ii,jj)
+		if wiel_camera_dichtbij:
+			var zi2 = Vector3(sin(wagen_hoek), 0, cos(wagen_hoek))
+			var xi2 = Vector3(cos(wagen_hoek), 0, -sin(wagen_hoek))
+			var vl2 = Vector3(wagen_x, h + 0.30, wagen_z) - xi2 * 0.74 + zi2 * 1.36
+			camera.position = vl2 - zi2 * 2.2 - xi2 * 3.1 + Vector3(0, 0.55, 0)
+			camera.look_at_from_position(camera.position, vl2)
+			return
 		if cab_view:
 			var stoel2 = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 0.6
 			camera.position = Vector3(wagen_x, h + 1.15, wagen_z) + stoel2
 			camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0,
 				h + 0.55, wagen_z + cos(wagen_hoek)*30.0))
 			return
-		var terug = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 13.0
-		camera.position = Vector3(wagen_x, h + 4.2, wagen_z) + terug
+		var terug = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 10.5
+		camera.position = Vector3(wagen_x, h + 3.1, wagen_z) + terug
 		camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0, h + 1.6, wagen_z + cos(wagen_hoek)*30.0), Vector3.UP)
 		return
 	# ---- HET ECHTE RIJGEDRAG per oppervlaktesoort (stap 12) ----
@@ -1432,6 +1645,9 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	# onderdeelschade: kapotte wielen trekken de wagen weg van de koers en drukken het
 	# tempo; wiel-HP zelf komt uit de data (wauto_1a.wdf), het effect is een spelregel
 	wagen_hoek += draai + wiel_trek() * clampf(snelheid/14.0, 0.0, 1.0)
+	# wielen draaien mee: afstand/radius rad per frame (13in, radius 0.328 uit de WDFC)
+	wiel_rot += stap / WIEL_R
+	wiel_stuur = inp.stuur * 0.45
 	# ---- P1 verplaatsen MET checks: impassable-vlaggen en botsingen ----
 	var nx = wagen_x + sin(wagen_hoek) * stap
 	var nz = wagen_z + cos(wagen_hoek) * stap
@@ -1515,9 +1731,23 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	var h = hoogte(ii,jj)
 	wagen.position = Vector3(wagen_x, h + 0.06 - wagen_lag, wagen_z)  # 0,06 = weg-mesh-hoogte; -wagen_lag zet het LAAGSTE punt op de weg
 	wagen.rotation.y = wagen_hoek
+	# ---- WIELEN: rotatie = afgelegde weg / radius, stuur op de voorwielen, kapot = plat
+	var wi = 0
+	for wm in wiel_meshes:
+		var kapot = int(wiel_hp[wi]) <= 0
+		wm["heel"].visible = not kapot
+		if wm["plat"] != null:
+			wm["plat"].visible = kapot
+		if not kapot:
+			wm["heel"].rotation = Vector3(wiel_rot, wiel_stuur if wm["gestuurd"] else 0.0, 0.0)
+		elif wm["gestuurd"]:
+			wm["heel"].rotation = Vector3(0.0, wiel_stuur, 0.0)
+		wi += 1
 	camera_volgt()
 	# ---- HUD: radar-frame-cyclus (exe-RE: 0,2 s per stap, bank 0 = frames 0-29,
 	# frame 30 is het lege frame voor "off") + diodes op het pantser (AFGELEID spelregel)
+	if vizier_rect:
+		vizier_rect.visible = cab_view
 	if hud and radar_rect:
 		var rf = (frame / 12) % 30
 		radar_rect.texture = hud_textuur("res://ui/radar/radar_%02d.png" % rf)
