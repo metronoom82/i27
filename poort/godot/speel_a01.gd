@@ -534,6 +534,13 @@ func bouw_wereld():
 		dr.set_meta("zone", i2)
 		hud.add_child(dr)
 		diode_rects.append(dr)
+	# vizier (zretc_6.map, 100x100) in het midden
+	var viz = TextureRect.new()
+	viz.texture = hud_textuur("res://ui/vizier.png")
+	viz.position = Vector2(320.0-50.0, 200.0-50.0)
+	viz.size = Vector2(100.0, 100.0)
+	viz.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	hud.add_child(viz)
 	# systeem-paneel-elementen (zsye.map): labels-blok + 4 wiel-bogen (2x2)
 	syst_labels = TextureRect.new()
 	syst_labels.texture = hud_textuur("res://ui/systeem/label_0.png")
