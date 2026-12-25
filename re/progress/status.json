@@ -2,7 +2,7 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "MISSIE-CYCLE VOLLEDIG IN BEELD (GESLAAGD/MISLUKT) \u2014 VOLGENDE: KLEINE DASH-SPRITES (kompas/gear) + REST DEFECTEN",
+  "text": "AUTO VOLLEDIG OP DATA-REGELS (WDFC-grip/stuur/tractie, MISSIE GESLAAGD fr 170) \u2014 NU: MISSIE 1 UITPAKKEN EN NABOUWEN",
   "started_at": 1798160219.1915903,
   "eta": 0,
   "gap_before": 0,
@@ -1897,8 +1897,8 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 367,
-   "max": 367,
+   "v": 369,
+   "max": 369,
    "ts": 1798160219.1915903,
    "kern": true,
    "archief": false
@@ -2305,6 +2305,21 @@
    "archief": false
   },
   "Win/lose-melding in beeld (GESLAAGD/MISLUKT)": {
+   "v": 1,
+   "max": 1,
+   "archief": false
+  },
+  "WDFC-spelregels in de fysica (grip/stuur/tractie)": {
+   "v": 4,
+   "max": 4,
+   "archief": false
+  },
+  "Wiel-catalogus 4 maten (wielen_catalogus.json)": {
+   "v": 16,
+   "max": 16,
+   "archief": false
+  },
+  "Autopiloot op de stuurlimiet (dynamische kijkafstand)": {
    "v": 1,
    "max": 1,
    "archief": false

@@ -91,6 +91,9 @@ BEELD_BIJSCHRIFT = {
 
       "missie_geslaagd_in_beeld_stap50.png": "★ MISSIE GESLAAGD IN BEELD: bij afstand < 45 m van de rotonde (de echte missie-grens) verschijnt het win-bericht; total loss toont de failure-tekst.",
       "missie_rijden_gewoon_stap50.png": "★ DE GEWOONE RIT: HUD op de 1997-plekken, wagen met 4 wielen op de weg — de eerste missie draait end-to-end.",
+
+      "missie_geslaagd_wdfc_fysica.png": "★ MISSIE GESLAAGD OP DE ECHTE WDFC-REGELS: stuurlimiet 7,84 m/s2 per grippunt, band-grip = hp/max na de eerste schade (vloer 0,5), RWD-tractie via de achterbanden, klapband draait om 0,688x-radius — fr 170, 686 m.",
+      "wdfc_fysica_onderweg.png": "★ DE RIT MET DE ECHTE FYSICA: de autopiloot kijkt nu L >= 2v^2/(7,84xgrip) vooruit — bij de eerste poging met de oude korte kijkafstand sleepte de wagen de bocht uit de wal in.",
       "cab_dash38_band.png": "★ DE DASH-BAND 2x: de 2 ronde silo's + gele waarschuwing-lampjes + tekstblok — ZDASH101-inhoud is de top-38 rijen.",
 
       "auto_met_wielen_achtervolging_stap50.png": "★ STAP 50 DE HELE AUTO: de 4 ECHTE wielen zitten onder de Piranha — geo's uit wauto_1g.pak (WA11 heel + WA1A plat), mounts uit de WLOC-chunk van vppirnha.vdf, as op 0.328 m (13in Stock uit de WDFC).",

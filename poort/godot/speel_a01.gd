@@ -20,7 +20,8 @@ const N = 384
 const SCHAAL = 5.0
 const OORSPRONG_X = 600.0
 const OORSPRONG_Z = 48600.0
-const AANTAL_FRAMES = 130  # 130: vrije fysiek (tijdsfactor 20), kromming-remmen door de haarspeldbochten, stop bij de rotonde
+const AANTAL_FRAMES = 170  # 170: met de echte 7,84 m/s2-stuurlimiet duurt de route
+                           # langer dan de oude 130 (die hoorde bij het arcade- tempo)men door de haarspeldbochten, stop bij de rotonde
 const DOEL_X = 1560.0
 const DOEL_Z = 49650.0        # de rotonde in het midden — echt kruispunt uit de data
 
@@ -82,6 +83,14 @@ var dbg_r = 999.0                 # diagnose: draaicirkel op de huidige route-pl
 var dbg_v = 27.0                   # diagnose: remtempo uit het vooruitkijk-trapje
 var wiel_hp = [100, 100, 100, 100]  # VL VR AL AR (100 uit wauto_1a.wdf, AFGELEID)
 var wiel_max = 100                  # moet boven de func-definities staan voor het laden
+# WDFC-spelregels (refs/i76-everywhere PARTS-REFERENCE, exe-RE 0x4ae8cf/0x46d795/0x46d950):
+# - basis-grip van ELKE band is 1.0; de size-factor (a=1.0 b=1.2 c=1.4 d=1.6) wordt bij
+#   het laden in de huidige grip geschreven = tijdelijke bonus tot de eerste schade;
+# - na de eerste bandschade: huidige grip = hp/max x 1.0, vloer 0.5, tot herbouw;
+# - stuurlimiet: 7.84 m/s2 per grippunt; klapband-fysica-radius = 0.688 x normaal.
+var wiel_grip = [1.0, 1.0, 1.0, 1.0]     # huidige band-grip VL VR AL AR
+var wiel_groot_factor = 1.0              # WDFC-letter: a=1.0 b=1.2 c=1.4 d=1.6
+var wiel_grip_bodem = 0.5                # de vloer uit de exe
 var motor_speler = null             # AudioStreamPlayer met de echte engine-loop
 var start_speler = null             # AudioStreamPlayer met het startgeluid
 var motor_rpm = 1050.0              # idle (uit de exe-RE: 1050-7000, pitch = f(rpm))
@@ -258,6 +267,7 @@ func lees_alles():
 		if vj.has("onderdelen") and vj["onderdelen"].get("wiel_hp") != null:
 			wiel_max = int(vj["onderdelen"]["wiel_hp"])
 			wiel_hp = [wiel_max, wiel_max, wiel_max, wiel_max]
+			wiel_grip = [wiel_groot_factor, wiel_groot_factor, wiel_groot_factor, wiel_groot_factor]  # WDFC: size-factor = start-grip
 		var wn = []
 		for w in vj["wapens"]: wn.append(str(w["naam"]) + " (" + str(w["schade_per_schot"]) + ")")
 		for w in vj["wapens"]:
@@ -896,6 +906,7 @@ func proef_rit(naam, sx, sz, hoek, aantal, factor, gasvast, stuurvast = 0.0):
 	snelheid = 0.0; afstand_afgelegd = 0.0
 	for z in range(pantser.size()): pantser[z] = pantser_max / pantser.size()
 	wiel_hp = [wiel_max, wiel_max, wiel_max, wiel_max]
+	wiel_grip = [wiel_groot_factor, wiel_groot_factor, wiel_groot_factor, wiel_groot_factor]  # WDFC: size-factor = start-grip
 	if proef_naam.ends_with("plat"): wiel_hp[0] = 0   # proef PLAT / wieldicht_plat: VL kapot (HP 0)
 	# wapen-paneel vullen (namen + ammo uit wapens.json, strip 4 = lege slot)
 	if wapen_data.size() > 0 and wapen_strips.size() > 0:
@@ -940,6 +951,7 @@ func rij_interactief():
 			bots_vast = false
 			for z in range(pantser.size()): pantser[z] = pantser_max / pantser.size()
 			wiel_hp = [wiel_max, wiel_max, wiel_max, wiel_max]
+			wiel_grip = [wiel_groot_factor, wiel_groot_factor, wiel_groot_factor, wiel_groot_factor]  # WDFC: size-factor = start-grip
 			melding = "terug op de startpositie — pantser en wielen hersteld"
 		rij_een_frame(n, true, false)
 		if n % 30 == 0:
@@ -1542,14 +1554,21 @@ func besturing_input() -> Dictionary:
 		# de rotonde is bereikt: de rit is af, remmen en stoppen
 		return {"gas": 0.0, "rem": 1.0, "stuur": 0.0}
 	if route_grens.size() > 1:
-		# rem alvast voor de kromming: max draaisnelheid 0,45 rad/frame bij tijdsfactor 20
+		# rem alvast voor de kromming (bocht-tempo nu uit de 7,84 m/s2-stuurlimiet)
 		# = 1,35 rad/s, dus draaicirkel = snelheid / 1,35. De bocht zelf meten over 12 m
 		# (anders verdunt een haarspeld in een 25 m-venster) en ook 20 m vooruit kijken,
 		# zodat de auto op tijd vaart mindert VOOR de bocht.
 		var kromming = draai_vooruit(route_afstand, 12.0)
 		var r_bocht = 999.0
 		if kromming > 0.05: r_bocht = 12.0 / kromming
-		var v_max = clampf(0.85 * 1.35 * r_bocht, 7.0, 27.0) * wiel_tempo_factor()
+		# BOCHTTEMPO uit de stuurlimiet: v^2/R = 7.84 x grip (oppervlak x voorband) ->
+	# v_max = sqrt(7.84 x grip x R). Het oude 0.85 x 1.35 x R hoorde bij de
+	# AFGELEIDE arcade-draaisnelheid en bestaat niet meer.
+		var opid2 = oppervlak_op(wagen_x, wagen_z)
+		var opp_grip = 1.9
+		if opid2 < oppervlakten.size(): opp_grip = oppervlakten[opid2]["grip"]
+		var voor_grip_ap = (wiel_grip[0] + wiel_grip[1]) * 0.5
+		var v_max = clampf(sqrt(7.84 * opp_grip * voor_grip_ap * r_bocht), 7.0, 27.0) * wiel_tempo_factor()
 		# VOORUITKIJK-TRAPJE: kromming gemeten op +12/+24/+36/+48 m langs de route, elk
 		# over een 12 m-venster. Eén venster miste de haarspeld (die over ~18 m loopt):
 		# de auto reed met 18 m/s de bocht in en sleepte 2 frames door de berm. Nu bepaalt
@@ -1572,7 +1591,7 @@ func besturing_input() -> Dictionary:
 			# minder dan de gemeten rem van 21 m/s^2) nog haalbaar is. Het oude MIN-beleid
 			# klemde de auto op 4,5-9 m/s op elke kronkel en haalde 12,9 m/s gemiddeld:
 			# het doel was dan niet bereikbaar binnen 130 frames.
-			var v_req = clampf(0.85 * 1.35 * r2, 4.5, 27.0)
+			var v_req = clampf(sqrt(7.84 * opp_grip * voor_grip_ap * r2), 4.5, 27.0)
 			v_aankomst = minf(v_aankomst, sqrt(v_req*v_req + 2.0*7.5*af))
 		dbg_v = v_aankomst
 		# projecteer de auto op de route: echte voortgang + laterale afstand in één keer
@@ -1581,8 +1600,16 @@ func besturing_input() -> Dictionary:
 		var lat = proj[1]
 		# bij scherpe bochten korter kijken (6..14 m): het doelhouders-punt komt dan in de
 		# bocht te liggen in plaats van er voorbij, en de auto slipt minder breed naar buiten
-		var lookahead = clampf(snelheid*0.9, 6.0, 20.0)
-		if kromming > 0.5: lookahead = clampf(snelheid*0.7, 6.0, 12.0)
+		# PURE-PURSUIT-KIJKAFSTAND uit de stuurlimiet: pure pursuit vraagt
+		# yaw = 2 x v x sin(alpha) / L; met de limiet yaw_max = 7.84 x grip / v moet
+		# L >= 2 x v^2 / (7.84 x grip), anders kan de wagen het gevraagde niet volgen
+		# en sleept hij de bocht uit (precies de fout die bij de eerste echte limiet
+		# optrad: rechtdoor de impassable-wal in). De oude vaste 6..20 m hoorde bij
+		# de AFGELEIDE arcade-draaisnelheid.
+		var yaw_max_ap = 7.84 * opp_grip * voor_grip_ap / maxf(snelheid, 2.5)
+		var L_kap = snelheid * 2.0 / maxf(yaw_max_ap, 0.05)
+		var lookahead = clampf(maxf(snelheid*0.9, L_kap), 6.0, 60.0)
+		if kromming > 0.5: lookahead = clampf(maxf(snelheid*0.7, L_kap), 6.0, 48.0)
 		var tgt = punt_op_route(route_afstand + lookahead)
 		var gewenste_hoek = atan2(tgt[0] - wagen_x, tgt[1] - wagen_z)
 		var fout = gewenste_hoek - wagen_hoek
@@ -1672,10 +1699,10 @@ func wiel_trek() -> float:
 	# kapotte wielen trekken het stuur naar de kant van het slechtste wiel
 	# (spelregel AFGELEID uit de HP-waarde, geen data-constante)
 	var trek = 0.0
-	if wiel_hp[0] <= 0: trek -= 0.18
-	if wiel_hp[1] <= 0: trek += 0.18
-	if wiel_hp[2] <= 0: trek -= 0.10
-	if wiel_hp[3] <= 0: trek += 0.10
+	# trek: band-grip-verschil links/rechts trekt de wagen van de koers
+	# (WDFC-grip-regel; de oude vaste 0.18/0.10 was AFGELEID)
+	trek -= (wiel_grip[0] - wiel_grip[1]) * 0.5
+	trek -= (wiel_grip[2] - wiel_grip[3]) * 0.25
 	return trek
 
 func wiel_tempo_factor() -> float:
@@ -1728,7 +1755,10 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	# vooruit op de asfaltroute en corrigeert. De snelheid reageert op grip/rolling uit
 	# de 8 echte oppervlaktesoorten (stap 12).
 	var inp = besturing_input()
-	var doel_snelheid = 30.0 * grip / 1.9 * inp.gas
+	# RWD-tractie: het gas wordt begrensd door de ACHTERband-grip (exe-RE);
+	# oud: alleen oppervlak-grip
+	var achter_grip = (wiel_grip[2] + wiel_grip[3]) * 0.5
+	var doel_snelheid = 30.0 * (grip * achter_grip) / 1.9 * inp.gas
 	var rem_factor = 0.12
 	if inp.rem > 0.0:
 		doel_snelheid = 0.0
@@ -1758,7 +1788,14 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	var stap = snelheid / 60.0 * tijdsfactor
 	# maximale draaisnelheid 0,45 rad per frame (26 graden bij tijdsfactor 40) — de eerste
 	# poging stuurde 1,1 rad per frame en zigzagde over de weg (om de andere frame id 0).
-	var draai = inp.stuur * 0.45 * (0.4 + 0.6*grip/1.9) * clampf(snelheid/7.0, 0.0, 1.0)
+	# STUURLIMIET uit de exe-RE: max laterale versnelling = 7.84 m/s2 per grippunt.
+	# grip_stuur = oppervlak-grip x gemiddelde VOORband-grip (sturen gebeurt voren);
+	# yaw_max = 7.84 x grip_stuur / v (rad/s). Het oude "0.45 rad per frame, opp-grip
+	# als factor" was een AFGELEIDE arcade-benadering zonder data-basis.
+	var voor_grip = (wiel_grip[0] + wiel_grip[1]) * 0.5
+	var grip_stuur = grip * voor_grip
+	var yaw_max = 7.84 * grip_stuur / maxf(snelheid, 2.5)
+	var draai = clampf(inp.stuur * 0.45, -yaw_max/60.0, yaw_max/60.0)
 	# onderdeelschade: kapotte wielen trekken de wagen weg van de koers en drukken het
 	# tempo; wiel-HP zelf komt uit de data (wauto_1a.wdf), het effect is een spelregel
 	wagen_hoek += draai + wiel_trek() * clampf(snelheid/14.0, 0.0, 1.0)
@@ -1792,6 +1829,9 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 			# van de klap (spelregel AFGELEID; wiel-HP zelf is echt: 100 uit de WDFC)
 			var wiel = wiel_voor_zone(zone)
 			wiel_hp[wiel] = maxi(0, wiel_hp[wiel] - int(klap) / 2)
+			# WDFC-regel: eerste bandschade zet de huidige grip op hp/max x 1.0 (vloer 0.5);
+			# de size-bonus valt weg tot de wagen herbouwd wordt
+			wiel_grip[wiel] = maxf(wiel_grip_bodem, float(wiel_hp[wiel]) / float(wiel_max))
 			if vuur_speler and vuur_speler.stream: vuur_speler.play()  # vvch2
 			bots_aanrijdingen += 1
 			var zone_max = int(pantser_max) / pantser.size()
@@ -1855,10 +1895,12 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 		wm["heel"].visible = not kapot
 		if wm["plat"] != null:
 			wm["plat"].visible = kapot
+		var wr2 = wiel_rot
+		if kapot: wr2 = wiel_rot / 0.688   # WDFC: klapband-fysica-radius = 0.688 x
 		if not kapot:
-			wm["heel"].rotation = Vector3(wiel_rot, wiel_stuur if wm["gestuurd"] else 0.0, 0.0)
+			wm["heel"].rotation = Vector3(wr2, wiel_stuur if wm["gestuurd"] else 0.0, 0.0)
 		elif wm["gestuurd"]:
-			wm["heel"].rotation = Vector3(0.0, wiel_stuur, 0.0)
+			wm["heel"].rotation = Vector3(wr2, wiel_stuur, 0.0)
 		wi += 1
 	camera_volgt()
 	# ---- HUD: radar-frame-cyclus (exe-RE: 0,2 s per stap, bank 0 = frames 0-29,
