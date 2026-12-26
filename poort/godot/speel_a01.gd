@@ -148,6 +148,8 @@ var fsm_cb_huidige = null          # de regel die nu speelt (rest in sim-seconde
 var fsm_cb_speler = null
 var fsm_cb_streams = {}            # wav-cache: naam -> AudioStreamWAV
 var fsm_cb_label = null            # ondertitel (wav-naam; dialogen-tekst zit NIET in de data)
+var fsm_status_label = null        # missie-status (stap 53, AFGELEID volg-HUD): klok/drones/bevel
+var radar_blip_cache = {}          # radar-frame-idx -> basis-Image (blips erover, stap 53)
 var fsm_cam_actief = false         # cutscene-camera (camObjDir/camPosObj) heeft overstuur
 var fsm_cam_frame = -1             # frame van de laatste cam-actie (voor het teruggeven)
 var fsm_cam_gespaard = null        # pushCam/popCam
@@ -661,14 +663,31 @@ func bouw_wereld():
 	melding_label.position = Vector2(180.0, 186.0)
 	melding_label.add_theme_font_size_override("font_size", 16)
 	melding_label.add_theme_color_override("font_color", Color(1.0, 1.0, 0.4))
+	melding_label.add_theme_color_override("font_outline_color", Color(0.1, 0.1, 0.1))
+	melding_label.add_theme_constant_override("outline_size", 4)
 	hud.add_child(melding_label)
-	# CB-radio-ondertitel (stap 52): de wav-namen uit de FSM-queue. De teksten van de
-	# dialogen zitten NIET in de data (alleen audio), dus tonen we de bestandsnaam.
+	# CB-radio-ondertitel (stap 53): GROOT en gecentreerd boven het dashboard, in
+	# beide views. De dialogen-teksten zitten NIET in de data (alleen audio), dus
+	# tonen we de wav-naam + de echte resterende duur. Outline voor leesbaarheid.
 	fsm_cb_label = Label.new()
-	fsm_cb_label.position = Vector2(10.0, 128.0)
-	fsm_cb_label.add_theme_font_size_override("font_size", 12)
-	fsm_cb_label.add_theme_color_override("font_color", Color(0.4, 1.0, 1.0))
+	fsm_cb_label.position = Vector2(96.0, 326.0)
+	fsm_cb_label.size = Vector2(448.0, 30.0)
+	fsm_cb_label.add_theme_font_size_override("font_size", 15)
+	fsm_cb_label.add_theme_color_override("font_color", Color(0.5, 1.0, 1.0))
+	fsm_cb_label.add_theme_color_override("font_outline_color", Color(0.0, 0.1, 0.1))
+	fsm_cb_label.add_theme_constant_override("outline_size", 4)
+	fsm_cb_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	fsm_cb_label.visible = false
 	hud.add_child(fsm_cb_label)
+	# missie-status (stap 53, AFGELEID volg-HUD): wat de FSM doet, onafhankelijk van
+	# het geluid — klok, levende drones, kill-teller, het actieve FSM-bevel, CB-queue.
+	fsm_status_label = Label.new()
+	fsm_status_label.position = Vector2(6.0, 132.0)
+	fsm_status_label.add_theme_font_size_override("font_size", 11)
+	fsm_status_label.add_theme_color_override("font_color", Color(0.2, 1.0, 0.3))
+	fsm_status_label.add_theme_color_override("font_outline_color", Color(0.0, 0.1, 0.1))
+	fsm_status_label.add_theme_constant_override("outline_size", 3)
+	hud.add_child(fsm_status_label)
 	# ---- CAB-OVERLAY: het echte 1997-cockpit-interieur (zswls101.pak, VPIT.CBK,
 	# t08.act): ZDASH101 = 640x134 dashboard ONDERin het scherm, ZSWLS101-136 = 36
 	# stuur-standen (VQM-gramma BEWEZEN: 0x8xxx = transparant, anders 4x4-CBK-patroon).
@@ -1842,12 +1861,26 @@ func fsm_verwerk(dt):
 		else:
 			fsm_cb_huidige["rest"] = 1.5   # AFGELEID: geen wav -> minimale duur
 		print("  CB: %s (prio %d, %.1f s)" % [nm, int(fsm_cb_huidige["prio"]), fsm_cb_huidige["rest"]])
-		if fsm_cb_label: fsm_cb_label.text = "CB: " + nm
+		if fsm_cb_label: fsm_cb_label.text = "CB  %s  (%.1f s)" % [nm, fsm_cb_huidige["rest"]]
 	if fsm_cb_huidige != null:
 		fsm_cb_huidige["rest"] = float(fsm_cb_huidige["rest"]) - dt
 		if fsm_cb_huidige["rest"] <= 0.0:
 			fsm_cb_huidige = null
 			if fsm_cb_label: fsm_cb_label.text = ""
+	# ---- STAP 53: het volg-HUD — alles wat de FSM doet, in het klein ----
+	if fsm_cb_label: fsm_cb_label.visible = fsm_cb_huidige != null
+	if fsm_status_label:
+		var lev = 0
+		for ei3 in range(2, fsm_ents.size()):
+			if not fsm_ents[ei3]["dood"] and fsm_ents[ei3]["node"] != null: lev += 1
+		var bevel_t = "geen"
+		if fsm_bevel["soort"] == "rit":
+			bevel_t = "rit %s knoop %d/%d" % [str(fsm.paths[int(fsm_bevel["pad"])]["naam"]),
+				int(fsm_bevel["pad_knoop"]) + 1, fsm.paths[int(fsm_bevel["pad"])]["nodes"].size()]
+		elif fsm_bevel["soort"] == "sit":
+			bevel_t = "sit (wachten)"
+		var stat = "MISSIE A01  T=%.0f s\nDRONES %d/6 levend  kill %d\nFSM: %s\nCB %d in queue"
+		fsm_status_label.text = stat % [fsm_klok, lev, int(fsm.globals[14]), bevel_t, fsm_cb_wachtrij.size()]
 	# de drones: kinematisch pad-volgen (de autopiloot-fysica is voor de user)
 	for ei in range(fsm_ents.size()):
 		var e = fsm_ents[ei]
@@ -2188,6 +2221,8 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 		ol.text = "\n".join(objectives)
 		ol.position = Vector2(178.0, 132.0)
 		ol.add_theme_color_override("font_color", Color(0.2, 1.0, 0.2))
+		ol.add_theme_color_override("font_outline_color", Color(0.0, 0.1, 0.1))
+		ol.add_theme_constant_override("outline_size", 3)
 		ol.add_theme_font_size_override("font_size", 14)
 		hud.add_child(ol)
 	# ---- MOTORGLUID: rpm volgt de snelheid (AFGELEID spelregel), bij stil staan
@@ -2338,6 +2373,8 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 			fr = clampi(fr, 101, 136)
 			var t2 = cab_stuur_tex("zswls%d" % fr)
 			if t2: cab_stuur_rect.texture = t2
+	if fsm_status_label: fsm_status_label.visible = proef_naam == ""
+	if fsm_cb_label and proef_naam != "": fsm_cb_label.visible = false
 	if melding_label:
 		# alleen de WIN/LOSE-status in beeld (de rij-statusregels blijven console)
 		melding_label.text = ("MISSIE GESLAAGD — successAll uit de FSM!" if missie_geslaagd
@@ -2358,7 +2395,41 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 				if st2: naald_spd_rect.texture = st2
 	if hud and radar_rect:
 		var rf = (frame / 12) % 30
-		radar_rect.texture = hud_textuur("res://ui/radar/radar_%02d.png" % rf)
+		# STAP 53 (AFGELEID volg-HUD): blips van de levende drones + het FSM-rit-doel
+		# op de ECHTE radar-frames (zradf000.pak). De echte blip-regels zitten in de
+		# exe (geen data); hier: relatieve positie (rechts/vooruit) binnen R=300 m,
+		# geklemd op de radar-rand, rijrichting = omhoog.
+		var rpad = "res://ui/radar/radar_%02d.png" % rf
+		var basis_img = radar_blip_cache.get(rf)
+		if basis_img == null:
+			var btex = hud_textuur(rpad)
+			if btex:
+				basis_img = btex.get_image()
+				radar_blip_cache[rf] = basis_img
+		if basis_img != null:
+			var rim = basis_img.duplicate()
+			var rcx = 87.0; var rcy = 60.0   # centrum van het 174x120-frame
+			var rrr = 300.0; var rsch = 55.0 / rrr
+			var rsh = sin(wagen_hoek); var rch = cos(wagen_hoek)
+			for ei4 in range(2, fsm_ents.size()):
+				var e4b = fsm_ents[ei4]
+				if e4b["dood"] or e4b["node"] == null: continue
+				var dxx = float(e4b["x"]) - wagen_x; var dzz = float(e4b["z"]) - wagen_z
+				var vrw = dxx * rch - dzz * rsh   # naar rechts van de rijrichting
+				var vvw = dxx * rsh + dzz * rch   # vooruit
+				var ppx = rcx + clampf(vrw * rsch, -80.0, 80.0)
+				var ppy = rcy - clampf(vvw * rsch, -55.0, 55.0)
+				rim.fill_rect(Rect2i(int(ppx) - 1, int(ppy) - 1, 3, 3), Color8(60, 255, 80))
+			if fsm_bevel["soort"] == "rit":
+				var kns = fsm.paths[int(fsm_bevel["pad"])]["nodes"]
+				var knn = mini(int(fsm_bevel["pad_knoop"]), kns.size() - 1)
+				var dxx2 = float(kns[knn]["x"]) - wagen_x; var dzz2 = float(kns[knn]["z"]) - wagen_z
+				var ppx2 = rcx + clampf((dxx2 * rch - dzz2 * rsh) * rsch, -80.0, 80.0)
+				var ppy2 = rcy - clampf((dxx2 * rsh + dzz2 * rch) * rsch, -55.0, 55.0)
+				rim.fill_rect(Rect2i(int(ppx2) - 2, int(ppy2) - 2, 5, 5), Color8(255, 230, 60))
+			radar_rect.texture = ImageTexture.create_from_image(rim)
+		else:
+			radar_rect.texture = hud_textuur(rpad)
 		for dr2 in diode_rects:
 			var zone = int(dr2.get_meta("zone"))
 			var frac = float(pantser[zone]) / float(pantser_max / pantser.size())

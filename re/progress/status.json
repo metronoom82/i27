@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "MISSIE 1 (A01) DRAAIT OP DE ECHTE FSM: 10 machines, 35 acties, CB-briefing (133 echte wavs), kill -> successAll -> GESLAAGD \u2014 VM klaar voor alle 40 missies",
-  "started_at": 1798243507.5876682,
+  "text": "VOLG-COCKPIT KLAAR (stap 53): missiestatus + radar-blips + grote CB-ondertitel; missie A01 draait op de echte FSM \u2014 volgende: combat-AI of missie 2",
+  "started_at": 1798244509.3230693,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1387,6 +1387,12 @@
    "opgelost": "missie wachtte op kill (m7 L2632) \u2014 opgelost met de echte 30cal-schade uit vppa01.vcf",
    "klaar": true,
    "ts": 1798243507.5876703
+  },
+  {
+   "tekst": "Stap 53: volg-cockpit \u2014 statusblok (T/drones/kill/bevel/CB-queue), radar-blips op de echte frames, CB-ondertitel groot met duur",
+   "opgelost": "%-operator aan regel-einde parste niet \u2014 format-string eerst in een var",
+   "klaar": true,
+   "ts": 1798244509.3230717
   }
  ],
  "counters": {
@@ -1903,7 +1909,7 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 372,
+   "v": 373,
    "max": 0,
    "archief": true
   },
@@ -2329,7 +2335,7 @@
    "archief": false
   },
   "beelden": {
-   "v": 371,
+   "v": 372,
    "max": 0,
    "archief": true
   },
