@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "STAP 54 KLAAR: beide FSM-uitgangen bewezen (successAll + failAllObj), speler-vuren via spatiebalk; volgend blok: combat-AI of missie 2",
-  "started_at": 1798245870.0875833,
+  "text": "AFGELEID-LOSSE EINDEN GEFIXD (stap 55): intro-cutscene kijkt met de echte camObjDir-hoeken (yaw vanaf +X), FSM-doel in de frame-log, statusblok in beide proeven \u2014 alles 0 fouten",
+  "started_at": 1798248353.8016305,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1399,6 +1399,12 @@
    "opgelost": "rij-status overschreef de FSM-eindtekst \u2014 aparte fsm_eind_tekst",
    "klaar": true,
    "ts": 1798245870.0875866
+  },
+  {
+   "tekst": "Stap 55: camObjDir-yaw vanaf de +X-as (bewezen met het beeld), camera +2,6 m boven de terreincel, FSM-doelafstand in de log, statusblok zichtbaar in de verlies-proef",
+   "opgelost": "blauwe intro: yaw-conventie (sin/cos op +Z) + camera onder de terreinmesh; beide met de echte params gefixd",
+   "klaar": true,
+   "ts": 1798248353.8016322
   }
  ],
  "counters": {

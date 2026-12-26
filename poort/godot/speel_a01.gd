@@ -2172,15 +2172,31 @@ func fs_actie(naam, ar, mi) -> int:
 			if fsm_cam_gespaard != null: cab_view = fsm_cam_gespaard["cab"]
 			return 0
 		"camObjDir":
-			# spec 55: camera bij object + offset(cm), hoeken 1/100 deg (0x413...).
-			# AFGELEID: we zetten de camera op object+offset en kijken naar het object;
-			# de 3 hoek-params (1/100 deg) modelleren we niet (geen gemeten betekenis).
+			# spec 55: camera bij object + offset(cm), HOEKEN 1/100 deg (0x413...).
+			# A01 roept hem aan als camObjDir(sign, 280, -200, 250, -2000, 0, 14500):
+			# offset (2,8 m, 2,0 m, 2,5 m), pitch -20 deg, 0, yaw 145 deg. De yaw
+			# wijst de camera de rijrichting in (de intro laat de wagen langsrijden),
+			# dus: positie = entiteit + offset (AFGELEID: dy als OMHOOG, een regel
+			# onder het terrein geeft een zwart beeld), blik = richting(yaw, pitch).
 			var e7 = fsm_ents[fsm.lees(ar[0])]
 			var ii7 = clampi(int((float(e7["x"])-OORSPRONG_X)/SCHAAL), 0, N-1)
 			var jj7 = clampi(int((float(e7["z"])-OORSPRONG_Z)/SCHAAL), 0, N-1)
-			var basis = Vector3(float(e7["x"]), hoogte(ii7,jj7), float(e7["z"]))
-			camera.position = basis + Vector3(float(fsm.lees(ar[1]))/100.0, float(fsm.lees(ar[2]))/100.0, float(fsm.lees(ar[3]))/100.0)
-			camera.look_at_from_position(camera.position, basis)
+			var basis7 = Vector3(float(e7["x"]), hoogte(ii7,jj7), float(e7["z"]))
+			var cp7 = basis7 + Vector3(float(fsm.lees(ar[1]))/100.0, float(fsm.lees(ar[2]))/100.0, float(fsm.lees(ar[3]))/100.0)
+			# veilig boven het terrein (de raster-cel van de camera kan lager liggen dan
+			# de object-grondhoogte: duinen) — Anders kijkt de camera door de mesh heen
+			# en is het hele beeld de onderkant van de luchtpanorama (bleekblauw).
+			var ci7 = clampi(int((cp7.x-OORSPRONG_X)/SCHAAL), 0, N-1)
+			var cj7 = clampi(int((cp7.z-OORSPRONG_Z)/SCHAAL), 0, N-1)
+			cp7.y = maxf(cp7.y, hoogte(ci7,cj7)) + 2.6
+			camera.position = cp7
+			# YAW hier gemeten vanaf de +X-as (bevestigd door het beeld: met sin/cos op
+			# +Z keek de camera het zand in; met cos/sin kijkt hij west-noordwest —
+			# precies waar de wagen over pStart vandaan komt. pitch: positief omlaag.)
+			var yaw7 = deg_to_rad(float(fsm.lees(ar[6])) / 100.0)
+			var pitch7 = deg_to_rad(float(fsm.lees(ar[4])) / 100.0)
+			var richt7 = Vector3(cos(yaw7) * cos(pitch7), -sin(pitch7), sin(yaw7) * cos(pitch7))
+			camera.look_at_from_position(camera.position, camera.position + richt7)
 			fsm_cam_actief = true
 			fsm_cam_frame = frames
 			return 0
@@ -2254,6 +2270,13 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	# de afstand tot het ECHTE doel (de rotonde), niet tot een tussenschot in de route
 	var dx = DOEL_X - wagen_x; var dz = DOEL_Z - wagen_z
 	var afstand_tot_doel = sqrt(dx*dx + dz*dz)
+	# STAP 54: tijdens een FSM-rit meet "doel" de huidige pad-knoop (de rotonde-
+	# variabelen horen bij de oude geimproviseerde route en zijn alleen fallback)
+	if fsm != null and fsm_bevel["soort"] == "rit":
+		var kns0 = fsm.paths[int(fsm_bevel["pad"])]["nodes"]
+		var knn0 = mini(int(fsm_bevel["pad_knoop"]), kns0.size() - 1)
+		dx = float(kns0[knn0]["x"]) - wagen_x; dz = float(kns0[knn0]["z"]) - wagen_z
+		afstand_tot_doel = sqrt(dx*dx + dz*dz)
 	# ---- STAP 52: FSM-missieklok + de echte machines uit A01.MSN ----
 	# (niet tijdens de proefritten: die meten physics, de missieklok loopt niet mee)
 	if (proef_naam == "" or fsm_proef) and fsm != null:
@@ -2456,7 +2479,7 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 			fr = clampi(fr, 101, 136)
 			var t2 = cab_stuur_tex("zswls%d" % fr)
 			if t2: cab_stuur_rect.texture = t2
-	if fsm_status_label: fsm_status_label.visible = proef_naam == ""
+	if fsm_status_label: fsm_status_label.visible = (proef_naam == "" or fsm_proef)
 	if fsm_cb_label and proef_naam != "": fsm_cb_label.visible = false
 	if melding_label:
 		# alleen de WIN/LOSE-status in beeld (de rij-statusregels blijven console)
