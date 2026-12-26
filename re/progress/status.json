@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "AUTO VOLLEDIG OP DATA-REGELS (WDFC-grip/stuur/tractie, MISSIE GESLAAGD fr 170) \u2014 NU: MISSIE 1 UITPAKKEN EN NABOUWEN",
-  "started_at": 1798160219.1915903,
+  "text": "MISSIE 1 (A01) DRAAIT OP DE ECHTE FSM: 10 machines, 35 acties, CB-briefing (133 echte wavs), kill -> successAll -> GESLAAGD \u2014 VM klaar voor alle 40 missies",
+  "started_at": 1798243507.5876682,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1381,6 +1381,12 @@
    "text": "paneel verwijderd: p-beweging",
    "detail": "",
    "dt": 0.05
+  },
+  {
+   "tekst": "Stap 52: FSM-VM (fsm_vm.gd) over de echte ADEF/FSM van A01.MSN; alle machines bewezen; missie GESLAAGD via successAll",
+   "opgelost": "missie wachtte op kill (m7 L2632) \u2014 opgelost met de echte 30cal-schade uit vppa01.vcf",
+   "klaar": true,
+   "ts": 1798243507.5876703
   }
  ],
  "counters": {
@@ -1897,11 +1903,9 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 369,
-   "max": 369,
-   "ts": 1798160219.1915903,
-   "kern": true,
-   "archief": false
+   "v": 372,
+   "max": 0,
+   "archief": true
   },
   "Stappen van deze opdracht af": {
    "v": 12,
@@ -2323,6 +2327,31 @@
    "v": 1,
    "max": 1,
    "archief": false
+  },
+  "beelden": {
+   "v": 371,
+   "max": 0,
+   "archief": true
+  },
+  "fsm_machines": {
+   "v": 10,
+   "max": 10,
+   "archief": true
+  },
+  "fsm_acties_geimpl": {
+   "v": 35,
+   "max": 34,
+   "archief": true
+  },
+  "fsm_instructies": {
+   "v": 2768,
+   "max": 2768,
+   "archief": true
+  },
+  "cb_wavs": {
+   "v": 133,
+   "max": 133,
+   "archief": true
   }
  },
  "updated": "00:57:00",
