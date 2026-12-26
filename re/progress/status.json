@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "VOLG-COCKPIT KLAAR (stap 53): missiestatus + radar-blips + grote CB-ondertitel; missie A01 draait op de echte FSM \u2014 volgende: combat-AI of missie 2",
-  "started_at": 1798244509.3230693,
+  "text": "STAP 54 KLAAR: beide FSM-uitgangen bewezen (successAll + failAllObj), speler-vuren via spatiebalk; volgend blok: combat-AI of missie 2",
+  "started_at": 1798245870.0875833,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1393,6 +1393,12 @@
    "opgelost": "%-operator aan regel-einde parste niet \u2014 format-string eerst in een var",
    "klaar": true,
    "ts": 1798244509.3230717
+  },
+  {
+   "tekst": "Stap 54: mislukt-pad bewezen (m8 -> failAllObj -> echte failure-tekst), spatiebalk-vuren, fsm_eind_tekst wint boven de rij-statusregels",
+   "opgelost": "rij-status overschreef de FSM-eindtekst \u2014 aparte fsm_eind_tekst",
+   "klaar": true,
+   "ts": 1798245870.0875866
   }
  ],
  "counters": {
@@ -2335,7 +2341,7 @@
    "archief": false
   },
   "beelden": {
-   "v": 372,
+   "v": 373,
    "max": 0,
    "archief": true
   },

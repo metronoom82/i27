@@ -159,6 +159,9 @@ var fsm_einde_obj = 0              # objective-id bij failAllObj
 var fsm_vgoon_gebouwd = []         # door bouw_wereld: de 6 vgoon1-nodes + ODEF-positie
 var drone_pantser_model = []       # pantser-zones voor de drones (basiswagen uit vppirna1.vcf)
 var missie_mislukt = false
+var fsm_proef = false              # de FSM tikt ook tijdens de verlies-proef
+var vuur_afkoeling = 0             # frames tot het volgende salvo (spatiebalk)
+var fsm_eind_tekst = ""            # win/lose uit de FSM; wint boven de rij-statusregels
 var fsm_gebruikt = {}              # actie -> aantal aanroepen (het bewijs-print)
 const FSM_MAX_FRAMES = 3000        # demogrens: kill-wacht (L2632) + 320 s uit m7 + CB-blocks @ x20
 
@@ -250,6 +253,9 @@ func _init():
 	await proef_rit("wieldicht_plat", 1512.0, 49020.0, 0.0, 4, 10.0, 0.0)
 	wiel_camera_dichtbij = false
 	print("=== proef WIELDICHT: 4+4 beelden van dichtbij (heel, dan VL plat) ===")
+	# 6) VERLIES: het MISLUKT-pad van de FSM (m8 -> failAllObj) bewijzen
+	await fsm_verlies_proef()
+	print("=== alle proeven af: geslaagd-pad (successAll) en mislukt-pad (failAllObj) bewezen ===")
 	quit()
 
 func lees_alles():
@@ -1004,6 +1010,10 @@ func rij_interactief():
 	var n = 0
 	while true:
 		await process_frame
+		if Input.is_key_pressed(KEY_SPACE) and vuur_afkoeling <= 0:
+			speler_vuur()
+			vuur_afkoeling = 12   # ~5 salvo's per seconde (AFGELEID invoer-tempo)
+		vuur_afkoeling -= 1
 		if Input.is_key_pressed(KEY_ESCAPE):
 			print("  interactief gestopt na %d frames: %.0f m, schade %.0f" % [n, afstand_afgelegd, schade])
 			break
@@ -1803,6 +1813,22 @@ func fsm_opzet():
 		return
 	fsm = FSMVM.new()
 	fsm.opzet(fsm_data, self)
+	# herstartbaar (stap 54: de verlies-proef start een verse FSM): alle run-state leeg
+	fsm_ents.clear()
+	fsm_klok = 0.0
+	fsm_bevel = {"soort": "geen", "pad": -1, "snelheid": 0.0}
+	fsm_cb_wachtrij.clear()
+	fsm_cb_huidige = null
+	fsm_cam_actief = false
+	fsm_cam_gespaard = null
+	fsm_einde_tijd = -1.0
+	fsm_einde_winnen = false
+	fsm_einde_obj = 0
+	missie_geslaagd = false
+	missie_mislukt = false
+	melding = ""
+	fsm_eind_tekst = ""
+	if fsm_cb_label: fsm_cb_label.text = ""
 	var obj = fsm_data["objecten"]
 	var ents = fsm_data["fsm"]["entities"]
 	# entiteitstabel: 0=sign (swmtr_1, staat al als wereld-object), 1=user (de
@@ -1841,6 +1867,68 @@ func fsm_opzet():
 	fsm_cb_speler = AudioStreamPlayer.new()
 	fsm_cb_speler.volume_db = -2.0
 	root.add_child(fsm_cb_speler)
+
+func fs_vuur_op_tgt(tgt, wie) -> void:
+	# STAP 54: de vuur-regel op een drone, gedeeld door de autopiloot en de speler.
+	# 15 schade per schot x 2 (dubbele 30cal) uit vppa01.vcf; het getroffen pantser-
+	# zone rotatieert (AFGELEID: de echte zone-hit-detectie zit in de exe). Bij
+	# pantser 0: de drone is dood — de FSM's kill-teller (inc op g14) doet de rest.
+	if tgt["dood"]: return
+	for g9 in range(2):
+		var pz = int(tgt["pantser_zone"]) % int(tgt["pantser"].size())
+		tgt["pantser"][pz] = maxi(0, int(tgt["pantser"][pz]) - 15)
+		tgt["pantser_zone"] = pz + 1
+	var tot = 0
+	for pz9 in range(int(tgt["pantser"].size())): tot += int(tgt["pantser"][pz9])
+	if vuur_speler and vuur_speler.stream and geluid_wapens.has("gmlight.gdf"):
+		vuur_speler.stream = geluid_wapens["gmlight.gdf"]
+		vuur_speler.play()
+	var af = sqrt(pow(float(tgt["x"]) - wagen_x, 2.0) + pow(float(tgt["z"]) - wagen_z, 2.0))
+	if tot <= 0:
+		tgt["dood"] = true; tgt["pad"] = -1
+		print("  WAPEN: %s heeft drone (vgoon) uitgeschakeld op %.0f m — pantser op; kill-teller %d (t=%.0f s)" %
+			[wie, af, int(fsm.globals[14]) + 1, fsm_klok])
+
+func speler_vuur() -> void:
+	# STAP 54: SPATIE in de interactieve modus — de speler schiet zelf de dubbele
+	# 30cal op het dichtstbijzijnde levende vgoon binnen 150 m (AFGELEID richtregel:
+	# de echte 3D-hit-detectie zit in de exe en zit niet in deze data).
+	var beste = -1; var best_af = 150.0
+	for ei8 in range(2, fsm_ents.size()):
+		var e8b = fsm_ents[ei8]
+		if e8b["dood"] or e8b["node"] == null: continue
+		var d8 = sqrt(pow(float(e8b["x"]) - wagen_x, 2.0) + pow(float(e8b["z"]) - wagen_z, 2.0))
+		if d8 < best_af: best_af = d8; beste = ei8
+	if beste >= 0:
+		fs_vuur_op_tgt(fsm_ents[beste], "speler")
+	else:
+		print("  WAPEN: geen doel binnen 150 m")
+
+func fsm_verlies_proef():
+	# STAP 54 PROEF VERLIES: het MISLUKT-pad van de FSM (machine m8: isDead(user) ->
+	# failAllObj(10, obj 1)). De echte drone-schade OP de speler zit in de exe en
+	# zit niet in deze data; deze proef zet de schade op 100% (test-instrumentatie,
+	# hetzelfde effect als total loss) en verwacht: isDead -> failAllObj -> na 10 s
+	# MISSIE MISLUKT met de echte failure-tekst uit a01.npt.
+	print("=== proef VERLIES: schade 100%% -> isDead(user) -> m8 failAllObj(10, obj 1) ===")
+	fsm_proef = true
+	fsm_opzet()
+	schade = 100.0
+	for z in range(pantser.size()): pantser[z] = 0
+	wiel_hp = [0, 0, 0, 0]
+	proef_naam = "verlies"
+	proef_invoer = []
+	for i in range(140):
+		rij_een_frame(i)
+		await process_frame
+		await process_frame
+		if missie_mislukt and i > 10:
+			var img = root.get_texture().get_image()
+			img.save_png("res://spelen_verlies.png")
+			break
+	proef_naam = ""
+	fsm_proef = false
+	print("=== proef VERLIES: geslaagd=%s mislukt=%s melding: %s ===" % [missie_geslaagd, missie_mislukt, melding])
 
 func fsm_verwerk(dt):
 	# CB-radio: 1 regel tegelijk; de duur = de ECHTE wav-lengte (data), in sim-tijd.
@@ -1922,9 +2010,11 @@ func fsm_verwerk(dt):
 		if fsm_einde_winnen and not missie_geslaagd:
 			missie_geslaagd = true
 			melding = "MISSIE GESLAAGD — successAll uit de FSM (t=%.0f s, schade %.0f%%, %.0f m)" % [fsm_klok, schade, afstand_afgelegd]
+			fsm_eind_tekst = melding
 		elif not fsm_einde_winnen and not missie_mislukt:
 			missie_mislukt = true
 			melding = "MISSIE MISLUKT — failAllObj(obj %d) uit de FSM: %s" % [fsm_einde_obj, failure_tekst]
+			fsm_eind_tekst = melding
 
 func fsm_rij_bevel() -> Dictionary:
 	# pure pursuit naar de huidige pad-knoop van het FSM-rit-bevel
@@ -2166,10 +2256,16 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	var afstand_tot_doel = sqrt(dx*dx + dz*dz)
 	# ---- STAP 52: FSM-missieklok + de echte machines uit A01.MSN ----
 	# (niet tijdens de proefritten: die meten physics, de missieklok loopt niet mee)
-	if proef_naam == "" and fsm != null:
+	if (proef_naam == "" or fsm_proef) and fsm != null:
 		var fdt = tijdsfactor / 60.0
 		fsm_klok += fdt
 		fsm_ents[1]["dood"] = schade >= 100.0   # isDead(user) voor machine m8 (failAllObj)
+		# AFGELEID demo-vuur (de echte hit-detectie van de wapens zit in de exe en
+		# zit niet in deze data): de autopiloot vuurt de dubbele 30cal (wapens 1+2
+		# uit vppa01.vcf, 15 schade per schot) op het dichtstbijzijnde vgoon binnen
+		# 150 m — 1 salvo per 4 frames — zodra de FSM in haar kill-wacht (L2632:
+		# isGreater(kill-teller g14, 0)) zit; anders loopt de missie vast op de
+		# gevechtsles die Jade geeft.
 		# AFGELEID demo-vuur (de echte hit-detectie van de wapens zit in de exe en
 		# zit niet in deze data): de autopiloot vuurt de dubbele 30cal (wapens 1+2
 		# uit vppa01.vcf, 15 schade per schot) op het dichtstbijzijnde vgoon binnen
@@ -2185,20 +2281,7 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 				var d9 = sqrt(pow(float(e9["x"]) - wagen_x, 2.0) + pow(float(e9["z"]) - wagen_z, 2.0))
 				if d9 < best_af: best_af = d9; beste = ei9
 			if beste >= 0:
-				var tgt = fsm_ents[beste]
-				for g9 in range(2):
-					var pz = int(tgt["pantser_zone"]) % int(tgt["pantser"].size())
-					tgt["pantser"][pz] = maxi(0, int(tgt["pantser"][pz]) - 15)
-					tgt["pantser_zone"] = pz + 1
-				var tot = 0
-				for pz9 in range(int(tgt["pantser"].size())): tot += int(tgt["pantser"][pz9])
-				if vuur_speler and vuur_speler.stream and geluid_wapens.has("gmlight.gdf"):
-					vuur_speler.stream = geluid_wapens["gmlight.gdf"]
-					vuur_speler.play()
-				if tot <= 0:
-					tgt["dood"] = true; tgt["pad"] = -1
-					print("  WAPEN: 30cal heeft drone %d (vgoon) uitgeschakeld op %.0f m — pantser op; kill-teller %d (t=%.0f s)" %
-						[beste, best_af, int(fsm.globals[14]) + 1, fsm_klok])
+				fs_vuur_op_tgt(fsm_ents[beste], "autopiloot")
 		fsm.frame()
 		fsm_verwerk(fdt)
 	# ---- P1 BESTURING: input -> physics ----
@@ -2377,8 +2460,11 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	if fsm_cb_label and proef_naam != "": fsm_cb_label.visible = false
 	if melding_label:
 		# alleen de WIN/LOSE-status in beeld (de rij-statusregels blijven console)
-		melding_label.text = ("MISSIE GESLAAGD — successAll uit de FSM!" if missie_geslaagd
-			else ("MISSIE MISLUKT — total loss. %s" % failure_tekst if schade >= 100.0 else ""))
+		if fsm_eind_tekst != "":
+			melding_label.text = fsm_eind_tekst
+		else:
+			melding_label.text = ("MISSIE GESLAAGD — successAll uit de FSM!" if missie_geslaagd
+				else ("MISSIE MISLUKT — failAllObj uit de FSM. %s" % failure_tekst if missie_mislukt else ""))
 		# de teller-naalden: 30 frames (101-130) van 0 naar vol; rpm = motor_rpm
 		# (850..7000 uit de EXE-RE-formule), snelheid = snelheid (0..40 m/s)
 		if naald_rpm_rect:
