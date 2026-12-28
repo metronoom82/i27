@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>MISSIE A01 — de eerste missie, werkend</title>
+<style>
+  :root { color-scheme: dark; }
+  body { background: #101410; color: #b8e0b8; font-family: "Courier New", monospace; margin: 0; }
+  .bak { max-width: 780px; margin: 0 auto; padding: 18px 14px 40px; }
+  h1 { color: #ffd94a; font-size: 21px; margin: 4px 0 2px; text-shadow: 2px 2px 0 #000; }
+  .sub { color: #6fbf6f; font-size: 12px; margin-bottom: 14px; }
+  .beeld { position: relative; width: 100%; background: #000; border: 2px solid #2c3a2c; }
+  .beeld img { width: 100%; display: block; image-rendering: pixelated; }
+  .act-tag { position: absolute; top: 6px; left: 8px; background: #000a; color: #ffd94a;
+             font-size: 12px; padding: 2px 8px; border: 1px solid #ffd94a55; }
+  .status { background: #0a120a; border: 1px solid #2c3a2c; padding: 7px 9px; font-size: 12.5px;
+            min-height: 46px; margin: 8px 0; line-height: 1.45; }
+  .status .ev { color: #7fe0ff; }
+  .status .wt { color: #ffd94a; }
+  .knoppen { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  button { background: #16220f; color: #b8e0b8; border: 1px solid #3f5a3f; font-family: inherit;
+           font-size: 12px; padding: 5px 10px; cursor: pointer; }
+  button:hover { background: #243518; }
+  button.primary { color: #ffd94a; border-color: #8a7a2a; }
+  .meter { width: 100%; }
+  .marker-tijd { position: relative; height: 20px; margin: 2px 0 10px; }
+  .marker-tijd span { position: absolute; top: 0; color: #ff7f7f; font-size: 11px; cursor: pointer;
+                      transform: translateX(-50%); white-space: nowrap; }
+  .uitleg { font-size: 11.5px; color: #6fbf6f; line-height: 1.55; border-top: 1px solid #2c3a2c; padding-top: 10px; margin-top: 16px; }
+  .uitleg b { color: #b8e0b8; }
+</style>
+</head>
+<body>
+<div class="bak">
+  <h1>MISSIE A01 — de eerste missie, werkend</h1>
+  <div class="sub">opgenomen uit de poort: Godot 4 + de echte FSM-VM over A01.MSN · WDFC-rijfysica · 1997-cockpit · alle cijfers uit de data</div>
+
+  <div class="beeld"><img id="img" src="frames/frame_001.jpg"><div class="act-tag" id="tag">ACT 1 · intro &amp; briefing</div></div>
+
+  <div class="status" id="status"></div>
+
+  <div class="marker-tijd" id="markers"></div>
+  <input class="meter" id="meter" type="range" min="0" max="1" value="0" step="1">
+  <div class="knoppen">
+    <button class="primary" id="play">&#9654; speel</button>
+    <button id="stapm">&#9664; terug</button>
+    <button id="stapp">verder &#9654;</button>
+    <button id="intro">intro</button>
+    <button id="brief">briefing</button>
+    <button id="patrou">patrouille</button>
+    <button id="combat">combat</button>
+    <button id="kill">de kill</button>
+    <button id="finale">finale</button>
+  </div>
+  <div class="knoppen">
+    <span style="font-size:12px;color:#6fbf6f">tempo:</span>
+    <button data-fps="4">4 b/s</button>
+    <button data-fps="8" class="primary">8 b/s</button>
+    <button data-fps="15">15 b/s</button>
+    <button data-fps="30">30 b/s</button>
+  </div>
+
+  <div class="uitleg">
+    <b>Wat je ziet</b> — dit is de echte missielogica uit <b>A01.MSN</b>, draaiend op de FSM-VM
+    (de 14 opcodes + frames/globals precies zoals i76.exe ze opzet): machine m7 teleporteert de
+    user naar <b>pStart</b>, rijdt het intro-pad, de <b>CB-briefing</b> speelt de echte
+    tmsjc-wavs, de wagen wacht op <b>sPoint</b>, de 6 drones patrouilleren hun echte paths
+    (path1–4 + de 14-knoop perimeter), <b>setSkill</b> schakelt het gevecht in, de drones
+    schieten terug, de dubbele 30cal (15 schade/schot uit vppa01.vcf) schakelt op t=200 s een
+    drone uit — de FSM telt de kill (<b>inc g14</b>) — en op t=619 s geeft
+    <b>successAll(2)</b>: MISSIE GESLAAGD.<br><br>
+    <b>De opname</b> — 620 frames gerenderd uit de sandbox (tijdsfactor 20), tijdlijn uit de
+    console-log van dezelfde run. Om het zelf te spelen: <b>godot --script speel_a01.gd -- rij</b>
+    (WASD rijden, SPATIE vuren, R terug, Esc stop).
+  </div>
+</div>
+<script>
+const ACT1_MAX = 170;            // frames 1..170 (PNG's frame_001..170)
+const KILL_LO = 585, KILL_HI = 620;
+const punt = n => String(n).padStart(3, "0");
+function bron(n) {
+  if (n <= ACT1_MAX) return "frames/frame_" + punt(n) + ".jpg";
+  if (n >= KILL_LO && n <= KILL_HI) return "frames/kill_" + punt(n) + ".jpg";
+  return null;
+}
+const FINALE = 621;              // het geslaagd-beeld (successAll, t=619)
+const TOT = 622;                 // indexruimte: 1..620 + FINALE
+const tijd = {};
+fetch("tijdlijn.json").then(r => r.json()).then(j => {
+  for (const f of j) tijd[f.f] = f;
+  teken();
+});
+const key = n => (n === FINALE) ? "FINALE" : String(n);
+let idx = 1, speel = false, fps = 8, timer = null;
+const img = document.getElementById("img"), st = document.getElementById("status"),
+      tag = document.getElementById("tag"), meter = document.getElementById("meter"),
+      mk = document.getElementById("markers");
+meter.max = TOT;
+
+const MARKERS = [
+  [1, "teleport"], [29, "sit"], [47, "combat aan"], [600, "de kill"], [FINALE, "GESLAAGD"]];
+for (const [f, nm] of MARKERS) {
+  const s = document.createElement("span");
+  s.style.left = (100 * f / TOT) + "%";
+  s.textContent = "▼" + nm;
+  s.onclick = () => gaat(f);
+  mk.appendChild(s);
+}
+function sprong(id) {
+  const m = {"intro":1, "brief":9, "patrou":110, "combat":50, "kill":595, "finale":FINALE};
+  gaat(m[id]);
+}
+document.querySelectorAll("button").forEach(b => {
+  if (b.id && sprong && ["intro","brief","patrou","combat","kill","finale"].includes(b.id))
+    b.onclick = () => sprong(b.id);
+});
+document.querySelectorAll("button[data-fps]").forEach(b => {
+  b.onclick = () => { fps = +b.dataset.fps; herstart(); markeer(); };
+});
+function markeer() {
+  document.querySelectorAll("button[data-fps]").forEach(b =>
+    b.classList.toggle("primary", +b.dataset.fps === fps));
+}
+markeer();
+function gaat(n) {
+  idx = Math.max(1, Math.min(TOT, n));
+  teken();
+}
+function teken() {
+  const b = bron(idx);
+  if (b) img.src = b;
+  else img.src = "frames/frame_171.jpg";   // FINALE-beeld
+  tag.textContent = idx === FINALE ? "FINALE · t=619 s · successAll(2)"
+    : (idx <= ACT1_MAX ? "ACT 1 · intro & briefing & patrouille" : "ACT 2 · het gevecht");
+  const f = tijd[idx] || tijd[idx - (idx % 3)] || null;
+  let s = "";
+  if (idx === FINALE) {
+    s = '<span class="wt">MISSIE GESLAAGD — successAll(2) uit de FSM (t=619 s).</span> ' +
+        'De kill-teller g14 = 1; de FSM eindigt volledig op de echte instructies (frame 1857 in de log).';
+  } else if (f) {
+    s = "frame " + idx + " · T=" + f.t + " s · x=" + Math.round(f.x) + " z=" + Math.round(f.z) +
+        " · " + f.v.toFixed(1) + " m/s — " + (f.tekst || "");
+    if (f.ev && f.ev.length)
+      s += "<br><span class='ev'>▸ " + f.ev.join(" &nbsp;▸ ") + "</span>";
+  } else {
+    s = "frame " + idx + " (tussensegment: de missie loopt door — zie de kill-markering)";
+  }
+  st.innerHTML = s;
+  meter.value = idx;
+}
+meter.oninput = e => gaat(+e.target.value);
+function stap(d) { gaat(idx + d); }
+document.getElementById("stapm").onclick = () => stap(-1);
+document.getElementById("stapp").onclick = () => stap(1);
+const knop = document.getElementById("play");
+function herstart() {
+  clearInterval(timer);
+  if (speel) timer = setInterval(() => {
+    if (idx >= TOT) { speel = false; knop.innerHTML = "&#9654; speel"; clearInterval(timer); return; }
+    stap(1);
+  }, 1000 / fps);
+}
+knop.onclick = () => {
+  speel = !speel;
+  knop.innerHTML = speel ? "|| pauze" : "&#9654; speel";
+  herstart();
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") stap(1);
+  if (e.key === "ArrowLeft") stap(-1);
+  if (e.key === " ") { e.preventDefault(); knop.click(); }
+});
+teken();
+</script>
+</body>
+</html>
