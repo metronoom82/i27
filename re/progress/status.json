@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "DOELEN-PANEEL IN DE COCKPIT (stap 56): per drone afstand/pantser/rit + vuur-doel-markering; cockpit klaar voor de combat-stap \u2014 alles 0 fouten, beide FSM-uitgangen bewezen",
-  "started_at": 1798494638.7612731,
+  "text": "COMBAT ACTIEF (stap 57): drones schieten terug (setSkill-brug + isAttacked-consumptie), doel-lock in de 30cal, beide FSM-uitgangen bewezen met het gevecht erin \u2014 0 fouten",
+  "started_at": 1798498600.3420827,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1411,6 +1411,12 @@
    "opgelost": "edit-anchor zat op verkeerde indent-diepte (2 tabs i.p.v. 1) \u2014 exacte cat -A-check eerst",
    "klaar": true,
    "ts": 1798494638.761275
+  },
+  {
+   "tekst": "Stap 57: combat \u2014 setSkill schakelt drone-vuur aan (1 salvo/3 sim-s per drone binnen 130 m, 15 schade GDFC), isAttacked-consumptie naar m9, whoAttacked=user, doel-lock (kill t=200)",
+   "opgelost": "voeg-blok plakte fsm.frame() aan commentaar (VM-tick draaide niet) + balans: lock en 3-s-salvo-stagger",
+   "klaar": true,
+   "ts": 1798498600.3420854
   }
  ],
  "counters": {
@@ -1927,7 +1933,7 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 374,
+   "v": 375,
    "max": 0,
    "archief": true
   },
@@ -2353,7 +2359,7 @@
    "archief": false
   },
   "beelden": {
-   "v": 373,
+   "v": 374,
    "max": 0,
    "archief": true
   },

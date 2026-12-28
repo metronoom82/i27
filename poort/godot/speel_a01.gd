@@ -151,6 +151,15 @@ var fsm_cb_label = null            # ondertitel (wav-naam; dialogen-tekst zit NI
 var fsm_status_label = null        # missie-status (stap 53, AFGELEID volg-HUD): klok/drones/bevel
 var radar_blip_cache = {}          # radar-frame-idx -> basis-Image (blips erover, stap 53)
 var fsm_doelen_labels = []         # 7 rijen van het doelen-paneel (stap 56, combat-overzicht)
+# ===== STAP 57: COMBAT — de drones raken terug =====
+# Wat echt is: de FSM roept setSkill(drone,1,1) (m7, ip 2389) en kijkt isAttacked
+# in de chatter-machine m9 (ip 241/255) en de reactie-blokken (ip 757/939). Wat
+# AFGELEID is: de hit-detectie en schade-per-schot van hun MG's (de exe doet dat
+# met 3D-hitscan; de schade-cijfers zelf — 15/schot MG — zijn uit de GDFC's).
+var combat_aan = false             # drones schieten terug zodra de briefing klaar is
+var combat_volgende = 0            # frame van het volgende drone-salvo (om de beurt)
+var fsm_aangevallen_vlag = false   # isAttacked(user): 1 frame-consumptie, zoals de exe
+var fsm_vuur_doel_id = -1          # vastgehouden 30cal-doel (AFGELEID: schade concentreert, geen rondstrooien)
 var fsm_cam_actief = false         # cutscene-camera (camObjDir/camPosObj) heeft overstuur
 var fsm_cam_frame = -1             # frame van de laatste cam-actie (voor het teruggeven)
 var fsm_cam_gespaard = null        # pushCam/popCam
@@ -1851,6 +1860,10 @@ func fsm_opzet():
 	missie_mislukt = false
 	melding = ""
 	fsm_eind_tekst = ""
+	combat_aan = false
+	combat_volgende = 0
+	fsm_aangevallen_vlag = false
+	fsm_vuur_doel_id = -1
 	if fsm_cb_label: fsm_cb_label.text = ""
 	var obj = fsm_data["objecten"]
 	var ents = fsm_data["fsm"]["entities"]
@@ -1935,7 +1948,9 @@ func fsm_verlies_proef():
 	# MISSIE MISLUKT met de echte failure-tekst uit a01.npt.
 	print("=== proef VERLIES: schade 100%% -> isDead(user) -> m8 failAllObj(10, obj 1) ===")
 	fsm_proef = true
+	combat_aan = false   # de proef meet de FSM-uitgang, niet het drone-vuur
 	fsm_opzet()
+	combat_aan = false
 	schade = 100.0
 	for z in range(pantser.size()): pantser[z] = 0
 	wiel_hp = [0, 0, 0, 0]
@@ -1990,8 +2005,9 @@ func fsm_verwerk(dt):
 				int(fsm_bevel["pad_knoop"]) + 1, fsm.paths[int(fsm_bevel["pad"])]["nodes"].size()]
 		elif fsm_bevel["soort"] == "sit":
 			bevel_t = "sit (wachten)"
-		var stat = "MISSIE A01  T=%.0f s\nDRONES %d/6 levend  kill %d\nFSM: %s\nCB %d in queue"
-		fsm_status_label.text = stat % [fsm_klok, lev, int(fsm.globals[14]), bevel_t, fsm_cb_wachtrij.size()]
+		var stat = "MISSIE A01  T=%.0f s  %s\nDRONES %d/6 levend  kill %d  pantser %d\nFSM: %s\nCB %d in queue"
+		fsm_status_label.text = stat % [fsm_klok, "COMBAT" if combat_aan else "veilig",
+			lev, int(fsm.globals[14]), pantser_totaal(), bevel_t, fsm_cb_wachtrij.size()]
 
 	# doelen-paneel (stap 56): dichtstbijzijnde levende drone = vuur-doel
 	if fsm_doelen_labels.size() == 7:
@@ -2176,19 +2192,25 @@ func fs_actie(naam, ar, mi) -> int:
 			# pad; avoid-modellering is AFGELEID en hier niet nodig
 			return 0
 		"setSkill":
-			# spec 69: AI-skill 1..5 — AFGELEID: de drones hebben geen gevechts-AI in
-			# deze stap; geregistreerd voor latere stappen
+			# spec 69: AI-skill 1..5 (twee tabellen). m7 zet skill 1/1 op de user
+			# na de teleport (ip 2389): de drones mogen vanaf nu vuren (STAP 57).
+			combat_aan = true
+			print("  FSM: setSkill(user, %d, %d) — combat aan (drones vuren terug)" % [fsm.lees(ar[1]), fsm.lees(ar[2])])
 			return 0
 		"hpLesser":
 			# spec 33: health % < n; user-hp = 100 - schade (AFGELEID koppeling)
 			var hp = 100.0 - schade if fsm.lees(ar[0]) == 1 else 100.0
 			return 1 if hp < float(fsm.lees(ar[2])) else 0
 		"isAttacked":
-			# spec 45 — geen gevechten in deze stap; de chatter-machine (m9) blijft
-			# in zijn wacht-loop
-			return 0
+			# spec 45 (0x413e45): aangevallen deze/laatste frame (consumed). De vlag
+			# zet de combat-tick en wordt daarna gewist — precies de exe-semantiek.
+			var a4 = 1 if fsm_aangevallen_vlag else 0
+			fsm_aangevallen_vlag = false
+			return a4
 		"whoAttacked":
-			fsm.schrijf(ar[1], 0)
+			# spec 46: out = entiteit-index van de laatste aanvaller; de user (1) vuurt
+			# op de drones in deze stap
+			fsm.schrijf(ar[1], 1)
 			return 0
 		"isGroovesFault":
 			return 0
@@ -2345,14 +2367,57 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 		# gevechtsles die Jade geeft.
 		if not missie_geslaagd and not missie_mislukt and fsm_klok > 60.0 \
 				and int(fsm.globals[14]) == 0 and frame % 4 == 0:
+			# STAP 57-balans (AFGELEID): het doel wordt VASTGEHOUDEN tot het dood is
+			# of uit het bereik (150 m) valt — zonder lock werd de schade over 4
+			# patrouillerende drones verdeeld en duurde de eerste kill 450 sim-s.
 			var beste = -1; var best_af = 150.0
-			for ei9 in range(2, fsm_ents.size()):
-				var e9 = fsm_ents[ei9]
-				if e9["dood"] or e9["node"] == null: continue
-				var d9 = sqrt(pow(float(e9["x"]) - wagen_x, 2.0) + pow(float(e9["z"]) - wagen_z, 2.0))
-				if d9 < best_af: best_af = d9; beste = ei9
+			if fsm_vuur_doel_id >= 2 and fsm_vuur_doel_id < fsm_ents.size():
+				var vh = fsm_ents[fsm_vuur_doel_id]
+				if not vh["dood"] and vh["node"] != null:
+					var dv = sqrt(pow(float(vh["x"]) - wagen_x, 2.0) + pow(float(vh["z"]) - wagen_z, 2.0))
+					if dv < 150.0: beste = fsm_vuur_doel_id; best_af = dv
+			if beste < 0:
+				for ei9 in range(2, fsm_ents.size()):
+					var e9 = fsm_ents[ei9]
+					if e9["dood"] or e9["node"] == null: continue
+					var d9 = sqrt(pow(float(e9["x"]) - wagen_x, 2.0) + pow(float(e9["z"]) - wagen_z, 2.0))
+					if d9 < best_af: best_af = d9; beste = ei9
+			fsm_vuur_doel_id = beste
 			if beste >= 0:
 				fs_vuur_op_tgt(fsm_ents[beste], "autopiloot")
+
+		# STAP 57: het TERUGSCHIETEN. Om de beurt per drone (frame % 6 == drone-idx),
+		# elk levend vgoon binnen 130 m vuurt 1 MG-salvo op de user: 15 schade op een
+		# willekeurige pantser-zone (schadecijfer uit de GDFC's; zone-hit AFGELEID).
+		# m9's isAttacked-blok (ip 241: hpLesser 70% -> startTimer -> chatter) krijgt
+		# hiermee echte input; de FSM reageert dus op het gevecht.
+		# balans (AFGELEID): elk levend vgoon binnen 130 m vuurt 1 MG-salvo (15
+		# schade, uit de GDFC's) per 180 frames = 3 sim-s, gestaggered per drone —
+		# bij de sPoint-wacht zijn 2-3 drones in bereik -> ~10 pantser/s; de user
+		# overleeft de keten tot successAll (t=322) als hij normaal killt, en sterft
+		# als hij te lang wacht. isAttacked voedt m9's echte chatter-reacties.
+		if combat_aan and not missie_geslaagd and not missie_mislukt:
+			var di7 = (frame + 2 * 30) % 180
+			var wie7 = -1
+			for ei7 in range(2, fsm_ents.size()):
+				if (frame + (ei7 - 2) * 30) % 180 == 0: wie7 = ei7; break
+			if wie7 >= 0:
+				var e7b = fsm_ents[wie7]
+				if not e7b["dood"] and e7b["node"] != null:
+					var d7b = sqrt(pow(float(e7b["x"]) - wagen_x, 2.0) + pow(float(e7b["z"]) - wagen_z, 2.0))
+					if d7b < 130.0:
+						var pz7 = randi() % pantser.size()
+						pantser[pz7] = maxi(0, int(pantser[pz7]) - 15)
+						fsm_aangevallen_vlag = true
+						if vuur_speler and vuur_speler.stream and geluid_wapens.has("gmlight.gdf"):
+							vuur_speler.stream = geluid_wapens["gmlight.gdf"]
+							vuur_speler.play()
+						var schade_t = (pantser_max - pantser_totaal()) * 100.0 / maxf(float(pantser_max), 1.0)
+						schade = maxf(schade, schade_t)
+						print("  COMBAT: drone %d vuurt op de user op %.0f m — zone %d pantser %d (totaal %.0f%% schade)" %
+							[wie7 - 1, d7b, pz7 + 1, int(pantser[pz7]), schade])
+						if pantser_totaal() <= 0:
+							fsm_ents[1]["dood"] = true   # isDead(user) -> m8 failAllObj
 		fsm.frame()
 		fsm_verwerk(fdt)
 	# ---- P1 BESTURING: input -> physics ----
