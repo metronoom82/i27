@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "AFGELEID-LOSSE EINDEN GEFIXD (stap 55): intro-cutscene kijkt met de echte camObjDir-hoeken (yaw vanaf +X), FSM-doel in de frame-log, statusblok in beide proeven \u2014 alles 0 fouten",
-  "started_at": 1798248353.8016305,
+  "text": "DOELEN-PANEEL IN DE COCKPIT (stap 56): per drone afstand/pantser/rit + vuur-doel-markering; cockpit klaar voor de combat-stap \u2014 alles 0 fouten, beide FSM-uitgangen bewezen",
+  "started_at": 1798494638.7612731,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1405,6 +1405,12 @@
    "opgelost": "blauwe intro: yaw-conventie (sin/cos op +Z) + camera onder de terreinmesh; beide met de echte params gefixd",
    "klaar": true,
    "ts": 1798248353.8016322
+  },
+  {
+   "tekst": "Stap 56: doelen-paneel (7 rijen onder het statusblok) \u2014 per FSM-drone levend/dood, afstand, pantser-totaal, rit-knoop; dichtstbijzijnde = gele >> vuur-doel",
+   "opgelost": "edit-anchor zat op verkeerde indent-diepte (2 tabs i.p.v. 1) \u2014 exacte cat -A-check eerst",
+   "klaar": true,
+   "ts": 1798494638.761275
   }
  ],
  "counters": {

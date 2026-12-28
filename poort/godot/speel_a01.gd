@@ -150,6 +150,7 @@ var fsm_cb_streams = {}            # wav-cache: naam -> AudioStreamWAV
 var fsm_cb_label = null            # ondertitel (wav-naam; dialogen-tekst zit NIET in de data)
 var fsm_status_label = null        # missie-status (stap 53, AFGELEID volg-HUD): klok/drones/bevel
 var radar_blip_cache = {}          # radar-frame-idx -> basis-Image (blips erover, stap 53)
+var fsm_doelen_labels = []         # 7 rijen van het doelen-paneel (stap 56, combat-overzicht)
 var fsm_cam_actief = false         # cutscene-camera (camObjDir/camPosObj) heeft overstuur
 var fsm_cam_frame = -1             # frame van de laatste cam-actie (voor het teruggeven)
 var fsm_cam_gespaard = null        # pushCam/popCam
@@ -694,6 +695,28 @@ func bouw_wereld():
 	fsm_status_label.add_theme_color_override("font_outline_color", Color(0.0, 0.1, 0.1))
 	fsm_status_label.add_theme_constant_override("outline_size", 3)
 	hud.add_child(fsm_status_label)
+	# doelen-paneel (stap 56): per FSM-drone levend/dood, afstand, pad-voortgang en
+	# pantser-totaal; het dichtstbijzijnde levende doel is het vuur-doel (>>). Dit is
+	# het overzicht voor de combat-stap: de speler ziet waar hij moet zijn en wat leeft.
+	var dh = Label.new()
+	dh.text = "DOELEN   (>> = vuur-doel)"
+	dh.position = Vector2(6.0, 198.0)
+	dh.add_theme_font_size_override("font_size", 11)
+	dh.add_theme_color_override("font_color", Color(0.5, 0.9, 1.0))
+	dh.add_theme_color_override("font_outline_color", Color(0.0, 0.1, 0.1))
+	dh.add_theme_constant_override("outline_size", 3)
+	hud.add_child(dh)
+	fsm_doelen_labels.append(dh)
+	for di in range(6):
+		var dl = Label.new()
+		dl.text = ""
+		dl.position = Vector2(6.0, 214.0 + di * 15.0)
+		dl.add_theme_font_size_override("font_size", 11)
+		dl.add_theme_color_override("font_color", Color(0.35, 1.0, 0.4))
+		dl.add_theme_color_override("font_outline_color", Color(0.0, 0.1, 0.1))
+		dl.add_theme_constant_override("outline_size", 3)
+		hud.add_child(dl)
+		fsm_doelen_labels.append(dl)
 	# ---- CAB-OVERLAY: het echte 1997-cockpit-interieur (zswls101.pak, VPIT.CBK,
 	# t08.act): ZDASH101 = 640x134 dashboard ONDERin het scherm, ZSWLS101-136 = 36
 	# stuur-standen (VQM-gramma BEWEZEN: 0x8xxx = transparant, anders 4x4-CBK-patroon).
@@ -1969,7 +1992,32 @@ func fsm_verwerk(dt):
 			bevel_t = "sit (wachten)"
 		var stat = "MISSIE A01  T=%.0f s\nDRONES %d/6 levend  kill %d\nFSM: %s\nCB %d in queue"
 		fsm_status_label.text = stat % [fsm_klok, lev, int(fsm.globals[14]), bevel_t, fsm_cb_wachtrij.size()]
-	# de drones: kinematisch pad-volgen (de autopiloot-fysica is voor de user)
+
+	# doelen-paneel (stap 56): dichtstbijzijnde levende drone = vuur-doel
+	if fsm_doelen_labels.size() == 7:
+		var beste4 = -1; var best4 = 1e9
+		for ei5 in range(2, fsm_ents.size()):
+			var e5b = fsm_ents[ei5]
+			if e5b["dood"] or e5b["node"] == null: continue
+			var d5b = sqrt(pow(float(e5b["x"]) - wagen_x, 2.0) + pow(float(e5b["z"]) - wagen_z, 2.0))
+			if d5b < best4: best4 = d5b; beste4 = ei5
+		for ei5 in range(2, fsm_ents.size()):
+			var lb4 = fsm_doelen_labels[ei5 - 1]
+			var e5c = fsm_ents[ei5]
+			var d5c = sqrt(pow(float(e5c["x"]) - wagen_x, 2.0) + pow(float(e5c["z"]) - wagen_z, 2.0))
+			var pt4 = 0
+			for pz4 in range(int(e5c["pantser"].size())): pt4 += int(e5c["pantser"][pz4])
+			var mark4 = ">>" if ei5 == beste4 else "  "
+			if e5c["dood"]:
+				lb4.text = "%s d%d   DOOD" % [mark4, ei5 - 1]
+				lb4.add_theme_color_override("font_color", Color(1.0, 0.45, 0.45))
+			else:
+				var rit4 = ""
+				if int(e5c["pad"]) >= 0:
+					var kns4 = fsm.paths[int(e5c["pad"])]["nodes"]
+					rit4 = " rit %d/%d" % [mini(int(e5c["pad_knoop"]), kns4.size() - 1) + 1, kns4.size()]
+				lb4.text = "%s d%d  %3.0f m  pantser %3d%s" % [mark4, ei5 - 1, d5c, pt4, rit4]
+				lb4.add_theme_color_override("font_color", Color(1.0, 0.9, 0.35) if ei5 == beste4 else Color(0.35, 1.0, 0.4))	# de drones: kinematisch pad-volgen (de autopiloot-fysica is voor de user)
 	for ei in range(fsm_ents.size()):
 		var e = fsm_ents[ei]
 		if ei == 1 or e["node"] == null or int(e["pad"]) < 0: continue
@@ -2480,6 +2528,7 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 			var t2 = cab_stuur_tex("zswls%d" % fr)
 			if t2: cab_stuur_rect.texture = t2
 	if fsm_status_label: fsm_status_label.visible = (proef_naam == "" or fsm_proef)
+	for dl2 in fsm_doelen_labels: dl2.visible = (proef_naam == "" or fsm_proef)
 	if fsm_cb_label and proef_naam != "": fsm_cb_label.visible = false
 	if melding_label:
 		# alleen de WIN/LOSE-status in beeld (de rij-statusregels blijven console)
