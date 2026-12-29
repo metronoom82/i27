@@ -226,6 +226,65 @@ const PIVOT = -1.2978              # WLOC achteras
 const WIEL_Y = 0.3279              # WLOC wiel-hoogte
 const DYN_RATIO = [3.0, 0.0, 1.67, 0.96, 0.67]   # 0x4d5cc0
 const DYN_G = 9.8
+# ===== STAP 58e: DE GOON (de vijandige drone) uit zijn eigen data =====
+# vgoon1.vcf 'Standard': eng-idx 2, susp-idx 1 (mult 1.25), brk-idx 3 (mult 2.0),
+# armour[4]=200 chassis[4]=200. vgoon.vdf VDFC: MASSA 2070 kg (+48), DRAG 0.0002
+# (+56), klasse 1. WLOC 4 wielen: wielbasis 0.8533-(-0.8685)=1.7218, track 1.0103.
+const GOON_MASSA = 2070.0
+const GOON_DRAG = 0.0002
+const GOON_PEAK = 193960.0        # compnent.cdf ENGN[2] (vgoon1.vcf eng-idx 2)
+const GOON_SUSP = 1.25            # SUSP[1]
+const GOON_BRK = 2.0              # BRAK[3]
+const GOON_WIELBASIS = 1.7218
+const GOON_ARMOUR = 200           # per zone (vgoon1.vcf)
+
+# ===== STAP 58e: A*-ROUTEZOEK over het oppervlakte-raster =====
+# De exe zoekt routes over de oppervlakte-typen (BatMahn src/route.c: "A* over the
+# terrain's surface types, a hundred nodes a frame"). Onze versie: A* over het
+# 384x384-raster, doorgankelijk = vlag 0 (bit 12 impassable), kosten = afstand +
+# oppervlakte-strafprijs (schade-ondergrond duur). Budget 400 knopen per oproep.
+func route_zoek_astar(x0, z0, x1, z1) -> Array:
+	var i0 = clampi(int((x0-OORSPRONG_X)/SCHAAL), 0, N-1)
+	var j0 = clampi(int((z0-OORSPRONG_Z)/SCHAAL), 0, N-1)
+	var i1 = clampi(int((x1-OORSPRONG_X)/SCHAAL), 0, N-1)
+	var j1 = clampi(int((z1-OORSPRONG_Z)/SCHAAL), 0, N-1)
+	var open = [Vector2i(i0, j0)]
+	var komvan = {}
+	var kosten = {Vector2i(i0,j0): 0.0}
+	var budget = 400
+	while open.size() > 0 and budget > 0:
+		budget -= 1
+		var beste_k = 0; var best_f = 1e18
+		for oi in range(open.size()):
+			var c = open[oi]
+			var f = kosten[c] + Vector2(c.x - i1, c.y - j1).length()
+			if f < best_f: best_f = f; beste_k = oi
+		var cur = open[beste_k]
+		open.remove_at(beste_k)
+		if cur == Vector2i(i1, j1):
+			# pad teruglopen en als wereld-punten geven
+			var pad = [cur]
+			while komvan.has(cur):
+				cur = komvan[cur]
+				pad.push_front(cur)
+			var uit2 = []
+			for c2 in pad:
+				uit2.append(Vector2(OORSPRONG_X + c2.x * SCHAAL, OORSPRONG_Z + c2.y * SCHAAL))
+			return uit2
+		for nb in [Vector2i(1,0), Vector2i(-1,0), Vector2i(0,1), Vector2i(0,-1),
+			Vector2i(1,1), Vector2i(1,-1), Vector2i(-1,1), Vector2i(-1,-1)]:
+			var nn = cur + nb
+			if nn.x < 0 or nn.y < 0 or nn.x >= N or nn.y >= N: continue
+			if vlag_idx(nn.x, nn.y) == 1: continue
+			var id2 = opp_id_idx(nn.x, nn.y)
+			var straf = 1.0
+			if id2 < oppervlakten.size() and oppervlakten[id2]["schade"] > 0: straf = 8.0
+			var nk = kosten[cur] + Vector2(nb.x, nb.y).length() * straf
+			if not kosten.has(nn) or nk < kosten[nn]:
+				kosten[nn] = nk
+				komvan[nn] = cur
+				open.append(nn)
+	return []   # geen route binnen het budget: de aanroeper rijdt gewoon door
 var fsm_eind_tekst = ""            # win/lose uit de FSM; wint boven de rij-statusregels
 var fsm_gebruikt = {}              # actie -> aantal aanroepen (het bewijs-print)
 const FSM_MAX_FRAMES = 3000        # demogrens: kill-wacht (L2632) + 320 s uit m7 + CB-blocks @ x20
@@ -1610,6 +1669,12 @@ func vlag_op(x, z) -> int:
 	var j = clampi(int((z-OORSPRONG_Z)/SCHAAL), 0, N-1)
 	return int(vlag[j*N+i])
 
+func vlag_idx(i, j) -> int:
+	return int(vlag[j*N+i])
+
+func opp_id_idx(i, j):
+	return opp[j*N+i]
+
 func bots_op(x, z) -> String:
 	# cirkel (AUTO_R) tegen de assen-uitgelijnde bots-kisten van de geplaatste modellen
 	for k in bots_kisten:
@@ -2174,6 +2239,10 @@ func fsm_verwerk(dt):
 					rit4 = " rit %d/%d" % [mini(int(e5c["pad_knoop"]), kns4.size() - 1) + 1, kns4.size()]
 				lb4.text = "%s d%d  %3.0f m  pantser %3d%s" % [mark4, ei5 - 1, d5c, pt4, rit4]
 				lb4.add_theme_color_override("font_color", Color(1.0, 0.9, 0.35) if ei5 == beste4 else Color(0.35, 1.0, 0.4))	# de drones: kinematisch pad-volgen (de autopiloot-fysica is voor de user)
+	# ===== STAP 58e: de drones RIJDEN nu echt (de exe: AI-bestuurders met dezelfde
+	# voertuig-dynamica; BatMahn src/ai.c "the behaviours goto/follow/sit/... with the
+	# route search"). Elke drone heeft vel/hoek en stuit op dezelfde grip-limieten;
+	# de A*-zoeker springt bij als de directe lijn door een impassable-cel loopt.
 	for ei in range(fsm_ents.size()):
 		var e = fsm_ents[ei]
 		if ei == 1 or e["node"] == null or int(e["pad"]) < 0: continue
@@ -2183,17 +2252,100 @@ func fsm_verwerk(dt):
 		var dx = float(doels["x"]) - float(e["x"])
 		var dz = float(doels["z"]) - float(e["z"])
 		var d = sqrt(dx*dx + dz*dz)
-		var stap = float(e["pad_snelheid"]) * dt
-		if d <= maxf(stap, 2.0):
-			e["x"] = float(doels["x"]); e["z"] = float(doels["z"])
-			if kn >= nodes.size() - 1:
-				e["aangekomen"] = true
-			else:
-				e["pad_knoop"] = kn + 1
-		elif d > 0.01:
-			e["x"] = float(e["x"]) + dx / d * stap
-			e["z"] = float(e["z"]) + dz / d * stap
-			e["hoek"] = atan2(dx, dz)
+		var doelsnelheid = float(e["pad_snelheid"])
+		# volg eerst de A*-omweg als er een is
+		var tx = float(doels["x"]); var tz = float(doels["z"])
+		if e.has("route") and e["route"].size() > 0:
+			var wp = e["route"][0]
+			tx = wp.x; tz = wp.y
+			dx = tx - float(e["x"]); dz = tz - float(e["z"])
+			d = sqrt(dx*dx + dz*dz)
+			if d < 8.0:
+				e["route"].pop_front()
+				if e["route"].size() == 0: e.erase("route")
+		# is de directe lijn naar de FSM-knoop geblokkeerd? dan een route zoeken
+		elif d > 10.0 and (vlag_op(float(e["x"]) + dx*0.5, float(e["z"]) + dz*0.5) == 1
+			or vlag_op(tx, tz) == 1):
+			e["route"] = route_zoek_astar(float(e["x"]), float(e["z"]), tx, tz)
+			if e["route"].size() > 0:
+				var wp0 = e["route"][0]
+				dx = wp0.x - float(e["x"]); dz = wp0.y - float(e["z"])
+				d = sqrt(dx*dx + dz*dz)
+		# ---- de physics-stap in 1/30-substappen (stap 58e-fix: bij dt=0,333 s is
+		# de zijdemping -14,9/s ONSTABIEL (eigenwaarde -4,96 per stap) en exploderen
+		# de waarden; de user was stabiel door zijn 1/30-substappen — nu de drones ook)
+		var vx = float(e.get("vx", 0.0)); var vz = float(e.get("vz", 0.0))
+		var stappen2 = maxi(1, int(round(dt / (1.0/30.0))))
+		var dt2 = dt / float(stappen2)
+		for st2 in range(stappen2):
+			var v2 = sqrt(vx*vx + vz*vz)
+			var langs = vx * sin(float(e["hoek"])) + vz * cos(float(e["hoek"]))
+			var opp2 = oppervlak_op(float(e["x"]), float(e["z"]))
+			var og2 = 1.9; var or2 = 0.03
+			if opp2 < oppervlakten.size(): og2 = oppervlakten[opp2]["grip"]; or2 = oppervlakten[opp2]["rolling"]
+			var grip2 = og2 * DYN_G * 0.25
+			var grip_all2 = 4.0 * grip2
+			# gas/rem naar de pad-tempo
+			var gas2 = 0.0; var rem2 = 0.0
+			if langs < doelsnelheid - 0.5: gas2 = 1.0
+			elif langs > doelsnelheid + 1.0: rem2 = 1.0
+			var push2 = 0.0
+			if rem2 > 0.0 and langs > 0.3:
+				var a_b2 = GOON_BRK * 2300.0 * 8.0 * rem2 / GOON_MASSA
+				if a_b2 > grip_all2: a_b2 = grip_all2
+				push2 = -a_b2
+			elif gas2 > 0.0:
+				var a_e2 = GOON_PEAK / GOON_MASSA
+				if absf(langs) > 1.0: a_e2 *= 1.0 / absf(langs)
+				var f_e2 = gas2 * a_e2
+				if f_e2 > 2.0 * grip2: f_e2 = 2.0 * grip2   # RWD-cap
+				push2 = f_e2
+			# stuur: pure pursuit met de exe-formule (turn = 1/(2 x wielbasis), limiet grip4 x 7.84)
+			var fout2 = atan2(dx, dz) - float(e["hoek"])
+			while fout2 > PI: fout2 -= 2.0*PI
+			while fout2 < -PI: fout2 += 2.0*PI
+			var stuur2 = clampf(fout2 * 0.55, -0.6, 0.6)
+			var turn2 = 1.0 / (2.0 * GOON_WIELBASIS)
+			var lim2 = 4.0 * 7.84
+			var yaw2 = 0.0
+			if v2 > 0.5:
+				var want2 = turn2 * stuur2 * langs
+				if absf(want2 * langs) > lim2:
+					want2 = lim2 / maxf(absf(langs), 0.5) * signf(stuur2)
+				yaw2 = want2
+			# weerstand
+			var res2 = 0.0
+			if v2 >= 1.0: res2 = -(GOON_DRAG * v2 * v2 * 0.1 + 4.0 * or2 * DYN_G * 0.25)
+			var fwd2 = Vector2(sin(float(e["hoek"])), cos(float(e["hoek"])))
+			var rechts2 = Vector2(fwd2.y, -fwd2.x)
+			var zij2 = vx * rechts2.x + vz * rechts2.y
+			var zijk2 = -zij2 * grip_all2 * 0.8
+			var nvx = vx + (fwd2.x * push2 + rechts2.x * zijk2) * dt2 + (vx * res2 / maxf(v2, 0.001)) * dt2
+			var nvz = vz + (fwd2.y * push2 + rechts2.y * zijk2) * dt2 + (vz * res2 / maxf(v2, 0.001)) * dt2
+			# NaN/inf-guard (stap 58e): herstel op de knoop en log de eerste keer
+			if not (is_finite(nvx) and is_finite(nvz) and is_finite(float(e["hoek"])) and is_finite(float(e["x"])) and is_finite(float(e["z"]))):
+				if not e.get("nan_gehad", false):
+					e["nan_gehad"] = true
+					print("  GUARD: drone %d niet-finite — hersteld op knoop %d (vx=%f langs=%f og=%f)" %
+						[ei - 1, kn, vx, langs, og2])
+				e["x"] = float(doels["x"]); e["z"] = float(doels["z"])
+				e["vx"] = 0.0; e["vz"] = 0.0
+				nvx = 0.0; nvz = 0.0
+			e["vx"] = nvx; e["vz"] = nvz
+			e["hoek"] = float(e["hoek"]) + yaw2 * dt2
+			# aankomst op de knoop (dezelfde semantiek: aangekomen / volgende knoop)
+			var stap2b = sqrt(nvx*nvx + nvz*nvz) * dt2
+			if d <= maxf(stap2b, 2.0) and not e.has("route"):
+				e["x"] = float(doels["x"]); e["z"] = float(doels["z"])
+				e["vx"] = nvx * 0.5; e["vz"] = nvz * 0.5
+				if kn >= nodes.size() - 1:
+					e["aangekomen"] = true
+				else:
+					e["pad_knoop"] = kn + 1
+				break
+			elif d > 0.01:
+				e["x"] = float(e["x"]) + nvx * dt2
+				e["z"] = float(e["z"]) + nvz * dt2
 		var ii = clampi(int((float(e["x"])-OORSPRONG_X)/SCHAAL), 0, N-1)
 		var jj = clampi(int((float(e["z"])-OORSPRONG_Z)/SCHAAL), 0, N-1)
 		e["node"].position = Vector3(float(e["x"]), hoogte(ii,jj) - float(e["lag"]) + 0.06, float(e["z"]))
@@ -2973,6 +3125,11 @@ func dynamica_exe(fdt: float, inp) -> Dictionary:
 		uit["slide"] = uit["slide"] or w_slide
 	snelheid = w_vel.length() * signf(w_vel.dot(Vector2(sin(wagen_hoek), cos(wagen_hoek))))
 	motor_rpm = w_rpm
+	# NaN/inf-guard (stap 58e): de user herstelt op zijn laatste geldige plek
+	if not (is_finite(w_vel.x) and is_finite(w_vel.y) and is_finite(wagen_x) and is_finite(wagen_z) and is_finite(wagen_h_huidig)):
+		print("  GUARD: user niet-finite (vel=%f/%f h=%f) — hersteld" % [w_vel.x, w_vel.y, wagen_h_huidig])
+		w_vel = Vector2.ZERO; w_vy = 0.0; w_airborne = false
+		wagen_h_huidig = hoogte(clampi(int((wagen_x-OORSPRONG_X)/SCHAAL),0,N-1), clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL),0,N-1))
 	return uit
 
 func rij_een_frame(frame, beweeg = true, praten = true):

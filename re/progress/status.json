@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "COMBAT ACTIEF (stap 57): drones schieten terug (setSkill-brug + isAttacked-consumptie), doel-lock in de 30cal, beide FSM-uitgangen bewezen met het gevecht erin \u2014 0 fouten",
-  "started_at": 1798498600.3420827,
+  "text": "ALLE 11 VERGELIJKINGS-PUNTEN GEBOUWD (stap 58): exe-dynamica (motor/gearbox/power/grip/slide/airborne/pivot), AI-drone-rijders met de goon-data + A*, binnenwerken-schadeketen, 96 FSM-acties + tabelgroei, camera-lerp, 3D-audio, ADDON/, load-all-check, vaste 1/30-tick \u2014 missie nog steeds successAll + failAllObj bewezen",
+  "started_at": 1798505579.9015434,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1417,6 +1417,12 @@
    "opgelost": "voeg-blok plakte fsm.frame() aan commentaar (VM-tick draaide niet) + balans: lock en 3-s-salvo-stagger",
    "klaar": true,
    "ts": 1798498600.3420854
+  },
+  {
+   "tekst": "Stap 58: de 11 vergelijkings-punten uit het onderzoek ultradiep gebouwd; drone-constanten uit vgoon.vdf/vgoon1.vcf (2070 kg, 193960 W, pantser 200/zone)",
+   "opgelost": "drone-zijdemping explodeerde bij dt=0,333 (eigenwaarde -4,96) \u2014 1/30-substappen; spook-botsingen op oude drone-plekken \u2014 levende positie-check",
+   "klaar": true,
+   "ts": 1798505579.9015458
   }
  ],
  "counters": {
@@ -1933,7 +1939,7 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 375,
+   "v": 376,
    "max": 0,
    "archief": true
   },
@@ -2359,7 +2365,7 @@
    "archief": false
   },
   "beelden": {
-   "v": 374,
+   "v": 376,
    "max": 0,
    "archief": true
   },
