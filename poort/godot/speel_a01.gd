@@ -171,6 +171,50 @@ var drone_pantser_model = []       # pantser-zones voor de drones (basiswagen ui
 var missie_mislukt = false
 var fsm_proef = false              # de FSM tikt ook tijdens de verlies-proef
 var vuur_afkoeling = 0             # frames tot het volgende salvo (spatiebalk)
+# ===== STAP 58: DE ECHTE DYNAMICA UIT DE EXE =====
+# Bron: de exe-formules zoals gereconstrueerd in BatMahn/I76-Port src/dyn.c (gelezen
+# 2026-12-23; GPL-referentie). De constanten hieronder zijn DATA of exe-feiten; de
+# GDScript-implementatie is van ons. De oude "lerp naar doel-snelheid" is weg.
+#   VDFC vppirnha.vdf (vppa01.vcf 'Stock (Orange)'): massa +48 = 1320 kg, drag +56
+#   = 0.0003, klasse +24 = 2; COLP-botsbak 12 floats; WLOC 6 wielen (2 gebruikt):
+#   wielbasis 2.6579 m, track 1.4781 m, pivot (achteras) z=-1.2978, wiel-y 0.3279.
+#   compnent.cdf: ENGN[0] peak 104440 W (~140 pk), BRAK[0] mult 1.0, SUSP[0] mult 1.0.
+# Formules (dyn.c): rpm = ratio[g] x |v| x 0.597384 x 60 x 3.538 + 850 (g1: 1050),
+#   ratio = {3.0 rev, 0, 1.67, 0.96, 0.67} @0x4d5cc0; power = (peak - coef(rpm-3500)^2)
+#   x health, coef = peak x 8.16327e-8 @0x42f460; gas: a = power x inv_mass, bij
+#   |v|>1 x inv_speed (F=P/v), begrensd door de ACHTERwiel-grip -> wheelspin;
+#   rem: a = inv_mass x 2300 x 8 x |thr|, begrensd door alle grip -> lock/slide;
+#   stuur: rate = turn x steer x v met turn = 1/(2 x wheelbase), begrensd door
+#   grip4 x 7.84 m/s2 (de bekende stuurlimiet); slide bij |lateral| > 2 x soft,
+#   grip-verval tussen soft en 2 x soft, soft = opp-grip x load x susp x grip4 x 0.25;
+#   weerstand: air = drag x 0.1 x v^2, rolling = opp.rolling x load; helling: g langs
+#   de grond-helling; load = n.y^3 x 9.8; verblijf in het grond-vlak; airborne:
+#   neus daalt naar -0.15708 rad/s, landing > drempel = val-schade; draaien om de
+#   ACHTERAS (pivot); toetsenbord-ramps behouden uit de eigen input-laag.
+var w_vel = Vector2.ZERO           # xz-snelheid (wereld)
+var w_vy = 0.0                     # verticaal (sprongen/val)
+var w_gear = 1                     # 1 stil, 2..4 (ratio-tabel)
+var w_slide = false                # grip verbroken (glijden)
+var w_spin = false                 # wielen draaien door (spin)
+var w_airborne = false
+var w_pitch = 0.0                  # visueel (gewichtsoverdracht + airborne-neus)
+var w_roll = 0.0
+var w_rpm = 1050.0
+var w_power = 0.0
+var motor_levend = true            # BINNENWERKEN (stap 58): motor-dood = peak x 0.3
+var wagen_h_huidig = 0.0           # de huidige hoogte van de wagen (val-detectie)
+const DYN_MASSA = 1320.0           # VDFC+48, vppirnha.vdf
+const DYN_DRAG = 0.0003            # VDFC+56
+const DYN_PEAK = 104440.0          # compnent.cdf ENGN[0] (vppa01.vcf engine-idx 0)
+const DYN_SUSP = 1.0               # compnent.cdf SUSP[0] mult (idx 0)
+const DYN_BRAKEMULT = 1.0          # compnent.cdf BRAK[0] mult
+const DYN_COEF = DYN_PEAK * 8.16327e-08
+const WIELBASIS = 2.6579           # WLOC: 1.3601 - (-1.2978)
+const TRACK = 1.4781               # WLOC: 0.7388 - (-0.7393)
+const PIVOT = -1.2978              # WLOC achteras
+const WIEL_Y = 0.3279              # WLOC wiel-hoogte
+const DYN_RATIO = [3.0, 0.0, 1.67, 0.96, 0.67]   # 0x4d5cc0
+const DYN_G = 9.8
 var fsm_eind_tekst = ""            # win/lose uit de FSM; wint boven de rij-statusregels
 var fsm_gebruikt = {}              # actie -> aantal aanroepen (het bewijs-print)
 const FSM_MAX_FRAMES = 3000        # demogrens: kill-wacht (L2632) + 320 s uit m7 + CB-blocks @ x20
@@ -1004,7 +1048,7 @@ func proef_rit(naam, sx, sz, hoek, aantal, factor, gasvast, stuurvast = 0.0):
 	for i in range(aantal):
 		proef_invoer.append([gasvast, 0.0, stuurvast])
 	wagen_x = sx; wagen_z = sz; wagen_hoek = hoek
-	snelheid = 0.0; afstand_afgelegd = 0.0
+	snelheid = 0.0; afstand_afgelegd = 0.0; w_vel = Vector2.ZERO; w_vy = 0.0; w_airborne = false; w_slide = false; w_spin = false; w_gear = 1; w_rpm = 1050.0
 	for z in range(pantser.size()): pantser[z] = pantser_max / pantser.size()
 	wiel_hp = [wiel_max, wiel_max, wiel_max, wiel_max]
 	wiel_grip = [wiel_groot_factor, wiel_groot_factor, wiel_groot_factor, wiel_groot_factor]  # WDFC: size-factor = start-grip
@@ -1051,7 +1095,7 @@ func rij_interactief():
 			break
 		if Input.is_key_pressed(KEY_R):
 			wagen_x = 1512.0; wagen_z = 49020.0; wagen_hoek = 0.0
-			snelheid = 0.0; afstand_afgelegd = 0.0
+			snelheid = 0.0; afstand_afgelegd = 0.0; w_vel = Vector2.ZERO; w_vy = 0.0; w_airborne = false; w_slide = false; w_spin = false; w_gear = 1; w_rpm = 1050.0
 			route_afstand = 0.0; autopilot_seg = 0
 			bots_vast = false
 			for z in range(pantser.size()): pantser[z] = pantser_max / pantser.size()
@@ -2089,8 +2133,11 @@ func fsm_rij_bevel() -> Dictionary:
 	var fout = gewenste_hoek - wagen_hoek
 	while fout > PI: fout -= 2.0*PI
 	while fout < -PI: fout += 2.0*PI
-	var stuur = clampf(fout * 1.1, -1.0, 1.0)
-	# doel-snelheid = het commando-tempo (doel_snelheid = 30 x gripverhouding x gas)
+	# STAP 58: de echte dynamica draait 13x reactiever dan het oude arcade-stuur,
+	# dus de pursuit-gain omlaag (0.55) en het stuur begrensd op 0.6 — vol stuur
+	# (1.0) aan 16 m/s geeft 48 m/s2 zijwaarts en dat is boven hard (slide).
+	var stuur = clampf(fout * 0.55, -0.6, 0.6)
+	# doel-snelheid = het commando-tempo
 	var gas = clampf(float(fsm_bevel["snelheid"]) / 30.0, 0.1, 1.0)
 	var rem = 0.0
 	if snelheid > float(fsm_bevel["snelheid"]) + 2.0:
@@ -2183,6 +2230,8 @@ func fs_actie(naam, ar, mi) -> int:
 				wagen_x = e6["x"]; wagen_z = e6["z"]
 				wagen_hoek = e6["hoek"]
 				snelheid = float(fsm.lees(ar[2]))
+				w_vel = Vector2(sin(wagen_hoek), cos(wagen_hoek)) * snelheid
+				wagen_h_huidig = hoogte(clampi(int((wagen_x-OORSPRONG_X)/SCHAAL),0,N-1), clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL),0,N-1))
 				route_afstand = 0.0
 				print("  FSM: teleport(user, %s, snelheid %.0f, koers %.0f deg) op (%.0f, %.0f)" %
 					[str(fsm.paths[fsm.lees(ar[1])]["naam"]), float(fsm.lees(ar[2])), hd, wagen_x, wagen_z])
@@ -2306,6 +2355,254 @@ func fs_actie(naam, ar, mi) -> int:
 			print("  FSM-WAARSCHUWING: actie %s niet geimplementeerd (machine %d)" % [naam, mi])
 			return 0
 
+# ===== STAP 58: de exe-dynamica-kern (eigen implementatie van de dyn.c-formules) =====
+# dt = sim-tijd in seconden (vast 1/30-stap van binnenuit; de aanroep deelt de frame-dt op).
+# Werkt op wagen_x/z, wagen_hoek, w_vel/w_vy; houdt vlaggen/botsingen/schade bij zoals
+# de oude per-frame code, maar nu met motor/gearbox/power/grip/slide/airborne.
+func grond_ny(x, z) -> float:
+	# de y-component van de grondnormaal (uit het hoogte-raster); load = n_y^3 x 9.8
+	var i2 = clampi(int((x-OORSPRONG_X)/SCHAAL), 1, N-2)
+	var j2 = clampi(int((z-OORSPRONG_Z)/SCHAAL), 1, N-2)
+	var hx = (hoogte(i2+1,j2) - hoogte(i2-1,j2)) / (2.0*SCHAAL)
+	var hz = (hoogte(i2,j2+1) - hoogte(i2,j2-1)) / (2.0*SCHAAL)
+	var n3 = Vector3(-hx, 1.0, -hz).normalized()
+	return n3.y
+
+func dynamica_exe(fdt: float, inp) -> Dictionary:
+	var uit = {"klap": "", "blok": "", "spin": false, "slide": false, "air": false, "val": 0.0}
+	# vaste 1/30-stappen (BatMahn: het origineel draait per getekende frame; de port
+	# kiest vaste ticks — wij kiezen bewust 1/30 s zodat de uitkomst tempo-onafhankelijk is)
+	var stappen = maxi(1, int(round(fdt / (1.0/30.0))))
+	var dt = fdt / float(stappen)
+	for st in range(stappen):
+		var fwd = Vector2(sin(wagen_hoek), cos(wagen_hoek))
+		var rechts = Vector2(fwd.y, -fwd.x)
+		var langs = w_vel.dot(fwd)          # snelheid langs de auto (teken = richting)
+		var zij = w_vel.dot(rechts)         # zij-slip
+		var v = w_vel.length()
+		var id = oppervlak_op(wagen_x, wagen_z)
+		var opp_grip = 1.9; var opp_roll = 0.03
+		if id < oppervlakten.size():
+			opp_grip = oppervlakten[id]["grip"]; opp_roll = oppervlakten[id]["rolling"]
+		var n_y = clampf(grond_ny(wagen_x, wagen_z), 0.4, 1.0)
+		var load = pow(n_y, 3.0) * DYN_G               # dyn.c 0x42f8c0-lijn
+		var quarter = load * 0.25
+		# wiel-grip: bandenschade drukt per wiel (wiel_grip[0..1] = voor, [2..3] = achter)
+		var g4 = wiel_grip[0] + wiel_grip[1] + wiel_grip[2] + wiel_grip[3]
+		var grip = opp_grip * quarter                  # per-wiel grip-force basaal
+		var grip_all = g4 * grip
+		# ---- MOTOR + GEARBOX (dyn.c engine() 0x42f640, gearbox() 0x42f4c0) ----
+		var thr = inp.gas
+		var rem = inp.rem
+		var kmh = absf(langs) * 3.6
+		var g = w_gear
+		if rem > 0.5 and langs < 0.5 and thr < 0.01:
+			g = 1   # stil: neutraal; achteruit komt via de reverse-ratio
+		elif g == 1 and thr > 0.002: g = 2
+		elif g == 2:
+			if thr < 0.0625 and kmh > 25.0: g = 3
+			elif thr <= 0.875 and kmh > 62.0: g = 3
+		elif g == 3:
+			if thr < 0.0625 and kmh > 40.0: g = 4
+			elif kmh > 106.0: g = 4
+		# terugschakelen (gearbox())
+		if g == 3 and thr > 0.875 and kmh < 60.0: g = 2
+		if g == 4 and thr > 0.87 and kmh < 98.0: g = 3
+		if g == 4 and kmh < 31.0: g = 3
+		w_gear = g
+		# rpm volgt de Wielbasis-verhouding; gear 1 = stationair 1050
+		if g == 1: w_rpm = 1050.0
+		else: w_rpm = DYN_RATIO[g] * absf(langs) * 0.597384 * 60.0 * 3.538 + 850.0
+		w_rpm = clampf(w_rpm, 850.0, 7000.0)
+		# power-curve: peak - coef x (rpm - 3500)^2
+		var motor_hp = 1.0 if motor_levend else 0.3
+		w_power = (DYN_PEAK - DYN_COEF * pow(w_rpm - 3500.0, 2.0)) * motor_hp
+		if w_power < 0.0: w_power = 0.0
+		var inv_mass = 1.0 / DYN_MASSA
+		# ---- AANDRIJFVERSNELLING (drive() 0x474bf0) ----
+		var push = 0.0
+		w_spin = false
+		if rem > 0.0 and langs > 0.3:
+			# REM (thr < 0-tak): a = inv_mass x 2300 x 8 x |thr| x mult, grens = alle grip
+			var lim = grip_all
+			var a_b = DYN_BRAKEMULT * 2300.0 * 8.0 * rem * inv_mass
+			if a_b > lim: a_b = lim; w_spin = true   # wielen blokkeren -> slide
+			push = -a_b
+			if v < 0.3: push = 0.0
+		elif thr > 0.001:
+			var lim_r = (wiel_grip[2] + wiel_grip[3]) * grip    # RWD: alleen achterwielen
+			var a_e = w_power * inv_mass
+			if absf(langs) > 1.0: a_e *= 1.0 / absf(langs)     # F = P / v
+			var f_e = thr * a_e
+			if f_e > lim_r: f_e = lim_r; w_spin = true
+			push = f_e
+		# ---- STUUR (steering() 0x4759b0) ----
+		var turn = 1.0 / (2.0 * WIELBASIS)
+		var soft = opp_grip * load * DYN_SUSP * g4 * 0.25
+		var hard = soft * 2.0
+		var lim_stuur = g4 * 7.84
+		var yaw = 0.0
+		var grip_verval = 0.0
+		if v > 0.5 and not w_airborne:
+			var want_rate = turn * inp.stuur * langs
+			if absf(want_rate * langs) > lim_stuur:
+				want_rate = lim_stuur / maxf(absf(langs), 0.5) * signf(inp.stuur)
+			yaw = want_rate
+			var lateral = absf(yaw * langs)
+			if lateral > hard: w_slide = true
+			elif lateral > soft: grip_verval = (lateral - hard) / (soft - hard)  # 0..1
+			else: w_slide = false
+		else:
+			w_slide = w_slide and v > 1.0
+		# ---- WEERSTAND + HELLING (forces() 0x475100) ----
+		var res = 0.0
+		if v >= 1.0:
+			var air = DYN_DRAG * v * v * 0.1
+			var roll = 4.0 * 1.0 * opp_roll * quarter
+			res = -(air + roll)
+		# zwaartekracht langs de helling: de gradiënt in de rijrichting
+		var i3 = clampi(int((wagen_x-OORSPRONG_X)/SCHAAL), 1, N-2)
+		var j3 = clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL), 1, N-2)
+		var hx = (hoogte(i3+1,j3) - hoogte(i3-1,j3)) / (2.0*SCHAAL)
+		var hz = (hoogte(i3,j3+1) - hoogte(i3,j3-1)) / (2.0*SCHAAL)
+		var slope_langs = -(hx * fwd.x + hz * fwd.y) / (1.0 + hx*hx + hz*hz) * DYN_G
+		# ---- AIRBORNE (flight() 0x474af0-lijn) ----
+		var grond_h = hoogte(i3, j3)
+		if w_airborne:
+			w_vy -= DYN_G * dt
+			w_pitch = maxf(w_pitch - 0.15708*dt, -0.5)
+			if wagen_h_huidig + w_vy*dt <= grond_h:
+				uit["val"] = absf(w_vy)
+				w_vy = 0.0; w_airborne = false; w_pitch = 0.0
+		# ---- INTEGRATIE (core() 0x473600, in het grond-vlak) ----
+		if w_slide:
+			# slide: de zijdwaartse beweging sterft door de grip-frictie (arcade-regel 0x4754a0)
+			var frict_zij = -(zij * grip_all) * 0.5
+			var acc = push + slope_langs
+			var nv = w_vel + (fwd * acc + rechts * frict_zij + w_vel.normalized() * res) * dt
+			if nv.dot(w_vel) < 0.0 and push < 0.0: nv = Vector2.ZERO   # remmen stopt, keert niet om
+			w_vel = nv
+		else:
+			var zij_k = -zij * grip_all * (0.6 + grip_verval * 1.6)
+			var acc = push + slope_langs
+			var nv = w_vel + (fwd * acc + rechts * zij_k + w_vel.normalized() * res) * dt
+			if nv.dot(w_vel) < 0.0 and push < 0.0: nv = Vector2.ZERO
+			w_vel = nv
+		# draaien om de ACHTERAS (pivot): positie schuift mee met de rotatie
+		var as_x = wagen_x + fwd.x * PIVOT
+		var as_z = wagen_z + fwd.y * PIVOT
+		wagen_hoek += yaw * dt + wiel_trek() * clampf(v/14.0, 0.0, 1.0) * dt * 60.0
+		var fwd2 = Vector2(sin(wagen_hoek), cos(wagen_hoek))
+		# vertaling uit de snelheid (core(): pos += v x dt, halve a x dt^2 via push/slope)
+		var acc_lang = push + slope_langs
+		var c_x = as_x - fwd2.x * PIVOT + (w_vel.x * dt + fwd2.x * 0.5 * acc_lang * dt * dt)
+		var c_z = as_z - fwd2.y * PIVOT + (w_vel.y * dt + fwd2.y * 0.5 * acc_lang * dt * dt)
+		# ---- VERPLAATSEN met de bewezen checks (vlag/bots/kisten) ----
+		var geblokkeerd = ""
+		var partner = ""
+		if vlag_op(c_x, c_z) == 1:
+			geblokkeerd = "vlag"
+		else:
+			# STAP 58: levende auto's (de 6 drones) eerst, op hun ECHTE positie —
+			# hun statische bots-kisten kloppen niet meer zodra ze patrouilleren
+			# (dat gaf spook-botsingen: de intro-rij reed tegen de oude plek van
+			# vgoon1 op). Straal 3,0 m per auto (AFGELEID; de exe doet het per
+			# onderdeel met de COLP-bak).
+			var min_d = 1e9
+			for ei6b in range(2, fsm_ents.size()):
+				var e6b = fsm_ents[ei6b]
+				if e6b["dood"] or e6b["node"] == null: continue
+				var dx6b = float(e6b["x"]) - c_x; var dz6b = float(e6b["z"]) - c_z
+				var d6b = sqrt(dx6b*dx6b + dz6b*dz6b)
+				if d6b < 3.0 and d6b < min_d:
+					min_d = d6b; geblokkeerd = "auto"; partner = str(e6b["label"])
+			if geblokkeerd == "":
+				var st6 = str(bots_op(c_x, c_z))
+				if st6 != "" and not st6.begins_with("vgoon"):
+					geblokkeerd = "bots"; partner = st6
+		var stap2 = w_vel.length() * dt
+		if geblokkeerd == "vlag":
+			w_vel = Vector2.ZERO
+			vlag_aanrijdingen += 1
+			uit["blok"] = "vlag"
+			uit["klop"] = 3.0 + v*0.6
+		elif geblokkeerd == "auto":
+			# auto-vs-auto (levend): radiaal uit de cirkel duwen + langs-glijden,
+			# klap alleen bij echte snelheid (de exe: botsing onderdeel-voor-onderdeel)
+			uit["botspartner"] = partner
+			if v > 5.0 and not bots_vast:
+				uit["klop"] = 3.0 + v*0.6
+				uit["blok"] = "bots"
+				w_vel *= 0.4
+				bots_vast = true
+			else:
+				# tangenciaal langs de andere auto (schrapen, geen spook-walk)
+				for ei6c in range(2, fsm_ents.size()):
+					var e6c = fsm_ents[ei6c]
+					if str(e6c["label"]) != partner: continue
+					var dcx = wagen_x - float(e6c["x"]); var dcz = wagen_z - float(e6c["z"])
+					var dl = sqrt(dcx*dcx + dcz*dcz)
+					if dl < 0.01: dl = 0.01
+					var rad = Vector2(dcx/dl, dcz/dl)
+					var tang = Vector2(-rad.y, rad.x)
+					var teken6 = 1.0 if tang.dot(Vector2(sin(wagen_hoek), cos(wagen_hoek))) >= 0.0 else -1.0
+					var doelx = float(e6c["x"]) + rad.x*3.2 + tang.x*teken6*stap2*1.5
+					var doelz = float(e6c["z"]) + rad.y*3.2 + tang.y*teken6*stap2*1.5
+					if vlag_op(doelx, doelz) == 0:
+						wagen_x = doelx; wagen_z = doelz
+					w_vel *= 0.92
+					bots_vast = true
+					uit["blok"] = "auto"
+					break
+		elif geblokkeerd == "bots":
+			var n = partner
+			if v > 5.0 and not bots_vast:
+				uit["klop"] = 3.0 + v*0.6
+				uit["blok"] = "bots"
+				w_vel = Vector2.ZERO
+				bots_vast = true
+			else:
+				# glijden langs het obstakel (STAP 58: meer hoeken + een achteruit-stoot,
+				# de echte dynamica botst eerder omdat het stuur nu echt bijdraait)
+				var gelukt2 = false
+				var terug2 = Vector2(-sin(wagen_hoek), -cos(wagen_hoek)) * 1.5 * dt
+				if vlag_op(wagen_x + terug2.x, wagen_z + terug2.y) == 0 and bots_op(wagen_x + terug2.x, wagen_z + terug2.y) == "":
+					wagen_x += terug2.x; wagen_z += terug2.y
+					gelukt2 = true; bots_vast = true
+					w_vel *= 0.9
+				if not gelukt2:
+					for w2 in [0.3, -0.3, 0.7, -0.7, 1.1, -1.1, 1.6, -1.6]:
+						var sx2 = wagen_x + sin(wagen_hoek + w2)*maxf(stap2, 1.0)
+						var sz2 = wagen_z + cos(wagen_hoek + w2)*maxf(stap2, 1.0)
+						if vlag_op(sx2, sz2) == 0 and bots_op(sx2, sz2) == "":
+							wagen_x = sx2; wagen_z = sz2
+							w_vel *= 0.85
+							gelukt2 = true; bots_vast = true
+							break
+				if not gelukt2:
+					w_vel = Vector2.ZERO
+					uit["blok"] = "stil"
+			uit["botspartner"] = n
+		else:
+			wagen_x = c_x
+			wagen_z = c_z
+			bots_vast = false
+			afstand_afgelegd += stap2
+			if route_grens.size() > 1:
+				route_afstand = minf(route_afstand + stap2, route_grens[route_grens.size()-1])
+		# verticaal: ramp-afgang = airborne als de grond sneller daalt dan de val
+		var h2 = hoogte(clampi(int((wagen_x-OORSPRONG_X)/SCHAAL),0,N-1), clampi(int((wagen_z-OORSPRONG_Z)/SCHAAL),0,N-1))
+		var dhdh = (h2 - wagen_h_huidig) / maxf(dt, 0.0001)
+		if not w_airborne and dhdh < -6.0 and v > 8.0:
+			w_airborne = true; w_vy = 0.0
+			uit["air"] = true
+		wagen_h_huidig = h2 if not w_airborne else wagen_h_huidig + w_vy*dt
+		uit["spin"] = uit["spin"] or w_spin
+		uit["slide"] = uit["slide"] or w_slide
+	snelheid = w_vel.length() * signf(w_vel.dot(Vector2(sin(wagen_hoek), cos(wagen_hoek))))
+	motor_rpm = w_rpm
+	return uit
+
 func rij_een_frame(frame, beweeg = true, praten = true):
 	if not beweeg:
 		# warm-up: alleen renderen en de camera op de wagen zetten, NIET rijden
@@ -2425,15 +2722,6 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	# vooruit op de asfaltroute en corrigeert. De snelheid reageert op grip/rolling uit
 	# de 8 echte oppervlaktesoorten (stap 12).
 	var inp = besturing_input()
-	# RWD-tractie: het gas wordt begrensd door de ACHTERband-grip (exe-RE);
-	# oud: alleen oppervlak-grip
-	var achter_grip = (wiel_grip[2] + wiel_grip[3]) * 0.5
-	var doel_snelheid = 30.0 * (grip * achter_grip) / 1.9 * inp.gas
-	var rem_factor = 0.12
-	if inp.rem > 0.0:
-		doel_snelheid = 0.0
-		rem_factor = 0.35
-	snelheid = clampf(snelheid + (doel_snelheid - snelheid)*rem_factor - rolling*2.0, 0.0, 40.0)
 	# objectives bij de start tonen (echte tekst uit a01.npt)
 	if hud and frame == 0 and objectives.size() > 0:
 		var ol = Label.new()
@@ -2444,99 +2732,51 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 		ol.add_theme_constant_override("outline_size", 3)
 		ol.add_theme_font_size_override("font_size", 14)
 		hud.add_child(ol)
-	# ---- MOTORGLUID: rpm volgt de snelheid (AFGELEID spelregel), bij stil staan
-	# volgt het het gaspedaal (vrij-uitlaat). De pitch-formule is de VERIFIED exe-RE:
-	# f(Hz) = 8268.75 + 8268.75 x (rpm - 1050) / 4950, stock-loop 11025 Hz.
-	var rpm_doel = 1050.0 + 4950.0 * (snelheid / 25.0)
-	if snelheid < 1.0: rpm_doel = 1050.0 + 2200.0 * inp.gas
-	rpm_doel = clampf(rpm_doel, 850.0, 7000.0)
-	motor_rpm = lerpf(motor_rpm, rpm_doel, 0.08)
+	# ---- STAP 58: de EXE-DYNAMICA doet nu alles (motor/gearbox/power/grip/slide/
+	# airborne/pivot-stuur/helling/weerstand); het oude "lerp naar doel-snelheid" is weg.
+	var fdt2 = tijdsfactor / 60.0
+	var uit_dyn = dynamica_exe(fdt2, inp)
+	# klap-schade uit de dynamica (vlag = klif, bots = onderdeel bij de proeven)
+	if uit_dyn["blok"] == "bots" and uit_dyn.has("klop"):
+		var klap = float(uit_dyn["klop"])
+		var zone = pantser_voor_klap(wagen_hoek)
+		pantser[zone] = maxi(0, int(pantser[zone]) - int(klap))
+		var wiel = wiel_voor_zone(zone)
+		wiel_hp[wiel] = maxi(0, wiel_hp[wiel] - int(klap) / 2)
+		wiel_grip[wiel] = maxf(wiel_grip_bodem, float(wiel_hp[wiel]) / float(wiel_max))
+		bots_aanrijdingen += 1
+		if vuur_speler and vuur_speler.stream: vuur_speler.play()  # vvch2
+		melding = "BOTSING met %s — zone %d pantser %d/%d (%.0f m/s)" % [str(uit_dyn.get("botspartner","?")), zone, pantser[zone], pantser_max, w_vel.length()]
+	elif uit_dyn["blok"] == "vlag":
+		vlag_aanrijdingen += 1
+		melding = "IMPOSSABLE-VLAG: deze cel blokkeert (bit 12 uit A01.TER) — de auto stopt"
+	elif uit_dyn["blok"] == "stil":
+		melding = "stil tegen %s" % str(uit_dyn.get("botspartner","?"))
+	elif uit_dyn["blok"] == "bots":
+		melding = "glijdt langs %s" % str(uit_dyn.get("botspartner","?"))
+	elif uit_dyn["val"] > 8.0:
+		# val-schade bij een harde landing (dyn.c fell-drempel 35 in wereld-eenheden;
+		# onze schaal gebruikt 8 m/s als AFGELEIDE drempel — val-hoogte ~3,3 m)
+		var klap_v = float(uit_dyn["val"]) * 0.9
+		var zone_v = pantser_voor_klap(wagen_hoek)
+		pantser[zone_v] = maxi(0, int(pantser[zone_v]) - int(klap_v))
+		melding = "HARDE LANDING — %.1f m/s val, zone %d pantser %d/%d" % [float(uit_dyn["val"]), zone_v + 1, pantser[zone_v], pantser_max]
+	elif uit_dyn["spin"]:
+		melding = "WIELSPIN — het gas wint het niet van de grip (RWD-begrenzing)"
+	elif uit_dyn["slide"]:
+		melding = "SLIDE — de zijwaartse grip is verbroken (boven 2 x soft)"
+	elif w_airborne:
+		melding = "AIRBORNE — de neus zakt (exe-pitch -0.15708 rad/s)"
+	# wielen: rotatie uit de echte afstand, stuurhoek uit de invoer
+	wiel_rot += w_vel.length() * fdt2 / WIEL_R
+	wiel_stuur = inp.stuur * 0.45
+	# ---- MOTORGLUID: het ECHTE rpm uit de gearbox (geen lerp meer). Pitch-formule
+	# VERIFIED exe-RE: f = 8268.75 + 8268.75 x (rpm - 1050) / 4950, loop 11025 Hz.
 	if frame == 0 and start_speler and start_speler.stream:
-		start_speler.play()  # startgeluid (esnp1) bij het aanzetten, daarna neemt de loop het over
+		start_speler.play()
 	if motor_speler and motor_speler.playing:
 		var f = 8268.75 + 8268.75 * (motor_rpm - 1050.0) / 4950.0
 		motor_speler.pitch_scale = f / 11025.0
-	# sturen: draaisnelheid afgeremd bij lage grip (uit de data) en lage snelheid
-	var stap = snelheid / 60.0 * tijdsfactor
-	# maximale draaisnelheid 0,45 rad per frame (26 graden bij tijdsfactor 40) — de eerste
-	# poging stuurde 1,1 rad per frame en zigzagde over de weg (om de andere frame id 0).
-	# STUURLIMIET uit de exe-RE: max laterale versnelling = 7.84 m/s2 per grippunt.
-	# grip_stuur = oppervlak-grip x gemiddelde VOORband-grip (sturen gebeurt voren);
-	# yaw_max = 7.84 x grip_stuur / v (rad/s). Het oude "0.45 rad per frame, opp-grip
-	# als factor" was een AFGELEIDE arcade-benadering zonder data-basis.
-	var voor_grip = (wiel_grip[0] + wiel_grip[1]) * 0.5
-	var grip_stuur = grip * voor_grip
-	var yaw_max = 7.84 * grip_stuur / maxf(snelheid, 2.5)
-	var draai = clampf(inp.stuur * 0.45, -yaw_max/60.0, yaw_max/60.0)
-	# onderdeelschade: kapotte wielen trekken de wagen weg van de koers en drukken het
-	# tempo; wiel-HP zelf komt uit de data (wauto_1a.wdf), het effect is een spelregel
-	wagen_hoek += draai + wiel_trek() * clampf(snelheid/14.0, 0.0, 1.0)
-	# wielen draaien mee: afstand/radius rad per frame (13in, radius 0.328 uit de WDFC)
-	wiel_rot += stap / WIEL_R
-	wiel_stuur = inp.stuur * 0.45
-	# ---- P1 verplaatsen MET checks: impassable-vlaggen en botsingen ----
-	var nx = wagen_x + sin(wagen_hoek) * stap
-	var nz = wagen_z + cos(wagen_hoek) * stap
-	var geblokkeerd = ""
-	if vlag_op(nx, nz) == 1:
-		geblokkeerd = "vlag"
-	elif bots_op(nx, nz) != "":
-		geblokkeerd = "bots"
-	if geblokkeerd == "vlag":
-		# de grond zelf blokkeert hier (bit 12 uit A01.TER): een klif, geen glijden mogelijk
-		snelheid = 0.0
-		vlag_aanrijdingen += 1
-		bots_vast = false
-		melding = "IMPOSSABLE-VLAG: deze cel blokkeert (bit 12 uit A01.TER) — de auto stopt"
-	elif geblokkeerd == "bots":
-		var n = str(bots_op(nx, nz))
-		if snelheid > 5.0 and not bots_vast:
-			# harde klap bij snel contact: het pantser van de geraakte zone neemt de
-			# klap (botskracht uit de oude proeven: 3 + 0,6 per m/s), het totaalcijfer
-			# is AFGELEID van het echte pantser uit vppa01.vcf
-			var klap = 3.0 + snelheid*0.6
-			var zone = pantser_voor_klap(wagen_hoek)
-			pantser[zone] = maxi(0, int(pantser[zone]) - int(klap))
-			# onderdeelschade: het dichtstbijzijnde wiel van de geraakte zone neemt ook een deel
-			# van de klap (spelregel AFGELEID; wiel-HP zelf is echt: 100 uit de WDFC)
-			var wiel = wiel_voor_zone(zone)
-			wiel_hp[wiel] = maxi(0, wiel_hp[wiel] - int(klap) / 2)
-			# WDFC-regel: eerste bandschade zet de huidige grip op hp/max x 1.0 (vloer 0.5);
-			# de size-bonus valt weg tot de wagen herbouwd wordt
-			wiel_grip[wiel] = maxf(wiel_grip_bodem, float(wiel_hp[wiel]) / float(wiel_max))
-			if vuur_speler and vuur_speler.stream: vuur_speler.play()  # vvch2
-			bots_aanrijdingen += 1
-			var zone_max = int(pantser_max) / pantser.size()
-			melding = "BOTSING met %s — zone %d pantser %d/%d, totale schade %.1f%% (%.0f m/s)" % [n, zone, pantser[zone], zone_max, schade_perc(), snelheid]
-			snelheid = 0.0
-			bots_vast = true
-		else:
-			# langzaam of net geklappt: GLIJDEN langs het obstakel (auto's schrapen langs
-			# elkaar), 45 en 90 graden van de rijrichting, zonder vlag of kist te raken
-			var gelukt = false
-			for w2 in [0.5, -0.5, 1.0, -1.0]:
-				var sx2 = wagen_x + sin(wagen_hoek + w2)*stap
-				var sz2 = wagen_z + cos(wagen_hoek + w2)*stap
-				if vlag_op(sx2, sz2) == 0 and bots_op(sx2, sz2) == "":
-					wagen_x = sx2; wagen_z = sz2
-					afstand_afgelegd += stap
-					snelheid = snelheid*0.85
-					gelukt = true
-					bots_vast = true
-					melding = "glijdt langs %s" % n
-					break
-			if not gelukt:
-				melding = "stil tegen %s" % n
-				snelheid = 0.0
-				bots_vast = true
-	else:
-		wagen_x = nx
-		wagen_z = nz
-		bots_vast = false
-		melding = ""   # anders blijft de oude melding staan (stale tekst bij het frame-print)
-		afstand_afgelegd += stap
-		if route_grens.size() > 1:
-			route_afstand = minf(route_afstand + stap, route_grens[route_grens.size()-1])
 	# schade op gevaarlijke ondergrond (echte schade uit A01.MSN)
 	if schade_per_seconde > 0:
 		# gevaarlijke ondergrond slijt al het pantser (per zone, echt tempo = /60)
