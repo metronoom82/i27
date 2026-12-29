@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "ALLE 11 VERGELIJKINGS-PUNTEN GEBOUWD (stap 58): exe-dynamica (motor/gearbox/power/grip/slide/airborne/pivot), AI-drone-rijders met de goon-data + A*, binnenwerken-schadeketen, 96 FSM-acties + tabelgroei, camera-lerp, 3D-audio, ADDON/, load-all-check, vaste 1/30-tick \u2014 missie nog steeds successAll + failAllObj bewezen",
-  "started_at": 1798505579.9015434,
+  "text": "DE AGENT SPEELT MISSIE 1 (stap 59): test-bestuurder neemt het stuur bij sit(), jaagt de drones op, kill op 30 m (speler-tag!), successAll t=814 met 6% schade \u2014 show in re/progress/show_a01_speler/",
+  "started_at": 1798507266.1735857,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1423,6 +1423,12 @@
    "opgelost": "drone-zijdemping explodeerde bij dt=0,333 (eigenwaarde -4,96) \u2014 1/30-substappen; spook-botsingen op oude drone-plekken \u2014 levende positie-check",
    "klaar": true,
    "ts": 1798505579.9015458
+  },
+  {
+   "tekst": "Stap 59: speler-modus (-- speler) \u2014 tijdens FSM-sit jaagt de test-bestuurder (vol gas + pursuit + 30cal per 2 sim-s); kill op 30 m t=395, terugkeer naar pStart, GESLAAGD op t=814 met 6% schade",
+   "opgelost": "frame-variabele buiten scope in speler_besturing; autopiloot-vuur uit in speler-modus (eerlijke kill)",
+   "klaar": true,
+   "ts": 1798507266.1735878
   }
  ],
  "counters": {
@@ -1939,7 +1945,7 @@
    "archief": true
   },
   "Beelden in de cockpit": {
-   "v": 377,
+   "v": 376,
    "max": 0,
    "archief": true
   },

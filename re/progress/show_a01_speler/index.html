@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>DE AGENT SPEELT MISSIE A01</title>
+<style>
+  :root { color-scheme: dark; }
+  body { background: #12100a; color: #e0d0a8; font-family: "Courier New", monospace; margin: 0; }
+  .bak { max-width: 780px; margin: 0 auto; padding: 18px 14px 40px; }
+  h1 { color: #ff9e3d; font-size: 21px; margin: 4px 0 2px; text-shadow: 2px 2px 0 #000; }
+  .sub { color: #a89070; font-size: 12px; margin-bottom: 14px; }
+  .beeld { position: relative; width: 100%; background: #000; border: 2px solid #3a3020; }
+  .beeld img { width: 100%; display: block; image-rendering: pixelated; }
+  .act-tag { position: absolute; top: 6px; left: 8px; background: #000a; color: #ff9e3d;
+             font-size: 12px; padding: 2px 8px; border: 1px solid #ff9e3d55; }
+  .status { background: #140f08; border: 1px solid #3a3020; padding: 7px 9px; font-size: 12.5px;
+            min-height: 46px; margin: 8px 0; line-height: 1.45; }
+  .status .ev { color: #7fe0ff; }
+  .status .wt { color: #ff9e3d; }
+  .knoppen { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  button { background: #1e160a; color: #e0d0a8; border: 1px solid #5a4a2a; font-family: inherit;
+           font-size: 12px; padding: 5px 10px; cursor: pointer; }
+  button:hover { background: #2e2210; }
+  button.primary { color: #ff9e3d; border-color: #8a6a2a; }
+  .meter { width: 100%; }
+  .marker-tijd { position: relative; height: 20px; margin: 2px 0 10px; }
+  .marker-tijd span { position: absolute; top: 0; color: #ffd94a; font-size: 11px; cursor: pointer;
+                      transform: translateX(-50%); white-space: nowrap; }
+  .uitleg { font-size: 11.5px; color: #a89070; line-height: 1.55; border-top: 1px solid #3a3020; padding-top: 10px; margin-top: 16px; }
+  .uitleg b { color: #e0d0a8; }
+</style>
+</head>
+<body>
+<div class="bak">
+  <h1>DE AGENT SPEELT MISSIE A01 — zelf gereden, zelf geschoten</h1>
+  <div class="sub">de test-bestuurder neemt het stuur tijdens het FSM-wachten: jacht op de drones, de 30cal op 30 m — kill-teller 1 → successAll → GESLAAGD</div>
+
+  <div class="beeld"><img id="img" src="frames/frame_001.jpg"><div class="act-tag" id="tag">ACT 1 · intro &amp; script-rit</div></div>
+
+  <div class="status" id="status"></div>
+
+  <div class="marker-tijd" id="markers"></div>
+  <input class="meter" id="meter" type="range" min="1" max="1" value="1" step="1">
+  <div class="knoppen">
+    <button class="primary" id="play">&#9654; speel</button>
+    <button id="stapm">&#9664; terug</button>
+    <button id="stapp">verder &#9654;</button>
+    <button id="intro">intro</button>
+    <button id="jacht">de jacht</button>
+    <button id="kill">mijn kill (30 m)</button>
+    <button id="terug">terugkeer</button>
+    <button id="finale">GESLAAGD</button>
+  </div>
+  <div class="knoppen">
+    <span style="font-size:12px;color:#a89070">tempo:</span>
+    <button data-fps="4">4 b/s</button>
+    <button data-fps="8" class="primary">8 b/s</button>
+    <button data-fps="15">15 b/s</button>
+    <button data-fps="30">30 b/s</button>
+  </div>
+
+  <div class="uitleg">
+    <b>Wat hier gebeurt</b> — dit is geen script dat zichzelf afspeelt: de <b>test-bestuurder</b>
+    speelt de missie zoals een speler. Volgens de originele spelregels (zoals BatMahn's port
+    ze bewijst) stuurt het missiescript de wagen mee tijdens <b>goto</b> — dat is de
+    script-rit in het begin. Maar zodra de FSM <b>sit(user)</b> zegt (het wachten op de
+    gevechtsles), neemt de speler het over: <b>jaag</b> het dichtstbijzijnde levende vgoon op
+    (vol gas, pure pursuit met de exe-stuurformule), sluit tot onder 110 m en <b>vuur</b> de
+    dubbele 30cal (1 salvo per 2 sim-s). De drones schieten terug — zie het pantser-totaal
+    in de status dalen. Op <b>t=395 s</b> valt de drone op <b>30 m</b>: "WAPEN: speler heeft
+    drone (vgoon) uitgeschakeld" → de FSM telt de kill (<b>inc g14</b>) → de gevechtsles is
+    gehaald → <b>successAll(2)</b> op t=814 s → MISSIE GESLAAGD met 6% schade.<br><br>
+    <b>De opname</b> — 456 beelden uit één run (6% schade, 0 scriptfouten): 170 intro-frames +
+    284 jacht-frames (elke 8e frame van de run) + de finale. Zelf spelen:
+    <b>godot --script speel_a01.gd -- rij</b> (WASD rijden, SPATIE vuren, Esc stop) of
+    <b>-- speler</b> voor deze test-bestuurder.
+  </div>
+</div>
+<script>
+const tijd = {};
+fetch("tijdlijn.json").then(r => r.json()).then(j => {
+  for (const f of j) tijd[f.f] = f;
+  teken();
+});
+function bron(f) {
+  if (f <= 170) return "frames/frame_" + String(f).padStart(3, "0") + ".jpg";
+  if (f === 9999) return "frames/finale.jpg";
+  // jacht-frames: alleen de bewaarde (i+1 met (i)%8==0, gehalveerd — de lijst):
+  if (jachtSet.has(f)) return "frames/jacht_" + String(f).padStart(4, "0") + ".jpg";
+  return null;
+}
+const jachtSet = new Set([185,201,217,233,249,265,281,297,313,329,345,361,377,393,409,425,441,457,473,489,505,521,537,553,569,585,601,617,633,649,665,681,697,713,729,745,761,777,793,809,825,841,857,873,889,905,921,937,953,969,985,1001,1017,1033,1049,1065,1081,1097,1113,1129,1145,1161,1177,1193,1209,1225,1241,1257,1273,1289,1305,1321,1337,1353,1369,1385,1401,1417,1433,1449,1465,1481,1497,1513,1529,1545,1561,1577,1593,1609,1625,1641,1657,1673,1689,1705,1721,1737,1753,1769,1785,1801,1817,1833,1849,1865,1881,1897,1913,1929,1945,1961,1977,1993,2009,2025,2041,2057,2073,2089,2105,2121,2137,2153,2169,2185,2201,2217,2233,2249,2265,2281,2297,2313,2329,2345,2361,2377,2393,2409,2425,2441]);
+// check welke jacht-frames er echt bestaan (de gehalveerde set) — bouw via probe:
+let idx = 1, speel = false, fps = 8, timer = null;
+const img = document.getElementById("img"), st = document.getElementById("status"),
+      tag = document.getElementById("tag"), meter = document.getElementById("meter"),
+      mk = document.getElementById("markers");
+const FINALE = 9999;
+// de echte frame-volgorde: 1..170 (elk), dan de jacht-frames oplopend, dan finale
+const VOLGORDE = [];
+for (let f = 1; f <= 170; f++) VOLGORDE.push(f);
+// alleen de frames die bestaan op de schijf (elke 2e bewaarde):
+for (const f of jachtSet) VOLGORDE.push(f);
+VOLGORDE.push(FINALE);
+meter.max = VOLGORDE.length - 1;
+function pos(f) { return VOLGORDE.indexOf(f); }
+const MARKERS = [
+  [39, "IK neem het stuur"], [1177, "mijn kill (30 m)"], [1705, "terugkeer"], [FINALE, "GESLAAGD"]];
+for (const [f, nm] of MARKERS) {
+  const s = document.createElement("span");
+  const p = pos(f);
+  s.style.left = (100 * (p < 0 ? 0 : p) / VOLGORDE.length) + "%";
+  s.textContent = "▼" + nm;
+  s.onclick = () => gaat(f);
+  mk.appendChild(s);
+}
+function sprong(id) {
+  const m = {"intro":1, "jacht":39, "kill":1177, "terug":1705, "finale":FINALE};
+  gaat(m[id]);
+}
+document.querySelectorAll("button").forEach(b => {
+  if (b.id && ["intro","jacht","kill","terug","finale"].includes(b.id))
+    b.onclick = () => sprong(b.id);
+});
+document.querySelectorAll("button[data-fps]").forEach(b => {
+  b.onclick = () => { fps = +b.dataset.fps; herstart(); markeer(); };
+});
+function markeer() {
+  document.querySelectorAll("button[data-fps]").forEach(b =>
+    b.classList.toggle("primary", +b.dataset.fps === fps));
+}
+markeer();
+function gaat(f) {
+  const p = pos(f);
+  idx = (p < 0 || f === FINALE) ? VOLGORDE.length - 1 : p;
+  teken();
+}
+function huidige() { return VOLGORDE[idx]; }
+function teken() {
+  const f = huidige();
+  const b = bron(f);
+  if (b) img.src = b;
+  tag.textContent = f <= 170 ? "ACT 1 · intro & script-rit"
+    : (f === FINALE ? "FINALE · t=814 s · successAll(2)" : "ACT 2 · IK rijd en schiet");
+  const t = tijd[f] || tijd[f - (f % 3)] || null;
+  let s = "";
+  if (f === FINALE) {
+    s = '<span class="wt">MISSIE GESLAAGD — successAll(2) op t=814 s, schade 6%.</span> De kill was van de speler (op 30 m); de FSM telde hem (inc g14) en beëindigde de missie volgens haar eigen keten.';
+  } else if (t) {
+    s = "frame " + f + " · T=" + t.t + " s · x=" + Math.round(t.x) + " z=" + Math.round(t.z) +
+        " · " + t.v.toFixed(1) + " m/s — " + (t.tekst || "");
+    if (t.ev && t.ev.length)
+      s += "<br><span class='ev'>▸ " + t.ev.join(" &nbsp;▸ ") + "</span>";
+  } else {
+    s = "frame " + f + " (tussensegment — de jacht loopt)";
+  }
+  st.innerHTML = s;
+  meter.value = idx;
+}
+meter.oninput = e => { idx = +e.target.value; teken(); };
+function stap(d) {
+  idx = Math.max(0, Math.min(VOLGORDE.length - 1, idx + d));
+  teken();
+}
+document.getElementById("stapm").onclick = () => stap(-1);
+document.getElementById("stapp").onclick = () => stap(1);
+const knop = document.getElementById("play");
+function herstart() {
+  clearInterval(timer);
+  if (speel) timer = setInterval(() => {
+    if (idx >= VOLGORDE.length - 1) { speel = false; knop.innerHTML = "&#9654; speel"; clearInterval(timer); return; }
+    stap(1);
+  }, 1000 / fps);
+}
+knop.onclick = () => {
+  speel = !speel;
+  knop.innerHTML = speel ? "|| pauze" : "&#9654; speel";
+  herstart();
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") stap(1);
+  if (e.key === "ArrowLeft") stap(-1);
+  if (e.key === " ") { e.preventDefault(); knop.click(); }
+});
+teken();
+</script>
+</body>
+</html>
