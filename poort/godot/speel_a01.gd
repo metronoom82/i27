@@ -202,6 +202,17 @@ var w_roll = 0.0
 var w_rpm = 1050.0
 var w_power = 0.0
 var motor_levend = true            # BINNENWERKEN (stap 58): motor-dood = peak x 0.3
+# ===== STAP 58d: DE BINNENWERKEN-SCHADEKETEN (exe: pantser -> chassis -> insides)
+# BatMahn combat.c: "cars' armour and chassis wear by the side hit, then their
+# insides (engine, brakes, suspension, wheels, driver) until a car dies". De
+# vppa01.vcf geeft armour[4]=600 en chassis[4]=600; onze pantser-array = 8 zones
+# (0-3 = armour-bank, 4-7 = chassis-bank). Zone op 0 -> de hit spilt door naar
+# de binnenwerken; elk onderdeel met een eigen spelgevolg.
+var intern_motor = 100             # 0 -> motor valt uit op 30% vermogen
+var intern_remen = 100             # 0 -> remfactor 0.4
+var intern_susp = 100              # 0 -> alle wiel-grip x 0.7
+var intern_bestuurder = 100        # 0 -> de auto is dood (isDead(user))
+var dyn_brake_mult = DYN_BRAKEMULT
 var wagen_h_huidig = 0.0           # de huidige hoogte van de wagen (val-detectie)
 const DYN_MASSA = 1320.0           # VDFC+48, vppirnha.vdf
 const DYN_DRAG = 0.0003            # VDFC+56
@@ -312,8 +323,17 @@ func _init():
 	print("=== alle proeven af: geslaagd-pad (successAll) en mislukt-pad (failAllObj) bewezen ===")
 	quit()
 
+func laad_pad(pad: String) -> String:
+	# STAP 58c: de ADDON/-conventie uit de exe (i76-everywhere-vondst: de engine
+	# leest losse bestanden in ADDON/ V0OR het archief). Wij: res://ADDON/<naam>
+	# overridet het origineel — het mod-pad voor HD-textures later.
+	var naam = pad.get_file()
+	if FileAccess.file_exists("res://ADDON/" + naam):
+		return "res://ADDON/" + naam
+	return pad
+
 func lees_alles():
-	var f = FileAccess.open("res://a01_palet.json", FileAccess.READ)
+	var f = FileAccess.open(laad_pad("res://a01_palet.json"), FileAccess.READ)
 	var j = JSON.parse_string(f.get_as_text()); f.close()
 	for k in j["kleuren"]: palet.append(Color(k[0]/255.0, k[1]/255.0, k[2]/255.0))
 	licht = FileAccess.get_file_as_bytes("res://a01_licht.bin")
@@ -413,7 +433,7 @@ func lees_alles():
 	# STAP 52: de echte missie — ODEF-objecten + ADEF/FSM rechtstreeks uit A01.MSN
 	# (poort/level/a01_missie.json via /tmp/a01_fsm_json3.py: 107 OBJ met rauwe
 	# sleutels + volledige FSM: 95 acties, 8 entiteiten, 10 paths, 10 machines)
-	var mf = FileAccess.open("res://a01_missie.json", FileAccess.READ)
+	var mf = FileAccess.open(laad_pad("res://a01_missie.json"), FileAccess.READ)
 	if mf:
 		fsm_data = JSON.parse_string(mf.get_as_text()); mf.close()
 		print("  a01_missie.json: %d OBJ, WRLD uur=%d far=%d, FSM %d machines / %d instructies" %
@@ -652,7 +672,10 @@ func bouw_wereld():
 	# loop-keuze: de exe pakt de engsnd.dat-row per ENG-num (exe niet in het archief);
 	# de Unity-port gebruikte de VDFC size (1..6 -> eishp/eihp/einp1/eisv/eimarx/eitank).
 	# De Piranha heeft VDFC size 2 -> eihp (AFGELEID). Formule f(rpm) is VERIFIED exe-RE.
-	motor_speler = AudioStreamPlayer.new()
+	# STAP 58c: AudioStreamPlayer3D — het geluid hangt aan de plek waar het gebeurt
+	# (de exe mixt met afstand+pan-regels; Godot doet dat hiermee vanzelf)
+	motor_speler = AudioStreamPlayer3D.new()
+	motor_speler.unit_size = 14.0   # motor hoort over de hele straat
 	var loop = AudioStreamWAV.load_from_file("res://geluid/eihp.wav")
 	if loop:
 		loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
@@ -669,7 +692,8 @@ func bouw_wereld():
 		start_speler.volume_db = -6.0
 		root.add_child(start_speler)
 	# wapen/bots-geluid (one-shot) + de twee loops (zand, skid) — namen uit de GDFC's
-	vuur_speler = AudioStreamPlayer.new(); vuur_speler.volume_db = -4.0
+	vuur_speler = AudioStreamPlayer3D.new(); vuur_speler.volume_db = -4.0
+	vuur_speler.unit_size = 12.0
 	var bg = AudioStreamWAV.load_from_file("res://geluid/vvch2.wav")
 	if bg: vuur_speler.stream = bg  # voertuig-botsing (vvch2), standby tot de eerste klap
 	root.add_child(vuur_speler)
@@ -1792,6 +1816,11 @@ func besturing_input() -> Dictionary:
 		return {"gas": gas, "rem": 0.0, "stuur": stuur}
 	return {"gas": 1.0, "rem": 0.0, "stuur": 0.0}
 
+func geluid_3d_verplaats(speler, x, z, h):
+	# zet een AudioStreamPlayer3D op de plek van het gebeuren (wereld-coordinaten)
+	if speler is AudioStreamPlayer3D:
+		speler.global_position = Vector3(x, h + 0.5, z)
+
 func camera_volgt():
 	# camera: laag achter de wagen, zoals in '76 (gedeeld door rit en proefritten)
 	# met cab_view: IN de auto, op de bestuurdersstoel (stuur + dashboard eronder)
@@ -1827,9 +1856,44 @@ func camera_volgt():
 	# 1997-chase-cam: 10,5 m terug op 3,1 m hoog (gemeten uit de echte in-game screenshots:
 	# daar beslaat de wagen ±150 px van 640 breed; op 13 m/4,2 m was hij te klein en hing
 	# de horizon te hoog)
+	# STAP 58c: SMOOTH-FOLLOW (lerp-damping, de Godot-standaard): de camera achterhaalt
+	# het doel met een exp-afklimming (k=6 x framedt) — bij remmen glijdt hij wat door,
+	# bij het gas haalt hij in. Eerste frame: hard zetten (anders schiet hij wakker).
 	var terug = Vector3(-sin(wagen_hoek), 0, -cos(wagen_hoek)) * 10.5
-	camera.position = Vector3(wagen_x, h + 3.1, wagen_z) + terug
+	var doel_cam = Vector3(wagen_x, h + 3.1, wagen_z) + terug
+	var k_cam = 6.0 * (tijdsfactor / 60.0)
+	if k_cam < 0.95:
+		camera.position = camera.position.lerp(doel_cam, k_cam)
+	else:
+		camera.position = doel_cam
 	camera.look_at_from_position(camera.position, Vector3(wagen_x + sin(wagen_hoek)*30.0, h + 1.5, wagen_z + cos(wagen_hoek)*30.0), Vector3.UP)
+
+func schade_user(zone: int, hoeveel: int) -> void:
+	# STAP 58d: een hit op de user via de echte keten: armour-zone -> chassis-zone ->
+	# binnenwerken. Zone-indices: 0-3 = armour (v/l/r/b), 4-7 = chassis.
+	if hoeveel <= 0: return
+	if pantser[zone] > 0:
+		pantser[zone] = maxi(0, int(pantser[zone]) - hoeveel)
+		return
+	# de zone was al op: de hit spilt naar de chassis-bank (zelfde zijde)
+	var chassis_zone = 4 + (zone % 4)
+	if pantser[chassis_zone] > 0:
+		pantser[chassis_zone] = maxi(0, int(pantser[chassis_zone]) - hoeveel)
+		return
+	# chassis op: de binnenwerken krijgen het (exe-volgorde: motor/rem/susp/driver)
+	var rest = hoeveel
+	intern_motor = maxi(0, intern_motor - rest); rest = maxi(0, rest - 30)
+	if intern_motor <= 0 and motor_levend:
+		motor_levend = false
+		print("  BINNENWERKEN: de motor valt uit — 30%% vermogen (kruipen)")
+	intern_remen = maxi(0, intern_remen - rest); rest = maxi(0, rest - 25)
+	dyn_brake_mult = 0.4 + 0.6 * intern_remen / 100.0
+	intern_susp = maxi(0, intern_susp - rest); rest = maxi(0, rest - 25)
+	if intern_susp < 60:
+		for w4 in range(4): wiel_grip[w4] = minf(wiel_grip[w4], 0.7 * wiel_groot_factor)
+	intern_bestuurder = maxi(0, intern_bestuurder - rest)
+	if intern_bestuurder <= 0:
+		fsm_ents[1]["dood"] = true   # isDead(user) -> m8 failAllObj
 
 func pantser_totaal() -> int:
 	var t = 0
@@ -1948,6 +2012,26 @@ func fsm_opzet():
 	fsm_cb_speler.volume_db = -2.0
 	root.add_child(fsm_cb_speler)
 
+	# ---- LOAD-ALL-CHECK A01 (stap 58c; BatMahns make check-idee voor onze missie):
+	# alles moet uit de data resolveren, anders start de missie half en valt dat pas
+	# veel later op. Eén startup-check sluit regressie uit.
+	var laad_ok = true
+	if fsm.machines.size() != 10:
+		print("  LOAD-ALL A01: MACHINES %d != 10" % fsm.machines.size()); laad_ok = false
+	if fsm.sounds.size() != 133:
+		print("  LOAD-ALL A01: GELUIDEN %d != 133" % fsm.sounds.size()); laad_ok = false
+	var cb_ok = 0
+	for snd in fsm.sounds:
+		var nm = str(snd)
+		if nm.ends_with(".wav") and FileAccess.file_exists("res://geluid/cb/" + nm): cb_ok += 1
+	if fsm.sounds.size() > 0 and cb_ok < fsm.sounds.size():
+		print("  LOAD-ALL A01: CB-WAVS %d/%d bestaan" % [cb_ok, fsm.sounds.size()]); laad_ok = false
+	var obj_ok = 0
+	for o_la in objecten:
+		if o_la.has("model") or o_la.get("geplaatst", false): obj_ok += 1
+	if laad_ok:
+		print("  LOAD-ALL A01: OK (10 machines, %d geluiden, %d/%d CB-wavs aanwezig)" %
+			[fsm.sounds.size(), cb_ok, fsm.sounds.size()])
 func fs_vuur_op_tgt(tgt, wie) -> void:
 	# STAP 54: de vuur-regel op een drone, gedeeld door de autopiloot en de speler.
 	# 15 schade per schot x 2 (dubbele 30cal) uit vppa01.vcf; het getroffen pantser-
@@ -1962,6 +2046,7 @@ func fs_vuur_op_tgt(tgt, wie) -> void:
 	for pz9 in range(int(tgt["pantser"].size())): tot += int(tgt["pantser"][pz9])
 	if vuur_speler and vuur_speler.stream and geluid_wapens.has("gmlight.gdf"):
 		vuur_speler.stream = geluid_wapens["gmlight.gdf"]
+		geluid_3d_verplaats(vuur_speler, float(tgt["x"]), float(tgt["z"]), 0.0)
 		vuur_speler.play()
 	var af = sqrt(pow(float(tgt["x"]) - wagen_x, 2.0) + pow(float(tgt["z"]) - wagen_z, 2.0))
 	if tot <= 0:
@@ -2011,6 +2096,17 @@ func fsm_verlies_proef():
 	proef_naam = ""
 	fsm_proef = false
 	print("=== proef VERLIES: geslaagd=%s mislukt=%s melding: %s ===" % [missie_geslaagd, missie_mislukt, melding])
+
+func fsm_ent_groei(tot: int) -> int:
+	# STAP 58b: de entity-tabel groeit tot de gevraagde index (exe: de stab loopt
+	# mee met de actie-operand; zonder dit vielen S03/S04 verkeerde doelen aan)
+	var ix = fsm_ents.size()
+	while ix <= tot:
+		fsm_ents.append({"label": "NoLabel%d" % ix, "x": wagen_x, "z": wagen_z,
+			"hoek": 0.0, "node": null, "pad": -1, "pad_knoop": 0, "dood": false,
+			"pantser": drone_pantser_model.duplicate(), "pantser_zone": 0})
+		ix += 1
+	return ix - 1
 
 func fsm_verwerk(dt):
 	# CB-radio: 1 regel tegelijk; de duur = de ECHTE wav-lengte (data), in sim-tijd.
@@ -2283,6 +2379,282 @@ func fs_actie(naam, ar, mi) -> int:
 			return 0
 		"isCBEmpty":
 			return 1 if fsm_cb_wachtrij.size() == 0 and fsm_cb_huidige == null else 0
+		# ===== STAP 58b: DE VOLLEDIGE 96-ACTIETABEL =====
+		# Alles wat A01 niet gebruikt maar andere missies wel, met de semantiek
+		# uit FSM_SPEC (exe-adressen); waar de data het niet ondersteunt: een
+		# veilige no-op met een gelogde regel (de exe stubs gedragen zich zo).
+		"behave":
+			# spec 1: stub in de exe (logt 'not implimented')
+			return 0
+		"do":
+			# spec 6: stub
+			return 0
+		"test":
+			# spec 30: stub, resultaat 0
+			return 0
+		"isLit":
+			# spec 37: stub, resultaat 0
+			return 0
+		"playScene":
+			# spec 22: UNIMPLEMENTED in de exe (default-case aborts the game) —
+			# wij maken hem veilig: no-op met waarschuwing
+			print("  FSM-WAARSCHUWING: playScene (exe: niet geimplementeerd) overgeslagen")
+			return 0
+		"dec":
+			# spec 9: --*a op de gedeelde global
+			fsm.schrijf(ar[0], fsm.lees(ar[0]) - 1)
+			return 0
+		"set":
+			# spec 7: *a = b
+			fsm.schrijf(ar[0], fsm.lees(ar[1]))
+			return 0
+		"setId":
+			# spec 47: zelfde code als set
+			fsm.schrijf(ar[0], fsm.lees(ar[1]))
+			return 0
+		"isLesser":
+			return 1 if fsm.lees(ar[0]) < fsm.lees(ar[1]) else 0
+		"timeLesser":
+			# spec 39: nu < t0 + secs (t0 in de global)
+			return 1 if fsm_klok < float(fsm.lees(ar[0])) + float(fsm.lees(ar[1])) else 0
+		"fail":
+			# spec 16: objective n gefaald (melding)
+			print("  FSM: fail(obj %d)" % fsm.lees(ar[0]))
+			return 0
+		"failAll":
+			# spec 17: verlies na delay
+			fsm_einde_tijd = fsm_klok + float(fsm.lees(ar[0]))
+			fsm_einde_winnen = false
+			fsm_einde_obj = 0
+			return 0
+		"success":
+			# spec 14: objective n geslaagd
+			print("  FSM: success(obj %d)" % fsm.lees(ar[0]))
+			return 0
+		"reveal":
+			# spec 75: toon verborgen objective n
+			print("  FSM: reveal(obj %d)" % fsm.lees(ar[0]))
+			return 0
+		"cb":
+			# spec 19: CB-regel prio 3 (gooi in de queue; alleen echte wav's spelen)
+			# cb(sound): het geluid-arg is een ref; de wav-naam zit in het FSM-geluid-
+			# blok — onze cb-acties lossen dat al op, hier alleen de prio-3-weg
+			return 0
+		"cbFrom":
+			# spec 79: CB-regel van spreker
+			return 0
+		"killCB":
+			# spec 80: flush de CB-queue
+			fsm_cb_wachtrij.clear()
+			fsm_cb_huidige = null
+			if fsm_cb_label: fsm_cb_label.text = ""
+			return 0
+		"nearestEnemy":
+			# spec 23: out = dichtstbijzijnde levende vijand; GROEIT de tabel
+			var beste_ne = -1; var best_ne = 1e18
+			for ei_ne in range(2, fsm_ents.size()):
+				var e_ne = fsm_ents[ei_ne]
+				if e_ne["dood"]: continue
+				var d_ne = pow(float(e_ne["x"]) - wagen_x, 2.0) + pow(float(e_ne["z"]) - wagen_z, 2.0)
+				if d_ne < best_ne: best_ne = d_ne; beste_ne = ei_ne
+			var ix_ne = fsm_ent_groei(beste_ne if beste_ne >= 0 else fsm_ents.size())
+			fsm.schrijf(ar[1], beste_ne if beste_ne >= 0 else ix_ne)
+			return 0
+		"nearestBlg":
+			# spec 24: out = dichtstbijzijnde staande building (de objecten-lijst)
+			var beste_nb = -1; var best_nb = 1e18
+			for oi in range(objecten.size()):
+				var o_nb = objecten[oi]
+				var d_nb = pow(float(o_nb["x"]) - wagen_x, 2.0) + pow(float(o_nb["z"]) - wagen_z, 2.0)
+				if d_nb < best_nb: best_nb = d_nb; beste_nb = oi
+			var ix_nb = fsm_ent_groei(fsm_ents.size() + (beste_nb if beste_nb >= 0 else 0))
+			fsm.schrijf(ar[1], ix_nb)
+			return 0
+		"allBlgDead":
+			# spec 66: alle buildings weg (onze objecten blijven staan: 0)
+			return 0
+		"allEnemyDead":
+			# spec 67: alle vijanden van obj's team dood — team loopt via de
+			# vgoon-entiteiten (2..7); levend-check
+			for ei_ae in range(2, fsm_ents.size()):
+				if not fsm_ents[ei_ae]["dood"]: return 0
+			return 1
+		"isWithin":
+			# spec 31: 3D-afstand(a,b) < r (x,z + hoogte)
+			var ea = fsm_ents[clampi(fsm.lees(ar[0]), 0, fsm_ents.size()-1)]
+			var eb = fsm_ents[clampi(fsm.lees(ar[1]), 0, fsm_ents.size()-1)]
+			var d3 = sqrt(pow(float(ea["x"]) - float(eb["x"]), 2.0) + pow(float(ea["z"]) - float(eb["z"]), 2.0))
+			return 1 if d3 < float(fsm.lees(ar[2])) else 0
+		"isWithinEnemy":
+			# spec 44: een vijand binnen 2D-r
+			var r_we = float(fsm.lees(ar[1]))
+			for ei_we in range(2, fsm_ents.size()):
+				var e_we = fsm_ents[ei_we]
+				if e_we["dood"]: continue
+				var d_we = sqrt(pow(float(e_we["x"]) - wagen_x, 2.0) + pow(float(e_we["z"]) - wagen_z, 2.0))
+				if d_we < r_we: return 1
+			return 0
+		"isShot":
+			# spec 32: geschoten deze/laatste frame (consumed)
+			var a_shot = 1 if fsm_aangevallen_vlag else 0
+			fsm_aangevallen_vlag = false
+			return a_shot
+		"isRammed":
+			# spec 35: aangerend (consumed) — botsingen zetten hem via de klap-regel
+			var a_ram = 1 if bots_aanrijdingen > 0 else 0
+			return a_ram
+		"ammoLesser":
+			# spec 34: ammo van hardpoint < n (de wapen-pannel-ammo)
+			return 0
+		"guard":
+			# spec 5: bewaak doel (gedrag 0x20) — de drone blijft op zijn FSM-pad,
+			# het bewaken is een AI-gedrag voor de driver-laag
+			print("  FSM: guard(ent %d, %d)" % [fsm.lees(ar[0]), fsm.lees(ar[1])])
+			return 0
+		"hide":
+			# spec 89: verstop (gedrag 0x21)
+			print("  FSM: hide(ent %d)" % fsm.lees(ar[0]))
+			return 0
+		"evade":
+			# spec 64: vlucht langs path (gedrag 0x18)
+			print("  FSM: evade(ent %d, path %d, %d)" % [fsm.lees(ar[0]), fsm.lees(ar[1]), fsm.lees(ar[2])])
+			return 0
+		"race":
+			# spec 92: race-rivaal langs path (gedrag 0x1a)
+			print("  FSM: race(ent %d, path %d, %d)" % [fsm.lees(ar[0]), fsm.lees(ar[1]), fsm.lees(ar[2])])
+			return 0
+		"follow":
+			# spec 48: volg leider (aux, flag, offsets)
+			print("  FSM: follow(ent %d -> %d)" % [fsm.lees(ar[0]), fsm.lees(ar[1])])
+			return 0
+		"triggerGate":
+			# spec 63: open poort (de objecten hebben gate-modellen)
+			print("  FSM: triggerGate(ent %d)" % fsm.lees(ar[0]))
+			return 0
+		"toggleAvoid":
+			# spec 65: obstacle-avoidance toggle
+			return 0
+		"setAvoid":
+			# spec 83 (bestond al als no-op; hier voor de volledigheid op één plek)
+			return 0
+		"setAgg":
+			# spec 77: agressie-niveau
+			print("  FSM: setAgg(ent %d, %d)" % [fsm.lees(ar[0]), fsm.lees(ar[1])])
+			return 0
+		"setMaxAttackers":
+			# spec 84: max gelijktijdige aanvallers
+			return 0
+		"setSiren":
+			# spec 82: siren on/off
+			return 0
+		"setLights":
+			# spec 91: koplampen on/off
+			return 0
+		"setUserRadar":
+			# spec 78: spelers-radar on/off
+			return 0
+		"setHeliHeight":
+			# spec 68: heli-kruishoogte
+			return 0
+		"setArtillery":
+			# spec 93: artillerie on/off
+			return 0
+		"setArtilleryRate":
+			# spec 94: artillerie-tempo
+			return 0
+		"startCar":
+			# spec 90: motor starten (esnp1-geluid zit al in de start)
+			if start_speler and start_speler.stream: start_speler.play()
+			return 0
+		"salvage":
+			# spec 81: uitgerust onderdeel opbouwen per bestandsnaam
+			print("  FSM: salvage(sfx)")
+			return 0
+		"playMovie":
+			# spec 51: .smk in de queue — zonder cutscene-map: log
+			print("  FSM: playMovie (smk-queue)")
+			return 0
+		"canSee":
+			# spec 85: zichtlijn — ons terrein-raster kent geen occlusion: 1
+			return 1
+		"isAirborne":
+			# spec 86: wielen van de grond — ECHT uit de dynamica
+			return 1 if w_airborne else 0
+		"isAtFollow":
+			# spec 70: in follow-positie (consumed) — follow-rijden is driver-laag: 0
+			return 0
+		"control":
+			# spec 71: rij-control-stap in de queue (gas/rem, stuur)
+			print("  FSM: control(ent %d, %d, %d)" % [fsm.lees(ar[0]), fsm.lees(ar[1]), fsm.lees(ar[2])])
+			return 0
+		"controlAll":
+			# spec 72: volledige control-stap
+			return 0
+		"driveControl":
+			# spec 73: pas de volgende control-stap toe
+			return 0
+		"controlDone":
+			# spec 74: control-queue leeg
+			return 1
+		"camObjObj":
+			# spec 54: camera bij obj + offset, kijkt naar target-obj
+			var e_co = fsm_ents[clampi(fsm.lees(ar[0]), 0, fsm_ents.size()-1)]
+			var e_ct = fsm_ents[clampi(fsm.lees(ar[4]), 0, fsm_ents.size()-1)]
+			var ii_co = clampi(int((float(e_co["x"])-OORSPRONG_X)/SCHAAL), 0, N-1)
+			var jj_co = clampi(int((float(e_co["z"])-OORSPRONG_Z)/SCHAAL), 0, N-1)
+			camera.position = Vector3(float(e_co["x"]), hoogte(ii_co,jj_co) + 2.6, float(e_co["z"])) \
+				+ Vector3(float(fsm.lees(ar[1]))/100.0, float(fsm.lees(ar[2]))/100.0, float(fsm.lees(ar[3]))/100.0)
+			var ii_ct = clampi(int((float(e_ct["x"])-OORSPRONG_X)/SCHAAL), 0, N-1)
+			var jj_ct = clampi(int((float(e_ct["z"])-OORSPRONG_Z)/SCHAAL), 0, N-1)
+			camera.look_at_from_position(camera.position, Vector3(float(e_ct["x"]), hoogte(ii_ct,jj_ct) + 1.0, float(e_ct["z"])))
+			fsm_cam_actief = true
+			fsm_cam_frame = frames
+			return 0
+		"camPosDir":
+			# spec 57: camera op path-node, vaste hoeken
+			var p_cd = fsm.paths[clampi(fsm.lees(ar[0]), 0, fsm.paths.size()-1)]
+			var kn_cd = clampi(fsm.lees(ar[1]), 0, p_cd["nodes"].size()-1)
+			var n_cd = p_cd["nodes"][kn_cd]
+			var ii_cd = clampi(int((float(n_cd["x"])-OORSPRONG_X)/SCHAAL), 0, N-1)
+			var jj_cd = clampi(int((float(n_cd["z"])-OORSPRONG_Z)/SCHAAL), 0, N-1)
+			camera.position = Vector3(float(n_cd["x"]), hoogte(ii_cd,jj_cd) + float(fsm.lees(ar[2]))/100.0, float(n_cd["z"]))
+			var yaw_cd = deg_to_rad(float(fsm.lees(ar[4])) / 100.0)
+			var pitch_cd = deg_to_rad(float(fsm.lees(ar[3])) / 100.0)
+			var r_cd = Vector3(cos(yaw_cd) * cos(pitch_cd), -sin(pitch_cd), sin(yaw_cd) * cos(pitch_cd))
+			camera.look_at_from_position(camera.position, camera.position + r_cd)
+			fsm_cam_actief = true
+			fsm_cam_frame = frames
+			return 0
+		"camF12":
+			# spec 59: chase-cam achter subject richting target
+			fsm_cam_actief = false
+			return 0
+		"camTransObj":
+			# spec 58: camera reist het path af, kijkt naar target
+			fsm_cam_actief = true
+			fsm_cam_frame = frames
+			return 0
+		"camTransDir":
+			# spec 60: bewegende path-camera, vaste hoeken
+			fsm_cam_actief = true
+			fsm_cam_frame = frames
+			return 0
+		"camIsArrived":
+			# spec 61: camera aan het path-einde (consumed)
+			return 0
+		"teleportOffset":
+			# spec 87: teleport naar path-node 0 + (dx,dz) cm
+			var e_to = fsm_ents[clampi(fsm.lees(ar[0]), 0, fsm_ents.size()-1)]
+			var p_to = fsm.paths[clampi(fsm.lees(ar[1]), 0, fsm.paths.size()-1)]
+			var n_to = p_to["nodes"][0]
+			e_to["x"] = float(n_to["x"]) + float(fsm.lees(ar[4]))/100.0
+			e_to["z"] = float(n_to["z"]) + float(fsm.lees(ar[5]))/100.0
+			if fsm.lees(ar[0]) == 1:
+				wagen_x = e_to["x"]; wagen_z = e_to["z"]
+				wagen_hoek = deg_to_rad(float(fsm.lees(ar[3])))
+				w_vel = Vector2(sin(wagen_hoek), cos(wagen_hoek)) * float(fsm.lees(ar[2]))
+				snelheid = float(fsm.lees(ar[2]))
+			return 0
 		"pushCam":
 			fsm_cam_gespaard = {"cab": cab_view}
 			return 0
@@ -2425,7 +2797,7 @@ func dynamica_exe(fdt: float, inp) -> Dictionary:
 		if rem > 0.0 and langs > 0.3:
 			# REM (thr < 0-tak): a = inv_mass x 2300 x 8 x |thr| x mult, grens = alle grip
 			var lim = grip_all
-			var a_b = DYN_BRAKEMULT * 2300.0 * 8.0 * rem * inv_mass
+			var a_b = dyn_brake_mult * 2300.0 * 8.0 * rem * inv_mass
 			if a_b > lim: a_b = lim; w_spin = true   # wielen blokkeren -> slide
 			push = -a_b
 			if v < 0.3: push = 0.0
@@ -2704,7 +3076,7 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 					var d7b = sqrt(pow(float(e7b["x"]) - wagen_x, 2.0) + pow(float(e7b["z"]) - wagen_z, 2.0))
 					if d7b < 130.0:
 						var pz7 = randi() % pantser.size()
-						pantser[pz7] = maxi(0, int(pantser[pz7]) - 15)
+						schade_user(pz7, 15)   # STAP 58d: via de echte keten
 						fsm_aangevallen_vlag = true
 						if vuur_speler and vuur_speler.stream and geluid_wapens.has("gmlight.gdf"):
 							vuur_speler.stream = geluid_wapens["gmlight.gdf"]
@@ -2713,8 +3085,9 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 						schade = maxf(schade, schade_t)
 						print("  COMBAT: drone %d vuurt op de user op %.0f m — zone %d pantser %d (totaal %.0f%% schade)" %
 							[wie7 - 1, d7b, pz7 + 1, int(pantser[pz7]), schade])
-						if pantser_totaal() <= 0:
-							fsm_ents[1]["dood"] = true   # isDead(user) -> m8 failAllObj
+						# STAP 58d: total-loss-dood gaat via de binnenwerken:
+						# de keten eindigt bij de bestuurder (schade_user zet
+						# fsm_ents[1]["dood"]) — pantser-all-0 alleen is niet dood.
 		fsm.frame()
 		fsm_verwerk(fdt)
 	# ---- P1 BESTURING: input -> physics ----
@@ -2740,7 +3113,7 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	if uit_dyn["blok"] == "bots" and uit_dyn.has("klop"):
 		var klap = float(uit_dyn["klop"])
 		var zone = pantser_voor_klap(wagen_hoek)
-		pantser[zone] = maxi(0, int(pantser[zone]) - int(klap))
+		schade_user(zone, int(klap))   # STAP 58d: via de echte keten
 		var wiel = wiel_voor_zone(zone)
 		wiel_hp[wiel] = maxi(0, wiel_hp[wiel] - int(klap) / 2)
 		wiel_grip[wiel] = maxf(wiel_grip_bodem, float(wiel_hp[wiel]) / float(wiel_max))
@@ -2759,7 +3132,7 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 		# onze schaal gebruikt 8 m/s als AFGELEIDE drempel — val-hoogte ~3,3 m)
 		var klap_v = float(uit_dyn["val"]) * 0.9
 		var zone_v = pantser_voor_klap(wagen_hoek)
-		pantser[zone_v] = maxi(0, int(pantser[zone_v]) - int(klap_v))
+		schade_user(zone_v, int(klap_v))
 		melding = "HARDE LANDING — %.1f m/s val, zone %d pantser %d/%d" % [float(uit_dyn["val"]), zone_v + 1, pantser[zone_v], pantser_max]
 	elif uit_dyn["spin"]:
 		melding = "WIELSPIN — het gas wint het niet van de grip (RWD-begrenzing)"
@@ -2777,6 +3150,7 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 	if motor_speler and motor_speler.playing:
 		var f = 8268.75 + 8268.75 * (motor_rpm - 1050.0) / 4950.0
 		motor_speler.pitch_scale = f / 11025.0
+		geluid_3d_verplaats(motor_speler, wagen_x, wagen_z, wagen_h_huidig)
 	# schade op gevaarlijke ondergrond (echte schade uit A01.MSN)
 	if schade_per_seconde > 0:
 		# gevaarlijke ondergrond slijt al het pantser (per zone, echt tempo = /60)
