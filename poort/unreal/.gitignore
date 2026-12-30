@@ -1,0 +1,13 @@
+# Unreal-ruis niet in git (de .uproject/Source/Config/Content/Python is de bron)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+*.sln
+*.suo
+*.VC.db
+.vs/
+.idea/
+*.code-workspace
+Content/Collections/
+Content/Developers/

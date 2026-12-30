@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "DE AGENT SPEELT MISSIE 1 (stap 59): test-bestuurder neemt het stuur bij sit(), jaagt de drones op, kill op 30 m (speler-tag!), successAll t=814 met 6% schade \u2014 show in re/progress/show_a01_speler/",
-  "started_at": 1798507266.1735857,
+  "text": "PLAN B \u2014 UNREAL ENGINE 5 (stap B2): DE AUTO is geschreven \u2014 de Piranha rijdt in UE5-C++ op de bewezen exe-dynamica (1/30-substappen, wheelspin/slide/pivot/airborne, alle game-data in I76Data.h). Compile + Play op jouw pc geeft het bewijs (Saved/I76AutoTest.csv). Daarna B3: level A01.",
+  "started_at": 1798669726.1414316,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1429,6 +1429,24 @@
    "opgelost": "frame-variabele buiten scope in speler_besturing; autopiloot-vuur uit in speler-modus (eerlijke kill)",
    "klaar": true,
    "ts": 1798507266.1735878
+  },
+  {
+   "tekst": "PLAN B besluit: Unreal Engine. Pogingen hier bewezen onmogelijk (Epic repo 404 zonder EULA-koppeling; 2 cores/3 GB RAM/3 GB schijf) \u2014 UE-headers wel geverifieerd als naslag via publieke release-mirror (alleen gelezen)",
+   "opgelost": "n.v.t.",
+   "klaar": true,
+   "ts": 1798669726.1414316
+  },
+  {
+   "tekst": "Chaos-vehicles afgekeurd met bewijs: FChaosWheelSetup.BoneName + AWheeledVehiclePawn (skeletmesh + physics-asset vereist) en generieke sim i.p.v. I76-spelregels \u2014 de exe-dynamica van stap 58/59 gaat 1-op-1 naar UE5-C++ (BatMahn-precedent)",
+   "opgelost": "n.v.t.",
+   "klaar": true,
+   "ts": 1798669726.1414316
+  },
+  {
+   "tekst": "B2 geschreven: I76Port.uproject + I76Data.h (game-data met bron) + AI76Voertuig (dynamica_exe-port) + I76AutoTestGameMode (CSV per 1/30 s, 0-100-meting, AIRBORNE-events) + opzet_auto.py (testveld+ramp) + README_NL; cockpit ingericht op PLAN B",
+   "opgelost": "2 identifier-typo's in BeginPlay bij de hand genomen; haak-balans + py_compile groen",
+   "klaar": true,
+   "ts": 1798669726.1414316
   }
  ],
  "counters": {
@@ -2394,10 +2412,20 @@
    "v": 133,
    "max": 133,
    "archief": true
+  },
+  "PLAN B Unreal: C++/config-regels eigen poort": {
+   "v": 716,
+   "max": 0,
+   "archief": false
+  },
+  "PLAN B Unreal: pogingen engine hier (bewezen onmogelijk)": {
+   "v": 2,
+   "max": 0,
+   "archief": true
   }
  },
- "updated": "00:57:00",
- "updated_ts": 1798160220.1660676,
+ "updated": "PLAN B \u2014 Unreal B2 (auto) geschreven + cockpit ingericht",
+ "updated_ts": 1798669726.1414316,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -4584,6 +4612,14 @@
  "action_seq": 61,
  "next_steps": [
   {
+   "tekst": "PLAN B B2-bewijs: open I76Port.uproject op jouw pc, run opzet_auto.py, Play \u2192 Saved/I76AutoTest.csv terug",
+   "status": "open"
+  },
+  {
+   "tekst": "PLAN B B3: level A01 in Unreal (terrein + oppervlakten + objecten, hergebruik geo/vqm-export)",
+   "status": "open"
+  },
+  {
    "tekst": "Interactief rijden op echte toetsen (-- rij) + stuur-bewijs 0 naar 180 graden",
    "status": "af"
   },
@@ -4692,6 +4728,30 @@
   {
    "naam": "Missie A01 van begin tot eind speelbaar",
    "status": "af"
+  },
+  {
+   "naam": "PLAN B \u00b7 Unreal: onderzoek + keuze (B1)",
+   "status": "af"
+  },
+  {
+   "naam": "PLAN B \u00b7 Unreal: DE AUTO (Piranha, exe-dynamica) \u2014 code klaar",
+   "status": "af"
+  },
+  {
+   "naam": "PLAN B \u00b7 Unreal: compile + Play op jouw pc (B2-bewijs: I76AutoTest.csv)",
+   "status": "open"
+  },
+  {
+   "naam": "PLAN B \u00b7 Unreal: level A01 (terrein, oppervlakten, 107 objecten) (B3)",
+   "status": "open"
+  },
+  {
+   "naam": "PLAN B \u00b7 Unreal: FSM + drones + wapens + speler-modus (B4)",
+   "status": "open"
+  },
+  {
+   "naam": "PLAN B \u00b7 Unreal: de show (B5)",
+   "status": "open"
   }
  ],
  "poort_bijgewerkt": 1798082818.39628,

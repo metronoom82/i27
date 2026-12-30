@@ -1,0 +1,13 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.6",
+	"Category": "",
+	"Description": "Interstate '76 RE-port (PLAN B) - Unreal Engine 5. Auto eerst: de Piranha met de bewezen exe-dynamica (stap 58/59-port), daarna level A01.",
+	"Modules": [
+		{
+			"Name": "I76Port",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}
