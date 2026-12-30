@@ -1465,6 +1465,12 @@
    "opgelost": "meting + screenshot voor EN na",
    "klaar": true,
    "ts": 1798672024.1732545
+  },
+  {
+   "tekst": "Cockpit-layout ronde 3 (klacht: SCHERMEN OVERLAPPEN): oorzaak gevonden op 1280x800-screenshot \u2014 de 8 kaarten stonden met VASTE inline grid-posities en onder de 1500px media-query drukte de browser ze in 2 kolommen -> impliciete sporen -> kaarten dwars over elkaar. Fix: posities naar klassen + onder 1500px scrollende indeling met natuurlijke hoogtes (+<900px enkelkoloms). Bewijs: meting op 10 schermmaten (1920..1024) ALLEMAAL OK; na-beelden 1280x800 boven+onder schoon",
+   "opgelost": "maten.js (10 maten) + scrollshot.js bewaard in tools",
+   "klaar": true,
+   "ts": 1798673618.86902
   }
  ],
  "counters": {
@@ -2454,7 +2460,7 @@
   }
  },
  "updated": "23:09:14",
- "updated_ts": 1798672154.1117337,
+ "updated_ts": 1798673618.86902,
  "categories": [
   {
    "name": "Drive-inventaris",

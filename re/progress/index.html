@@ -244,7 +244,41 @@
   .grow2 .gt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .gdot{font-size:.9em;line-height:1}
 
-  @media (max-width:1500px){main{grid-template-columns:1fr 1.2fr;grid-template-rows:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,.8fr)}}
+  .k-nu{grid-column:1;grid-row:1}
+  .k-feed{grid-column:2;grid-row:1}
+  .k-proc{grid-column:3;grid-row:1}
+  .k-beeld{grid-column:1 / span 2;grid-row:2}
+  .k-waar{grid-column:3;grid-row:2}
+  .k-kern{grid-column:1;grid-row:3}
+  .k-ontbreekt{grid-column:2;grid-row:3}
+  .k-afgerond{grid-column:3;grid-row:3}
+
+  /* ---------- smal beeld / laptop / ingezoomd ---------- */
+  /* FIX 23-12 ("SCHERMEN OVERLAPPEN"): de kaarten stonden met VASTE inline grid-
+     posities; onder de drempel drukte de browser 8 kaarten in 2 kolommen ->
+     impliciete sporen -> kaarten dwars over elkaar (bewezen op 1280x800 etc.).
+     Nu: posities in klassen, en onder 1500 px een SCROLLENDE indeling met
+     natuurlijke hoogtes — niets meer geperst, niets overlapt. */
+  @media (max-width:1500px){
+    html,body{height:auto;overflow:auto}
+    body{grid-template-rows:auto auto}
+    main{height:auto;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}
+    .card{max-height:none;overflow:visible}
+    .k-nu{grid-column:1;grid-row:1}.k-feed{grid-column:2;grid-row:1}
+    .k-beeld{grid-column:1 / span 2;grid-row:2;min-height:520px}
+    .k-proc{grid-column:1;grid-row:3}.k-waar{grid-column:2;grid-row:3}
+    .k-kern{grid-column:1;grid-row:4}.k-ontbreekt{grid-column:2;grid-row:4}
+    .k-afgerond{grid-column:1 / span 2;grid-row:5}
+    .card{overflow:hidden}   /* kaartinhoud blijft binnen de rand; scrollen doet de pagina */
+    #rijdbeweging{flex:0 0 340px}
+    header{flex-wrap:wrap}
+  }
+  @media (max-width:900px){
+    main{grid-template-columns:1fr}
+    .k-nu,.k-feed,.k-proc,.k-waar,.k-kern,.k-ontbreekt{grid-column:1;grid-row:auto}
+    .k-beeld{grid-column:1;grid-row:auto;min-height:420px}
+    .k-afgerond{grid-column:1;grid-row:auto}
+  }
 </style>
 </head>
 <body>
@@ -265,7 +299,7 @@
 
 <main>
   <!-- 1: nu bezig -->
-  <section class="card" style="grid-column:1;grid-row:1">
+  <section class="card k-nu">
     <h2>Nu bezig <span class="r" id="nowsince"></span></h2>
     <div class="nowbig" id="nowtext">…</div>
     <div class="timer mono" id="nowtimer">0:00</div>
@@ -293,20 +327,20 @@
   </section>
 
   <!-- 2: live actiestroom -->
-  <section class="card" style="grid-column:2;grid-row:1">
+  <section class="card k-feed">
     <h2>Actiestroom <span class="r" id="feedrate"></span></h2>
     <div class="feed" id="feed"></div>
     <div class="feedsum mono" id="feedsum"></div>
   </section>
 
   <!-- 3: lopend werk -->
-  <section class="card" style="grid-column:3;grid-row:1">
+  <section class="card k-proc">
     <h2>Lopend werk <span class="r" id="procsum"></span></h2>
     <div class="scroll" id="procs"></div>
   </section>
 
   <!-- 4: panelen -->
-  <section class="card beeldkaart" style="grid-column:1 / span 2;grid-row:2">
+  <section class="card beeldkaart k-beeld">
     <h2 style="flex:none">Beeld <span class="r" id="panelnote"></span></h2>
     <div id="rijdbeweging">
       <div id="rbkop"><span class="rbpunt"></span><span id="rbnaam">▶ BEWEGEND BEELD</span>
@@ -319,20 +353,20 @@
   </section>
 
   <!-- 5: projectvoortgang -->
-  <section class="card" style="grid-column:3;grid-row:2">
+  <section class="card k-waar">
     <h2>Waar we staan in de poort <span class="r" id="projsum"></span></h2>
     <div class="fasen" id="fasen"></div>
     <div class="cats" id="cats" style="display:none"></div>
   </section>
 
   <!-- 6: kernmetingen -->
-  <section class="card" style="grid-column:1;grid-row:3">
+  <section class="card k-kern">
     <h2>Kernmetingen <span class="r" id="statnote"></span></h2>
     <div class="stats" id="stats"></div>
   </section>
 
   <!-- 7: wat nog ontbreekt -->
-  <section class="card" style="grid-column:2;grid-row:3">
+  <section class="card k-ontbreekt">
     <h2>Wat nog ontbreekt <span class="r" id="gapsum"></span></h2>
     <!-- FIX 23-12: gaps had clientH=0 (bewijs: chromium-meting) terwijl de inhoud buiten
          de bak doorliep en de kaartrand overlapte. Alles staat nu in EEN scroll-bak. -->
@@ -346,7 +380,7 @@
   </section>
 
   <!-- 8: laatst afgerond -->
-  <section class="card" style="grid-column:3;grid-row:3">
+  <section class="card k-afgerond">
     <h2>Laatst afgerond <span class="r" id="donesum"></span></h2>
     <div class="scroll" style="flex:1;min-height:0">
       <div class="gaps" id="done" style="flex:none"></div>
