@@ -214,6 +214,8 @@ var intern_susp = 100              # 0 -> alle wiel-grip x 0.7
 var intern_bestuurder = 100        # 0 -> de auto is dood (isDead(user))
 var dyn_brake_mult = DYN_BRAKEMULT
 var wagen_h_huidig = 0.0           # de huidige hoogte van de wagen (val-detectie)
+var speler_speelt = false          # STAP 59: de test-bestuurder speelt zelf (jacht op de drones)
+var speler_kills = 0               # de kills van de speler (voor de tijdlijn)
 const DYN_MASSA = 1320.0           # VDFC+48, vppirnha.vdf
 const DYN_DRAG = 0.0003            # VDFC+56
 const DYN_PEAK = 104440.0          # compnent.cdf ENGN[0] (vppa01.vcf engine-idx 0)
@@ -306,6 +308,8 @@ func _init():
 	if args.has("rij") or args.has("interactief"):
 		await rij_interactief()
 		return
+	if args.has("speler"):
+		speler_speelt = true   # STAP 59: de test-bestuurder speelt de missie zelf
 	if args.has("cab"):
 		cab_view = true
 	# STAP 52: de FSM-VM draait al (zie boven) — de missie begint bij de intro-cutscene
@@ -326,6 +330,9 @@ func _init():
 			var pad = "res://spelen_%02d.png" % (i+1)
 			img.save_png(pad)
 			frames += 1
+		elif speler_speelt and i % 8 == 0:
+			var img3 = root.get_texture().get_image()
+			img3.save_png("res://spel_%04d.png" % (i+1))
 		if (missie_geslaagd or missie_mislukt) and not einde_bewijs_gesaved:
 			var img2 = root.get_texture().get_image()
 			img2.save_png("res://spelen_einde.png")
@@ -1770,6 +1777,52 @@ func draai_vooruit(afstand, venster) -> float:
 	while d < -PI: d += 2.0*PI
 	return abs(d)
 
+func speler_besturing() -> Dictionary:
+	# ===== STAP 59: DE TEST-BESTUURDER SPEELT =====
+	# Tijdens het FSM-goto rijdt het SCRIPT (de originele missie stuurt de speler mee
+	# in de opening), maar zodra het bevel "sit" is, neemt de SPELER het over: jaag
+	# het dichtstbijzijnde levende vgoon op, sluit tot onder 110 m en vuur de dubbele
+	# 30cal (1 salvo per 6 frames). Na de kill: terug naar pStart.
+	if missie_geslaagd or missie_mislukt:
+		return {"gas": 0.0, "rem": 1.0, "stuur": 0.0}
+	if fsm_bevel["soort"] == "rit":
+		return fsm_rij_bevel()   # script-control (origineel: de missie stuurt mee)
+	var beste = -1; var best_af = 1e9
+	for ei_s in range(2, fsm_ents.size()):
+		var e_s = fsm_ents[ei_s]
+		if e_s["dood"] or e_s["node"] == null: continue
+		var d_s = sqrt(pow(float(e_s["x"]) - wagen_x, 2.0) + pow(float(e_s["z"]) - wagen_z, 2.0))
+		if d_s < best_af: best_af = d_s; beste = ei_s
+	if int(fsm.globals[14]) >= 1 or beste < 0:
+		var kn_s = fsm.paths[7]["nodes"][0]   # path 7 = pStart
+		var af_p = sqrt(pow(float(kn_s["x"]) - wagen_x, 2.0) + pow(float(kn_s["z"]) - wagen_z, 2.0))
+		var gew_hoek = atan2(float(kn_s["x"]) - wagen_x, float(kn_s["z"]) - wagen_z)
+		var fout_s = gew_hoek - wagen_hoek
+		while fout_s > PI: fout_s -= 2.0*PI
+		while fout_s < -PI: fout_s += 2.0*PI
+		if af_p < 15.0:
+			return {"gas": 0.0, "rem": 1.0, "stuur": 0.0}
+		return {"gas": 0.8, "rem": 0.0, "stuur": clampf(fout_s * 0.55, -0.6, 0.6)}
+	if beste >= 0:
+		var tgt = fsm_ents[beste]
+		var dx_t = float(tgt["x"]) - wagen_x; var dz_t = float(tgt["z"]) - wagen_z
+		var af = sqrt(dx_t*dx_t + dz_t*dz_t)
+		var gew2 = atan2(dx_t, dz_t)
+		var fout2 = gew2 - wagen_hoek
+		while fout2 > PI: fout2 -= 2.0*PI
+		while fout2 < -PI: fout2 += 2.0*PI
+		var stuur2 = clampf(fout2 * 0.55, -0.6, 0.6)
+		if af > 110.0:
+			return {"gas": 1.0, "rem": 0.0, "stuur": stuur2}
+		if vuur_afkoeling <= 0:
+			speler_vuur()
+			vuur_afkoeling = 6   # 1 salvo per 6 frames = 2 sim-s (speler-tempo)
+		vuur_afkoeling -= 1
+		var gas3 = 0.35 if af > 45.0 else 0.0
+		var rem3 = 0.4 if af < 30.0 else 0.0
+		return {"gas": gas3, "rem": rem3, "stuur": stuur2}
+	return {"gas": 0.0, "rem": 1.0, "stuur": 0.0}
+
 func besturing_input() -> Dictionary:
 	# P1 BESTURING: per frame [gas, rem, stuur]. Volgorde: proef-invoer (scripted),
 	# dan echte toetsen (Godot Input, werkt alleen interactief), dan autopiloot
@@ -1780,6 +1833,8 @@ func besturing_input() -> Dictionary:
 
 	# STAP 52: tijdens de briefing stuurt de FSM zelf de wagen (goto/sit uit m7);
 	# daarna is de speler vrij (interactief) of rijdt de route-autopiloot (headless).
+	if speler_speelt and proef_naam == "":
+		return speler_besturing()
 	if fsm != null and proef_naam == "" and not missie_geslaagd and not missie_mislukt:
 		if fsm_bevel["soort"] == "sit":
 			return {"gas": 0.0, "rem": 1.0, "stuur": 0.0}
@@ -3191,8 +3246,8 @@ func rij_een_frame(frame, beweeg = true, praten = true):
 		# 150 m — 1 salvo per 4 frames — zodra de FSM in haar kill-wacht (L2632:
 		# isGreater(kill-teller g14, 0)) zit; anders loopt de missie vast op de
 		# gevechtsles die Jade geeft.
-		if not missie_geslaagd and not missie_mislukt and fsm_klok > 60.0 \
-				and int(fsm.globals[14]) == 0 and frame % 4 == 0:
+		if not speler_speelt and not missie_geslaagd and not missie_mislukt \
+				and fsm_klok > 60.0 and int(fsm.globals[14]) == 0 and frame % 4 == 0:
 			# STAP 57-balans (AFGELEID): het doel wordt VASTGEHOUDEN tot het dood is
 			# of uit het bereik (150 m) valt — zonder lock werd de schade over 4
 			# patrouillerende drones verdeeld en duurde de eerste kill 450 sim-s.

@@ -1447,6 +1447,12 @@
    "opgelost": "2 identifier-typo's in BeginPlay bij de hand genomen; haak-balans + py_compile groen",
    "klaar": true,
    "ts": 1798669726.1414316
+  },
+  {
+   "tekst": "Cockpit gefixd (verzoek 23-12: fix eerst cockpit): (1) next_steps >6 stappen werden STIL weggegooid (bewezen via live_browser_test.js) \u2014 nu bezig-eerst + \"+N stappen\"-regel; (2) ~30 oude Godot-fasen verdilden de PLAN B-balk \u2014 naar poort_fasen_archief, PLAN B is nu het enige actieve plan; (3) PLAN B-teller als kerncijfer",
+   "opgelost": "test-harness plakte nieuwe stappen achteraan bij slice(0,6) \u2014 renderer en harness allebei gefixd",
+   "klaar": true,
+   "ts": 1798670337.4384558
   }
  ],
  "counters": {
@@ -2416,7 +2422,8 @@
   "PLAN B Unreal: C++/config-regels eigen poort": {
    "v": 716,
    "max": 0,
-   "archief": false
+   "archief": false,
+   "kern": true
   },
   "PLAN B Unreal: pogingen engine hier (bewezen onmogelijk)": {
    "v": 2,
@@ -2424,8 +2431,8 @@
    "archief": true
   }
  },
- "updated": "PLAN B \u2014 Unreal B2 (auto) geschreven + cockpit ingericht",
- "updated_ts": 1798669726.1414316,
+ "updated": "22:39:02",
+ "updated_ts": 1798670342.1792924,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -4606,151 +4613,43 @@
   }
  ],
  "beat": {
-  "seq": 681,
-  "ts": 1798160220.1757157
+  "seq": 683,
+  "ts": 1798670342.1854727
  },
  "action_seq": 61,
  "next_steps": [
   {
+   "tekst": "PLAN B B3: level A01 in Unreal \u2014 terrein-export + oppervlakten + opzet_level_a01.py (bezig)",
+   "status": "nu"
+  },
+  {
    "tekst": "PLAN B B2-bewijs: open I76Port.uproject op jouw pc, run opzet_auto.py, Play \u2192 Saved/I76AutoTest.csv terug",
    "status": "open"
-  },
-  {
-   "tekst": "PLAN B B3: level A01 in Unreal (terrein + oppervlakten + objecten, hergebruik geo/vqm-export)",
-   "status": "open"
-  },
-  {
-   "tekst": "Interactief rijden op echte toetsen (-- rij) + stuur-bewijs 0 naar 180 graden",
-   "status": "af"
-  },
-  {
-   "tekst": "Auto-texturen: 56 echte .vqm via de TMT-tabellen, Piranha en GO11 getextureerd",
-   "status": "af"
-  },
-  {
-   "tekst": "Rit-aanpak: afrem-afstand-trap (a=7,5) i.p.v. MIN-beleid \u2014 GESLAAGD fr 118/130, 632 m, schade 0, 3 zand-touches",
-   "status": "af"
-  },
-  {
-   "tekst": "Onderdeelschade AF: wielen 4x100 HP uit wauto_1a.wdf (klap haakt wiel in: trek + tempo 0,65x), wapen-HP 200 (AFGELEID), g\u00e9\u00e9n motor-HP in de 192 component-bestanden; VCHK-crush-maps gevonden",
-   "status": "af"
-  },
-  {
-   "tekst": "Basiswagen-profiel AF: vppirna1.vcf \u2014 naamveld leest '432', pantser 400x4 + 360x4, wapens Oil Slick 0 / Gas Launcher 30 / 50cal MG 25 / 25mm Cannon 60 (reproduceerbaar via voertuig.cpp, 2 profielen in voertuig.json)",
-   "status": "af"
-  },
-  {
-   "tekst": "Schade-model basis AF: vppa01.vcf gecrackt \u2014 8 pantserzones van 600 (4800), wapens met echte schade-per-schot (Oil Slick 0, 30cal MG 15, FireRite Rkt 120); klap haakt pantserzone uit",
-   "status": "af"
-  },
-  {
-   "tekst": "Motorgeluid AF: eihp-loop (Piranha, VDFC size 2 -> eihp AFGELEID) + startgeluid esnp1 in het rijscript; pitch = VERIFIED exe-formule f=8268.75+8268.75x(rpm-1050)/4950, 6 loops ge\u00ebxtraheerd (.gpw -> .wav), beluisterbaar op /geluid/eihp.wav",
-   "status": "af"
-  },
-  {
-   "tekst": "Wapen-geluiden + banden-gebeurtenissen AF: fire-geluiden uit de GDFC's (wlmgun/wmmgun/wmcan/wrock/doil), proef WAPEN vuurt elk wapen; botsing -> vvch2, zand -> vcdsand-loop, glijden -> tskid1-loop; 12 nieuwe .wav in /geluid/",
-   "status": "af"
-  },
-  {
-   "tekst": "Scherm-UI + missie-UI AF: radar (62 VQM-frames, frame 30 = leeg volgens exe-spec), diodes (zdde.map fade), npt-objectives letterlijk, kaart-scherm gekraakt (zmap3a01.map = 320 kolommen a 200 B) \u2014 HUD in het rijscript",
-   "status": "af"
-  },
-  {
-   "tekst": "Systeem-paneel AF: zsye.map = elementen-atlas (5 condities), WHEEL/BRAKES/TIRE/ENGINE-blok + 4 wiel-bogen in het HUD; zdue = doel-naamtabel (geen wapen-paneel); vizier zretc_6 + kaart/zhpd3 gekraakt",
-   "status": "af"
-  },
-  {
-   "tekst": "Vizier AF: zretc_6.map (100x100) als 5e HUD-widget, zwart transparant; zwpe/zdue320/zbk_/zcme/zcm_320 onderzocht (zwpe = 5 conditie-banden, eigen dither-CBK nog niet gevonden)",
-   "status": "af"
-  },
-  {
-   "tekst": "Wapen-paneel + cab-view AF: zwpe = gewone 8bpp-tekening (182x120, 5 slots a 24 px, rijen verticaal geflipt), echte namen + ammo in het HUD; -- cab zet de camera in de auto",
-   "status": "af"
-  },
-  {
-   "tekst": "Richting bepalen: stuurwiel/interieur-overlay in de cab-view, kompas (zcm_), of Windows-build",
-   "status": "nu"
   }
  ],
  "poort_fasen": [
   {
-   "naam": "Godot zelf bouwen en hier laten draaien",
+   "naam": "PLAN B B1 \u00b7 Unreal: onderzoek + keuze (engine hier onmogelijk bewezen; keuze exe-dynamica in UE)",
    "status": "af"
   },
   {
-   "naam": "Windows-.exe's die het op jouw pc doen",
+   "naam": "PLAN B B2 \u00b7 DE AUTO: Piranha op de bewezen exe-dynamica (C++ geschreven)",
    "status": "af"
   },
   {
-   "naam": "Missie A01 in beeld (terrein)",
-   "status": "af"
-  },
-  {
-   "naam": "1997-modellen uit het archief halen",
-   "status": "af"
-  },
-  {
-   "naam": "Echte kleuren uit t08.ACT (256 kleuren van d\u00edt level)",
-   "status": "af"
-  },
-  {
-   "naam": "Echte lucht uit nk_1cld2.map (128x128)",
-   "status": "af"
-  },
-  {
-   "naam": "Echte grond uit tt081sd_.MAP (128x128)",
-   "status": "af"
-  },
-  {
-   "naam": "Echte belichting uit t08.LUM (256x256) + uur 15",
-   "status": "af"
-  },
-  {
-   "naam": "Alle 107 objecten op hun echte plek en rotatie",
-   "status": "af"
-  },
-  {
-   "naam": "De echte wegen uit oppervlakte id 3 (grip 1,90)",
-   "status": "af"
-  },
-  {
-   "naam": "Missietekst uit a01.npt in beeld",
-   "status": "af"
-  },
-  {
-   "naam": "Rijgedrag uit de 8 oppervlaktesoorten (grip, schade)",
-   "status": "af"
-  },
-  {
-   "naam": "Zichtafstand 600 en uur 15 toepassen",
-   "status": "af"
-  },
-  {
-   "naam": "Missie A01 van begin tot eind speelbaar",
-   "status": "af"
-  },
-  {
-   "naam": "PLAN B \u00b7 Unreal: onderzoek + keuze (B1)",
-   "status": "af"
-  },
-  {
-   "naam": "PLAN B \u00b7 Unreal: DE AUTO (Piranha, exe-dynamica) \u2014 code klaar",
-   "status": "af"
-  },
-  {
-   "naam": "PLAN B \u00b7 Unreal: compile + Play op jouw pc (B2-bewijs: I76AutoTest.csv)",
+   "naam": "PLAN B B2-bewijs \u00b7 compile + Play op jouw pc (I76AutoTest.csv)",
    "status": "open"
   },
   {
-   "naam": "PLAN B \u00b7 Unreal: level A01 (terrein, oppervlakten, 107 objecten) (B3)",
+   "naam": "PLAN B B3 \u00b7 level A01: terrein + oppervlakten + 107 objecten + vlag/bots",
+   "status": "bezig"
+  },
+  {
+   "naam": "PLAN B B4 \u00b7 FSM (96 acties) + Goon-drones + wapens + speler-modus",
    "status": "open"
   },
   {
-   "naam": "PLAN B \u00b7 Unreal: FSM + drones + wapens + speler-modus (B4)",
-   "status": "open"
-  },
-  {
-   "naam": "PLAN B \u00b7 Unreal: de show (B5)",
+   "naam": "PLAN B B5 \u00b7 de show (speler-kill, cockpit-reeks)",
    "status": "open"
   }
  ],
@@ -4945,6 +4844,150 @@
    "opgelost": "alle vier zaten in mijn test \u2014 gevonden en gecorrigeerd",
    "klaar": true,
    "ts": 1798081635.7967455
+  }
+ ],
+ "poort_fasen_archief": [
+  {
+   "naam": "Godot zelf bouwen en hier laten draaien",
+   "status": "af"
+  },
+  {
+   "naam": "Windows-.exe's die het op jouw pc doen",
+   "status": "af"
+  },
+  {
+   "naam": "Missie A01 in beeld (terrein)",
+   "status": "af"
+  },
+  {
+   "naam": "1997-modellen uit het archief halen",
+   "status": "af"
+  },
+  {
+   "naam": "Echte kleuren uit t08.ACT (256 kleuren van d\u00edt level)",
+   "status": "af"
+  },
+  {
+   "naam": "Echte lucht uit nk_1cld2.map (128x128)",
+   "status": "af"
+  },
+  {
+   "naam": "Echte grond uit tt081sd_.MAP (128x128)",
+   "status": "af"
+  },
+  {
+   "naam": "Echte belichting uit t08.LUM (256x256) + uur 15",
+   "status": "af"
+  },
+  {
+   "naam": "Alle 107 objecten op hun echte plek en rotatie",
+   "status": "af"
+  },
+  {
+   "naam": "De echte wegen uit oppervlakte id 3 (grip 1,90)",
+   "status": "af"
+  },
+  {
+   "naam": "Missietekst uit a01.npt in beeld",
+   "status": "af"
+  },
+  {
+   "naam": "Rijgedrag uit de 8 oppervlaktesoorten (grip, schade)",
+   "status": "af"
+  },
+  {
+   "naam": "Zichtafstand 600 en uur 15 toepassen",
+   "status": "af"
+  },
+  {
+   "naam": "Missie A01 van begin tot eind speelbaar",
+   "status": "af"
+  },
+  {
+   "naam": "PLAN B \u00b7 Unreal: onderzoek + keuze (B1)",
+   "status": "af"
+  },
+  {
+   "naam": "PLAN B \u00b7 Unreal: DE AUTO (Piranha, exe-dynamica) \u2014 code klaar",
+   "status": "af"
+  },
+  {
+   "naam": "PLAN B \u00b7 Unreal: compile + Play op jouw pc (B2-bewijs: I76AutoTest.csv)",
+   "status": "open"
+  },
+  {
+   "naam": "PLAN B \u00b7 Unreal: level A01 (terrein, oppervlakten, 107 objecten) (B3)",
+   "status": "open"
+  },
+  {
+   "naam": "PLAN B \u00b7 Unreal: FSM + drones + wapens + speler-modus (B4)",
+   "status": "open"
+  },
+  {
+   "naam": "PLAN B \u00b7 Unreal: de show (B5)",
+   "status": "open"
+  }
+ ],
+ "next_steps_archief": [
+  {
+   "tekst": "PLAN B B2-bewijs: open I76Port.uproject op jouw pc, run opzet_auto.py, Play \u2192 Saved/I76AutoTest.csv terug",
+   "status": "open"
+  },
+  {
+   "tekst": "PLAN B B3: level A01 in Unreal (terrein + oppervlakten + objecten, hergebruik geo/vqm-export)",
+   "status": "open"
+  },
+  {
+   "tekst": "Interactief rijden op echte toetsen (-- rij) + stuur-bewijs 0 naar 180 graden",
+   "status": "af"
+  },
+  {
+   "tekst": "Auto-texturen: 56 echte .vqm via de TMT-tabellen, Piranha en GO11 getextureerd",
+   "status": "af"
+  },
+  {
+   "tekst": "Rit-aanpak: afrem-afstand-trap (a=7,5) i.p.v. MIN-beleid \u2014 GESLAAGD fr 118/130, 632 m, schade 0, 3 zand-touches",
+   "status": "af"
+  },
+  {
+   "tekst": "Onderdeelschade AF: wielen 4x100 HP uit wauto_1a.wdf (klap haakt wiel in: trek + tempo 0,65x), wapen-HP 200 (AFGELEID), g\u00e9\u00e9n motor-HP in de 192 component-bestanden; VCHK-crush-maps gevonden",
+   "status": "af"
+  },
+  {
+   "tekst": "Basiswagen-profiel AF: vppirna1.vcf \u2014 naamveld leest '432', pantser 400x4 + 360x4, wapens Oil Slick 0 / Gas Launcher 30 / 50cal MG 25 / 25mm Cannon 60 (reproduceerbaar via voertuig.cpp, 2 profielen in voertuig.json)",
+   "status": "af"
+  },
+  {
+   "tekst": "Schade-model basis AF: vppa01.vcf gecrackt \u2014 8 pantserzones van 600 (4800), wapens met echte schade-per-schot (Oil Slick 0, 30cal MG 15, FireRite Rkt 120); klap haakt pantserzone uit",
+   "status": "af"
+  },
+  {
+   "tekst": "Motorgeluid AF: eihp-loop (Piranha, VDFC size 2 -> eihp AFGELEID) + startgeluid esnp1 in het rijscript; pitch = VERIFIED exe-formule f=8268.75+8268.75x(rpm-1050)/4950, 6 loops ge\u00ebxtraheerd (.gpw -> .wav), beluisterbaar op /geluid/eihp.wav",
+   "status": "af"
+  },
+  {
+   "tekst": "Wapen-geluiden + banden-gebeurtenissen AF: fire-geluiden uit de GDFC's (wlmgun/wmmgun/wmcan/wrock/doil), proef WAPEN vuurt elk wapen; botsing -> vvch2, zand -> vcdsand-loop, glijden -> tskid1-loop; 12 nieuwe .wav in /geluid/",
+   "status": "af"
+  },
+  {
+   "tekst": "Scherm-UI + missie-UI AF: radar (62 VQM-frames, frame 30 = leeg volgens exe-spec), diodes (zdde.map fade), npt-objectives letterlijk, kaart-scherm gekraakt (zmap3a01.map = 320 kolommen a 200 B) \u2014 HUD in het rijscript",
+   "status": "af"
+  },
+  {
+   "tekst": "Systeem-paneel AF: zsye.map = elementen-atlas (5 condities), WHEEL/BRAKES/TIRE/ENGINE-blok + 4 wiel-bogen in het HUD; zdue = doel-naamtabel (geen wapen-paneel); vizier zretc_6 + kaart/zhpd3 gekraakt",
+   "status": "af"
+  },
+  {
+   "tekst": "Vizier AF: zretc_6.map (100x100) als 5e HUD-widget, zwart transparant; zwpe/zdue320/zbk_/zcme/zcm_320 onderzocht (zwpe = 5 conditie-banden, eigen dither-CBK nog niet gevonden)",
+   "status": "af"
+  },
+  {
+   "tekst": "Wapen-paneel + cab-view AF: zwpe = gewone 8bpp-tekening (182x120, 5 slots a 24 px, rijen verticaal geflipt), echte namen + ammo in het HUD; -- cab zet de camera in de auto",
+   "status": "af"
+  },
+  {
+   "tekst": "Richting bepalen: stuurwiel/interieur-overlay in de cab-view, kompas (zcm_), of Windows-build",
+   "status": "nu"
   }
  ]
 }

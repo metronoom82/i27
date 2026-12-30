@@ -43,7 +43,7 @@ const haak = `
     };
     // NU VOEGEN WE TIJDENS HET WERK IETS NIEUWS TOE (alsof st.py net gedraaid is)
     D.counters['TIJDENS HET WERK TOEGEVOEGD'] = {v: 3, max: 4, ts: NU};
-    D.next_steps = (D.next_steps||[]).concat([{tekst:'NIEUWE STAP TIJDENS HET WERK', status:'nu'}]);
+    D.next_steps = [{tekst:'NIEUWE STAP TIJDENS HET WERK', status:'nu'}].concat((D.next_steps||[]).slice());
     D.panels = (D.panels||[]).concat([{id:'p-nieuw', title:'NIEUW PANEEL TIJDENS HET WERK', type:'custom', order:9, span:2,
                                        html:'<div id="nieuwproef">NIEUW</div>'}]);
     // TWEEDE TEKENBEURT — dit is wat de SSE-push doet, ZONDER verversen
