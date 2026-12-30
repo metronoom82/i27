@@ -1,0 +1,10 @@
+{"oppervlakten":[
+{"id":0,"grip":1.900,"rolling":0.030,"bump":0.000,"pad":0.000,"damage":0},
+{"id":1,"grip":1.500,"rolling":0.100,"bump":0.000,"pad":0.000,"damage":3},
+{"id":2,"grip":2.100,"rolling":0.010,"bump":0.000,"pad":0.000,"damage":0},
+{"id":3,"grip":1.900,"rolling":0.030,"bump":0.000,"pad":0.000,"damage":0},
+{"id":4,"grip":1.500,"rolling":0.080,"bump":0.000,"pad":0.000,"damage":0},
+{"id":5,"grip":1.500,"rolling":0.200,"bump":0.000,"pad":0.000,"damage":12},
+{"id":6,"grip":2.100,"rolling":0.010,"bump":0.000,"pad":0.000,"damage":0},
+{"id":7,"grip":1.900,"rolling":0.030,"bump":0.000,"pad":0.000,"damage":0}
+]}

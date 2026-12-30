@@ -2,8 +2,8 @@
  "session_start": 1797997349.63602,
  "session_start_t": "03:42:29",
  "current": {
-  "text": "PLAN B \u2014 UNREAL ENGINE 5 (stap B2): DE AUTO is geschreven \u2014 de Piranha rijdt in UE5-C++ op de bewezen exe-dynamica (1/30-substappen, wheelspin/slide/pivot/airborne, alle game-data in I76Data.h). Compile + Play op jouw pc geeft het bewijs (Saved/I76AutoTest.csv). Daarna B3: level A01.",
-  "started_at": 1798669726.1414316,
+  "text": "PLAN B B3 AFGEROND (data): heel level A01 geexporteerd naar UE5 \u2014 10 GLB (terrein 286.812 driehoeken + Piranha + Goons + alle objecten), 107 echte plaatsingen, paden/vlaggen/oppervlakten als JSON voor B4. Jouw stap: opzet_level_a01.py + Play. B4 = FSM+drones+wapens.",
+  "started_at": 1798670995.5581443,
   "eta": 0,
   "gap_before": 0,
   "steps": [],
@@ -1453,6 +1453,12 @@
    "opgelost": "test-harness plakte nieuwe stappen achteraan bij slice(0,6) \u2014 renderer en harness allebei gefixd",
    "klaar": true,
    "ts": 1798670337.4384558
+  },
+  {
+   "tekst": "B3 gebouwd: terrein (384x384, bits 0-11 tienden-meter) + 9 echte modellen -> 10 GLB (header-cijfercontrole 10/10 groen), 107 plaatsingen (yaw=90-Godot), 10 FSM-paden, 21.731 vlag-cellen, oppervlakten per id; opzet_level_a01.py bouwt /Game/A01 in de editor; overzichtskaart klopt met de Godot-shows",
+   "opgelost": "GLB-writer: totaal-lengte-veld + posities-chunk ontbraken (eigen header-check ving ze); ROTOVERLAY-tupel; REPO-pad 3 niveaus",
+   "klaar": true,
+   "ts": 1798670995.5581443
   }
  ],
  "counters": {
@@ -2429,10 +2435,20 @@
    "v": 2,
    "max": 0,
    "archief": true
+  },
+  "PLAN B B3: driehoeken geexporteerd (terrein+9 modellen)": {
+   "v": 290724,
+   "max": 0,
+   "kern": true
+  },
+  "PLAN B B3: GLB-bestanden cijfergroen (header-check)": {
+   "v": 10,
+   "max": 10,
+   "kern": true
   }
  },
- "updated": "22:39:02",
- "updated_ts": 1798670342.1792924,
+ "updated": "PLAN B B3: level A01 geexporteerd naar Unreal (10 GLB cijfergroen)",
+ "updated_ts": 1798670995.5581443,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -4619,11 +4635,11 @@
  "action_seq": 61,
  "next_steps": [
   {
-   "tekst": "PLAN B B3: level A01 in Unreal \u2014 terrein-export + oppervlakten + opzet_level_a01.py (bezig)",
+   "tekst": "PLAN B B3-bewijs: op jouw pc opzet_level_a01.py draaien + Play \u2192 I76AutoTest.csv terug",
    "status": "nu"
   },
   {
-   "tekst": "PLAN B B2-bewijs: open I76Port.uproject op jouw pc, run opzet_auto.py, Play \u2192 Saved/I76AutoTest.csv terug",
+   "tekst": "PLAN B B4: FSM (96 acties) + Goon-drones + wapens + speler-modus in UE-C++",
    "status": "open"
   }
  ],
@@ -4641,8 +4657,8 @@
    "status": "open"
   },
   {
-   "naam": "PLAN B B3 \u00b7 level A01: terrein + oppervlakten + 107 objecten + vlag/bots",
-   "status": "bezig"
+   "naam": "PLAN B B3 \u00b7 level A01: terrein+objecten-export GLB + opzet-script (data af, bewijs = Play op pc)",
+   "status": "af"
   },
   {
    "naam": "PLAN B B4 \u00b7 FSM (96 acties) + Goon-drones + wapens + speler-modus",

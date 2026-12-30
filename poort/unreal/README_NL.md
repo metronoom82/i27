@@ -66,3 +66,36 @@ wiel-Y 0.3279, ratio's {3.0, 0, 1.67, 0.96, 0.67} @0x4d5cc0, rpm 1050–7000 —
 - **B4** — FSM + drones + wapens + speler-modus (dezelfde 96-actietabel, Goon
   met zijn eigen data), CB-geluid, win/lose.
 - **B5** — de show: speler-modus, kill-moment, cockpit-reeks.
+
+---
+
+# B3 — LEVEL A01 in Unreal (data + scripts klaar)
+
+Het hele level is geëxporteerd uit de 1997-data naar `Data/A01/` (door
+`tools/export_a01_unreal.py`, alle cijfers gecontroleerd):
+
+| Bestand | Inhoud |
+|---|---|
+| `terrein.glb` | 384×384 hoogte-raster (hoogte in tienden van een meter, bits 0-11), 147.456 hoekpunten, 286.812 driehoeken; 4 oppervlaktesoorten in 1997-kleuren + **rood = ondoordringbaar** (a01_vlag.bin) |
+| `obj_*.glb` (9×) | de echte modellen met per-face 1997-kleuren: de Piranha (2.214 hoekpunten, 19 kleuren), de 6 Goon-drones, 89× nsaguar1, de aaramp3-lanceringshelling (2×), swmtr, bcrhopr, de 3 i*d27-types |
+| `a01_place.json` | 107 objecten op hun echte plek (UE-cm) en yaw (90 − Godot-yaw) |
+| `a01_paden.json` | de 10 FSM-paden (pStart, sPoint, cam1/2, perimeter, …) — B4-voer |
+| `a01_vlaggen.json` | 21.731 ondoordringbare cellen — B4: vlag/bots-laag |
+| `a01_oppervlakten.json` | grip/rolling/bump/damage per opp-id (B4: per-cel grip) |
+| `a01_meta.json` | oorsprong (600, 48600), schaal 5 m, user-start = de Piranha-objectplek |
+
+## A01 in de editor (op jouw pc)
+
+1. Open het project (`I76Port.uproject`).
+2. **Tools ▸ Execute Python Script** → `Content/Python/opzet_level_a01.py`:
+   maakt `/Game/A01`, importeert alle GLB's, zet het terrein op de echte
+   oorsprong, plaatst de 107 objecten, zet een PlayerStart op de echte
+   user-start en slaat op.
+3. Play → rij het echte A01 (W/S/A/D, SPATIE, R). Rijd tegen een
+   **aaramp3-helling** (2× in het level, 20×2×15 m) voor de AIRBORNE-proef.
+4. Bewijs: `Saved/I76AutoTest.csv` (+ AIRBORNE-events in het log).
+
+Overzichtskaart van de export:
+`re/progress/beelden/planb_b3_terrein_overzicht.png` (uit de echte
+oppervlakte-/vlag-bytes; dezelfde layout als de Godot-shows).
+
