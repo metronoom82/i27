@@ -1459,6 +1459,12 @@
    "opgelost": "GLB-writer: totaal-lengte-veld + posities-chunk ontbraken (eigen header-check ving ze); ROTOVERLAY-tupel; REPO-pad 3 niveaus",
    "klaar": true,
    "ts": 1798670995.5581443
+  },
+  {
+   "tekst": "Cockpit-layout-fix ronde 2 (klacht: dingen overlappen \u2014 bewezen met echte chromium-screenshots): (1) Nu-bezig kaart klapt \u2014 bar/kv/hierna 100 px buiten de kaart; nowbig geclampt op 3 regels, timer 1.7em, hierna max 4, spark 1.7em; (2) Kernmetingen snijdt tegels \u2014 vaste 3-koloms grid, 29 oude losse tellers -> archief; (3) gaps-bak had clientH=0 en liep door de kaartrand \u2014 alles in EEN scroll-bak (zelfde voor Laatst afgerond); (4) bewegend beeld 44% -> 38% (screenshots krijgen ruimte)",
+   "opgelost": "meting + screenshot voor EN na",
+   "klaar": true,
+   "ts": 1798672024.1732545
   }
  ],
  "counters": {
@@ -2236,169 +2242,169 @@
    "max": 130,
    "ts": 1798142351.6393318,
    "kern": false,
-   "archief": false
+   "archief": true
   },
   "Autotexturen gedecodeerd (piranha+goon)": {
    "v": 56,
    "max": 56,
    "ts": 1798144799.2340088,
    "kern": false,
-   "archief": false
+   "archief": true
   },
   "Pantserzones uit vppa01.vcf": {
    "v": 8,
    "max": 8,
    "ts": 1798146413.4051766,
    "kern": false,
-   "archief": false
+   "archief": true
   },
   "Wapens met echte schade-per-schot": {
    "v": 4,
    "max": 4,
    "ts": 1798146413.4051766,
    "kern": false,
-   "archief": false
+   "archief": true
   },
   "Wielen met echte HP uit de data": {
    "v": 4,
    "max": 4,
    "ts": 1798147064.7750287,
    "kern": false,
-   "archief": false
+   "archief": true
   },
   "Component-bestanden ge\u00efnventariseerd (gdf/wdf/vtf)": {
    "v": 192,
    "max": 192,
    "ts": 1798147064.7750287,
    "kern": false,
-   "archief": false
+   "archief": true
   },
   "Voertuig-profielen uit de .vcf": {
    "v": 2,
    "max": 2,
    "ts": 1798147500.7259185,
    "kern": false,
-   "archief": false
+   "archief": true
   },
   "Motor-loops ge\u00ebxtraheerd (.gpw -> .wav)": {
    "v": 6,
    "max": 6,
    "ts": 1798148016.6874337,
    "kern": false,
-   "archief": false
+   "archief": true
   },
   "Geluiden ge\u00ebxtraheerd (.gpw -> .wav)": {
    "v": 18,
    "max": 18,
    "ts": 1798148542.5326252,
    "kern": false,
-   "archief": false
+   "archief": true
   },
   "Wapens met fire-geluid uit de GDFC": {
    "v": 4,
    "max": 4,
    "ts": 1798148542.5326252,
    "kern": false,
-   "archief": false
+   "archief": true
   },
   "HUD-elementen uit de data": {
    "v": 6,
    "max": 6,
    "ts": 1798160219.1915903,
    "kern": false,
-   "archief": false
+   "archief": true
   },
   "Radar-frames gedecodeerd": {
    "v": 62,
    "max": 62,
    "ts": 1798150427.4818437,
    "kern": false,
-   "archief": false
+   "archief": true
   },
   "Wiel-geo 1997 uit wauto_1g.pak": {
    "v": 16,
    "max": 16,
-   "archief": false
+   "archief": true
   },
   "Wielen op de echte WLOC-mounts": {
    "v": 4,
    "max": 4,
-   "archief": false
+   "archief": true
   },
   "Wiel-texturen uit WHEELS.CBK": {
    "v": 2,
    "max": 2,
-   "archief": false
+   "archief": true
   },
   "Schade-varianten gefilterd (PP11 heel)": {
    "v": 10,
    "max": 10,
-   "archief": false
+   "archief": true
   },
   "Wiel-proeven met beeld (heel/plat/dichtbij)": {
    "v": 3,
    "max": 3,
-   "archief": false
+   "archief": true
   },
   "Camera-proeven (chase 10,5/3,1 + vizier cab-only)": {
    "v": 2,
    "max": 2,
-   "archief": false
+   "archief": true
   },
   "CAB-interieur frames gedecodeerd (dash + stuur)": {
    "v": 37,
    "max": 37,
-   "archief": false
+   "archief": true
   },
   "Stuur-standen uit ZSWLS101-136": {
    "v": 36,
    "max": 36,
-   "archief": false
+   "archief": true
   },
   "VQM-gramma bewezen (0x8xxx = transparant)": {
    "v": 1,
    "max": 1,
-   "archief": false
+   "archief": true
   },
   "Cab-overlay in beeld (dash + stuur)": {
    "v": 1,
    "max": 1,
-   "archief": false
+   "archief": true
   },
   "HUD-layout naar de echte 1997-cockpit": {
    "v": 5,
    "max": 5,
-   "archief": false
+   "archief": true
   },
   "Teller-naalden gedecodeerd (30 rpm + 30 sped)": {
    "v": 60,
    "max": 60,
-   "archief": false
+   "archief": true
   },
   "Naald-frames in het HUD (rpm + snelheid)": {
    "v": 2,
    "max": 2,
-   "archief": false
+   "archief": true
   },
   "Win/lose-melding in beeld (GESLAAGD/MISLUKT)": {
    "v": 1,
    "max": 1,
-   "archief": false
+   "archief": true
   },
   "WDFC-spelregels in de fysica (grip/stuur/tractie)": {
    "v": 4,
    "max": 4,
-   "archief": false
+   "archief": true
   },
   "Wiel-catalogus 4 maten (wielen_catalogus.json)": {
    "v": 16,
    "max": 16,
-   "archief": false
+   "archief": true
   },
   "Autopiloot op de stuurlimiet (dynamische kijkafstand)": {
    "v": 1,
    "max": 1,
-   "archief": false
+   "archief": true
   },
   "beelden": {
    "v": 376,
@@ -2447,8 +2453,8 @@
    "kern": true
   }
  },
- "updated": "PLAN B B3: level A01 geexporteerd naar Unreal (10 GLB cijfergroen)",
- "updated_ts": 1798670995.5581443,
+ "updated": "23:09:14",
+ "updated_ts": 1798672154.1117337,
  "categories": [
   {
    "name": "Drive-inventaris",
@@ -4629,8 +4635,8 @@
   }
  ],
  "beat": {
-  "seq": 683,
-  "ts": 1798670342.1854727
+  "seq": 685,
+  "ts": 1798672154.1167896
  },
  "action_seq": 61,
  "next_steps": [

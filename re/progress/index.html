@@ -54,7 +54,7 @@
      vulde dit vak de hele beeldkaart en werden de screenshots eronder afgesneden.
      NU: het vak krijgt een DEEL (flex-basis 44%) van de kaarthoogte en krimpt mee; de
      screenshots krijgen de rest. Zo passen BEIDE, op elk scherm. */
-  #rijdbeweging{display:flex;flex-direction:column;flex:0 1 44%;min-height:0;margin-bottom:.4em;
+  #rijdbeweging{display:flex;flex-direction:column;flex:0 1 38%;min-height:0;margin-bottom:.4em;
     background:#050a13;border:2px solid #34d399;border-radius:.6em;overflow:hidden;position:relative}
   #rijdbeweging.aan{display:block}
   #rijdbeweging.leeg{display:none}
@@ -73,8 +73,9 @@
   #rbvoet b{color:var(--cyan)}
 
   /* nu bezig */
-  .nowbig{font-size:1.5em;font-weight:650;line-height:1.22;margin-bottom:.25em}
-  .timer{font-size:2.5em;font-weight:700;color:var(--amber);letter-spacing:.5px;line-height:1.05}
+  .nowbig{font-size:1.28em;font-weight:650;line-height:1.22;margin-bottom:.15em;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .timer{font-size:1.7em;font-weight:700;color:var(--amber);letter-spacing:.5px;line-height:1.05}
   .bar{height:.85em;background:#060c17;border:1px solid var(--line);border-radius:.5em;overflow:hidden;position:relative}
   .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0ea5e9,var(--cyan));
     transition:width .25s linear;border-radius:.45em}
@@ -112,7 +113,7 @@
   .proc .pn{font-weight:650;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .proc .pd{margin-left:auto;color:var(--amber);white-space:nowrap}
   .pout{font-size:.78em;color:#9fb3d0;background:#060c17;border:1px solid var(--line2);border-radius:.35em;
-    padding:.3em .4em;margin-top:.3em;white-space:pre;overflow:hidden;max-height:9.5em;line-height:1.32}
+    padding:.3em .4em;margin-top:.3em;white-space:pre;overflow:hidden;max-height:3.2em;line-height:1.32}
   .pout .ln{color:#7f97b8}.pout .ln:last-child{color:#dbeafe}
   .pmet{display:flex;gap:.4em;flex-wrap:wrap;margin-top:.3em}
   .pb{margin-top:.35em}
@@ -168,7 +169,7 @@
   table.mini tr:last-child td{border-bottom:none}
   .chk{display:flex;gap:.4em;align-items:baseline;padding:.1em 0}
   .chk .bx{flex:none}
-  .spark{display:flex;align-items:flex-end;gap:1px;height:2.6em;margin-top:.2em}
+  .spark{display:flex;align-items:flex-end;gap:1px;height:1.5em;margin-top:.2em}
   .spark i{flex:1;background:linear-gradient(180deg,var(--cyan),#0ea5e9);min-height:1px;border-radius:1px;opacity:.85}
   .kvlist{display:grid;grid-template-columns:auto 1fr;gap:.1em .6em;font-size:.95em}
   .kvlist .k{color:var(--muted)}.kvlist .v{color:var(--txt);text-align:right}
@@ -185,7 +186,7 @@
   .bar2{height:.42em;background:#060c17;border:1px solid var(--line2);border-radius:.3em;overflow:hidden;margin-top:.12em}
   .bar2>i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,var(--cyan));transition:width .3s linear}
   .bar2>i.full{background:linear-gradient(90deg,#10b981,var(--green))}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.4em,1fr));gap:.3em;min-height:0;
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.3em;min-height:0;
          overflow-y:auto;overflow-x:hidden;align-content:start;padding-right:.15em}
   .stats::-webkit-scrollbar{width:6px}
   .stats::-webkit-scrollbar-thumb{background:#1c2b45;border-radius:3px}
@@ -284,7 +285,7 @@
       <div class="lbl">hierna</div>
       <div id="hiernalijst" style="font-size:.82em;line-height:1.45;margin-top:.15em"></div>
     </div>
-    <div id="sparkwrap">
+    <div id="sparkwrap" style="flex:0 1 auto;min-height:0;overflow:hidden">
       <div class="lbl">activiteit — echte handelingen per seconde, laatste 60 s</div>
       <div class="spark mono" id="spark"></div>
       <div class="tick" id="sparknote"></div>
@@ -333,17 +334,23 @@
   <!-- 7: wat nog ontbreekt -->
   <section class="card" style="grid-column:2;grid-row:3">
     <h2>Wat nog ontbreekt <span class="r" id="gapsum"></span></h2>
-    <div class="gaps" id="gaps"></div>
-    <div class="misblok">
-      <h3>Ging mis <span class="r" id="missum"></span></h3>
-      <div class="mis" id="mis"></div>
+    <!-- FIX 23-12: gaps had clientH=0 (bewijs: chromium-meting) terwijl de inhoud buiten
+         de bak doorliep en de kaartrand overlapte. Alles staat nu in EEN scroll-bak. -->
+    <div class="scroll" style="flex:1;min-height:0;display:flex;flex-direction:column">
+      <div class="gaps" id="gaps" style="flex:none"></div>
+      <div class="misblok" style="flex:none">
+        <h3>Ging mis <span class="r" id="missum"></span></h3>
+        <div class="mis" id="mis"></div>
+      </div>
     </div>
   </section>
 
   <!-- 8: laatst afgerond -->
   <section class="card" style="grid-column:3;grid-row:3">
     <h2>Laatst afgerond <span class="r" id="donesum"></span></h2>
-    <div class="gaps" id="done"></div>
+    <div class="scroll" style="flex:1;min-height:0">
+      <div class="gaps" id="done" style="flex:none"></div>
+    </div>
   </section>
 </main>
 
@@ -464,7 +471,7 @@ function renderHierna(){
   if(!st.length){ el.innerHTML='<span class="tick">niets ingepland</span>'; return; }
   const orde={nu:0,open:1,af:2};
   st.sort((a,b)=>((orde[a.status]===undefined?1:orde[a.status])-(orde[b.status]===undefined?1:orde[b.status])));
-  const MAX=7;
+  const MAX=4;
   const getoond=st.slice(0,MAX), rest=st.length-getoond.length;
   el.innerHTML = getoond.map(s=>{
     const k = s.status==='af' ? 'var(--green)' : (s.status==='nu' ? 'var(--amber)' : 'var(--muted)');
@@ -545,7 +552,8 @@ const KINDSYM={run:'▶',test:'🧪',build:'🔨',write:'✍',edit:'✎',read:'�
 
 function renderFeed(n){
   const all=actions();
-  const MAXR=14;
+  const MAXR=6;   // FIX 23-12: 14 rijen pasten niet in de kaart (chromium-bewijs: half
+                  // afgesneden onderaan) — 5 + live + "+N"-regel in feedsum past altijd
   const rows=[];
   // lopende handeling bovenaan, tikt live
   const ra=runningAction();
